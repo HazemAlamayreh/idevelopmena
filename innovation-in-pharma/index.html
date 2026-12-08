@@ -618,6 +618,7 @@
       font-weight: 800; text-decoration: none;
     }
     .activity-link:hover { background: var(--teal); color: var(--navy); }
+    .activity-link.is-complete { background: #dff3e8; border-color: #75b894; color: #145b39; }
     .activity-dialog { border: 0; padding: 0; width: 100vw; height: 100dvh; max-width: 100%; max-height: 100%; }
     .activity-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
     .activity-dialog::backdrop { background: var(--navy); }
@@ -1152,9 +1153,30 @@
     }
 
     /* ===== Main Render ===== */
+    const SCREEN_ACTIVITY_IDS = ['mod1', 'm2l1', 'm2l2', 'm2l3', 'mod3'];
+    const SCREEN_ACTIVITY_PREFIX = 'pharma-touch-activity-v2:';
+    let completedScreenActivities = new Set(SCREEN_ACTIVITY_IDS.filter(id => {
+      try {
+        const status = JSON.parse(localStorage.getItem(SCREEN_ACTIVITY_PREFIX + id));
+        return status?.left === 2 && status?.right === 2;
+      } catch { return false; }
+    }));
+
+    function isScreenActivityComplete(id) {
+      return id === 'mod2'
+        ? ['m2l1', 'm2l2', 'm2l3'].every(lesson => completedScreenActivities.has(lesson))
+        : completedScreenActivities.has(id);
+    }
+
+    function screenActivityLabel(id) {
+      if (state.lang === 'ar') return isScreenActivityComplete(id) ? 'تفاعل · ✓ مكتمل' : 'تفاعل';
+      return isScreenActivityComplete(id) ? 'Activity · ✓ Completed' : 'Play activity';
+    }
+
     function activityLink(id) {
-      const label = state.lang === 'ar' ? 'تفاعل' : 'Play activity';
-      return `<a class="activity-link" href="activities/?lang=${state.lang}#${id}" onclick="return openActivity(event, this)">${label}</a>`;
+      return `<a class="activity-link ${isScreenActivityComplete(id) ? 'is-complete' : ''}"
+        href="activities/?lang=${state.lang}#${id}" data-screen-activity="${id}"
+        onclick="return openActivity(event, this)">${screenActivityLabel(id)}</a>`;
     }
 
     function openActivity(event, link) {
@@ -1480,9 +1502,18 @@
     });
     window.addEventListener('message', event => {
       const dialog = document.getElementById('activityDialog');
-      if (event.origin === location.origin &&
-          event.source === document.getElementById('activityFrame').contentWindow &&
-          event.data === 'close-innovation-activity' && dialog.open) dialog.close();
+      if (event.origin !== location.origin ||
+          event.source !== document.getElementById('activityFrame').contentWindow || !dialog.open) return;
+      if (event.data === 'close-innovation-activity') {
+        dialog.close();
+      } else if (event.data?.type === 'innovation-activity-progress' && Array.isArray(event.data.completed)) {
+        completedScreenActivities = new Set(event.data.completed.filter(id => SCREEN_ACTIVITY_IDS.includes(id)));
+        document.querySelectorAll('[data-screen-activity]').forEach(link => {
+          const id = link.dataset.screenActivity;
+          link.classList.toggle('is-complete', isScreenActivityComplete(id));
+          link.textContent = screenActivityLabel(id);
+        });
+      }
     });
 
     window.addEventListener('hashchange', () => navigateByHash(window.location.hash, true));
