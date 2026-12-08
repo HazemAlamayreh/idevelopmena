@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>دليل المتدرب التفاعلي | الابتكار في قطاع الأدوية (DAD Academy)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #142238;
+      --navy-light: #1e3354;
+      --teal: #379FC0;
+      --teal-dark: #257d9a;
+      --teal-soft: #e8f6fa;
+      --crimson: #D62A32;
+      --crimson-soft: #fdf2f2;
+      --green: #1e7e4f;
+      --green-soft: #eafaf1;
+      --amber: #b7791f;
+      --amber-soft: #fef9e7;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #5a687a;
+      --border: #dce4ee;
+      --shadow: 0 8px 24px rgba(20, 34, 56, 0.07);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      padding-bottom: 64px;
+      overflow-x: hidden;
+    }
+    html[dir="ltr"] body {
+      font-family: 'Poppins', 'Cairo', sans-serif;
+      line-height: 1.65;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 65%, #165e78 100%);
+      color: #fff;
+      padding: 24px 20px 20px;
+      border-bottom: 4px solid var(--teal);
+    }
+    .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .hero-text { flex: 1 1 520px; }
+    .brand-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .hero h1 { font-size: clamp(1.32rem, 3.1vw, 1.88rem); font-weight: 800; line-height: 1.3; margin-bottom: 6px; }
+    .hero p { color: #d7e6f5; font-size: clamp(0.85rem, 1.9vw, 0.95rem); max-width: 680px; }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .btn-outline, .btn-lang {
+      min-height: 40px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn-outline { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+    .btn-outline:hover { background: rgba(255,255,255,0.22); }
+    .btn-lang { background: var(--teal); color: #fff; border: 1.5px solid #7ee3f7; }
+    .btn-lang:hover { background: var(--teal-dark); }
+
+    /* Progress Strip */
+    .progress-strip {
+      max-width: 1140px;
+      margin: 14px auto 0;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 9px 15px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .progress-label { font-size: 0.84rem; font-weight: 700; color: #e8f6fa; }
+    .progress-bar-track { flex: 1 1 200px; height: 9px; background: rgba(255,255,255,0.2); border-radius: 999px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #5CB4D0, #34d399); border-radius: 999px; transition: width 0.35s ease; }
+    .progress-pct { font-size: 0.84rem; font-weight: 800; color: #a7f3d0; }
+
+    /* Sticky Tabs */
+    .tabs-bar { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .tabs-inner { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 9px 16px; }
+    .tab-btn {
+      background: #f1f5f9;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 9px 13px;
+      text-align: start;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s;
+      min-height: 48px;
+    }
+    .tab-btn:hover { background: var(--teal-soft); }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--teal); }
+    .tab-btn.is-completed { border-color: var(--green); }
+    .tab-top-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 2px; }
+    .tab-btn .tab-num { font-size: 0.72rem; font-weight: 700; color: var(--teal-dark); }
+    .tab-btn.active .tab-num { color: #8be2f7; }
+    .tab-btn .tab-title { display: block; font-size: 0.93rem; font-weight: 800; line-height: 1.3; }
+    .tab-btn .tab-slides { display: block; font-size: 0.72rem; opacity: 0.78; margin-top: 2px; }
+
+    /* Completion Badge */
+    .comp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #475569;
+      white-space: nowrap;
+    }
+    .tab-btn.active .comp-badge, .lesson-tab-btn.active .comp-badge { background: rgba(255,255,255,0.16); color: #e2e8f0; }
+    .comp-badge.done { background: var(--green) !important; color: #fff !important; }
+    .comp-badge svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+    /* Main Container */
+    .container { max-width: 1140px; margin: 20px auto 0; padding: 0 16px; }
+    .module-panel, .lesson-panel, .case-panel { display: none; animation: fadeIn 0.24s ease; }
+    .module-panel.active, .lesson-panel.active, .case-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Banners */
+    .module-banner {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      border-inline-start: 6px solid var(--teal);
+      margin-bottom: 18px;
+    }
+    .module-banner.completed-banner { border-inline-start-color: var(--green); }
+    .banner-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+    .module-banner h2 { font-size: clamp(1.15rem, 2.7vw, 1.45rem); color: var(--navy); margin-bottom: 8px; line-height: 1.35; }
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill {
+      background: var(--teal-soft);
+      color: #0b6480;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .pill.done { background: var(--green); color: #fff; }
+
+    .copy-link-btn {
+      background: #f1f5f9;
+      color: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.2s;
+    }
+    .copy-link-btn:hover { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-dark); }
+    .copy-link-btn svg { width: 14px; height: 14px; }
+
+    .objectives-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px 15px; margin-top: 10px; }
+    .objectives-box h4 { color: var(--navy); font-size: 0.91rem; margin-bottom: 5px; }
+    .objectives-box ul { padding-inline-start: 20px; font-size: 0.89rem; }
+
+    /* Lesson Tabs */
+    .lesson-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    .lesson-tab-btn {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: start;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+    .lesson-tab-btn:hover { border-color: var(--teal); background: var(--teal-soft); }
+    .lesson-tab-btn.active { background: linear-gradient(135deg, var(--navy), var(--navy-light)); color: #fff; border-color: var(--teal); }
+    .lesson-tab-btn.is-completed { border-color: var(--green); }
+    .lt-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .lt-num { font-size: 0.75rem; font-weight: 800; color: var(--teal-dark); }
+    .lesson-tab-btn.active .lt-num { color: #8be2f7; }
+    .lt-title { display: block; font-size: 0.94rem; font-weight: 800; line-height: 1.3; }
+    .lt-sub { display: block; font-size: 0.76rem; opacity: 0.78; margin-top: 2px; }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 2px solid #edf2f7;
+      padding-bottom: 11px;
+      margin-bottom: 16px;
+    }
+    .section-header h3 { font-size: clamp(1.02rem, 2.3vw, 1.2rem); color: var(--navy); display: flex; align-items: center; gap: 9px; }
+    .sec-tag { background: var(--navy); color: #fff; font-size: 0.76rem; padding: 3px 9px; border-radius: 6px; font-weight: 700; flex-shrink: 0; }
+    .sec-tag.teal { background: var(--teal); }
+    .sec-tag.crimson { background: var(--crimson); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin: 12px 0; }
+    .info-box { background: #f9fbfd; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .info-box.teal { background: var(--teal-soft); border-color: #b7e4f0; }
+    .info-box.crimson { background: var(--crimson-soft); border-color: #f5c6c6; }
+    .info-box h4 { color: var(--navy); font-size: 0.97rem; margin-bottom: 6px; }
+    .info-box p, .info-box li { font-size: 0.9rem; }
+    .sub-heading { margin: 16px 0 9px; color: var(--navy); font-size: 0.98rem; font-weight: 800; }
+
+    .table-wrap { width: 100%; margin: 10px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: start; vertical-align: top; }
+    th { background: var(--navy); color: #fff; font-weight: 700; }
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    .participant-tip { background: #fffbeb; border-inline-start: 4px solid var(--amber); padding: 11px 14px; border-radius: 8px; margin-top: 12px; font-size: 0.89rem; }
+    .participant-tip strong { color: #92400e; }
+
+    /* ===== ONE-BY-ONE STEPPER QUIZ ===== */
+    .quiz-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .quiz-dots { display: flex; gap: 6px; margin-bottom: 14px; }
+    .q-dot { height: 8px; flex: 1; border-radius: 999px; background: #e2e8f0; transition: 0.25s; }
+    .q-dot.current { background: var(--teal); }
+    .q-dot.ok { background: var(--green); }
+    .q-dot.no { background: var(--crimson); }
+
+    .q-card { border: 1.5px solid var(--border); border-radius: 12px; padding: 18px 20px; background: #fcfdff; }
+    .q-scenario { display: inline-block; background: #e2e8f0; color: var(--navy); font-size: 0.77rem; font-weight: 700; padding: 2px 10px; border-radius: 6px; margin-bottom: 8px; }
+    .q-text { font-weight: 700; font-size: 1rem; color: var(--navy); margin-bottom: 14px; }
+    .options-list { display: grid; gap: 9px; }
+    .opt-btn {
+      width: 100%;
+      text-align: start;
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 12px 14px;
+      min-height: 46px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      transition: 0.18s;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--teal); background: var(--teal-soft); }
+    .opt-btn.correct { background: var(--green-soft); border-color: var(--green); color: #14532d; }
+    .opt-btn.wrong { background: var(--crimson-soft); border-color: var(--crimson); color: #7f1d1d; }
+    .q-feedback { margin-top: 12px; padding: 12px 14px; border-radius: 10px; font-size: 0.9rem; }
+    .q-feedback.ok { background: var(--green-soft); border-inline-start: 4px solid var(--green); color: #14532d; }
+    .q-feedback.no { background: var(--crimson-soft); border-inline-start: 4px solid var(--crimson); color: #7f1d1d; }
+    .quiz-nav-row { margin-top: 14px; display: flex; justify-content: flex-end; }
+    .quiz-summary {
+      text-align: center;
+      background: var(--green-soft);
+      border: 1.5px solid #9ad9b8;
+      border-radius: 12px;
+      padding: 20px 18px;
+    }
+    .quiz-summary h4 { color: #14532d; font-size: 1.1rem; margin-bottom: 6px; }
+    .quiz-summary p { font-size: 0.92rem; color: #1f2937; margin-bottom: 12px; }
+
+    /* ===== LOCKED CASES GATE ===== */
+    .locked-gate {
+      text-align: center;
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 32px 20px;
+    }
+    .locked-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .locked-icon svg { width: 24px; height: 24px; }
+    .locked-gate h4 { color: var(--navy); font-size: 1.08rem; margin-bottom: 6px; }
+    .locked-gate p { color: var(--muted); font-size: 0.92rem; max-width: 520px; margin: 0 auto 16px; }
+
+    /* ===== 5-CASE PROGRESSIVE TABS ===== */
+    .case-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
+    .case-tab-btn {
+      background: #f1f5f9;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-family: inherit;
+      text-align: start;
+      cursor: pointer;
+      transition: 0.2s;
+      min-height: 58px;
+    }
+    .case-tab-btn:hover { border-color: var(--teal); background: var(--teal-soft); }
+    .case-tab-btn.active { background: var(--navy); color: #fff; border-color: var(--teal); }
+    .ct-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-bottom: 2px; }
+    .ct-lvl { font-size: 0.69rem; font-weight: 800; padding: 1px 6px; border-radius: 4px; background: #dbeafe; color: #1e40af; }
+    .ct-lvl.l1 { background: #dcfce7; color: #166534; }
+    .ct-lvl.l2 { background: #e0f2fe; color: #075985; }
+    .ct-lvl.l3 { background: #fef3c7; color: #92400e; }
+    .ct-lvl.l4, .ct-lvl.l5 { background: #fee2e2; color: #991b1b; }
+    .ct-dept { display: block; font-size: 0.71rem; font-weight: 700; color: var(--teal-dark); }
+    .case-tab-btn.active .ct-dept { color: #8be2f7; }
+    .ct-name { display: block; font-size: 0.84rem; font-weight: 800; line-height: 1.28; margin-top: 2px; }
+    .ct-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-top: 5px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(55, 159, 192, 0.14);
+      color: #0b6480;
+    }
+    .case-tab-btn.active .ct-status { background: rgba(255,255,255,0.18); color: #e6f6fa; }
+    .case-tab-btn .ct-status.done { background: var(--green-soft); color: var(--green); }
+    .case-tab-btn.active .ct-status.done { background: var(--green); color: #fff; }
+    .ct-status svg { width: 11px; height: 11px; }
+
+    .level-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .level-banner.l1 { background: #dcfce7; color: #166534; }
+    .level-banner.l2 { background: #e0f2fe; color: #075985; }
+    .level-banner.l3 { background: #fef3c7; color: #92400e; }
+    .level-banner.l4, .level-banner.l5 { background: #fee2e2; color: #991b1b; }
+
+    /* Assumptions & SOP Boxes */
+    .assumptions-box { background: #fffbeb; border: 1.5px solid #f4df9e; border-radius: 12px; padding: 13px 15px; margin: 12px 0; }
+    .assumptions-box h5 { color: #92400e; font-size: 0.92rem; margin-bottom: 8px; font-weight: 800; }
+    .assumptions-list { display: grid; gap: 6px; list-style: none; }
+    .assumptions-list li { background: #fff; border: 1px solid #f2e3b6; border-radius: 8px; padding: 7px 11px; font-size: 0.88rem; display: flex; gap: 8px; align-items: flex-start; }
+    .assump-num { background: #d97706; color: #fff; font-size: 0.72rem; font-weight: 800; min-width: 21px; height: 21px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; flex-shrink: 0; }
+
+    .sop-card { background: #f8fafc; border: 1.5px solid #cbd5e1; border-inline-start: 5px solid var(--navy); border-radius: 12px; padding: 15px 17px; margin: 12px 0; }
+    .sop-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 7px; margin-bottom: 9px; }
+    .sop-code { background: var(--navy); color: #fff; font-size: 0.77rem; font-weight: 800; padding: 3px 10px; border-radius: 6px; }
+    .sop-dept { font-size: 0.81rem; font-weight: 700; color: var(--teal-dark); }
+    .sop-steps { padding-inline-start: 20px; font-size: 0.89rem; margin-bottom: 10px; }
+    .sop-steps li { margin-bottom: 4px; }
+    .sop-challenge { background: var(--crimson-soft); border: 1px solid #f5c6c6; border-radius: 8px; padding: 9px 12px; font-size: 0.88rem; color: #7f1d1d; }
+
+    /* Case Box & Scaffolding Controls */
+    .case-box { background: linear-gradient(180deg, #f8fbfe 0%, #ffffff 100%); border: 1.5px solid #c5dce8; border-radius: 12px; padding: 18px 20px; }
+    .case-title { font-size: clamp(1.02rem, 2.2vw, 1.15rem); font-weight: 800; color: var(--crimson); margin-bottom: 8px; line-height: 1.4; }
+    .case-data { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 14px; }
+    .data-chip { background: var(--navy); color: #fff; padding: 4px 10px; border-radius: 7px; font-size: 0.8rem; font-weight: 700; }
+
+    .answer-form { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-top: 12px; }
+    .form-hint { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; }
+    .answer-field { margin-bottom: 14px; }
+    .answer-field label { display: block; font-weight: 700; font-size: 0.91rem; color: var(--navy); margin-bottom: 6px; }
+
+    .support-hint-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-inline-start: 3px solid var(--teal);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      color: #0c4a6e;
+      margin-bottom: 7px;
+    }
+    .support-hint-box.light {
+      background: #fffbeb;
+      border-color: #fde68a;
+      border-inline-start-color: var(--amber);
+      color: #78350f;
+    }
+    .hint-toggle-btn {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      border-radius: 7px;
+      padding: 4px 11px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 7px;
+    }
+    .helper-select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid #7dd3fc;
+      border-radius: 9px;
+      background: #f0f9ff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--navy);
+      margin-bottom: 7px;
+      cursor: pointer;
+    }
+
+    .answer-textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      background: #fcfdff;
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 78px;
+      resize: vertical;
+    }
+    .answer-textarea:focus { outline: none; border-color: var(--teal); background: #fff; box-shadow: 0 0 0 3px rgba(55, 159, 192, 0.14); }
+    .answer-textarea:disabled { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+
+    .form-actions { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin-top: 12px; }
+    .btn-primary, .btn-secondary, .btn-danger, .btn-next {
+      min-height: 44px;
+      padding: 9px 17px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.89rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--teal); color: #fff; border: none; }
+    .btn-primary:hover { background: var(--teal-dark); }
+    .btn-next { background: var(--navy); color: #fff; border: none; }
+    .btn-next:hover { background: var(--navy-light); }
+    .btn-secondary { background: #eef2f7; color: var(--navy); border: 1px solid var(--border); }
+    .btn-danger { background: var(--crimson-soft); color: var(--crimson); border: 1px solid #f5c6c6; }
+
+    .form-alert { margin-top: 10px; padding: 10px 13px; border-radius: 8px; font-size: 0.87rem; font-weight: 700; }
+    .form-alert.error { background: var(--crimson-soft); color: var(--crimson); border-inline-start: 4px solid var(--crimson); }
+    .form-alert.success { background: var(--green-soft); color: #14532d; border-inline-start: 4px solid var(--green); }
+
+    /* Suggested Answers & Independent Saved Panel */
+    .suggested-panel { display: none; margin-top: 16px; background: #f4fbf7; border: 1.5px solid #9ad9b8; border-radius: 12px; padding: 16px 18px; animation: fadeIn 0.28s ease; }
+    .suggested-panel.show { display: block; }
+    .suggested-panel.independent { background: #f0f9ff; border-color: #93c5fd; }
+    .suggested-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid #cbead9; padding-bottom: 9px; margin-bottom: 12px; }
+    .suggested-panel.independent .suggested-header { border-bottom-color: #bfdbfe; }
+    .suggested-header h4 { color: #14532d; font-size: 1.02rem; font-weight: 800; }
+    .suggested-panel.independent .suggested-header h4 { color: #1e3a8a; }
+    .saved-badge { background: var(--green); color: #fff; font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+    .model-item { background: #fff; border: 1px solid #d2ebdd; border-inline-start: 4px solid var(--green); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+    .model-item h5 { color: var(--navy); font-size: 0.94rem; margin-bottom: 5px; }
+    .model-item p { font-size: 0.89rem; margin-bottom: 5px; }
+    .why-box { background: #f8fafc; border-radius: 7px; padding: 8px 11px; font-size: 0.85rem; color: #334155; border: 1px dashed #cbd5e1; margin-top: 5px; }
+    .user-recap { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 7px; padding: 8px 12px; font-size: 0.86rem; color: #1e3a8a; margin-bottom: 7px; word-break: break-word; }
+
+    /* Direct Links Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 34, 56, 0.62);
+      z-index: 200;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 2px solid #edf2f7; padding-bottom: 10px; margin-bottom: 12px; }
+    .modal-head h3 { color: var(--navy); font-size: 1.1rem; }
+    .link-row {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #f9fbfd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .link-info { flex: 1 1 300px; }
+    .link-info strong { display: block; color: var(--navy); font-size: 0.93rem; }
+    .link-info small { display: block; color: var(--muted); font-size: 0.81rem; }
+    .link-hash-code { display: inline-block; margin-top: 4px; font-family: monospace; font-size: 0.76rem; background: #e2e8f0; color: var(--navy); padding: 3px 8px; border-radius: 5px; direction: ltr; word-break: break-all; }
+    .link-btns { display: flex; gap: 6px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+      z-index: 300;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    body.show-all .module-panel, body.show-all .lesson-panel, body.show-all .case-panel { display: block !important; margin-bottom: 24px; }
+
+    /* ===== MOBILE ADAPTIVE ===== */
+    @media (max-width: 900px) {
+      .case-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .hero { padding: 18px 14px 16px; }
+      .hero-actions { width: 100%; }
+      .hero-actions button { flex: 1 1 auto; font-size: 0.81rem; padding: 7px 10px; }
+      .tabs-inner { gap: 6px; padding: 8px 10px; }
+      .tab-btn { padding: 7px 8px; }
+      .tab-btn .tab-num { font-size: 0.64rem; }
+      .tab-btn .tab-title { font-size: 0.77rem; }
+      .tab-btn .tab-slides { display: none; }
+      .tab-top-row { flex-direction: column; align-items: flex-start; gap: 3px; }
+      .lesson-tabs { grid-template-columns: 1fr; gap: 8px; }
+      .case-tabs { grid-template-columns: 1fr; gap: 8px; }
+      .container { margin-top: 14px; padding: 0 12px; }
+      .module-banner, .section-card { padding: 15px 14px; border-radius: 12px; }
+      .case-box, .answer-form, .suggested-panel { padding: 14px 13px; }
+      .answer-textarea, .helper-select { font-size: 16px; }
+      .form-actions { flex-direction: column; align-items: stretch; }
+      .form-actions button { width: 100%; text-align: center; }
+
+      .adaptive-table thead { display: none; }
+      .adaptive-table, .adaptive-table tbody, .adaptive-table tr, .adaptive-table td { display: block; width: 100%; }
+      .adaptive-table tr { background: #fff; border: 1.5px solid var(--border); border-radius: 11px; margin-bottom: 10px; padding: 8px 11px; }
+      .adaptive-table tr:nth-child(even) td { background: transparent; }
+      .adaptive-table td { border: none; border-bottom: 1px dashed #e2e8f0; padding: 7px 2px; }
+      .adaptive-table td:last-child { border-bottom: none; }
+      .adaptive-table td::before { content: attr(data-label); display: block; font-size: 0.74rem; font-weight: 800; color: var(--teal-dark); margin-bottom: 2px; }
+    }
+    @media print {
+      .tabs-bar, .hero-actions, .lesson-tabs, .case-tabs, .form-actions, .copy-link-btn { display: none !important; }
+      .module-panel, .lesson-panel, .case-panel, .suggested-panel { display: block !important; }
+      body { background: #fff; padding-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <span class="brand-badge">DAD ACADEMY | DAR AL DAWA</span>
+        <h1 id="heroTitle"></h1>
+        <p id="heroSub"></p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-lang" id="langToggleBtn" onclick="toggleLanguage()"></button>
+        <button class="btn-outline" id="linksModalBtn" onclick="openLinksModal()"></button>
+        <button class="btn-outline" id="toggleAllBtn" onclick="toggleShowAll()"></button>
+        <button class="btn-outline" id="printBtn" onclick="window.print()"></button>
+      </div>
+    </div>
+    <div class="progress-strip">
+      <span class="progress-label" id="overallProgressLabel"></span>
+      <div class="progress-bar-track"><div class="progress-bar-fill" id="overallProgressFill" style="width:0%"></div></div>
+      <span class="progress-pct" id="overallProgressPct">0%</span>
+    </div>
+  </header>
+
+  <nav class="tabs-bar">
+    <div class="tabs-inner" id="tabsInner"></div>
+  </nav>
+
+  <main class="container" id="mainContainer"></main>
+
+  <!-- Direct Links Directory Modal -->
+  <div class="modal-backdrop" id="linksModal" onclick="if(event.target===this) closeLinksModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="linksModalTitle"></h3>
+        <button class="btn-secondary" style="min-height:36px;padding:6px 14px;" id="closeModalBtn" onclick="closeLinksModal()"></button>
+      </div>
+      <p class="form-hint" id="linksModalHint"></p>
+      <div id="linksModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CONTENT = {"ar": {"pageTitle": "دليل المتدرب التفاعلي | الابتكار في قطاع الأدوية (DAD Academy)", "heroTitle": "دليل المتدرب التفاعلي: الابتكار في قطاع الأدوية", "heroSub": "من الفكرة إلى الأثر (From Idea to Impact) — ملخص تفاعلي للمفاهيم، أسئلة فهم سؤالاً بسؤال لفتح الحالات التطبيقية، و5 حالات متدرجة الصعوبة في كل درس لتطبيق ما تعلمته في بيئة عملك.", "langBtn": "English", "linksBtn": "روابط الوحدات و QR", "showAll": "عرض الكل", "showOne": "عرض وحدة واحدة", "printBtn": "طباعة / PDF", "copyLinkBtn": "نسخ رابط مباشر", "copiedMsg": "تم نسخ الرابط!", "linksModalTitle": "الروابط المباشرة للوحدات والدروس (جاهزة لـ GitHub و QR Code)", "linksModalHint": "بعد نشر الصفحة على GitHub Pages، انسخ أي رابط أدناه لتحويله مباشرة إلى QR Code ينقل المتدرب فوراً إلى الوحدة أو الدرس المطلوب.", "closeBtn": "إغلاق", "overallProgress": "التقدم العام في البرنامج التدريبي", "modsCompleted": "وحدات مكتملة", "completedLabel": "مكتمل", "statusPending": "بانتظار الإجابة", "statusDone": "تم الحفظ", "quizSectionTag": "اختبار تفاعلي", "quizProgress": "سؤال {curr} من {total}", "quizScore": "النتيجة: {ok} / {total}", "quizNext": "السؤال التالي", "quizFinish": "عرض نتيجة الاختبار", "quizDoneTitle": "أحسنت! أنهيت أسئلة الفهم بنجاح", "quizDoneDesc": "أجبت بشكل صحيح على {ok} من {total} أسئلة. تم فتح الحالات التطبيقية الخمس المتدرجة أدناه!", "quizRetake": "إعادة الاختبار", "correctPrefix": "إجابة صحيحة:", "wrongPrefix": "للتوضيح:", "recapPrefix": "إجابتك المحفوظة:", "savedBadge": "محفوظة ({t})", "formHint": "اكتب إجاباتك بوضوح في جميع الحقول ثم اضغط «حفظ وإرسال الإجابات».", "nameLabel": "اسم المشارك أو المجموعة (اختياري):", "textareaPh": "اكتب إجابتك هنا...", "submitBtn": "حفظ وإرسال الإجابات وعرض الحل النموذجي", "updateBtn": "حفظ التعديلات وتحديث الإجابات", "editBtn": "تعديل الإجابات", "resetBtn": "مسح وإعادة المحاولة", "nextCaseBtn": "الانتقال للحالة التالية", "missingAlert": "يرجى تعبئة جميع الحقول أولاً قبل الحفظ لعرض الحل النموذجي المشروح.", "savedAlert": "تم حفظ إجاباتك بنجاح الساعة {t}. قارن إجاباتك مع الحل النموذجي المشروح أدناه.", "assumptionsBoxTitle": "صندوق الافتراضات المحتملة (5 افتراضات قد يقفز إليها ذهننا تلقائياً):", "sopStepsTitle": "خطوات الإجراء التشغيلي الحالي (AS-IS SOP):", "sopChallengeLabel": "التحدي والاحتكاك التشغيلي:", "dropdownDefault": "-- اختر مساعدة سريعة لتعبئة الحقل (أو اكتب بأسلوبك) --", "hintLabel": "تلميح للمساعدة:", "hintToggleShow": "إظهار تلميح للمساعدة", "hintToggleHide": "إخفاء التلميح", "noHintBadge": "بدون مساعدة — تطبيق مستقل", "levels": {"1": "مستوى 1 • سهل (إرشاد كامل + خيارات مساعدة)", "2": "مستوى 2 • مساعدة متوسطة (تلميح اختياري)", "3": "مستوى 3 • مساعدة خفيفة", "4": "مستوى 4 • تطبيق مستقل (بدون تلميحات أو حل نموذجي)", "5": "مستوى 5 • إتقان مستقل (بدون تلميحات أو حل نموذجي)"}, "tabs": [{"id": "mod1", "hash": "#module-1", "num": "الوحدة الأولى", "title": "بناء عقلية الابتكار", "slides": "الشرائح 1 – 20"}, {"id": "mod2", "hash": "#module-2-lesson-1", "num": "الوحدة الثانية", "title": "المشكلة والمنهجية (3 دروس)", "slides": "الشرائح 21 – 60"}, {"id": "mod3", "hash": "#module-3", "num": "الوحدة الثالثة", "title": "التنفيذ والتجربة المصغرة", "slides": "الشرائح 61 – 71"}], "directLinks": [{"label": "الوحدة الأولى: بناء عقلية الابتكار", "hash": "#module-1", "desc": "ملخص المفاهيم + أسئلة الفهم + 5 حالات تطبيقية متدرجة"}, {"label": "الوحدة الثانية — الدرس 1: الحقيقة والافتراض + HMW", "hash": "#module-2-lesson-1", "desc": "أسئلة الفهم + 5 مواقف شائعة (صندوق الافتراضات، التحقق، HMW)"}, {"label": "الوحدة الثانية — الدرس 2: Challenge-Based Innovation", "hash": "#module-2-lesson-2", "desc": "أسئلة الفهم + 5 حالات شاملة (مصانع، HR، BD، مالية)"}, {"label": "الوحدة الثانية — الدرس 3: Process-Based Innovation", "hash": "#module-2-lesson-3", "desc": "أسئلة الفهم + 5 إجراءات SOPs متدرجة"}, {"label": "الوحدة الثالثة: التنفيذ والتجربة المصغرة (Pilot & Pitch)", "hash": "#module-3", "desc": "الفرضية، RACI، العرض + أسئلة الفهم + 5 حالات متدرجة"}], "mod1": {"hash": "#module-1", "title": "الوحدة الأولى: بناء عقلية الابتكار (Building the Innovation Mindset)", "pills": ["الشرائح: 1 – 20", "التركيز: كسر النمطية وإعادة صياغة التفكير"], "objTitle": "أهداف الوحدة:", "objectives": ["تمييز اللحظات التي تقيّد فيها طرق العمل المعتادة خياراتنا وتمنعنا من رؤية بدائل أفضل.", "التمييز بين القيود التنظيمية الحقيقية (Real Constraints) والافتراضات الذهنية (Assumed Constraints).", "إعادة صياغة العبارات المغلقة إلى أسئلة مفتوحة تفتح باب الحلول."], "sec1Title": "ملخص المفاهيم الأساسية", "boxes": [{"cls": "teal", "h": "1. إعادة تصميم التجربة (قصة GE Healthcare وتحدي المصعد)", "html": "<p>الابتكار لا يعني دائماً تكنولوجيا مكلفة؛ دوغ ديتز غيّر <em>تجربة الطفل</em> بدل جهاز الرنين، والمرآة غيّرت <em>تجربة الانتظار</em> بدل تسريع المصعد. <strong>قبل أن تغيّر الحل، تحدَّ السؤال.</strong></p>"}, {"cls": "", "h": "2. معادلة الابتكار وتكلفة عدم التغيير", "html": "<p><strong>الابتكار = فكرة + تطبيق عملي + قيمة حقيقية.</strong> البقاء بعقلية «هكذا تعودنا» يكلّفنا وقتاً وأخطاءً مكررة وإرهاقاً للموظفين.</p>"}], "tableHeading": "3. العوائق الأربعة للتفكير المختلف وربطها ببيئة الفارما", "tableCols": ["العائق الذهني", "المعنى المبسط", "الربط ببيئة العمل"], "tableRows": [["<strong>1. تحيز الوضع الراهن</strong><br>(Status Quo Bias)", "تفضيل الطريقة المألوفة لمجرد أنها مريحة.", "التمسك بنموذج ورقي بطيء رغم وجود بديل إلكتروني معتمد."], ["<strong>2. التثبيت الوظيفي</strong><br>(Functional Fixedness)", "رؤية الأدوات والعمليات في وظيفتها التقليدية فقط.", "رؤية لوحة النظام كأداة لـ IT فقط بدل استخدامها لتقارير الإدارة."], ["<strong>3. القيود المفترضة</strong><br>(Assumed Constraints)", "التعامل مع افتراضاتنا كأنها قوانين لا تُمس.", "افتراض أن GMP يمنع تبسيط النموذج رغم أن القانون يشترط المعلومة فقط."], ["<strong>4. الخوف من الفشل والحكم</strong><br>(Fear of Failure)", "الامتناع عن طرح الأفكار خوفاً من النقد.", "تردد الموظف الجديد في اقتراح تحسين خوفاً من انتقاد الأقدمين."]], "tip": "<strong>خطوتك التالية:</strong> أجب أولاً عن أسئلة الفهم التفاعلية أدناه (سؤالاً بسؤال) لتُفتح لك الحالات التطبيقية الخمس المتدرجة من السهل إلى التطبيق المستقل.", "quizTitle": "أسئلة الفهم التفاعلية — الوحدة الأولى (سؤالاً بسؤال)", "quiz": [{"scenario": "الإنتاج والجودة (Production & QA)", "q": "اقترح مشرف جديد تحسين ترتيب فحص التعبئة، فردّ زميله الأقدم: «لا تغيّر شيئاً، نحن نعمل هكذا منذ 12 سنة». ما العائق الذهني الأوضح؟", "options": [{"text": "أ) تحيز الوضع الراهن (Status Quo Bias)", "ok": true, "fb": "التمسك بالطريقة المألوفة لمجرد التعود عليها هو جوهر تحيز الوضع الراهن."}, {"text": "ب) التثبيت الوظيفي (Functional Fixedness)", "ok": false, "fb": "التثبيت الوظيفي يتعلق بحصر أداة في استخدام واحد فقط، أما هنا فالمقاومة نابعة من التعود."}, {"text": "ج) الخوف من الفشل (Fear of Failure)", "ok": false, "fb": "عبارة الزميل تعكس تفضيل الروتين (تحيز الوضع الراهن)."}]}, {"scenario": "التدريب والتنظيم (Training & Regulatory)", "q": "اقترح مدرب استخدام عبوات التغليف الفارغة غير المستخدمة كنماذج لتدريب الجدد على كشف عيوب الطباعة. أي عائق تم كسره؟", "options": [{"text": "أ) القيود المفترضة (Assumed Constraints)", "ok": false, "fb": "إيجاد وظيفة جديدة لشيء موجود يكسر التثبيت الوظيفي."}, {"text": "ب) التثبيت الوظيفي (Functional Fixedness)", "ok": true, "fb": "رؤية استخدام جديد ومفيد لشيء خارج وظيفته التقليدية يكسر التثبيت الوظيفي مباشرة."}, {"text": "ج) تحيز الوضع الراهن (Status Quo Bias)", "ok": false, "fb": "الموقف يتعلق بوظيفة الأداة نفسها (التثبيت الوظيفي)."}]}, {"scenario": "الفريق التجاري (Commercial)", "q": "ابتكر الفريق فكرة ذكية ووضعوها في عرض تقديمي نال إعجاب الجميع، لكنهم لم يطبقوها أبداً. هل تُعد ابتكاراً؟", "options": [{"text": "أ) نعم، لأنها فكرة جديدة ومميزة.", "ok": false, "fb": "الفكرة وحدها لا تكفي بدون تطبيق عملي وقيمة مضافة."}, {"text": "ب) لا، لأن الابتكار يشترط التطبيق العملي وتحقيق قيمة.", "ok": true, "fb": "الابتكار = فكرة + تطبيق عملي + قيمة حقيقية."}, {"text": "ج) نعم، بمجرد توثيقها في عرض تقديمي.", "ok": false, "fb": "التوثيق ليس تطبيقاً عملياً."}]}, {"scenario": "المالية والإدارة (Finance & Admin)", "q": "قال موظف: «الإدارة لن توافق أبداً على هذا التعديل». ما أفضل إعادة صياغة ابتكارية؟", "options": [{"text": "أ) «دع الإدارة تقرر وحدها.»", "ok": false, "fb": "تبقى عبارة مغلقة وتنقل المسؤولية."}, {"text": "ب) «لننفذ التعديل دون إبلاغ الإدارة.»", "ok": false, "fb": "يتعارض مع الحوكمة والامتثال."}, {"text": "ج) «ما الأدلة والضمانات التي تساعد الإدارة على الموافقة على تجربة مصغرة؟»", "ok": true, "fb": "يحوّل العبارة المغلقة إلى سؤال مفتوح يبحث عن شروط النجاح."}]}], "casesTitle": "5 حالات تطبيقية متدرجة الصعوبة (50% عمليات وجودة | 50% تجاري، مالية، HR)", "cases": [{"id": "m1c1", "level": 1, "dept": "العمليات و QC", "tabName": "انتظار نتائج مختبر QC", "title": "الحالة 1 (العمليات و QC): شكاوى الانتظار الطويل بين الإنتاج ومختبر الرقابة الدوائية", "story": "تتصاعد شكاوى قسم الإنتاج يومياً من أن مختبر QC بطيء في إصدار نتائج العينات الوسيطة. يطالب الإنتاج بشراء أجهزة فحص جديدة، بينما يرد المختبر: «هكذا كان العمل دائماً، وGMP يمنع أي اختصار». في الوقت نفسه يتصل المشرفون 15 مرة يومياً لأنهم لا يعرفون موقع عينتهم في الطابور.", "chips": ["الشكوى: بطء نتائج QC", "الحل التقليدي: شراء أجهزة", "الأثر الخفي: 15 اتصال متابعة يومياً"], "questions": [{"label": "1. استخرج عائقين ذهنيين من القصة:", "hint": "ابحث عن جملة «هكذا كان العمل دائماً» وعن ربط أي تحسين بمخالفة GMP.", "opts": ["تحيز الوضع الراهن (هكذا كان العمل دائماً) + القيود المفترضة (ربط التحسين بمخالفة GMP).", "تحيز الوضع الراهن + الخوف من الفشل والحكم."]}, {"label": "2. على غرار تحدي المصعد، كيف نحسّن تجربة الانتظار دون شراء أجهزة أو اختصار الفحص؟", "hint": "فكّر في إزالة الغموض: كيف يعرف الإنتاج حالة عينته دون الاتصال بالمختبر؟", "opts": ["شاشة أو لوحة تتبع مرئية تُظهر حالة كل عينة (تم الاستلام / قيد الفحص / جاهز) مع الوقت المتوقع.", "تحديد موعد اتصال هاتفي واحد كل ساعة."]}, {"label": "3. أعد صياغة عبارة «لا نستطيع التسريع» إلى سؤال ابتكاري مفتوح:", "hint": "ابدأ بـ «كيف يمكننا...» واجمع بين شفافية الحالة وحماية دقة GMP.", "opts": ["كيف يمكننا جعل حالة العينات شفافة لفريق الإنتاج وتقليل المقاطعات الهاتفية مع الحفاظ الكامل على دقة GMP؟"]}], "models": [{"h": "1. العوائق الذهنية", "ans": "تحيز الوضع الراهن («هكذا كان العمل دائماً») والقيود المفترضة (افتراض أن التحسين يخالف GMP).", "why": "الخلط بين العادة والقانون التنظيمي يمنع رؤية الحلول البسيطة."}, {"h": "2. حل تجربة الانتظار (المرآة)", "ans": "لوحة تتبع مرئية لحالة العينات مع وقت متوقع تلغي القلق و15 مقاطعة يومية.", "why": "توفير 15 مقاطعة يرفع تركيز المحللين وسرعتهم الفعلية بتكلفة صفرية."}, {"h": "3. السؤال الابتكاري المفتوح", "ans": "«كيف يمكننا جعل حالة العينات واضحة للإنتاج وتقليل الاتصالات مع حماية دقة الفحص وGMP؟»", "why": "يزيل اللوم ويوحّد القسمين حول هدف مشترك."}]}, {"id": "m1c2", "level": 2, "dept": "التجاري و BD", "tabName": "زيارات الأطباء القصيرة", "title": "الحالة 2 (الفريق التجاري وتطوير الأعمال): زيارات الأطباء التي لا تتجاوز دقيقتين", "story": "أكثر من 70% من زيارات المندوبين الطبيين لا تتجاوز دقيقتين في الممر. يكرر الفريق: «الأطباء مشغولون، هكذا هو السوق، والشؤون الطبية تمنع أي فكرة جديدة». يستمر الفريق بتسليم بروشور من 12 صفحة فقط، ويتردد المندوبون الجدد في اقتراح أساليب مختصرة خوفاً من انتقاد المديرين.", "chips": ["الواقع: 70% أقل من دقيقتين", "الأداة الوحيدة: بروشور 12 صفحة", "العقبة: تردد الجدد"], "questions": [{"label": "1. استخرج 3 عوائق ذهنية تظهر في القصة:", "hint": "انتبه لعبارة «هكذا هو السوق»، حصر الأداة في بروشور 12 صفحة، وصمت المندوبين الجدد.", "opts": []}, {"label": "2. كيف يُعاد تصميم تجربة الدقيقتين مع الطبيب لتصبح ذات قيمة فورية؟", "hint": "فكّر بعين الطبيب المضغوط بوقته: ما الذي يريحه ويفيد مريضه في 90 ثانية؟", "opts": []}, {"label": "3. أعد صياغة «الشؤون التنظيمية تمنع أي فكرة جديدة» إلى سؤال ابتكاري:", "hint": "حوّل الشؤون الطبية والتنظيمية من عائق إلى شريك في السؤال.", "opts": []}], "models": [{"h": "1. العوائق الذهنية الثلاثة", "ans": "تحيز الوضع الراهن + التثبيت الوظيفي (بروشور 12 صفحة فقط) + الخوف من الفشل والحكم (تردد الجدد).", "why": "تحديد العائق السلوكي هو أول خطوة لتغييره."}, {"h": "2. إعادة تصميم تجربة الدقيقتين", "ans": "بطاقة علمية معتمدة من نقطة واحدة (90 ثانية) + رمز QR معتمد لدليل تثقيف مريض مختصر يوفر على الطبيب وقت الشرح.", "why": "الموافقة التنظيمية تحمي صحة المعلومة لا عدد الصفحات."}, {"h": "3. السؤال الابتكاري", "ans": "«كيف يمكننا تصميم رسالة علمية معتمدة تقدم قيمة فورية للطبيب ومريضه خلال دقيقتين بالشراكة المبكرة مع الشؤون الطبية؟»", "why": "يبني شراكة بدل افتراض الرفض المسبق."}]}, {"id": "m1c3", "level": 3, "dept": "المالية والإدارة", "tabName": "التقرير الشهري ذو 45 شريحة", "title": "الحالة 3 (المالية والإدارة): فخ التقرير الشهري المكرر والاجتماعات الطويلة", "story": "يقضي موظفو المالية والإدارة 3 أيام شهرياً في نسخ الأرقام يدوياً إلى ملف إكسل من 18 ورقة وعرض من 45 شريحة لاجتماع مدته ساعتان ونصف، ولا يناقش المدراء سوى 4 مؤشرات حمراء فقط! رُفض الاختصار بحجة: «نعده هكذا منذ 8 سنوات ولا نريد أن نظهر مقصرين»، مع تجاهل لوحة معلومات موجودة بالنظام بحجة أنها «لقسم IT فقط».", "chips": ["الهدر: 3 أيام نسخ يدوي", "الاجتماع: 45 شريحة لـ 4 مؤشرات", "أداة غير مستغلة: لوحة النظام"], "questions": [{"label": "1. ما العوائق الذهنية الأربعة الظاهرة هنا؟", "hint": "فكّر في: 8 سنوات، رفض الإدارة المفترض، الخوف من التقصير، ولوحة IT.", "opts": []}, {"label": "2. كيف يُعاد تصميم التقرير والاجتماع لخلق قيمة حقيقية دون فقدان الدقة؟", "hint": "اربط بين لوحة المعلومات الموجودة أصلاً وملخص الاستثناءات.", "opts": []}, {"label": "3. أعد صياغة عبارة «الإدارة لن تقبل الاختصار» إلى سؤال مفتوح:", "hint": "ركّز على سرعة القرار وبقاء التفاصيل متاحة عند الحاجة.", "opts": []}], "models": [{"h": "1. العوائق الأربعة", "ans": "تحيز الوضع الراهن (8 سنوات)، القيود المفترضة (الإدارة لن تقبل)، الخوف من الحكم (نظهر مقصرين)، والتثبيت الوظيفي (اللوحة لـ IT فقط).", "why": "حجم الملفات لا يساوي القيمة؛ القيمة هي وضوح القرار."}, {"h": "2. إعادة التصميم", "ans": "تفعيل لوحة النظام الآلية + إرسال ملخص استثناءات من صفحتين قبل الاجتماع بـ 24 ساعة مع إرفاق التفاصيل كملحق (Appendix).", "why": "يوفر 3 أيام عمل شهرياً ويختصر الاجتماع إلى 45 دقيقة."}, {"h": "3. السؤال المفتوح", "ans": "«كيف يمكننا تقديم تقرير شهري مختصر يبرز القرارات الحرجة بأقل جهد يدوي مع إبقاء التفاصيل متاحة عند الحاجة؟»", "why": "يمهّد لتجربة النموذج الجديد لشهر واحد بالتوازي مع القديم."}]}, {"id": "m1c4", "level": 4, "dept": "الموارد البشرية HR", "tabName": "تأهيل الموظف الجديد الورقي", "title": "الحالة 4 (الموارد البشرية HR): يوم التوظيف الأول المرهق بالمعاملات الورقية", "story": "في أول يوم للموظف الجديد في الشركة، يقضي 6 ساعات متواصلة في قراءة وتوقيع 14 نموذجاً ورقياً مكرراً (البيانات الشخصية، السياسات، التأمين، استلام الأجهزة)، ويشعر بالإرهاق قبل أن يلتقي بفريقه. عند اقتراح إرسال النماذج إلكترونياً قبل تاريخ المباشرة وتحويل اليوم الأول لجولة ترحيبية وتعارف، ردّ أحد الأقدمين: «الموظف يجب أن يوقّع كل شيء حضورياً في يومه الأول، هكذا نعمل دائماً، والمدققون لن يقبلوا غير ذلك».", "chips": ["تجربة اليوم الأول: 6 ساعات ورق", "التكرار: 14 نموذجاً ورقياً", "المقاومة: هكذا نعمل دائماً"], "questions": [{"label": "1. حدّد العوائق الذهنية والقيود المفترضة مقابل الحقيقية في هذا الموقف:", "hint": "", "opts": []}, {"label": "2. كيف يعيد قسم HR تصميم تجربة اليوم الأول لترك انطباع لا يُنسى دون الإخلال بالتوثيق القانوني؟", "hint": "", "opts": []}, {"label": "3. أعد صياغة اعتراض الزميل إلى سؤال ابتكاري مفتوح:", "hint": "", "opts": []}], "models": [{"h": "1. العوائق والقيود", "ans": "تحيز الوضع الراهن + قيود مفترضة (التدقيق يتطلب وجود المستند الموقع، لا إضاعة 6 ساعات من اليوم الأول في كتابة نفس الاسم 14 مرة).", "why": "الفصل بين متطلب القانون وشكل التجربة يفتح باب الإبداع."}, {"h": "2. إعادة تصميم اليوم الأول", "ans": "بوابة Pre-boarding إلكترونية قبل المباشرة بـ 3 أيام لتعبئة البيانات مرة واحدة، وتخصيص اليوم الأول لـ 15 دقيقة توثيق سريع + قهوة مع الفريق + مرافق (Buddy) وخطة أول أسبوع.", "why": "يرفع ارتباط الموظف الجديد ويحفظ التوثيق القانوني كاملاً."}, {"h": "3. السؤال الابتكاري", "ans": "«كيف يمكننا استيفاء جميع وثائق التعيين القانونية بسلاسة مع جعل اليوم الأول تجربة ترحيبية ملهمة للموظف الجديد؟»", "why": "يجمع بين الامتثال وتجربة الموظف."}]}, {"id": "m1c5", "level": 5, "dept": "العمليات و QA", "tabName": "مقاومة تحديث نماذج التشغيلة", "title": "الحالة 5 (العمليات وضمان الجودة QA): مقاومة تبسيط سجل التشغيلة وتخوّف الفرق من التغيير", "story": "يحتوي سجل التشغيلة (BMR) في خط السوائل على 64 صفحة، منها 11 حقلاً مكرراً يُنسى تعبئتها باستمرار فتُعاد السجلات من QA. رغم موافقة مدير الجودة المبدئية على مراجعة التصميم، يتردد المشرفون والفنيون في اقتراح أي تعديل قائلين: «إذا لمسنا الـ BMR قد نفتح على أنفسنا أسئلة من هيئة الدواء، والموظف الجديد لن يفهم إذا غيّرنا الشكل، الأفضل أن نتحمل الإرجاع ولا نخاطر».", "chips": ["الواقع: 64 صفحة و11 حقلاً مكرراً", "الأثر: إرجاع متكرر وتأخير إفراج", "الموقف: الخوف من المخاطرة بالتحديث"], "questions": [{"label": "1. حلّل التكلفة الخفية لقرار «تحمّل الإرجاع وعدم المخاطرة» والعوائق الذهنية المحركة له:", "hint": "", "opts": []}, {"label": "2. كيف نطبّق مبدأ «تحدَّ الافتراضات واحترم الضوابط الحقيقية» لإعادة تصميم الـ BMR بأمان تنظيمي تام؟", "hint": "", "opts": []}, {"label": "3. صُغ سؤالاً ابتكارياً يطمئن المشرفين ويحمي متطلبات هيئة الدواء:", "hint": "", "opts": []}], "models": [{"h": "1. التكلفة والعوائق", "ans": "التكلفة: تأخير الإفراج، استنزاف وقت QA والإنتاج، وارتفاع أخطاء التوثيق (وهي نفسها سبب ملاحظات التدقيق!). العوائق: الخوف من الفشل/التدقيق + تحيز الوضع الراهن + قيود مفترضة.", "why": "عدم التغيير ليس الخيار الآمن؛ بل يبقي مصدر الخطأ قائماً."}, {"h": "2. التحديث الآمن تنظيمياً", "ans": "إجراء تعديل محكوم عبر نظام التحكم بالتغيير (Change Control) يحذف التكرار فقط ويبرز الحقول الإلزامية بلون واضح دون حذف أي بيان تنظيمي، وتجربته على منتج واحد مع تدريب سريع.", "why": "هيئات الدواء ترحب بالتحسينات التي ترفع دقة التوثيق (Right First Time)."}, {"h": "3. السؤال الابتكاري", "ans": "«كيف يمكننا تبسيط تصميم سجل التشغيلة عبر Change Control لتقليل الأخطاء المتكررة مع تعزيز جاهزيتنا لأي تدقيق تنظيمي؟»", "why": "يربط التبسيط مباشرة برفع الجاهزية للتدقيق."}]}]}, "mod2": {"title": "الوحدة الثانية: تحديد المشكلة الصحيحة واختيار المنهجية (3 دروس)", "pills": ["الشرائح: 21 – 60", "3 دروس تفاعلية بروابط مباشرة"], "objTitle": "خريطة دروس الوحدة الثانية:", "objectives": ["<strong>الدرس 1:</strong> الحقيقة مقابل الافتراض + سؤال التحقق + HMW (اختبار + 5 مواقف يومية متدرجة).", "<strong>الدرس 2:</strong> Challenge-Based Innovation (اختبار + 5 حالات شاملة للمصانع وHR وBD والمالية).", "<strong>الدرس 3:</strong> Process-Based Innovation (اختبار + 5 إجراءات SOPs متدرجة)."], "lessonTabs": [{"id": "m2l1", "hash": "#module-2-lesson-1", "num": "الدرس 1", "title": "الحقيقة والافتراض + HMW", "sub": "اختبار + 5 مواقف يومية"}, {"id": "m2l2", "hash": "#module-2-lesson-2", "num": "الدرس 2", "title": "Challenge-Based Innovation", "sub": "اختبار + 5 حالات شاملة"}, {"id": "m2l3", "hash": "#module-2-lesson-3", "num": "الدرس 3", "title": "Process-Based Innovation", "sub": "اختبار + 5 إجراءات SOPs"}], "lessons": {"m2l1": {"hash": "#module-2-lesson-1", "sec1Title": "الدرس 1: الحقيقة مقابل الافتراض (Fact vs. Assumption) وصياغة How Might We", "boxes": [{"cls": "", "h": "1. افصل الحقيقة عن الافتراض وتحقق أولاً", "html": "<p><strong>الحقيقة:</strong> ما حدث فعلاً دون تفسير. <strong>الافتراض:</strong> القصة التي يخترعها دماغنا. <strong>سؤال التحقق:</strong> سؤال محايد وهادئ نفحص به الدليل قبل أي حكم.</p>"}, {"cls": "teal", "h": "2. حوّل الموقف إلى سؤال «كيف يمكننا...؟» (HMW)", "html": "<p>بعد التحقق، ننتقل من اللوم إلى سؤال مفتوح يبدأ بـ <em>«كيف يمكننا...»</em> يركز على النتيجة الإيجابية مع احترام الضوابط.</p>"}], "tip": "<strong>كيف تتدرج الحالات؟</strong> بعد إنهاء أسئلة الفهم، ستُفتح لك 5 مواقف يومية: الحالة 1 فيها إرشاد وخيارات مساعدة، ثم تتناقص المساعدة تدريجياً حتى تطبق بشكل مستقل تماماً في الحالتين 4 و5.", "quizTitle": "أسئلة الفهم — الدرس 1 (سؤالاً بسؤال)", "quiz": [{"scenario": "التواصل الإداري (Admin)", "q": "مرّت 48 ساعة ولم يرد مديرك على إيميل مهم. أي عبارة تمثّل «حقيقة» وليست «افتراضاً»؟", "options": [{"text": "أ) مديري يتجاهل طلبي عمداً.", "ok": false, "fb": "هذا تفسير للنوايا (افتراض) وليس حقيقة."}, {"text": "ب) أُرسل الإيميل قبل 48 ساعة ولم يصل رد حتى الآن.", "ok": true, "fb": "دقيق! الحقيقة تصف ما حدث بموضوعية دون تفسير أو حكم."}, {"text": "ج) مديري غير مقتنع بالفكرة.", "ok": false, "fb": "هذا افتراض لم تتحقق منه بعد."}]}, {"scenario": "الموارد البشرية (HR)", "q": "موظف جديد يكرر خطأً في إدخال البيانات بعد إنهاء التدريب النظري. ما أفضل سؤال تحقق (Validation Question)؟", "options": [{"text": "أ) «لماذا لا تركز أثناء العمل؟»", "ok": false, "fb": "سؤال اتهامي يغلق الأمان النفسي."}, {"text": "ب) «هل يمكنك تطبيق هذه الخطوة أمامي لنرى معاً أي جزء غير واضح في الدليل؟»", "ok": true, "fb": "سؤال محايد وداعم يكشف السبب الجذري بسرعة."}, {"text": "ج) «سأقوم بالمهمة بدلاً عنك.»", "ok": false, "fb": "لا يشخّص الفجوة ولا يطور الموظف."}]}, {"scenario": "الجودة والعملاء (Quality)", "q": "أي صياغة تمثّل أفضل سؤال How Might We (HMW) لمعالجة بطء الرد على شكاوى العملاء؟", "options": [{"text": "أ) كيف نوقف تأخر قسم الجودة؟", "ok": false, "fb": "سؤال مغلق ومبني على اللوم."}, {"text": "ب) كيف نرد فوراً دون الرجوع للجودة؟", "ok": false, "fb": "يضرب ضوابط سلامة المريض والامتثال."}, {"text": "ج) كيف يمكننا تقديم رد أولي سريع للعميل مع تزويد الجودة بكامل المعلومات للتحقيق؟", "ok": true, "fb": "يجمع بين النتيجة المرغوبة وحماية ضوابط الجودة."}]}], "casesTitle": "5 مواقف شائعة في بيئة العمل (افحص الافتراض ← اسأل للتحقق ← صُغ HMW)", "cases": [{"id": "m2l1c1", "level": 1, "dept": "الإدارة والمكاتب", "tabName": "مديري لم يرد على الإيميل", "title": "الموقف 1 (الإدارة والمكاتب): أرسلت طلباً مهماً لمديري بالإيميل منذ يومين ولم يرد عليّ", "story": "أرسلت بريدًا إلكترونيًا لمديرك المباشر تطلب فيه الموافقة على إجراء عمل عاجل، ومضى 48 ساعة دون أي رد، رغم أنك رأيته متصلاً على Microsoft Teams خلال اليوم.", "chips": ["الحقيقة: 48 ساعة بلا رد", "المطلوب: تحقق من الافتراض + صُغ HMW"], "questions": [{"label": "1. ما هي الحقيقة المجردة هنا، وما أخطر افتراض (من الصندوق) قد يفسد العلاقة لو صدّقته فوراً؟", "hint": "الحقيقة هي ما يمكن إثباته بالساعة والزمن فقط، أما أخطر افتراض فهو الذي يحكم على نوايا الشخص.", "opts": ["الحقيقة: مرّ 48 ساعة بلا رد. أخطر افتراض: «مديري يتجاهلني عمداً» لأنه يخلق توتراً بلا دليل.", "الحقيقة: مديري مشغول. أخطر افتراض: الإيميل ضاع."]}, {"label": "2. ما هو سؤال التحقق (Validation Question) المحايد الذي تسأله لمديرك؟", "hint": "اذكر الموضوع والموعد النهائي واسأل بلطف هل يحتاج أي تفاصيل إضافية.", "opts": ["مرحباً [الاسم]، بخصوص طلب [الموضوع] الذي أرسلته الاثنين، هل وصلتك كامل التفاصيل أم تحتاج أي توضيح قبل الموعد النهائي غداً؟"]}, {"label": "3. أكمل على نفس الحالة: اكتب سؤال «كيف يمكننا...؟» (HMW) لمنع ضياع الطلبات العاجلة:", "hint": "ركّز على طريقة تمييز الطلب العاجل وتوضيح موعده النهائي في صندوق الوارد.", "opts": ["كيف يمكننا تمييز طلبات الموافقة العاجلة وتوضيح مواعيدها النهائية بحيث يرد عليها المدير بسرعة دون أن تضيع في الإيميل؟"]}], "models": [{"h": "1. الحقيقة مقابل أخطر افتراض", "ans": "الحقيقة: مرّ 48 ساعة بلا رد. أخطر افتراض: «يتجاهلني عمداً» أو «يماطل في الرفض».", "why": "الظهور متصلاً على Teams لا يعني قراءة البريد."}, {"h": "2. سؤال التحقق", "ans": "«مرحباً، أرسلت طلب [الموضوع] الاثنين، هل وصلتك التفاصيل أم تحتاج توضيحاً قبل موعد الغد؟»", "why": "محايد ويكشف السبب الحقيقي دون اتهام."}, {"h": "3. سؤال HMW", "ans": "«كيف يمكننا تمييز الطلبات العاجلة ومواعيدها النهائية لتمكين المدير من الرد السريع دون ضياعها؟»", "why": "يصلح نظام التواصل بدل لوم الأشخاص."}], "assumptions": ["مديري يتجاهلني عمداً أو لا يهتم بمشروعي.", "مديري غير موافق على الطلب ويماطل في الرفض.", "البريد الإلكتروني ضاع وسط عشرات الإيميلات المستعجلة أثناء اجتماعاته.", "مديري ينتظر معلومة إضافية من قسم آخر قبل أن يرد بالموافقة.", "عنوان الإيميل لم يوضح أن الطلب عاجل ومرتبط بموعد نهائي."]}, {"id": "m2l1c2", "level": 2, "dept": "الموارد البشرية HR", "tabName": "موظف جديد يكرر نفس الخطأ", "title": "الموقف 2 (الموارد البشرية HR): موظف جديد أنهى التأهيل النظري ويكرر نفس الخطأ عملياً", "story": "انضم موظف جديد قبل شهر وأتم جميع دورات النظام (LMS) بنجاح، لكنه ما زال يكرر نفس الخطأ في تنفيذ مهمة يومية عند العمل بشكل مستقل.", "chips": ["الحقيقة: تكرار خطأ محدد بعد LMS", "المطلوب: تحقق من الافتراض + صُغ HMW"], "questions": [{"label": "1. ما الحقيقة المجردة، ولماذا يُعد افتراض «عدم الكفاءة» خطيراً هنا؟", "hint": "فكّر في أثر الحكم السريع على الأمان النفسي للموظف الجديد.", "opts": []}, {"label": "2. ما سؤال التحقق الداعم الذي تطرحه على الموظف لتشخيص الفجوة؟", "hint": "اطلب منه تطبيق الخطوة معك بهدوء لاكتشاف الجزء الغامض في الإجراء.", "opts": []}, {"label": "3. أكمل على نفس الحالة: اكتب سؤال HMW لتحسين جاهزية الموظفين الجدد:", "hint": "ركّز على إتقان المهام العملية بثقة قبل العمل المستقل.", "opts": []}], "models": [{"h": "1. الحقيقة وخطورة الافتراض", "ans": "الحقيقة: أتم التدريب النظري ويكرر خطأً عملياً محدداً. افتراض عدم الكفاءة يدمر ثقته ويدفعه لإخفاء الأخطاء.", "why": "إكمال الشرائح لا يساوي الإتقان العملي."}, {"h": "2. سؤال التحقق", "ans": "«لاحظت أن هذه الخطوة تكرر فيها الخطأ مرتين؛ هل يمكنك تطبيقها أمامي الآن لنرى معاً أي جزء غير واضح أو يحتاج دليلاً سريعاً؟»", "why": "يركز على الخطوة لا الشخص ويشخّص الفجوة في دقيقتين."}, {"h": "3. سؤال HMW", "ans": "«كيف يمكننا مساعدة الموظفين الجدد على إتقان المهام الحرجة عملياً وبثقة قبل بدء العمل المستقل؟»", "why": "يفتح حلولاً مثل التطبيق العملي (Teach-back) ودليل الصفحة الواحدة."}], "assumptions": ["الموظف الجديد غير مهتم أو قدراته أقل من المطلوب.", "التدريب كان نظرياً بحتاً ولم يتضمن تطبيقاً عملياً بإشراف مباشر.", "الموظف يخجل أو يخاف من السؤال حتى لا يبدو غير كفؤ.", "الإجراء المكتوب طويل وغير مدعوم بدليل بصري سريع (Job Aid).", "لم يحصل على تغذية راجعة تشرح له «لماذا» الخطوة مهمة."]}, {"id": "m2l1c3", "level": 3, "dept": "المالية و BD", "tabName": "دعوة اجتماع ولم يحضر أحد", "title": "الموقف 3 (المالية وتطوير الأعمال): أرسلت دعوة اجتماع (Meeting Invite) ولم يحضر أحد", "story": "جهّزت عرضاً لمدة ساعة لمناقشة تسعير عطاء جديد مع المالية وتطوير الأعمال، وأرسلت دعوة قبل يومين لـ 5 زملاء. حلّ الموعد وبعد 10 دقائق لم ينضم أي شخص.", "chips": ["الحقيقة: صفر حضور بعد 10 دقائق", "المطلوب: تحقق من الافتراض + صُغ HMW"], "questions": [{"label": "1. ما الحقيقة هنا، وأي افتراضين من الصندوق هما الأكثر واقعية للفحص أولاً؟", "hint": "فكّر في تعارض التقويم ووضوح الأجندة وتأكيد الحضور.", "opts": []}, {"label": "2. ما سؤال التحقق الهادئ الذي ترسله للمدعوين؟", "hint": "اسأل عن تعارض الموعد والوقت الأنسب دون عتاب.", "opts": []}, {"label": "3. أكمل على نفس الحالة: اكتب سؤال HMW لرفع الالتزام بحضور الاجتماعات المشتركة:", "hint": "اربط بين وضوح الأجندة والتأكيد المسبق.", "opts": []}], "models": [{"h": "1. الحقيقة والافتراضات الواقعية", "ans": "الحقيقة: لم يحضر أحد خلال 10 دقائق. الافتراضات الواقعية: تعارض المواعيد (2) أو غياب أجندة وقرار واضح في الدعوة (3).", "why": "فحص التنظيم أجدى من افتراض قلة الاحترام."}, {"h": "2. سؤال التحقق", "ans": "«مرحباً جميعاً، يبدو أن توقيت اليوم تعارض مع التزاماتكم؛ ما الوقت الأنسب لإعادة جدولته، وما أبرز نقطة نحتاج لحسمها؟»", "why": "يكشف السبب ويحفظ العلاقة المهنية."}, {"h": "3. سؤال HMW", "ans": "«كيف يمكننا جدولة وتصميم اجتماعاتنا المشتركة بأجندة واضحة وتأكيد مسبق بحيث يحضر المعنيون في الوقت المحدد؟»", "why": "يقود لعادات عملية مثل Scheduling Assistant وأجندة من سطرين."}], "assumptions": ["الزملاء لا يحترمون وقتي ولا يرون الموضوع مهماً.", "تعارض الموعد مع اجتماع طارئ للإدارة العليا أو إغلاق شهري.", "الدعوة لم تتضمن أجندة وقراراً مطلوباً فظنوا أنه تحديث روتيني.", "لم يضغطوا Accept ولم ينتبهوا للتنبيه بسبب ضغط العمل.", "توقيت الاجتماع غير مناسب لطبيعة عمل الأقسام المشاركة."]}, {"id": "m2l1c4", "level": 4, "dept": "العمليات و QA", "tabName": "إرجاع ملف من قسم الجودة", "title": "الموقف 4 (العمليات وضمان الجودة QA): أعاد قسم QA الملف بملاحظة عامة للمرة الثالثة", "story": "أرسلت وثيقة تشغيلية/سجل تشغيلة للمراجعة، وأعادها قسم QA بملاحظة مقتضبة «غير مكتمل - يرجى التصحيح» للمرة الثالثة، مما أخّر الجدول وأحبط الفريق.", "chips": ["الحقيقة: إرجاع 3 مرات بملاحظة عامة", "المطلوب: تحقق من الافتراض + صُغ HMW"], "questions": [{"label": "1. ما الحقيقة هنا، وأي افتراضين يشيران لخلل في النظام أو النموذج لا في النوايا؟", "hint": "", "opts": []}, {"label": "2. ما سؤال التحقق الذي توجهه لمدقق الجودة لكشف نمط التكرار؟", "hint": "", "opts": []}, {"label": "3. أكمل على نفس الحالة: اكتب سؤال HMW يوازن بين السرعة وحماية GMP:", "hint": "", "opts": []}], "models": [{"h": "1. الحقيقة والافتراضات النظامية", "ans": "الحقيقة: أُعيد الملف 3 مرات بملاحظة عامة. الافتراضات النظامية: غموض تصميم بعض الحقول (2) وغياب قائمة فحص مسبق وتحديد دقيق للملاحظة (4 و 5).", "why": "لوم «تشدد QA» يمنع اكتشاف عيوب النموذج."}, {"h": "2. سؤال التحقق", "ans": "«شكراً على المراجعة؛ ما أكثر بندين يتكرر نقصهما في ملفاتنا، وهل يمكن مشاركة نموذج مكتمل مرجعي لفريقنا؟»", "why": "يحوّل المراجع إلى شريك تحسين."}, {"h": "3. سؤال HMW", "ans": "«كيف يمكننا تمكين الفريق من تسليم السجلات مكتملة وصحيحة من المرة الأولى مع استيفاء كافة متطلبات GMP؟»", "why": "يركز على Right First Time مع حماية كاملة للامتثال."}], "assumptions": ["قسم الجودة متشدد ويعقّد الأمور عمداً لتأخيرنا.", "توجد حقول غير واضحة التصميم فيُخطئ فيها أكثر من موظف.", "تغيرت متطلبات التوثيق مؤخراً ولم يصل التحديث بوضوح لفريقنا.", "المُرسل لم يراجع قائمة تحقق سريعة قبل الإرسال.", "ملاحظات الإرجاع عامة ولا تحدد البند الناقص بدقة."]}, {"id": "m2l1c5", "level": 5, "dept": "العمليات والإمداد", "tabName": "تأخر قسم آخر عن موعد نهائي", "title": "الموقف 5 (سلاسل الإمداد والعمليات): قسم آخر تأخر عن تسليم بيانات التخطيط للمرة الثانية", "story": "تحتاج بيانات شهرية من قسم آخر لإغلاق خطة الإنتاج قبل يوم الخميس. فات موعد التسليم للمرة الثانية هذا الربع دون إشعار مسبق، وبدأت رسائل المتابعة والتصعيد تتراكم.", "chips": ["الحقيقة: تأخر مرتين دون إشعار", "المطلوب: تحقق من الافتراض + صُغ HMW"], "questions": [{"label": "1. ما الحقيقة المؤكدة، وما الدليل المفقود الذي يجب فحصه قبل التصعيد الرسمي؟", "hint": "", "opts": []}, {"label": "2. ما سؤال التحقق الذي تطرحه لمعرفة أين يتوقف العمل فعلياً؟", "hint": "", "opts": []}, {"label": "3. أكمل على نفس الحالة: اكتب سؤال HMW يجمع القسمين حول حل مشترك:", "hint": "", "opts": []}], "models": [{"h": "1. الحقيقة والدليل المفقود", "ans": "الحقيقة: تأخر التسليم مرتين دون إشعار. الدليل المفقود: عبء العمل، المالك الفعلي للمهمة، ووضوح صيغة القالب المطلوب.", "why": "التصعيد قبل التحقق يحوّل مشكلة عملية لصراع أشخاص."}, {"h": "2. سؤال التحقق", "ans": "«لاحظت تأخر بيانات الخميس في آخر دورتين؛ ما الخطوة التي تستغرق أطول وقت عندكم، ومن الأنسب للتنسيق المبكر؟»", "why": "ينقل الحوار للتشخيص المشترك."}, {"h": "3. سؤال HMW", "ans": "«كيف يمكننا مساعدة القسمين على تسليم بيانات التخطيط في موعدها المحدد مع تقليل المتابعات والتصعيد؟»", "why": "يدفع نحو تحديد مالك وبديل وتنبيه مبكر."}], "assumptions": ["القسم الآخر غير متعاون ولا يبالي بضغط عملنا.", "لديهم أولويات طارئة متضاربة ولم يخبرونا بتغيير الجدول.", "لا يوجد شخص واحد محدد (Owner) مسؤول عن المهمة داخل القسم.", "صيغة البيانات المطلوبة غير واضحة وتتطلب جمعاً يدوياً طويلاً.", "لا يوجد تذكير مبكر متفق عليه قبل الموعد بـ 48 ساعة."]}]}, "m2l2": {"hash": "#module-2-lesson-2", "sec1Title": "الدرس 2: المنهجية المنظمة للابتكار القائم على التحدي (Challenge-Based Innovation)", "boxes": [{"cls": "teal", "h": "متى نختار Challenge-Based؟ (الماسة المزدوجة)", "html": "<p>عندما نملك تحدياً مفتوحاً وأسبابه متعددة غير محصورة بمسار واحد. <strong>الخطوات:</strong> HMW ← عصف ذهني منظم (كتابة صامتة أولاً) ← تجميع وتصويت ← تطوير بـ SCAMPER ← اختيار 1–2 حل.</p>"}, {"cls": "crimson", "h": "ضوابط الفارما ومعايير الاختيار الأربعة", "html": "<p>نحمي دائماً: <strong>سلامة المريض، جودة المنتج، الامتثال، وسلامة البيانات</strong>. ونختار الحل الأقوى وفق: <strong>الأثر، الجهد، القيمة، وقابلية التطبيق</strong>.</p>"}], "tip": "<strong>كيف تطبق هذا الدرس؟</strong> بعد إنهاء أسئلة الفهم، طبّق خطوات الماسة المزدوجة على 5 حالات واقعية تغطي المصانع وHR وتطوير الأعمال والمالية.", "quizTitle": "أسئلة الفهم — الدرس 2 (سؤالاً بسؤال)", "quiz": [{"scenario": "اختيار المنهجية (HR & Talent)", "q": "تراجعت نسبة تفاعل موظفي السنة الأولى دون معرفة السبب المحدد. أي منهجية نبدأ بها؟", "options": [{"text": "أ) الابتكار القائم على التحدي (Challenge-Based Innovation)", "ok": true, "fb": "عندما تكون الأسباب والمسار غير محددين بعد، نبدأ بالابتكار القائم على التحدي."}, {"text": "ب) الابتكار القائم على العمليات (Process-Based Innovation)", "ok": false, "fb": "تُستخدم عندما يكون لدينا مسار عمل واحد محدد نعرفه مسبقاً."}, {"text": "ج) إلغاء الاستبيانات السنوية", "ok": false, "fb": "تجاهل القياس لا يحل التحدي."}]}, {"scenario": "العصف الذهني المنظم (Brainstorming)", "q": "لماذا نبدأ بالكتابة الصامتة (Brainwriting) قبل النقاش الجماعي في جلسة العصف الذهني؟", "options": [{"text": "أ) لتوفير وقت القاعة فقط.", "ok": false, "fb": "الهدف الأعمق هو عدالة المشاركة وتنوع الأفكار."}, {"text": "ب) لمنع هيمنة الصوت الأعلى أو المدير ومنح كل مشارك فرصة متساوية.", "ok": true, "fb": "صحيح! الكتابة الصامتة تحمي الأفكار الجريئة من التقييم المبكر."}, {"text": "ج) لمنع الموظفين من التحدث معاً نهائياً.", "ok": false, "fb": "بعد الكتابة الصامتة تأتي خطوتا المشاركة والبناء (Yes, and...)."}]}, {"scenario": "ضوابط الفارما (Pharma Guardrails)", "q": "أثناء تطوير أفكار لتسريع الإفراج عن التشغيلات، أي بند يُعد «خطاً أحمر» لا يُمس؟", "options": [{"text": "أ) شكل جدول الإكسل المستخدم للمتابعة.", "ok": false, "fb": "هذه أداة عمل قابلة للتحسين والتبسيط."}, {"text": "ب) سلامة البيانات واستقلالية مراجعة ضمان الجودة (Data Integrity & QA).", "ok": true, "fb": "سلامة المريض والجودة وسلامة البيانات ضوابط حقيقية لا تُمس."}, {"text": "ج) توقيت اجتماع التنسيق اليومي.", "ok": false, "fb": "مواعيد الاجتماعات مرنة وقابلة للتعديل."}]}], "casesTitle": "5 حالات شاملة لتطبيق Challenge-Based Innovation (متدرجة الصعوبة)", "cases": [{"id": "m2l2c1", "level": 1, "dept": "العمليات و QA", "tabName": "تأخر الإفراج عن التشغيلات", "title": "الحالة 1 (مصنع — العمليات و QA): تراجع نسبة الإفراج عن التشغيلات في موعدها لأسباب متعددة", "story": "انخفضت نسبة الإفراج عن التشغيلات (Batch Release) في موعدها من 90% إلى 72% خلال 3 أشهر دون أعطال كبيرة. لا يوجد سبب واحد مؤكد؛ بل عوامل متداخلة بين الإنتاج وQC وQA والمستودع.", "chips": ["التحدي: الإفراج هبط إلى 72%", "الوضع: أسباب متعددة غير محصورة", "المنهجية: Challenge-Based"], "questions": [{"label": "1. صُغ سؤال HMW يجمع بين سرعة الإفراج وحماية الجودة:", "hint": "حدد النتيجة (90% في الموعد) مع تثبيت معايير الجودة وGMP.", "opts": ["كيف يمكننا رفع نسبة الإفراج عن التشغيلات في موعدها إلى 90% مع الحفاظ الكامل على جودة الدواء ومراجعة QA؟"]}, {"label": "2. اقترح 4 أفكار وصنّفها في مجموعتين (Themes):", "hint": "فكّر في مجموعة «الشفافية والتتبع» ومجموعة «جاهزية السجلات».", "opts": ["مجموعة 1 (الشفافية): لوحة حالة تشغيلة مشتركة + اجتماع 5 دقائق يومي. مجموعة 2 (التوثيق): مراجعة جزئية أثناء التصنيع + قائمة تحقق للتسليم."]}, {"label": "3. طوّر أقوى فكرة بأداة واحدة من SCAMPER مع حماية ضوابط GMP:", "hint": "جرّب Rearrange (تقديم فحص الصفحات المكتملة قبل نهاية التشغيلة).", "opts": ["R (Rearrange): فحص أولي لصفحات سجل التشغيلة عند نهاية كل مرحلة قبل وصول الملف الكامل لـ QA، مع بقاء قرار QA النهائي مستقلاً 100%."]}], "models": [{"h": "1. سؤال HMW", "ans": "«كيف يمكننا رفع الإفراج في الموعد إلى 90% مع حماية الجودة وسلامة البيانات ومراجعة QA؟»", "why": "يفتح باب الحلول المشتركة ويثبت الجودة كخط أحمر."}, {"h": "2. التجميع (Themes)", "ans": "الشفافية والتتبع (لوحة مشتركة + تنبيه 24 ساعة) + جاهزية التوثيق (مراجعة مرحلية + قائمة تحقق).", "why": "التجميع يكشف الأنماط الكبرى."}, {"h": "3. التطوير بـ SCAMPER والضابط", "ans": "Rearrange: فحص مبكر للصفحات في كل مرحلة + حماية استقلالية قرار QA النهائي.", "why": "يمنع توقف التشغيلة لأيام في المرحلة الأخيرة."}]}, {"id": "m2l2c2", "level": 2, "dept": "الموارد البشرية HR", "tabName": "انخفاض تفاعل الموظفين الجدد", "title": "الحالة 2 (الموارد البشرية HR): تراجع التفاعل وارتفاع الاستقالات في السنة الأولى للموظفين الجدد", "story": "أظهر تحليل الموارد البشرية أن 22% من الموظفين الجدد يغادرون خلال أول 12 شهراً دون سبب واحد واضح: هل المشكلة في وضوح المسار المهني، أم دعم المدير المباشر، أم عبء التدريب الأولي، أم الاندماج الثقافي؟", "chips": ["التحدي: 22% دوران وظيفي بالسنة الأولى", "الوضع: أسباب متعددة غير محصورة", "المنهجية: Challenge-Based"], "questions": [{"label": "1. صُغ سؤال HMW يفتح باب الحلول لرفع بقاء وتفاعل موظفي السنة الأولى:", "hint": "ركّز على شعور الموظف بالدعم والوضوح والتطور خلال أول سنة.", "opts": []}, {"label": "2. اقترح 4 أفكار متنوعة وصنّفها في مجموعتين (Themes):", "hint": "فكّر في مجموعة «الاندماج والدعم» ومجموعة «وضوح المسار».", "opts": []}, {"label": "3. اختر فكرة وطوّرها بأداة SCAMPER، واذكر لماذا تفوز وفق معايير الاختيار الأربعة:", "hint": "جرّب Combine أو Put to Another Use على برنامج الـ Buddy أو جلسات 30-60-90 يوم.", "opts": []}], "models": [{"h": "1. سؤال HMW", "ans": "«كيف يمكننا جعل السنة الأولى للموظف الجديد تجربة واضحة وداعمة ومحفّزة للنمو المهني؟»", "why": "يوجه العصف الذهني نحو تجربة الموظف الكاملة."}, {"h": "2. التجميع", "ans": "الدعم والاندماج (مرافق Buddy + لقاءات 30-60-90) + وضوح المسار (خريطة مهارات السنة الأولى + تغذية راجعة مبكرة).", "why": "يعالج الأسباب الاجتماعية والمهنية معاً."}, {"h": "3. التطوير والاختيار", "ans": "Combine: دمج لقاء 30-60-90 مع خريطة تطوير مهارات بسيطة من صفحة واحدة؛ أثر عالٍ وجهد منخفض وتكلفة صفرية.", "why": "قابل للتجربة الفورية في قسمين."}]}, {"id": "m2l2c3", "level": 3, "dept": "تطوير الأعمال BD", "tabName": "بطء عروض الأسواق الجديدة", "title": "الحالة 3 (تطوير الأعمال BD): بطء تجهيز عروض الوكلاء والأسواق التصديرية الجديدة", "story": "تخسر الشركة فرص تصدير إقليمية لأن تجهيز ملف العرض التجاري والفني للوكيل الجديد يستغرق 4 أسابيع بدل أسبوع واحد. تتشابك الأسباب بين طلبات التسعير من المالية، الملفات الفنية من التنظيمية، وتوفر الطاقة من التخطيط.", "chips": ["التحدي: 4 أسابيع لتجهيز عرض BD", "الوضع: تشابك 4 أقسام", "المنهجية: Challenge-Based"], "questions": [{"label": "1. صُغ سؤال HMW يوازن بين سرعة الاستجابة التجارية ودقة التسعير والامتثال:", "hint": "حدد المدة (أسبوع واحد) مع حماية هوامش الربح ودقة الملف الفني.", "opts": []}, {"label": "2. اقترح 4 أفكار وصنّفها في مجموعتين:", "hint": "فكّر في جاهزية البيانات المسبقة والتنسيق السريع بين الأقسام.", "opts": []}, {"label": "3. طوّر أقوى فكرة بأداة SCAMPER وحدد الضابط الذي يجب حمايته:", "hint": "كيف تحمي هامش الربح والموافقة التنظيمية؟", "opts": []}], "models": [{"h": "1. سؤال HMW", "ans": "«كيف يمكننا تجهيز عروض الوكلاء الجدد خلال 5 أيام عمل مع الحفاظ الكامل على دقة التسعير والمتطلبات التنظيمية؟»", "why": "يوحّد BD والمالية والتنظيمية حول هدف تجاري واضح."}, {"h": "2. التجميع", "ans": "أصول جاهزة مسبقاً (حزمة منتجات معتمدة + نطاقات تسعير مرجعية) + تنسيق متوازٍ (اجتماع 15 دقيقة مشترك بدل إيميلات متسلسلة).", "why": "يقلص الانتظار المتسلسل بين الأقسام."}, {"h": "3. التطوير والضابط", "ans": "Adapt + Combine: مكتبة ملفات «جاهزة للإرسال» لأهم 20 منتجاً + حماية هامش الربح المعتمد وموافقة التنظيمية النهائية.", "why": "يختصر 70% من الوقت المتكرر في كل عرض."}]}, {"id": "m2l2c4", "level": 4, "dept": "العمليات والإنتاج", "tabName": "إبلاغ الوردية الليلية المبكر", "title": "الحالة 4 (مصنع — الإنتاج): ندرة البلاغات الوقائية والأخطاء الوشيكة في الوردية الليلية", "story": "تأتي 85% من بلاغات التحسين والأخطاء الوشيكة (Near-Misses) من الوردية الصباحية فقط، بينما تكاد تختفي في الوردية الليلية، ثم تظهر انحرافات مفاجئة كان يمكن منعها. الأسباب غير واضحة: خوف من اللوم، تعقيد النموذج، أم غياب التواصل ليلاً؟", "chips": ["التحدي: ندرة البلاغات ليلاً", "الوضع: أسباب سلوكية ونظامية", "المنهجية: Challenge-Based"], "questions": [{"label": "1. صُغ سؤال HMW يشجع الإبلاغ المبكر الآمن في الوردية الليلية:", "hint": "", "opts": []}, {"label": "2. اقترح 4–6 أفكار وصنّفها في مجموعتين (Themes):", "hint": "", "opts": []}, {"label": "3. طوّر أقوى فكرة بأداتين من SCAMPER وحدد الضابط التنظيمي الواجب حمايته:", "hint": "", "opts": []}], "models": [{"h": "1. سؤال HMW", "ans": "«كيف يمكننا جعل الإبلاغ المبكر عن الأخطاء الوشيكة في الوردية الليلية سهلاً وآمناً ومقدَّراً لحماية جودة التشغيلات؟»", "why": "يربط الإبلاغ بالوقاية لا بالمحاسبة."}, {"h": "2. التجميع", "ans": "تبسيط الأداة (QR لـ 30 ثانية / بطاقة سريعة) + الأمان النفسي والتقدير (تكريم أفضل اكتشاف مبكر + رد خلال 48 ساعة).", "why": "الأداة وحدها لا تكفي بدون أمان نفسي."}, {"h": "3. SCAMPER والضابط", "ans": "Substitute (نموذج QR من 3 حقول) + Put to Another Use (عرض قصص الوقاية على الشاشات)؛ مع الفصل التام عن الانحرافات الرسمية (GMP Deviations).", "why": "يعزز ثقافة الوقاية دون إضعاف نظام الانحرافات."}]}, {"id": "m2l2c5", "level": 5, "dept": "المالية والإدارة", "tabName": "مفاجآت فروقات الميزانية", "title": "الحالة 5 (المالية والإدارة): مفاجآت متكررة في فروقات الميزانية بنهاية كل ربع سنة", "story": "في نهاية كل ربع سنة، تتفاجأ الإدارة المالية بتجاوزات في مصاريف عدة أقسام (صيانة، تسويق، تدريب) بنسبة 18–25% دون إنذار مسبق. يرى مدراء الأقسام أن أرقام الميزانية «معقدة وتصل متأخرة»، بينما ترى المالية أن الأقسام لا تراجع مصاريفها إلا بعد فوات الأوان.", "chips": ["التحدي: تجاوزات 18–25% مفاجئة", "الوضع: فجوة تواصل ووضوح مالي", "المنهجية: Challenge-Based"], "questions": [{"label": "1. صُغ سؤال HMW يجمع المالية ومدراء الأقسام حول الوقاية المبكرة من الفروقات:", "hint": "", "opts": []}, {"label": "2. اقترح 4–6 أفكار وصنّفها في مجموعتين (Themes):", "hint": "", "opts": []}, {"label": "3. طوّر أقوى فكرة بأداة SCAMPER وقيّمها وفق المعايير الأربعة مع حماية الضوابط المالية:", "hint": "", "opts": []}], "models": [{"h": "1. سؤال HMW", "ans": "«كيف يمكننا منح مدراء الأقسام رؤية واضحة ومبكرة لاستهلاك ميزانياتهم لتمكينهم من اتخاذ قرارات استباقية مع حماية الانضباط المالي؟»", "why": "يحوّل الميزانية من «مفاجأة لاحقة» إلى «أداة قرار مبكرة»."}, {"h": "2. التجميع", "ans": "الإنذار المبكر (تنبيه آلي عند بلوغ 75% من البند + مؤشر ألوان شهري مبسط) + الشراكة المالية (جلسة مراجعة 15 دقيقة منتصف الربع).", "why": "يجمع بين بساطة العرض والتوقيت الاستباقي."}, {"h": "3. SCAMPER والتقييم", "ans": "Adapt (استعارة تنبيه استهلاك باقة البيانات عند 75% و90%)؛ أثر عالٍ، جهد منخفض، قيمة مشتركة، مع حماية صلاحيات الاعتماد المالي.", "why": "يلغي المفاجآت الربع سنوية دون تعقيد تقني."}]}]}, "m2l3": {"hash": "#module-2-lesson-3", "sec1Title": "الدرس 3: الابتكار القائم على العمليات (Process-Based Innovation) وأمثلة SOPs", "boxes": [{"cls": "", "h": "متى نختار Process-Based؟", "html": "<p>عندما يكون الإجراء (<strong>SOP</strong>) أو مسار العمل موجوداً ومعروفاً. نرصد نقاط الاحتكاك السبع: <em>الانتظار، التكرار، الملكية، التواصل، التعقيد، التكنولوجيا، والتجربة</em>.</p>"}, {"cls": "teal", "h": "خارطة الطريق ذات الخطوات الست", "html": "<p>1. Define (التحديد والقياس) ← 2. Map AS-IS ← 3. Spot Friction ← 4. Apply SCAMPER ← 5. Redesign TO-BE ← 6. Refine & Select.</p>"}], "tip": "<strong>كيف تطبق هذا الدرس؟</strong> بعد إنهاء أسئلة الفهم، ستحلل 5 إجراءات تشغيل معيارية (SOPs) من المصنع والمكاتب وترصد الاحتكاك وتعيد تصميمها.", "quizTitle": "أسئلة الفهم — الدرس 3 (سؤالاً بسؤال)", "quiz": [{"scenario": "العمليات والجودة (Ops & QA)", "q": "تُعاد 35% من سجلات التشغيلة لنقص التواقيع في الصفحة الثالثة. أي منهجية نبدأ بها؟", "options": [{"text": "أ) الابتكار القائم على العمليات (Process-Based Innovation)", "ok": true, "fb": "المسار معروف والاحتكاك محدد، فنبدأ برسم AS-IS وتطبيق SCAMPER."}, {"text": "ب) الابتكار القائم على التحدي (Challenge-Based Innovation)", "ok": false, "fb": "نستخدمها عندما لا نعرف أي مسار عمل نريد تحسينه."}, {"text": "ج) فرض عقوبات فورية دون فحص النموذج.", "ok": false, "fb": "العقاب لا يصلح عيوب تصميم المسار."}]}, {"scenario": "تطبيق SCAMPER (التدريب والإدارة)", "q": "أُلغيت ورقة الحضور الورقية المكررة مع الإبقاء على سجل نظام LMS الرسمي المعتمد. أي أداة من SCAMPER طُبّقت؟", "options": [{"text": "أ) Adapt — التكييف", "ok": false, "fb": "التكييف يعني استعارة فكرة من مجال آخر."}, {"text": "ب) Eliminate — الحذف", "ok": true, "fb": "إزالة خطوة مكررة لا تضيف قيمة مع حماية السجل الرسمي هي تطبيق مثالي لـ Eliminate."}, {"text": "ج) Modify — التعديل", "ok": false, "fb": "الخطوة أُزيلت بالكامل ولم تُعدّل فقط."}]}, {"scenario": "رسم الوضع الحالي (AS-IS Mapping)", "q": "ما أول خطوة عند تحسين إجراء تشغيلي قائم (SOP) مثل اعتماد فواتير الموردين؟", "options": [{"text": "أ) شراء برنامج جديد فوراً قبل فهم الوضع الحالي.", "ok": false, "fb": "أتمتة مسار معقّد دون تبسيطه تنقل المشكلة فقط."}, {"text": "ب) رسم المسار الحالي (AS-IS) ورصد أين ينتظر العمل أو يتكرر.", "ok": true, "fb": "صحيح! تتبع الواقع يكشف نقاط الاحتكاك الحقيقية قبل إعادة التصميم."}, {"text": "ج) حذف خطوات المراجعة المالية.", "ok": false, "fb": "يتعارض مع ضوابط الرقابة."}]}], "casesTitle": "5 إجراءات تشغيل معيارية (SOPs) — حلل الاحتكاك وأعد التصميم (متدرجة الصعوبة)", "cases": [{"id": "m2l3s1", "level": 1, "dept": "العمليات و QA", "tabName": "SOP إخلاء خط الإنتاج", "title": "SOP-PRD-014 (الإنتاج و QA): إجراء إخلاء وتجهيز خط الإنتاج بين التشغيلات", "story": "راجع خطوات الإجراء التشغيلي الحالي أعلاه ثم طبّق خطوات الابتكار القائم على العمليات لتقليل التوقف دون المساس بسلامة إخلاء الخط.", "chips": ["العملية: Line Clearance", "الاحتكاك: انتظار 45 دقيقة + 3 أوراق", "الضابط: منع التلوث ومصادقة QA"], "questions": [{"label": "1. التحديد والقياس (Define): ما الهدف ومؤشر القياس؟", "hint": "اربط بين تقليل دقائق الانتظار (45 دقيقة) ونسبة الإخلاء الصحيح من المرة الأولى.", "opts": ["الهدف: تقليص انتظار إخلاء الخط. المقياس: خفض التوقف من 45 إلى 15 دقيقة أو أقل + نسبة الإخلاء الصحيح من المرة الأولى."]}, {"label": "2. رصد الاحتكاك (Spot Friction): استخرج 3 نقاط احتكاك من خطوات الـ SOP:", "hint": "ابحث عن: التكرار في الأوراق، الانتظار بعد التنظيف، وإعادة العمل لنقص التوقيع.", "opts": ["التكرار (3 قوائم ورقية برقم تشغيلة مكرر) + الانتظار (45 دقيقة لعدم إشعار QA مسبقاً) + إعادة العمل (نقص توقيع المشرف)."]}, {"label": "3. طبّق SCAMPER وارسم المسار الجديد (TO-BE) مع حماية GMP:", "hint": "ادمج القوائم الثلاث في صفحة واحدة، وأرسل تنبيهاً لـ QA قبل انتهاء التنظيف بـ 20 دقيقة.", "opts": ["Combine + Rearrange: (1) تنبيه QA قبل انتهاء التنظيف بـ 20 دقيقة ← (2) نموذج موحد من صفحة واحدة بتوقيع المشغل والمشرف ← (3) وصول QA في الموعد واعتماد فوري خلال 15 دقيقة."]}], "models": [{"h": "1. التحديد والقياس", "ans": "خفض الانتظار من 45 إلى ≤ 15 دقيقة + نسبة إخلاء صحيح من المرة الأولى.", "why": "يوازن السرعة مع الامتثال."}, {"h": "2. نقاط الاحتكاك", "ans": "تكرار (3 أوراق)، انتظار (45 دقيقة)، وإعادة عمل (توقيع ناقص).", "why": "80% من التأخير في التنسيق والورق لا الفحص."}, {"h": "3. SCAMPER ومسار TO-BE", "ans": "دمج القوائم بصفحة واحدة + تنبيه QA قبل 20 دقيقة؛ مع بقاء فحص وتوقيع QA مستقلاً 100%.", "why": "يوفر 30 دقيقة في كل تبديل تشغيلة مجاناً."}], "sop": {"code": "SOP-PRD-014", "dept": "الإنتاج وضمان الجودة (Production & QA)", "steps": ["ينهي المشغل التشغيلة السابقة وينظف الخط.", "يملأ 3 قوائم ورقية منفصلة ويعيد كتابة رقم التشغيلة في كل ورقة.", "يتصل المشرف هاتفياً بمفتش QA بعد الانتهاء دون إشعار مسبق.", "ينتظر الخط متوقفاً 45 دقيقة حتى يحضر مفتش QA.", "يُكتشف أحياناً نقص توقيع المشرف على الورقة الثانية فيُعاد الفحص."], "challenge": "توقف الخط 45 دقيقة لكل تبديل تشغيلة مع تكرار الورق وإرجاع النماذج."}}, {"id": "m2l3s2", "level": 2, "dept": "المالية Finance", "tabName": "SOP الموافقة على فواتير الموردين", "title": "SOP-FIN-021 (المالية والمشتريات): إجراء تدقيق والموافقة على فواتير الموردين وطلبات الشراء", "story": "راجع خطوات الإجراء المالي أعلاه واقترح تحسيناً يقلص زمن الاعتماد دون إضعاف الرقابة المالية وصلاحيات التوقيع.", "chips": ["العملية: اعتماد الفواتير", "الاحتكاك: 9 أيام + إرجاع 40% للنواقص", "الضابط: صلاحيات الصرف والمطابقة الثلاثية"], "questions": [{"label": "1. التحديد والقياس (Define): ما الهدف ومؤشر القياس؟", "hint": "ركّز على أيام الاعتماد (9 أيام) ونسبة الطلبات المكتملة من المرة الأولى.", "opts": []}, {"label": "2. رصد الاحتكاك (Spot Friction): استخرج 3 نقاط احتكاك من خطوات الـ SOP:", "hint": "انتبه للتنقل الورقي، غياب المرفقات، وعدم وضوح الأولوية.", "opts": []}, {"label": "3. طبّق SCAMPER وارسم مسار TO-BE يحمي الرقابة المالية:", "hint": "جرّب Combine (قائمة مرفقات إلزامية) + Rearrange (التحقق قبل الإرسال للمدير).", "opts": []}], "models": [{"h": "1. التحديد والقياس", "ans": "خفض دورة الاعتماد من 9 أيام إلى ≤ 3 أيام، وخفض إرجاع الفواتير للنواقص من 40% إلى ≤ 5%.", "why": "يحمي علاقة الشركة بالموردين."}, {"h": "2. نقاط الاحتكاك", "ans": "إعادة عمل (40% نواقص PO/استلام)، تنقل ورقي بطيء، وغياب وسم الفواتير العاجلة.", "why": "معظم التأخير سببه نقص المرفقات قبل وصولها للمدير."}, {"h": "3. SCAMPER ومسار TO-BE", "ans": "Substitute (بوابة إلكترونية بحقول إلزامية: فاتورة + PO + سند استلام) + Rearrange (التحقق الآلي قبل المدير المالي)؛ مع حماية المطابقة الثلاثية وصلاحيات التوقيع 100%.", "why": "يلغي التنقل الورقي والإرجاع المتكرر."}], "sop": {"code": "SOP-FIN-021", "dept": "المالية والمشتريات (Finance & Procurement)", "steps": ["يستلم القسم الفاتورة الورقية ويرسلها بالبريد الداخلي للمشتريات.", "تكتشف المشتريات في 40% من الحالات نقص رقم أمر الشراء (PO) أو سند الاستلام فتعيدها للقسم.", "بعد الاكتمال تُطبع وتُرسل في ملف ورقي لتوقيع مدير القسم ثم المدير المالي.", "تتراكم الملفات دون تمييز للفواتير المرتبطة بمواد إنتاج عاجلة.", "تستغرق الدورة 9 أيام عمل وسط اتصالات متكررة من الموردين."], "challenge": "تأخر الدفع 9 أيام، إرجاع 40% من الفواتير لنقص المرفقات، وشكاوى الموردين."}}, {"id": "m2l3s3", "level": 3, "dept": "العمليات و QC", "tabName": "SOP تسليم عينات المختبر", "title": "SOP-QC-029 (الإنتاج و QC): إجراء تسليم وتسجيل عينات الفحص الوسيط للمختبر", "story": "راجع خطوات SOP-QC-029 وأعد تصميم عملية التسليم والتسجيل مع تعزيز سلامة البيانات (ALCOA+).", "chips": ["العملية: IPC Sample Handover", "الاحتكاك: إدخال 3 مرات + خط يد", "الضابط: ALCOA+ وسلامة البيانات"], "questions": [{"label": "1. التحديد والقياس (Define): ما الهدف ومؤشر القياس؟", "hint": "اربط بين عدد العينات المرجعة لعدم وضوح الخط ودقائق التسجيل.", "opts": []}, {"label": "2. رصد الاحتكاك (Spot Friction): ما أبرز 3 نقاط احتكاك؟", "hint": "التكرار الثلاثي، خط اليد، وغياب الرؤية.", "opts": []}, {"label": "3. طبّق SCAMPER وارسم مسار TO-BE يعزز ALCOA+:", "hint": "جرّب Substitute (ملصق مطبوع) + Eliminate (الدفاتر المكررة).", "opts": []}], "models": [{"h": "1. التحديد والقياس", "ans": "صفر عينات مرجعة لعدم وضوح البيانات + خفض زمن التسجيل بأكثر من 60%.", "why": "يربط الكفاءة مباشرة بسلامة البيانات."}, {"h": "2. نقاط الاحتكاك", "ans": "نسخ البيانات 3 مرات، خط يد غير واضح، وغياب تتبع حالة العينة.", "why": "يقلل أخطاء النقل (Transcription Errors)."}, {"h": "3. SCAMPER ومسار TO-BE", "ans": "Substitute (ملصق مطبوع/باركود) + Eliminate (سجل إلكتروني واحد مشترك) + Adapt (شاشة حالة حية).", "why": "يعزز معايير ALCOA+ (واضح، دقيق، في وقته)."}], "sop": {"code": "SOP-QC-029", "dept": "الإنتاج ومختبر QC (Production & QC)", "steps": ["يسحب الفني عينة وسيطة ويلصق عليها ملصقاً مكتوباً بخط اليد.", "يسجل البيانات في دفتر الإنتاج ثم يسير للمختبر.", "يعيد موظف المختبر نسخ نفس البيانات في دفتر المختبر ثم يدخلها في إكسل.", "يتضح لاحقاً عدم وضوح خط اليد فيُعاد الاتصال بالإنتاج مما يؤخر التحليل.", "لا يوجد تحديث آلي لحالة العينة فتتكرر الاتصالات الهاتفية."], "challenge": "نسخ يدوي 3 مرات، أخطاء قراءة خط اليد، ومقاطعات هاتفية مستمرة."}}, {"id": "m2l3s4", "level": 4, "dept": "HR والإدارة", "tabName": "SOP تجهيز الموظف الجديد IT/Admin", "title": "SOP-HR-011 (HR و IT والإدارة): إجراء تجهيز المكتب والحاسوب والصلاحيات للموظف الجديد", "story": "حلّل خطوات SOP-HR-011 أعلاه وأعد تصميم المسار ليبدأ الموظف الجديد يومه الأول بكامل أدواته وصلاحياته دون إخلال بأمن المعلومات.", "chips": ["العملية: New-Hire Setup", "الاحتكاك: 5 أيام بلا إيميل/حاسوب", "الضابط: أمن المعلومات وصلاحيات الوصول"], "questions": [{"label": "1. التحديد والقياس (Define): ما الهدف ومؤشر القياس؟", "hint": "", "opts": []}, {"label": "2. رصد الاحتكاك (Spot Friction): استخرج 3 نقاط احتكاك واضحة في الخطوات الحالية:", "hint": "", "opts": []}, {"label": "3. طبّق SCAMPER وارسم مسار TO-BE يحمي أمن المعلومات:", "hint": "", "opts": []}], "models": [{"h": "1. التحديد والقياس", "ans": "جاهزية 100% من الحواسيب والإيميلات قبل الساعة 9 صباحاً من اليوم الأول (خفض وقت الانتظار من 5 أيام إلى صفر).", "why": "يختصر فجوة الإنتاجية في الأسبوع الأول."}, {"h": "2. نقاط الاحتكاك", "ans": "إطلاق الطلب متأخراً (يوم المباشرة نفسه)، تعدد 3 نماذج منفصلة (IT/أمن/إدارة)، وعدم وضوح مالك المتابعة.", "why": "الخلل في توقيت إطلاق المسار وتشتت النماذج."}, {"h": "3. SCAMPER ومسار TO-BE", "ans": "Rearrange (إطلاق التجهيز تلقائياً فور توقيع العرض الوظيفي قبل أسبوعين) + Combine (تذكرة واحدة موحدة لـ IT والأمن والإدارة مع باقات صلاحيات جاهزة حسب المسمى الوظيفي).", "why": "يعزز أمن المعلومات عبر صلاحيات مضبوطة حسب الدور."}], "sop": {"code": "SOP-HR-011", "dept": "الموارد البشرية و IT والإدارة (HR, IT & Admin)", "steps": ["يصل الموظف الجديد في يومه الأول ويوقّع عقد المباشرة في HR.", "يرسل HR بعد المباشرة 3 إيميلات منفصلة إلى IT (حاسوب وإيميل)، الإدارة (مكتب وبطاقة دخول)، ومدير القسم (صلاحيات الأنظمة).", "يبدأ IT طلب شراء أو تهيئة الحاسوب بعد استلام الإيميل، وينتظر موافقة مدير القسم على الصلاحيات.", "يقضي الموظف الجديد أول 4–5 أيام عمل بلا بريد إلكتروني أو حاسوب.", "يتابع مدير القسم وHR كل قسم بشكل فردي لمعرفة أين توقف الطلب."], "challenge": "يقضي الموظف الجديد أول 5 أيام بلا أدوات عمل، وسط تشتت المسؤوليات بين 3 أقسام."}}, {"id": "m2l3s5", "level": 5, "dept": "المستودعات والإنتاج", "tabName": "SOP إرجاع المواد الأولية", "title": "SOP-WH-008 (المستودعات والإنتاج): إجراء صرف المواد الأولية وإرجاع الفائض للمستودع", "story": "حلّل خطوات SOP-WH-008 أعلاه وأعد تصميم عملية إرجاع الفائض مع الحفاظ الكامل على التتبع (Traceability) ودقة أرصدة ERP.", "chips": ["العملية: Material Return", "الاحتكاك: مواد عالقة 3 أيام + تضارب ERP", "الضابط: التتبع ودقة المخزون"], "questions": [{"label": "1. التحديد والقياس (Define): ما الهدف ومؤشر القياس؟", "hint": "", "opts": []}, {"label": "2. رصد الاحتكاك (Spot Friction): استخرج 3 نقاط احتكاك واضحة في الخطوات الحالية:", "hint": "", "opts": []}, {"label": "3. طبّق SCAMPER وارسم مسار TO-BE يحمي التتبع ودقة الـ ERP:", "hint": "", "opts": []}], "models": [{"h": "1. التحديد والقياس", "ans": "خفض زمن بقاء المواد في منطقة الإرجاع من 48–72 ساعة إلى < 4 ساعات + إغلاق 100% من المرتجعات في نفس اليوم.", "why": "يمنع تضارب الأرصدة ويحرر مساحة الإنتاج."}, {"h": "2. نقاط الاحتكاك", "ans": "إيميل غير موحد ينقصه البيانات، بقاء المواد 3 أيام بلا نافذة استلام، وإيقاف الاستلام لنقص الملصق والتوقيع.", "why": "الاحتكاك في نقطة التسليم (Handoff)."}, {"h": "3. SCAMPER ومسار TO-BE", "ans": "Combine (إرفاق بطاقة إرجاع مطبوعة بأمر التصنيع الأصلي) + Rearrange (فحص الملصق والتوقيع قبل النقل + نافذتي استلام ثابتتين يومياً 11 ص و3 م).", "why": "يعزز التتبع ويغلق الإرجاع في نفس اليوم."}], "sop": {"code": "SOP-WH-008", "dept": "المستودعات والإنتاج (Warehouse & Production)", "steps": ["يصرف المستودع المواد الأولية وفق أمر التصنيع.", "عند انتهاء التشغيلة، يضع فني الإنتاج الفائض في منطقة الإرجاع.", "يرسل الإنتاج إيميلاً غير موحد للمستودع دون ذكر رقم التشغيلة أو الكمية بدقة.", "يحضر أمين المستودع ويعيد الوزن ثم يكتشف نقص ملصق أو توقيع فيوقف الاستلام.", "تبقى المواد عالقة يومين إلى 3 أيام مع تضارب في أرصدة ERP."], "challenge": "مواد عالقة لـ 3 أيام، تضارب أرصدة ERP، وإعادة مراسلات متكررة."}}]}}}, "mod3": {"hash": "#module-3", "title": "الوحدة الثالثة: التنفيذ العملي وتحويل الفكرة إلى أثر (Make It Happen)", "pills": ["الشرائح: 61 – 71", "التركيز: التجربة المصغرة + RACI + العرض في 3 دقائق"], "objTitle": "أهداف الوحدة:", "objectives": ["تصميم تجربة مصغرة (Small Pilot) بفرضية ومؤشرات قياس واضحة (Baseline vs. Target).", "توزيع المسؤوليات بدقة عبر مصفوفة RACI وخطة زمنية واقعية.", "توقع الخطر الرئيسي وتقديم عرض ابتكار مقنع في 3 دقائق (The Innovation Pitch)."], "sec1Title": "ملخص المفاهيم الأساسية", "boxes": [{"cls": "teal", "h": "1. الفرضية والتجربة المصغرة (Pilot)", "html": "<p>لا نعمم التغيير من اليوم الأول؛ نختبر فرضية على نطاق صغير (أسبوعين) ونقارن <strong>Baseline مقابل Target</strong> لقرار: <em>Continue / Adjust / Stop</em>.</p>"}, {"cls": "", "h": "2. مصفوفة RACI والعرض في 3 دقائق", "html": "<p><strong>R</strong> (المنفذ)، <strong>A</strong> (المسؤول الأول — شخص واحد فقط)، <strong>C</strong> (المستشار مثل QA)، <strong>I</strong> (المُبلَّغ). ثم Pitch من 6 نقاط في 3 دقائق.</p>"}], "tableHeading": "نموذج مؤشرات التحقق للتجربة المصغرة", "tableCols": ["مؤشر القياس", "خط الأساس (Baseline)", "الهدف (Target)", "قاعدة القرار"], "tableRows": [["نسبة الطلبات في موعدها", "65%", "85% أو أعلى", "تحقق الهدف ← تعميم (Continue)"], ["متوسط المتابعات اليدوية", "3 متابعات", "1 أو أقل", "تحسن جزئي ← تعديل (Adjust) | لا تحسن ← إيقاف (Stop)"]], "tip": "<strong>خطوتك التالية:</strong> أكمل أسئلة الفهم التفاعلية أولاً لفتح الحالات الخمس الخاصة بتصميم التجربة المصغرة ومصفوفة RACI والعرض في 3 دقائق.", "quizTitle": "أسئلة الفهم التفاعلية — الوحدة الثالثة (سؤالاً بسؤال)", "quiz": [{"scenario": "تصميم التجربة (Pilot Design)", "q": "طوّر فريقك أداة جديدة لتسليم الورديات. ما الخطوة الأذكى لاختبارها بأقل مخاطرة؟", "options": [{"text": "أ) تعميمها فوراً على كل خطوط المصنع.", "ok": false, "fb": "التعميم قبل التحقق يرفع المخاطرة."}, {"text": "ب) تجربتها على خط واحد لمدة أسبوعين ومقارنة النتائج بخط الأساس (Baseline).", "ok": true, "fb": "التجربة المصغرة المحددة بوقت ونطاق توفر دليلاً عملياً بأقل مخاطرة."}, {"text": "ج) إرسال استبيان آراء فقط دون تطبيق.", "ok": false, "fb": "الآراء لا تثبت الأثر الفعلي."}]}, {"scenario": "مصفوفة RACI", "q": "في تجربة تحسين إجراء صيانة: يراجع قسم QA التوافق مع SOPs قبل الإطلاق. ما حرفه الصحيح في RACI؟", "options": [{"text": "أ) R — المنفذ", "ok": false, "fb": "المنفذ هو فريق الصيانة."}, {"text": "ب) C — المستشار (Consulted)", "ok": true, "fb": "QA يقدم مدخلات الامتثال قبل الإطلاق، لذا دوره C."}, {"text": "ج) I — المُبلَّغ (Informed)", "ok": false, "fb": "الإبلاغ اللاحق لا يكفي لـ QA في بيئة دوائية."}]}, {"scenario": "قرار التجربة (Continue / Adjust / Stop)", "q": "انخفض وقت المراجعة من 5 إلى 3 أيام (الهدف يومان)، وتبيّن أن اليوم الإضافي سببه توقيع مكرر. ما القرار؟", "options": [{"text": "أ) إيقاف التجربة فوراً (Stop).", "ok": false, "fb": "التحسن واضح جداً فلا نوقف التجربة."}, {"text": "ب) تعديل التجربة (Adjust) بمعالجة التوقيع المكرر وإعادة القياس.", "ok": true, "fb": "صحيح! النتائج أثبتت الاتجاه وكشفت نقطة تحسين محددة."}, {"text": "ج) تجاهل الهدف وتعميمها كما هي.", "ok": false, "fb": "تعميم الخلل ينقله لباقي الأقسام."}]}, {"scenario": "العرض في 3 دقائق (The Pitch)", "q": "ما العنصران الأكثر حسماً لإقناع الإدارة العليا بالموافقة على التجربة في 3 دقائق؟", "options": [{"text": "أ) سرد تاريخ طويل ومصطلحات معقدة.", "ok": false, "fb": "يستنزف الوقت ويشتت صانع القرار."}, {"text": "ب) مقياس نجاح واضح (Baseline vs. Target) وخطة واقعية لاحتواء الخطر الرئيسي.", "ok": true, "fb": "بالضبط! صانع القرار يبحث عن أثر قابل للقياس ووعي بالمخاطر."}, {"text": "ج) الوعد بأن الحل بلا أي مخاطر نهائياً.", "ok": false, "fb": "يبدو غير واقعي ويضعف المصداقية."}]}], "casesTitle": "5 حالات لتصميم التجربة المصغرة وRACI والعرض (متدرجة الصعوبة)", "cases": [{"id": "m3c1", "level": 1, "dept": "العمليات والإنتاج", "tabName": "تجربة تسليم الورديات", "title": "الحالة 1 (الإنتاج): إطلاق تجربة مصغرة لتسليم الورديات على خط التعبئة 2", "story": "يعاني خط التعبئة 2 من فقدان تفاصيل مهمة عند تبديل الورديات بمتوسط 4 مهام عالقة أسبوعياً و35 دقيقة ضائعة في بداية كل وردية. الحل المختار: بطاقة تسليم موحدة من صفحة واحدة + اجتماع واقف 5 دقائق بين المشرفين.", "chips": ["Baseline 1: 4 مهام عالقة/أسبوع", "Baseline 2: 35 دقيقة ضائعة/وردية", "النطاق: خط 2 لمدة أسبوعين"], "questions": [{"label": "1. اكتب فرضية التجربة (Hypothesis) والأهداف الرقمية مقابل خط الأساس:", "hint": "اذكر الحل + النطاق (أسبوعان) + الأرقام المستهدفة (مثلاً ≤ مهمة واحدة و≤ 10 دقائق).", "opts": ["بطاقة صفحة واحدة + اجتماع 5 دقائق على خط 2 لمدة أسبوعين ستخفض المهام العالقة من 4 إلى 1 أو أقل أسبوعياً، والوقت الضائع من 35 إلى 10 دقائق أو أقل."]}, {"label": "2. وزّع أدوار RACI على: المشرفين، مدير الإنتاج، QA والصيانة، ومدير المصنع:", "hint": "تذكّر: شخص واحد فقط في (A)، وQA دائماً (C) قبل الإطلاق.", "opts": ["R: مشرفو الورديات | A: مدير الإنتاج | C: QA والصيانة | I: مدير المصنع."]}, {"label": "3. ما الخطر الرئيسي في الأسبوع الأول، وكيف تخففه وتقرر (Continue / Adjust / Stop)؟", "hint": "الخطر: تجاهل البطاقة عند ضغط العمل. التخفيف: حقول اختيار سريعة وحضور المدير أول 3 أيام.", "opts": ["الخطر: إهمال البطاقة وقت الضغط. التخفيف: صفحة واحدة بحقول اختيار سريعة + حضور مدير الإنتاج أول 3 أيام. القرار: إذا هبط الوقت لأقل من 15 دقيقة ← تعميم (Continue)."]}], "models": [{"h": "1. الفرضية والأهداف", "ans": "خفض المهام العالقة من 4 إلى ≤ 1 أسبوعياً والوقت الضائع من 35 إلى ≤ 10 دقائق خلال أسبوعين.", "why": "قياس موضوعي قبل وبعد."}, {"h": "2. مصفوفة RACI", "ans": "R: المشرفون | A: مدير الإنتاج | C: QA والصيانة | I: مدير المصنع.", "why": "يمنع تضارب المسؤوليات ويحمي الامتثال."}, {"h": "3. الخطر وقاعدة القرار", "ans": "التخفيف بتبسيط البطاقة ودعم المدير أول 3 أيام؛ وتعميم عند تحقق الهدف.", "why": "يقنع مدير المصنع بالموافقة الفورية."}]}, {"id": "m3c2", "level": 2, "dept": "الموارد البشرية HR", "tabName": "تجربة مرافق التأهيل (Buddy)", "title": "الحالة 2 (الموارد البشرية HR): إطلاق تجربة مصغرة لبرنامج المرافق الإرشادي (Buddy) والتطبيق العملي", "story": "أظهر استبيان الموظفين الجدد أن 55% فقط يشعرون بالجاهزية بعد أول 30 يوماً، بمعدل 3 أخطاء متكررة لكل موظف جديد. الحل المختار: تعيين مرافق إرشادي (Buddy) + جلسة تطبيق عملي (Teach-back) في اليوم العاشر.", "chips": ["Baseline 1: 55% جاهزية باليوم 30", "Baseline 2: 3 أخطاء متكررة", "النطاق: 8 موظفين جدد لمدة 30 يوماً"], "questions": [{"label": "1. اكتب فرضية التجربة والأهداف الرقمية مقابل خط الأساس:", "hint": "ارفع نسبة الجاهزية (مثلاً من 55% إلى 85%) وخفض الأخطاء إلى 1 أو أقل.", "opts": []}, {"label": "2. وزّع أدوار RACI على: منسق HR، المرافقين (Buddies)، مدراء الأقسام، ومدير الموارد البشرية:", "hint": "من ينفذ يومياً (R)، ومن يملك نجاح التجربة (A)؟", "opts": []}, {"label": "3. ما الخطر الرئيسي وكيف تخففه في عرض الـ 3 دقائق؟", "hint": "فكّر في انشغال المرافق (Buddy) بعمله اليومي.", "opts": []}], "models": [{"h": "1. الفرضية والأهداف", "ans": "تعيين Buddy + جلسة Teach-back سترفع جاهزية اليوم 30 من 55% إلى ≥ 85% وتخفض الأخطاء المتكررة من 3 إلى ≤ 1.", "why": "أرقام واضحة يسهل قياسها بعد شهر."}, {"h": "2. مصفوفة RACI", "ans": "R: المرافقون ومنسق HR | A: مدير الموارد البشرية | C: مدراء الأقسام | I: الإدارة التنفيذية.", "why": "يضمن التزام مدراء الأقسام بدعم المرافقين."}, {"h": "3. الخطر والتخفيف", "ans": "الخطر: ضغط عمل المرافق. التخفيف: تخصيص 20 دقيقة يومياً فقط مع دليل من صفحة واحدة وتكريم المرافقين.", "why": "يجعل التجربة خفيفة ومستدامة."}]}, {"id": "m3c3", "level": 3, "dept": "تطوير الأعمال BD", "tabName": "تجربة عروض الوكلاء السريعة", "title": "الحالة 3 (تطوير الأعمال BD): تجربة مصغرة لحزمة العروض السريعة للأسواق التصديرية", "story": "متوسط تجهيز عرض التصدير 20 يوم عمل، ونسبة العروض المرسلة قبل الموعد 45% فقط. الحل المختار: حزمة جاهزة لأهم 15 منتجاً + اجتماع تنسيق 15 دقيقة في اليوم الأول مع المالية والتنظيمية.", "chips": ["Baseline 1: 20 يوم عمل/عرض", "Baseline 2: 45% في الموعد", "النطاق: 5 عروض قادمة خلال شهر"], "questions": [{"label": "1. اكتب الفرضية والأهداف الرقمية للتجربة:", "hint": "استهدف خفض المدة إلى ≤ 5 أيام ورفع الالتزام إلى ≥ 85%.", "opts": []}, {"label": "2. وزّع أدوار RACI على: مسؤول BD، المالية، التنظيمية، ومدير تطوير الأعمال:", "hint": "حدّد من يُستشار للتسعير والملف الفني (C) ومن يملك النتيجة (A).", "opts": []}, {"label": "3. ما الخطر الرئيسي وخطة احتوائه لعرضك أمام الإدارة؟", "hint": "فكّر في تغيّر أسعار المواد الخام أو تأخر رد أحد الأقسام.", "opts": []}], "models": [{"h": "1. الفرضية والأهداف", "ans": "الحزمة الجاهزة + اجتماع اليوم الأول ستخفض زمن العرض من 20 إلى ≤ 5 أيام وترفع الالتزام من 45% إلى ≥ 85%.", "why": "أثر تجاري مباشر وقابل للقياس."}, {"h": "2. مصفوفة RACI", "ans": "R: مسؤول BD | A: مدير تطوير الأعمال | C: المالية والتنظيمية والتخطيط | I: المدير العام.", "why": "يضمن سرعة التنسيق دون تجاوز الضوابط."}, {"h": "3. الخطر والتخفيف", "ans": "الخطر: تقادم أسعار الحزمة الجاهزة. التخفيف: تحديث نطاقات الأسعار ربع سنوياً مع وسم «صالح لـ 30 يوماً» وموافقة مالية سريعة للاستثناءات.", "why": "يحمي هامش الربح مع الحفاظ على السرعة."}]}, {"id": "m3c4", "level": 4, "dept": "المالية والإدارة", "tabName": "تجربة التقرير التنفيذي المختصر", "title": "الحالة 4 (المالية والإدارة): تجربة مصغرة لاستبدال عرض الـ 45 شريحة بملخص استثناءات من صفحتين", "story": "يستهلك التقرير الشهري 24 ساعة نسخ يدوي واجتماعاً مدته 150 دقيقة. الحل المختار: تفعيل لوحة النظام الآلية وإرسال ملخص من صفحتين للمؤشرات الحمراء فقط قبل الاجتماع بـ 24 ساعة، لمدة شهرين.", "chips": ["Baseline 1: 24 ساعة إعداد", "Baseline 2: اجتماع 150 دقيقة", "النطاق: دورتان شهريتان"], "questions": [{"label": "1. اكتب الفرضية والأهداف الرقمية للتجربة:", "hint": "", "opts": []}, {"label": "2. وزّع أدوار RACI على: محلل المالية، IT، مدراء الأقسام، والمدير المالي (CFO):", "hint": "", "opts": []}, {"label": "3. ما الخطر الرئيسي وكيف تقنع الإدارة بالتجربة دون مقاومة؟", "hint": "", "opts": []}], "models": [{"h": "1. الفرضية والأهداف", "ans": "خفض وقت الإعداد من 24 ساعة إلى ≤ 4 ساعات، وتقليص الاجتماع من 150 إلى ≤ 60 دقيقة مع صفر أخطاء نسخ يدوي.", "why": "يوفر وقت الإدارة والمحللين معاً."}, {"h": "2. مصفوفة RACI", "ans": "R: محلل المالية | A: المدير المالي CFO | C: IT ومدراء الأقسام | I: المدير التنفيذي.", "why": "رعاية الـ CFO تحسم نجاح التبني."}, {"h": "3. الخطر والتخفيف", "ans": "الخطر: خوف بعض المدراء من غياب تفاصيلهم. التخفيف: إبقاء الجداول الكاملة كملحق (Appendix) في الرابط وتجربة النموذج لشهرين ثم تقييمه.", "why": "التجربة القابلة للتعديل تزيل مقاومة التغيير."}]}, {"id": "m3c5", "level": 5, "dept": "العمليات و QA", "tabName": "تجربة فحص سجل التشغيلة المرحلي", "title": "الحالة 5 (العمليات وضمان الجودة QA): تجربة مصغرة للفحص المرحلي لسجلات التشغيلة قبل إرسالها لـ QA", "story": "تُعاد 35% من سجلات التشغيلة من QA إلى الإنتاج لنواقص بسيطة، مما يؤخر الإفراج بمتوسط 3 أيام إضافية. الحل المختار: فحص مرحلي سريع (3 دقائق) من مشرف الوردية في نهاية كل مرحلة تصنيع باستخدام قائمة تحقق ملونة.", "chips": ["Baseline 1: 35% إرجاع سجلات", "Baseline 2: +3 أيام تأخير إفراج", "النطاق: 10 تشغيلات متتالية"], "questions": [{"label": "1. اكتب الفرضية والأهداف الرقمية للتجربة:", "hint": "", "opts": []}, {"label": "2. وزّع أدوار RACI على: مشرفي الإنتاج، مدير الإنتاج، فريق QA، ومدير الجودة:", "hint": "", "opts": []}, {"label": "3. ما الخطر الرئيسي وخطة التخفيف وهيكلة عرضك في 3 دقائق (6 نقاط)؟", "hint": "", "opts": []}], "models": [{"h": "1. الفرضية والأهداف", "ans": "الفحص المرحلي على 10 تشغيلات سيخفض إرجاع السجلات من 35% إلى ≤ 8% ويقلص تأخير الإفراج من 3 أيام إلى ≤ يوم واحد.", "why": "يربط الجودة بسرعة التوريد."}, {"h": "2. مصفوفة RACI", "ans": "R: مشرفو الإنتاج | A: مدير الإنتاج | C: فريق QA ومدير الجودة | I: مدير المصنع والتخطيط.", "why": "يؤكد أن ملكية دقة السجل تبدأ في الإنتاج."}, {"h": "3. الخطر والعرض (6 نقاط)", "ans": "الخطر: تحويل الفحص المرحلي لتوقيع شكلي سريع. التخفيف: مقارنة أسبوعية مشتركة بين الإنتاج وQA للأخطاء المكتشفة مبكراً؛ ثم عرض النقاط الست (التحدي، التعلم، الحل، السبب، خطة 10 تشغيلات، القياس والقرار).", "why": "يضمن فعالية حقيقية لا مجرد ورقة إضافية."}]}]}, "formHintWithModel": "اكتب إجاباتك بوضوح في جميع الحقول ثم اضغط «حفظ وإرسال الإجابات» لعرض الحل النموذجي المقترح ومقارنة إجابتك.", "formHintNoModel": "تطبيق مستقل: اكتب إجاباتك بوضوح ثم اضغط «حفظ وإرسال الإجابات» للاحتفاظ بها ومناقشتها في الجلسة (بدون حل نموذجي جاهز).", "submitBtnNoModel": "حفظ وإرسال الإجابات", "savedAlertNoModel": "تم حفظ إجاباتك بنجاح الساعة {t}. هذه الحالة مخصصة للتطبيق المستقل (بدون حل نموذجي جاهز) — احتفظ بإجاباتك لمناقشتها في الجلسة.", "independentSavedTitle": "إجاباتك المحفوظة (تطبيق مستقل)", "independentSavedNote": "أحسنت! تم حفظ إجاباتك بنجاح. في المستويين الرابع والخامس لا يُعرض حل نموذجي جاهز لتشجيع التفكير المستقل ومناقشة الحلول المتنوعة مع فريقك.", "lockedTitle": "الحالات التطبيقية الخمس مقفلة مؤقتاً", "lockedDesc": "أكمل أسئلة الفهم التفاعلية أعلاه أولاً لتُفتح لك الحالات التطبيقية الخمس المتدرجة تلقائياً.", "lockedBtn": "الانتقال إلى أسئلة الفهم"}, "en": {"pageTitle": "Interactive Participant Manual | Innovation in Pharma (DAD Academy)", "heroTitle": "Interactive Participant Manual: Innovation in Pharma", "heroSub": "From Idea to Impact — Core concept summaries, one-by-one comprehension checks that unlock 5 progressive applied cases per lesson across Operations, QA/QC, HR, Finance, BD, and Admin.", "langBtn": "العربية", "linksBtn": "Direct Links & QR", "showAll": "Show All", "showOne": "Single View", "printBtn": "Print / PDF", "copyLinkBtn": "Copy Direct Link", "copiedMsg": "Link Copied!", "linksModalTitle": "Direct Module & Lesson Links (GitHub Pages & QR Ready)", "linksModalHint": "Once published on GitHub Pages, copy any direct link below and turn it into a QR code to take participants straight to that exact module or lesson.", "closeBtn": "Close", "overallProgress": "Overall Program Progress", "modsCompleted": "Modules Completed", "completedLabel": "Completed", "statusPending": "Pending", "statusDone": "Saved", "quizSectionTag": "Interactive Check", "quizProgress": "Question {curr} of {total}", "quizScore": "Score: {ok} / {total}", "quizNext": "Next Question", "quizFinish": "View Quiz Summary", "quizDoneTitle": "Well Done! Comprehension Check Complete", "quizDoneDesc": "You answered {ok} of {total} questions correctly. The 5 progressive applied cases below are now unlocked!", "quizRetake": "Retake Quiz", "correctPrefix": "Correct:", "wrongPrefix": "Explanation:", "recapPrefix": "Your Saved Answer:", "savedBadge": "Saved ({t})", "formHint": "Write your answers clearly in all fields, then click \"Save & Submit Answers\".", "nameLabel": "Participant or Group Name (optional):", "textareaPh": "Type your answer here...", "submitBtn": "Save & Submit Answers to View Model Solutions", "updateBtn": "Save Edits & Update Answers", "editBtn": "Edit Answers", "resetBtn": "Clear & Try Again", "nextCaseBtn": "Go to Next Case", "missingAlert": "Please complete all fields first before saving to view the suggested model answers.", "savedAlert": "Your answers were saved at {t}. Compare your responses with the explained model solutions below.", "assumptionsBoxTitle": "Possible Assumptions Box (5 assumptions our brain might jump to automatically):", "sopStepsTitle": "Current SOP Steps (AS-IS):", "sopChallengeLabel": "Operational Challenge & Friction:", "dropdownDefault": "-- Quick helper option to fill field (or write your own) --", "hintLabel": "Support Hint:", "hintToggleShow": "Show Support Hint", "hintToggleHide": "Hide Hint", "noHintBadge": "No Hints — Independent Practice", "levels": {"1": "Level 1 • Easy (Full Hints + Helper Dropdowns)", "2": "Level 2 • Medium Support (Optional Hint)", "3": "Level 3 • Light Nudge", "4": "Level 4 • Independent Practice (No Hints / No Model Answer)", "5": "Level 5 • Independent Mastery (No Hints / No Model Answer)"}, "tabs": [{"id": "mod1", "hash": "#module-1", "num": "Module 01", "title": "Innovation Mindset", "slides": "Slides 1 – 20"}, {"id": "mod2", "hash": "#module-2-lesson-1", "num": "Module 02", "title": "Problem & Approach (3 Lessons)", "slides": "Slides 21 – 60"}, {"id": "mod3", "hash": "#module-3", "num": "Module 03", "title": "Make It Happen", "slides": "Slides 61 – 71"}], "directLinks": [{"label": "Module 01: Building the Innovation Mindset", "hash": "#module-1", "desc": "Core Concepts + 1-by-1 Quiz + 5 Progressive Cases"}, {"label": "Module 02 — Lesson 1: Fact vs. Assumption + HMW", "hash": "#module-2-lesson-1", "desc": "1-by-1 Quiz + 5 Everyday Cases (Assumptions, Validation, HMW)"}, {"label": "Module 02 — Lesson 2: Challenge-Based Innovation", "hash": "#module-2-lesson-2", "desc": "1-by-1 Quiz + 5 Cross-Department Cases (Plant, HR, BD, Finance)"}, {"label": "Module 02 — Lesson 3: Process-Based Innovation", "hash": "#module-2-lesson-3", "desc": "1-by-1 Quiz + 5 Progressive SOP Redesign Cases"}, {"label": "Module 03: Make It Happen (Pilot & Pitch)", "hash": "#module-3", "desc": "Hypothesis, RACI, Pitch + 1-by-1 Quiz + 5 Progressive Cases"}], "mod1": {"hash": "#module-1", "title": "Module 01: Building the Innovation Mindset", "pills": ["Slides: 1 – 20", "Focus: Challenging habits & reframing thinking"], "objTitle": "Module Objectives:", "objectives": ["Recognize when familiar routines limit options and hide better alternatives.", "Distinguish between real regulatory constraints and self-imposed mental assumptions.", "Rephrase closed statements into open questions that unlock practical solutions."], "sec1Title": "Core Concepts Summary", "boxes": [{"cls": "teal", "h": "1. Redesigning the Experience (GE Healthcare & Elevator Challenge)", "html": "<p>Innovation isn't always expensive tech: Doug Dietz redesigned the <em>child's experience</em> instead of the MRI, and a mirror transformed the <em>waiting experience</em>. <strong>Before changing the solution, challenge the question.</strong></p>"}, {"cls": "", "h": "2. Innovation Equation & Cost of Doing Nothing", "html": "<p><strong>Innovation = Idea + Practical Application + Real Value.</strong> Staying on autopilot costs time, repeat errors, and employee frustration.</p>"}], "tableHeading": "3. Four Barriers to Thinking Differently in Pharma", "tableCols": ["Mental Barrier", "Simple Meaning", "Workplace Connection"], "tableRows": [["<strong>1. Status Quo Bias</strong>", "Preferring familiar routines simply because they feel comfortable.", "Sticking to a slow paper form despite an approved digital option."], ["<strong>2. Functional Fixedness</strong>", "Seeing tools or processes only in their traditional role.", "Ignoring a system dashboard as 'IT-only' instead of using it for reports."], ["<strong>3. Assumed Constraints</strong>", "Treating personal assumptions as unbreakable laws.", "Assuming GMP forbids simplifying a form when it only requires the data."], ["<strong>4. Fear of Failure & Judgment</strong>", "Holding back ideas out of fear of criticism.", "A junior hire staying silent on an improvement to avoid pushback."]], "tip": "<strong>Your Next Step:</strong> Complete the one-by-one comprehension check below to unlock the 5 progressive applied cases—starting with guided support and building to independent mastery.", "quizTitle": "Interactive Comprehension Check — Module 01 (One-by-One)", "quiz": [{"scenario": "Production & QA", "q": "A new supervisor suggests reordering packaging checks, and a senior colleague replies: 'Don't change anything—we've done it this way for 12 years.' Which barrier is clearest?", "options": [{"text": "A) Status Quo Bias", "ok": true, "fb": "Sticking to familiar routines out of comfort is the essence of Status Quo Bias."}, {"text": "B) Functional Fixedness", "ok": false, "fb": "Functional Fixedness is about seeing one tool in one use; here it's pure habit."}, {"text": "C) Fear of Failure", "ok": false, "fb": "The remark reflects preference for routine (Status Quo Bias)."}]}, {"scenario": "Training & Regulatory", "q": "A trainer repurposes unused empty packaging cartons as hands-on props to train new hires on spotting print defects. Which barrier was broken?", "options": [{"text": "A) Assumed Constraints", "ok": false, "fb": "Finding a new use for an existing object breaks Functional Fixedness."}, {"text": "B) Functional Fixedness", "ok": true, "fb": "Seeing a valuable new function beyond traditional use directly breaks Functional Fixedness."}, {"text": "C) Status Quo Bias", "ok": false, "fb": "This is specifically about an object's function (Functional Fixedness)."}]}, {"scenario": "Commercial", "q": "A team put a smart idea into a praised slide deck but never implemented it. Is it innovation?", "options": [{"text": "A) Yes, because it is creative and praised.", "ok": false, "fb": "An idea alone is not innovation without execution and value."}, {"text": "B) No, innovation requires practical application creating value.", "ok": true, "fb": "Innovation = Idea + Application + Value."}, {"text": "C) Yes, once documented in slides.", "ok": false, "fb": "Documentation is not implementation."}]}, {"scenario": "Finance & Admin", "q": "An employee says: 'Management will never approve this change.' What is the best innovative reframing?", "options": [{"text": "A) 'Let management figure it out alone.'", "ok": false, "fb": "Still closed and shifts ownership away."}, {"text": "B) 'Let's do it without telling management.'", "ok": false, "fb": "Conflicts with corporate governance."}, {"text": "C) 'What evidence and safeguards would help management approve a small pilot?'", "ok": true, "fb": "Converts rejection into an open question focused on enabling approval."}]}], "casesTitle": "5 Progressive Cases (50% Ops & Quality | 50% Commercial, Finance, HR)", "cases": [{"id": "m1c1", "level": 1, "dept": "Ops & QC", "tabName": "QC Lab Waiting", "title": "Case 1 (Ops & QC): Long Waiting Complaints Between Production and QC Lab", "story": "Production complains daily that the QC Lab is too slow releasing In-Process Sample results. Production demands buying new machines, while QC replies: 'This is how it has always worked, and GMP forbids shortcuts.' Meanwhile, supervisors call 15 times a day because they cannot see where their sample sits in the queue.", "chips": ["Complaint: Slow QC results", "Traditional fix: Buy machines", "Hidden impact: 15 daily calls"], "questions": [{"label": "1. Identify two mental barriers from the story:", "hint": "Look at 'always worked this way' and linking any improvement to violating GMP.", "opts": ["Status Quo Bias ('always worked this way') + Assumed Constraints (assuming improvement violates GMP).", "Status Quo Bias + Fear of Failure."]}, {"label": "2. Like the Elevator Challenge, how do we improve the waiting experience without buying machines?", "hint": "Think about removing uncertainty: how can Production see sample status without calling?", "opts": ["A visual status board showing live sample stages (Received / Testing / Ready) with an estimated time window.", "Scheduling one phone call per hour."]}, {"label": "3. Rephrase 'We cannot speed it up' into an open innovative question:", "hint": "Start with 'How might we...' combining status visibility with full GMP accuracy.", "opts": ["How might we make sample status transparent to Production and cut phone interruptions while fully protecting GMP accuracy?"]}], "models": [{"h": "1. Mental Barriers", "ans": "Status Quo Bias ('always worked this way') and Assumed Constraints (assuming improvements violate GMP).", "why": "Confusing habits with regulatory laws blocks simple solutions."}, {"h": "2. Waiting Experience Solution", "ans": "A live visual sample tracker with ETAs removes anxiety and cuts 15 daily interruptions.", "why": "Cutting 15 interruptions boosts analyst focus and speed at zero capital cost."}, {"h": "3. Open Innovative Question", "ans": "'How might we make sample status clear to Production and cut calls while protecting GMP accuracy?'", "why": "Removes blame and aligns both teams on one shared goal."}]}, {"id": "m1c2", "level": 2, "dept": "Commercial & BD", "tabName": "2-Min Doctor Visits", "title": "Case 2 (Commercial & BD): 2-Minute Doctor Visits & Resistance to Change", "story": "Over 70% of medical rep visits last under 2 minutes in a hallway. Reps repeat: 'Doctors are too busy, this is how the market is, and Medical blocks every new idea.' Reps rely only on a 12-page brochure, while junior reps hesitate to suggest shorter formats fearing manager criticism.", "chips": ["Reality: 70% under 2 min", "Only tool: 12-page brochure", "Barrier: Junior rep hesitation"], "questions": [{"label": "1. Identify 3 mental barriers in this story:", "hint": "Notice 'how the market is', relying only on a 12-page brochure, and junior reps staying silent.", "opts": []}, {"label": "2. How can you redesign the 2-minute doctor experience to deliver immediate value?", "hint": "Think through the time-pressed doctor's eyes: what helps them and their patient in 90 seconds?", "opts": []}, {"label": "3. Rephrase 'Regulatory blocks every new idea' into an innovative question:", "hint": "Turn Medical & Regulatory from a blocker into a design partner in your question.", "opts": []}], "models": [{"h": "1. Three Mental Barriers", "ans": "Status Quo Bias + Functional Fixedness (12-page brochure only) + Fear of Failure & Judgment (junior hesitation).", "why": "Naming the behavioral barrier is step one to breaking it."}, {"h": "2. Redesigning the 2-Min Visit", "ans": "An approved 1-point clinical card (90 sec) + approved QR patient guide that saves the doctor explanation time.", "why": "Regulatory approval protects scientific accuracy, not page count."}, {"h": "3. Innovative Question", "ans": "'How might we design an approved scientific message delivering immediate value in under 2 minutes with Medical Affairs as an early partner?'", "why": "Builds partnership instead of assuming rejection."}]}, {"id": "m1c3", "level": 3, "dept": "Finance & Admin", "tabName": "45-Slide Monthly Report", "title": "Case 3 (Finance & Admin): The Repetitive 45-Slide Monthly Report Trap", "story": "Finance and Admin staff spend 3 days/month manually copying numbers into an 18-tab Excel and a 45-slide deck for a 2.5-hour meeting where leaders only discuss 4 red KPIs. Cutting slides was rejected: 'We've done this for 8 years and don't want to look like we did less work,' while an existing dashboard is ignored as 'IT-only.'", "chips": ["Waste: 3 days manual copy", "Meeting: 45 slides for 4 KPIs", "Unused asset: System dashboard"], "questions": [{"label": "1. Which four mental barriers appear here?", "hint": "Check: 8 years, assumed rejection, fear of looking lazy, and IT-only tool.", "opts": []}, {"label": "2. How would you redesign the report & meeting without losing accuracy?", "hint": "Connect the existing dashboard with an exception summary.", "opts": []}, {"label": "3. Reframe 'Leadership won't accept a shorter report' into an open question:", "hint": "Focus on faster decisions with full backup available on demand.", "opts": []}], "models": [{"h": "1. All Four Barriers", "ans": "Status Quo Bias (8 yrs), Assumed Constraints (leadership refusal), Fear of Judgment (less work), and Functional Fixedness (IT-only tool).", "why": "Slide volume does not equal value; decision clarity does."}, {"h": "2. Redesigned Experience", "ans": "Activate the automated dashboard + send a 2-page Exception Summary 24h ahead with full tables as an appendix.", "why": "Saves 3 workdays/month and trims the meeting to 45 minutes."}, {"h": "3. Open Question", "ans": "'How might we deliver a concise monthly report highlighting critical decisions with minimal manual effort while keeping full details on demand?'", "why": "Opens the door to a 1-month parallel pilot."}]}, {"id": "m1c4", "level": 4, "dept": "HR", "tabName": "Rigid HR Onboarding", "title": "Case 4 (HR): Exhausting Day-1 Paperwork & Rigid Orientation", "story": "On a new hire's very first day, they spend 6 straight hours reading and signing 14 repetitive paper forms before even meeting their team. When someone suggested sending forms digitally before Day 1 and turning Day 1 into a welcoming team immersion, a senior staffer replied: 'New hires must sign everything in person on Day 1—that's how we've always done it, and auditors won't accept anything else.'", "chips": ["Day 1: 6 hours of paper", "Duplication: 14 paper forms", "Resistance: Always done this way"], "questions": [{"label": "1. Identify the mental barriers and real vs. assumed constraints in this scenario:", "hint": "", "opts": []}, {"label": "2. How can HR redesign the Day-1 experience without compromising legal documentation?", "hint": "", "opts": []}, {"label": "3. Rephrase the colleague's objection into an open innovative question:", "hint": "", "opts": []}], "models": [{"h": "1. Barriers & Constraints", "ans": "Status Quo Bias + Assumed Constraints (audits require signed records, not wasting 6 hours of Day 1 rewriting the same name 14 times).", "why": "Separating legal compliance from experience design unlocks innovation."}, {"h": "2. Redesigning Day 1", "ans": "A digital pre-boarding portal 3 days before start date (enter data once), leaving Day 1 for a 15-min sign-off + team welcome + Buddy tour.", "why": "Boosts new-hire engagement while keeping 100% legal compliance."}, {"h": "3. Innovative Question", "ans": "'How might we complete all legal onboarding documents smoothly while making Day 1 an inspiring welcome experience?'", "why": "Balances compliance with employee experience."}]}, {"id": "m1c5", "level": 5, "dept": "Ops & QA", "tabName": "Batch Record Resistance", "title": "Case 5 (Ops & QA): Resistance to Simplifying Batch Records & Fear of Audit Findings", "story": "The liquids line Batch Manufacturing Record (BMR) spans 64 pages with 11 duplicate fields that are repeatedly missed, triggering QA returns. Even though the QA Director is open to a redesign, supervisors hesitate: 'If we touch the BMR we might trigger regulatory questions, and new staff might get confused—better to live with returns than take a risk.'", "chips": ["Reality: 64 pages, 11 duplicate fields", "Impact: Repeated QA returns", "Mindset: Fear of touching the form"], "questions": [{"label": "1. Analyze the hidden Cost of Doing Nothing and the mental barriers driving this stance:", "hint": "", "opts": []}, {"label": "2. How do we apply 'Challenge assumptions, respect real controls' to safely redesign the BMR?", "hint": "", "opts": []}, {"label": "3. Craft an innovative question that reassures supervisors while protecting regulatory compliance:", "hint": "", "opts": []}], "models": [{"h": "1. Hidden Cost & Barriers", "ans": "Cost: delayed release, wasted QA/Ops hours, and higher documentation errors (which actually trigger audit findings!). Barriers: Fear of Failure + Status Quo Bias + Assumed Constraints.", "why": "Doing nothing is not safe—it leaves the error source active."}, {"h": "2. Regulatory-Safe Redesign", "ans": "Use formal Change Control to remove only duplicate entries and highlight mandatory fields without dropping a single regulatory data point, piloted on one product.", "why": "Regulators welcome improvements that strengthen Right-First-Time data integrity."}, {"h": "3. Innovative Question", "ans": "'How might we simplify the BMR layout through formal Change Control to cut repeat errors while strengthening our audit readiness?'", "why": "Directly links simplification to stronger audit readiness."}]}]}, "mod2": {"title": "Module 02: Find the Right Problem & Choose Your Approach (3 Lessons)", "pills": ["Slides: 21 – 60", "3 Interactive Lessons with Direct Links"], "objTitle": "Module 02 Lesson Roadmap:", "objectives": ["<strong>Lesson 1:</strong> Fact vs. Assumption + Validation Question + HMW (Quiz + 5 progressive everyday cases).", "<strong>Lesson 2:</strong> Challenge-Based Innovation (Quiz + 5 cross-department cases: Plant, HR, BD, Finance).", "<strong>Lesson 3:</strong> Process-Based Innovation (Quiz + 5 progressive SOP redesign cases)."], "lessonTabs": [{"id": "m2l1", "hash": "#module-2-lesson-1", "num": "Lesson 1", "title": "Fact vs. Assumption + HMW", "sub": "Quiz + 5 everyday cases"}, {"id": "m2l2", "hash": "#module-2-lesson-2", "num": "Lesson 2", "title": "Challenge-Based Innovation", "sub": "Quiz + 5 cross-team cases"}, {"id": "m2l3", "hash": "#module-2-lesson-3", "num": "Lesson 3", "title": "Process-Based Innovation", "sub": "Quiz + 5 SOP cases"}], "lessons": {"m2l1": {"hash": "#module-2-lesson-1", "sec1Title": "Lesson 1: Fact vs. Assumption & Framing 'How Might We?' (HMW)", "boxes": [{"cls": "", "h": "1. Separate Fact from Assumption & Validate First", "html": "<p><strong>Fact:</strong> What objectively happened. <strong>Assumption:</strong> The story our brain invents. <strong>Validation Question:</strong> A calm, neutral question to verify evidence before judging.</p>"}, {"cls": "teal", "h": "2. Reframe into 'How Might We?' (HMW)", "html": "<p>After validating, step out of blame into an open <em>'How might we...'</em> question targeting a positive outcome while protecting real constraints.</p>"}], "tip": "<strong>How the Cases Progress:</strong> Finish the comprehension check first to unlock 5 everyday workplace cases—Case 1 offers full hints and helper dropdowns, while Cases 4 and 5 are fully independent.", "quizTitle": "Comprehension Check — Lesson 1 (One-by-One)", "quiz": [{"scenario": "Admin Communication", "q": "48 hours passed with no reply from your manager on an email. Which statement is a FACT, not an assumption?", "options": [{"text": "A) My manager is ignoring me on purpose.", "ok": false, "fb": "That judges intent—it is an assumption."}, {"text": "B) The email was sent 48 hours ago with no reply yet.", "ok": true, "fb": "Exact! A fact states objectively what happened with zero interpretation."}, {"text": "C) My manager dislikes the idea.", "ok": false, "fb": "That is an unverified assumption."}]}, {"scenario": "HR", "q": "A new hire repeats a data-entry error after theory training. Which is the best Validation Question?", "options": [{"text": "A) 'Why aren't you paying attention?'", "ok": false, "fb": "Accusatory and shuts down psychological safety."}, {"text": "B) 'Could you walk me through this step so we can spot what part is unclear?'", "ok": true, "fb": "Neutral and supportive—surfaces the real gap fast."}, {"text": "C) 'I'll just do it for you.'", "ok": false, "fb": "Neither diagnoses the gap nor develops the employee."}]}, {"scenario": "Quality & Customers", "q": "Which is the strongest How Might We (HMW) question for slow replies to customer complaints?", "options": [{"text": "A) How do we stop Quality from being slow?", "ok": false, "fb": "Closed and blame-focused."}, {"text": "B) How might we reply immediately without involving Quality?", "ok": false, "fb": "Compromises patient safety and compliance."}, {"text": "C) How might we give customers a timely first response while giving Quality full investigation details?", "ok": true, "fb": "Balances speed with full Quality investigation controls."}]}], "casesTitle": "5 Everyday Workplace Cases (Check Assumptions -> Validate -> Frame HMW)", "cases": [{"id": "m2l1c1", "level": 1, "dept": "Admin & Office", "tabName": "Manager Didn't Reply", "title": "Case 1 (Admin & Office): I Sent an Important Request Email to My Manager and Got No Reply", "story": "You emailed your direct manager two days ago requesting approval on an urgent item. 48 hours passed with zero reply, even though you saw them green/online on Microsoft Teams.", "chips": ["Fact: 48h with no reply", "Task: Validate + Frame HMW"], "questions": [{"label": "1. What is the pure fact, and which assumption (from the box) is most risky to believe immediately?", "hint": "The fact is purely time-observable; the riskiest assumption judges personal intent.", "opts": ["Fact: 48 hours passed with no reply. Riskiest assumption: 'My manager is deliberately ignoring me' (creates tension with no evidence).", "Fact: Manager is busy. Riskiest assumption: Email got buried."]}, {"label": "2. What neutral Validation Question should you ask your manager?", "hint": "Name the topic and deadline, and politely ask if any extra details are needed.", "opts": ["Hi [Name], following up on [Topic] sent Monday—do you have all needed details, or can I clarify anything ahead of tomorrow's deadline?"]}, {"label": "3. Continue on the same case: Write a 'How Might We?' (HMW) question to stop urgent requests from stalling:", "hint": "Focus on flagging urgency and deadlines clearly in the inbox.", "opts": ["How might we flag urgent approval requests and deadlines clearly so managers can respond quickly without them getting buried?"]}], "models": [{"h": "1. Fact vs. Riskiest Assumption", "ans": "Fact: 48h with no reply. Riskiest assumption: 'Deliberately ignoring me' or 'stalling rejection.'", "why": "Being online on Teams doesn't mean reading inbox emails."}, {"h": "2. Validation Question", "ans": "'Hi, following up on [Topic] sent Monday—do you have everything needed ahead of tomorrow's deadline?'", "why": "Neutral and surfaces the real cause without blame."}, {"h": "3. HMW Question", "ans": "'How might we flag urgent approvals and deadlines so managers can respond quickly without inbox clutter?'", "why": "Fixes the communication system instead of blaming people."}], "assumptions": ["My manager is deliberately ignoring me or doesn't care about my project.", "My manager disagrees with the request and is stalling a rejection.", "The email got buried under dozens of urgent messages between meetings.", "My manager is waiting for input from another department before replying.", "My email subject line didn't clearly signal urgency or the deadline."]}, {"id": "m2l1c2", "level": 2, "dept": "HR", "tabName": "New Hire Repeats Error", "title": "Case 2 (HR): A New Hire Completed Onboarding Yet Repeats the Same Daily Error", "story": "A new hire joined a month ago and completed all required LMS modules, yet keeps repeating the exact same mistake when executing a daily task independently.", "chips": ["Fact: Same error repeats after LMS", "Task: Validate + Frame HMW"], "questions": [{"label": "1. What is the pure fact, and why is assuming 'lack of capability' risky here?", "hint": "Think about how quick judgment affects a new hire's psychological safety.", "opts": []}, {"label": "2. What supportive Validation Question should you ask to diagnose the real gap?", "hint": "Invite them to walk through the step with you to spot what is unclear.", "opts": []}, {"label": "3. Continue on the same case: Write an HMW question to improve new-hire readiness:", "hint": "Focus on practical mastery with confidence before solo work.", "opts": []}], "models": [{"h": "1. Fact & Risky Assumption", "ans": "Fact: Theory done, one practical step repeats errors. Assuming low capability destroys safety and encourages hiding errors.", "why": "Completing slides does not equal hands-on mastery."}, {"h": "2. Validation Question", "ans": "'I noticed this step tripped twice—could you walk me through it so we can spot what part is unclear or needs a quick guide?'", "why": "Focuses on the step, not the person, and diagnoses the gap in 2 minutes."}, {"h": "3. HMW Question", "ans": "'How might we help new hires master critical practical steps confidently before working independently?'", "why": "Opens solutions like teach-back demos and 1-page visual job aids."}], "assumptions": ["The new hire doesn't care or lacks capability for the role.", "Onboarding was purely theoretical with little supervised hands-on practice.", "The new hire feels nervous asking questions for fear of looking incompetent.", "The written SOP is long and lacks a 1-page visual Job Aid.", "They haven't received clear feedback explaining why that step matters."]}, {"id": "m2l1c3", "level": 3, "dept": "Finance & BD", "tabName": "Meeting Invite — No Show", "title": "Case 3 (Finance & BD): I Sent a Meeting Invite and Nobody Showed Up", "story": "You prepared a 1-hour deck to align Finance and Business Development on a new tender pricing, and invited 5 colleagues two days ago. Meeting time arrives, and after 10 minutes nobody has joined.", "chips": ["Fact: Zero attendees after 10 min", "Task: Validate + Frame HMW"], "questions": [{"label": "1. What is the fact, and which two assumptions are most realistic to verify first?", "hint": "Check calendar clashes, agenda clarity, and RSVP status.", "opts": []}, {"label": "2. What calm Validation Question should you send invitees?", "hint": "Ask about conflicts and preferred timing without blame.", "opts": []}, {"label": "3. Continue on the same case: Write an HMW question to improve cross-team meeting attendance:", "hint": "Connect clear agendas with advance confirmation.", "opts": []}], "models": [{"h": "1. Fact & Realistic Assumptions", "ans": "Fact: Zero attendees in 10 min. Realistic assumptions: Calendar clash (2) or missing decision agenda (3).", "why": "Checking logistics beats assuming disrespect."}, {"h": "2. Validation Question", "ans": "'Hi all, looks like today's slot clashed—what time works best to reschedule, and what top decision should we focus on?'", "why": "Surfaces the cause while preserving professional rapport."}, {"h": "3. HMW Question", "ans": "'How might we schedule and frame cross-team meetings with clear agendas and advance confirmation so key people attend on time?'", "why": "Drives habits like Scheduling Assistant and 2-line agendas."}], "assumptions": ["Colleagues don't respect my time or care about this topic.", "The slot clashed with an urgent leadership or month-end meeting.", "The invite lacked a clear agenda/decision ask, so it looked optional.", "Invitees never clicked Accept and missed the reminder under workload.", "The time slot didn't fit the participating teams' daily schedule."]}, {"id": "m2l1c4", "level": 4, "dept": "Ops & QA", "tabName": "QA Returned File Again", "title": "Case 4 (Ops & QA): QA Returned Your Document/Batch Record for the Third Time", "story": "You submitted an operational record for review, and QA returned it for the third time with a brief note: 'Incomplete — please correct,' delaying the schedule and frustrating the team.", "chips": ["Fact: Returned 3 times, generic note", "Task: Validate + Frame HMW"], "questions": [{"label": "1. What is the fact, and which two assumptions point to a system/form gap rather than bad intent?", "hint": "", "opts": []}, {"label": "2. What Validation Question should you ask the QA reviewer to uncover the root pattern?", "hint": "", "opts": []}, {"label": "3. Continue on the same case: Write an HMW question balancing speed with full GMP compliance:", "hint": "", "opts": []}], "models": [{"h": "1. Fact & System Assumptions", "ans": "Fact: Returned 3 times with a generic note. System assumptions: Unclear form fields (2) and missing pre-check / specific comments (4 & 5).", "why": "Blaming 'QA rigidity' hides fixable form defects."}, {"h": "2. Validation Question", "ans": "'Thanks for the review—what are the top two items most frequently missed, and can we share a gold-standard example with our team?'", "why": "Turns the reviewer into an improvement partner."}, {"h": "3. HMW Question", "ans": "'How might we help our team submit complete, accurate records right the first time while meeting every GMP requirement?'", "why": "Targets Right First Time while fully protecting compliance."}], "assumptions": ["QA is overly rigid and deliberately slowing us down.", "Certain form fields are poorly designed, causing multiple staff to miss them.", "Documentation requirements updated recently without clear communication.", "The submitter didn't run a quick pre-submission checklist.", "Return notes are too generic and don't pinpoint exact missing items."]}, {"id": "m2l1c5", "level": 5, "dept": "Ops & Supply Chain", "tabName": "Shared Deadline Missed", "title": "Case 5 (Supply Chain & Ops): Another Department Missed a Planning Data Deadline Twice", "story": "You need monthly data from another department to lock the production plan by Thursday. The deadline passed for the second time this quarter with zero heads-up, and follow-up emails are piling up.", "chips": ["Fact: Missed twice with no notice", "Task: Validate + Frame HMW"], "questions": [{"label": "1. What is the confirmed fact, and what missing evidence must you check before escalating?", "hint": "", "opts": []}, {"label": "2. What Validation Question should you ask to find where work is actually stalling?", "hint": "", "opts": []}, {"label": "3. Continue on the same case: Write an HMW question uniting both teams around a shared fix:", "hint": "", "opts": []}], "models": [{"h": "1. Fact & Missing Evidence", "ans": "Fact: Delivered late twice with no notice. Missing evidence: Workload, named owner, and template clarity.", "why": "Escalating before checking evidence turns a process flaw into a people fight."}, {"h": "2. Validation Question", "ans": "'I noticed Thursday's data slipped twice—which step takes the most effort on your side, and who is best for an early check-in?'", "why": "Moves the talk to joint diagnosis."}, {"h": "3. HMW Question", "ans": "'How might we help both teams complete planning data handoffs on time while cutting follow-ups and escalations?'", "why": "Drives clear ownership, backup owners, and early alerts."}], "assumptions": ["The other department is uncooperative and ignores our workload.", "They are juggling sudden urgent priorities and didn't notify us.", "There is no single named owner inside that department for this task.", "Our requested data format is unclear and requires heavy manual work.", "There is no agreed early check-in 48 hours before the deadline."]}]}, "m2l2": {"hash": "#module-2-lesson-2", "sec1Title": "Lesson 2: Systematic Problem Solving — Challenge-Based Innovation", "boxes": [{"cls": "teal", "h": "When to Choose Challenge-Based (Double Diamond)", "html": "<p>Use when facing an open challenge with multiple unclear causes. <strong>Flow:</strong> HMW &rarr; Structured Brainstorming (silent brainwriting first) &rarr; Group &amp; Vote &rarr; SCAMPER &rarr; Select 1–2 solutions.</p>"}, {"cls": "crimson", "h": "Pharma Guardrails & 4 Selection Criteria", "html": "<p>Always protect <strong>Patient Safety, Product Quality, Compliance, and Data Integrity</strong>. Select using <strong>Impact, Effort, Value, and Applicability</strong>.</p>"}], "tip": "<strong>How to Practice:</strong> Finish the comprehension check to unlock 5 real cross-department cases spanning Pharma Plants, HR, Business Development, and Finance.", "quizTitle": "Comprehension Check — Lesson 2 (One-by-One)", "quiz": [{"scenario": "Choosing Approach (HR)", "q": "First-year employee engagement dropped with no single clear cause. Which approach fits best?", "options": [{"text": "A) Challenge-Based Innovation", "ok": true, "fb": "When causes and workflow are unclear, start with Challenge-Based Innovation."}, {"text": "B) Process-Based Innovation", "ok": false, "fb": "Used when a specific existing workflow is already known."}, {"text": "C) Cancel annual surveys", "ok": false, "fb": "Ignoring measurement doesn't solve the challenge."}]}, {"scenario": "Structured Brainstorming", "q": "Why do we start with silent Brainwriting before group discussion?", "options": [{"text": "A) Only to save room time.", "ok": false, "fb": "The deeper goal is equal voice and idea diversity."}, {"text": "B) To prevent senior voices from dominating and give everyone an equal voice.", "ok": true, "fb": "Correct! Silent writing protects bold ideas from early judgment."}, {"text": "C) To stop people from talking altogether.", "ok": false, "fb": "Sharing and building ('Yes, and...') immediately follow silent writing."}]}, {"scenario": "Pharma Guardrails", "q": "While developing ideas to speed up batch release, which item is strictly non-negotiable?", "options": [{"text": "A) The layout of the internal tracking spreadsheet.", "ok": false, "fb": "Tracking layouts can freely be simplified."}, {"text": "B) Data Integrity and independent QA review.", "ok": true, "fb": "Patient safety, quality, and data integrity are non-negotiable controls."}, {"text": "C) The time of the daily huddle.", "ok": false, "fb": "Meeting times are flexible."}]}], "casesTitle": "5 Progressive Challenge-Based Innovation Cases (Plant, HR, BD, Finance)", "cases": [{"id": "m2l2c1", "level": 1, "dept": "Ops & QA", "tabName": "Batch Release Delays", "title": "Case 1 (Plant — Ops & QA): Declining On-Time Batch Release Rate with Multiple Unclear Causes", "story": "On-time Batch Release dropped from 90% to 72% over 3 months with no major breakdowns. No single workflow step is confirmed as the sole cause—factors across Production, QC, QA, and Warehouse interact.", "chips": ["Challenge: Release fell to 72%", "Context: Multiple unclear causes", "Approach: Challenge-Based"], "questions": [{"label": "1. Frame an HMW balancing release speed with full quality protection:", "hint": "Name the target (90% on-time) while locking quality & GMP.", "opts": ["How might we restore on-time batch release to 90% while fully protecting product quality and independent QA review?"]}, {"label": "2. Brainstorm 4 ideas and cluster them into 2 themes:", "hint": "Think of a 'Visibility & Tracking' theme and a 'Documentation Readiness' theme.", "opts": ["Theme 1 (Visibility): Shared live batch board + 5-min daily huddle. Theme 2 (Docs): Staged in-process review + handoff checklist."]}, {"label": "3. Enhance your top idea with one SCAMPER prompt while protecting GMP:", "hint": "Try Rearrange (checking completed pages at each stage before final QA handoff).", "opts": ["R (Rearrange): Run a quick page check at the end of each stage before full QA handoff, keeping final QA disposition 100% independent."]}], "models": [{"h": "1. HMW Question", "ans": "'How might we restore on-time batch release to 90% while protecting quality, data integrity, and QA review?'", "why": "Opens cross-team ideas while locking quality as non-negotiable."}, {"h": "2. Affinity Themes", "ans": "Visibility (shared board + 24h alert) + Documentation Readiness (staged review + checklist).", "why": "Clustering surfaces systemic themes."}, {"h": "3. SCAMPER & Guardrail", "ans": "Rearrange: staged page checks + keeping independent QA disposition untouched.", "why": "Prevents multi-day holds at final release."}]}, {"id": "m2l2c2", "level": 2, "dept": "HR", "tabName": "First-Year Engagement", "title": "Case 2 (HR): Declining Engagement & Early Turnover Among First-Year Employees", "story": "HR analytics show 22% of new hires leave within their first 12 months with no single clear cause: unclear career path, manager support, onboarding load, or cultural belonging?", "chips": ["Challenge: 22% Year-1 turnover", "Context: Unclear multi-factor causes", "Approach: Challenge-Based"], "questions": [{"label": "1. Frame an HMW to boost first-year engagement and retention:", "hint": "Focus on support, clarity, and growth during the first year.", "opts": []}, {"label": "2. Brainstorm 4 diverse ideas and group them into 2 themes:", "hint": "Think of 'Support & Belonging' and 'Career Clarity' themes.", "opts": []}, {"label": "3. Enhance one idea with SCAMPER and justify it on Impact, Effort, Value & Applicability:", "hint": "Try Combine or Put to Another Use on a Buddy program or 30-60-90 check-ins.", "opts": []}], "models": [{"h": "1. HMW Question", "ans": "'How might we make a new hire's first year clear, supportive, and motivating for career growth?'", "why": "Guides brainstorming toward the full employee journey."}, {"h": "2. Themes", "ans": "Support (Peer Buddy + 30-60-90 check-ins) + Clarity (Year-1 skill roadmap + early feedback).", "why": "Addresses both social belonging and role clarity."}, {"h": "3. SCAMPER & Selection", "ans": "Combine: merge 30-60-90 check-ins with a 1-page skill roadmap; high impact, low effort, zero cost.", "why": "Ready to pilot immediately in two departments."}]}, {"id": "m2l2c3", "level": 3, "dept": "Business Development", "tabName": "Slow BD Proposals", "title": "Case 3 (Business Development): Slow Turnaround on New Export Market & Distributor Proposals", "story": "The company loses regional export deals because preparing a new distributor's commercial & technical proposal takes 4 weeks instead of 1. Causes span Finance pricing, Regulatory dossiers, and Planning capacity checks.", "chips": ["Challenge: 4 weeks per BD proposal", "Context: 4 interdependent teams", "Approach: Challenge-Based"], "questions": [{"label": "1. Frame an HMW balancing fast commercial response with pricing & regulatory accuracy:", "hint": "Name the 1-week goal while protecting margins and dossier accuracy.", "opts": []}, {"label": "2. Brainstorm 4 ideas and cluster them into 2 themes:", "hint": "Think of pre-built assets and fast cross-team coordination.", "opts": []}, {"label": "3. Enhance your top idea with SCAMPER and name the control to protect:", "hint": "How do you protect profit margin and regulatory sign-off?", "opts": []}], "models": [{"h": "1. HMW Question", "ans": "'How might we deliver new distributor proposals within 5 working days while protecting pricing accuracy and regulatory standards?'", "why": "Aligns BD, Finance, and Regulatory on one clear commercial goal."}, {"h": "2. Themes", "ans": "Pre-built assets (ready product kits + reference price bands) + parallel sync (15-min kickoff instead of serial emails).", "why": "Cuts serial waiting across departments."}, {"h": "3. SCAMPER & Control", "ans": "Adapt + Combine: pre-approved 'ready-to-ship' kit for top 20 SKUs while protecting margin guardrails and regulatory sign-off.", "why": "Cuts 70% of repetitive prep work on every bid."}]}, {"id": "m2l2c4", "level": 4, "dept": "Ops & Production", "tabName": "Night-Shift Reporting", "title": "Case 4 (Plant — Production): Near-Zero Near-Miss Reporting on the Night Shift", "story": "85% of near-miss and minor fault alerts come from the morning shift, while night-shift reports are almost zero—even though avoidable deviations later surface. Causes are unclear: fear of blame, complex forms, or low night visibility?", "chips": ["Challenge: Near-zero night alerts", "Context: Behavioral & system unknowns", "Approach: Challenge-Based"], "questions": [{"label": "1. Frame an HMW encouraging safe early reporting on the night shift:", "hint": "", "opts": []}, {"label": "2. Brainstorm 4–6 ideas and group them into 2 themes:", "hint": "", "opts": []}, {"label": "3. Enhance your top idea with 2 SCAMPER prompts and state the regulatory control to protect:", "hint": "", "opts": []}], "models": [{"h": "1. HMW Question", "ans": "'How might we make night-shift near-miss reporting fast, safe, and appreciated to protect batch quality?'", "why": "Frames reporting around prevention rather than blame."}, {"h": "2. Themes", "ans": "Frictionless capture (30-sec QR / drop card) + Safety & Recognition (monthly 'Best Catch' + 48h feedback).", "why": "A tool fails without psychological safety."}, {"h": "3. SCAMPER & Control", "ans": "Substitute (3-field QR) + Put to Another Use (weekly prevention spotlight), keeping formal GMP Deviation SOPs untouched.", "why": "Builds prevention culture without weakening Deviation SOPs."}]}, {"id": "m2l2c5", "level": 5, "dept": "Finance & Admin", "tabName": "Budget Variance Surprises", "title": "Case 5 (Finance & Admin): Recurring Quarter-End Budget Variance Surprises Across Departments", "story": "Every quarter-end, Finance is blindsided by 18–25% budget overruns across Maintenance, Marketing, and Training with no early warning. Department heads say budget reports are 'complex and arrive late,' while Finance says teams only check spend after it's too late.", "chips": ["Challenge: Surprise 18–25% overruns", "Context: Financial visibility gap", "Approach: Challenge-Based"], "questions": [{"label": "1. Frame an HMW uniting Finance and department heads around early variance prevention:", "hint": "", "opts": []}, {"label": "2. Brainstorm 4–6 ideas and cluster them into 2 themes:", "hint": "", "opts": []}, {"label": "3. Enhance your top idea with SCAMPER and evaluate it on the 4 criteria while protecting financial controls:", "hint": "", "opts": []}], "models": [{"h": "1. HMW Question", "ans": "'How might we give department heads clear, early visibility of budget burn so they can act proactively while protecting financial discipline?'", "why": "Turns budgeting from a late surprise into an early decision tool."}, {"h": "2. Themes", "ans": "Early Warning (75% burn alert + traffic-light snapshot) + Finance Partnering (15-min mid-quarter check-in).", "why": "Combines simple visuals with proactive timing."}, {"h": "3. SCAMPER & Evaluation", "ans": "Adapt (borrow mobile data-plan alerts at 75% & 90% burn); high impact, low effort, shared value, keeping full financial governance intact.", "why": "Eliminates quarter-end surprises without heavy IT work."}]}]}, "m2l3": {"hash": "#module-2-lesson-3", "sec1Title": "Lesson 3: Process-Based Innovation & Cross-Department SOPs", "boxes": [{"cls": "", "h": "When to Choose Process-Based?", "html": "<p>Use when an existing <strong>SOP</strong> or workflow is already known. Spot the 7 friction areas: <em>Waiting, Duplication, Ownership, Communication, Complexity, Technology, and Experience</em>.</p>"}, {"cls": "teal", "h": "The 6-Step Process-Based Roadmap", "html": "<p>1. Define &rarr; 2. Map AS-IS &rarr; 3. Spot Friction &rarr; 4. Apply SCAMPER &rarr; 5. Redesign TO-BE &rarr; 6. Refine &amp; Select.</p>"}], "tip": "<strong>How to Practice:</strong> Finish the comprehension check to unlock 5 factory and office SOPs—spot friction points and redesign a leaner, compliant TO-BE workflow.", "quizTitle": "Comprehension Check — Lesson 3 (One-by-One)", "quiz": [{"scenario": "Ops & QA", "q": "35% of batch records are returned for missing signatures on page 3. Which approach fits best?", "options": [{"text": "A) Process-Based Innovation", "ok": true, "fb": "The workflow is known and localized—start with AS-IS mapping and SCAMPER."}, {"text": "B) Challenge-Based Innovation", "ok": false, "fb": "Used when the workflow isn't yet identified."}, {"text": "C) Issue penalties without inspecting the form.", "ok": false, "fb": "Penalties don't fix workflow design flaws."}]}, {"scenario": "SCAMPER (Training & Admin)", "q": "A duplicate paper attendance sheet was removed while keeping the official LMS record intact. Which SCAMPER prompt was used?", "options": [{"text": "A) Adapt", "ok": false, "fb": "Adapt means borrowing from another domain."}, {"text": "B) Eliminate", "ok": true, "fb": "Removing a redundant step while keeping the official record is textbook Eliminate."}, {"text": "C) Modify", "ok": false, "fb": "The step was removed completely, not just modified."}]}, {"scenario": "AS-IS Mapping", "q": "What is the smart first move when improving an existing SOP like vendor invoice approval?", "options": [{"text": "A) Buy new software before mapping today's flow.", "ok": false, "fb": "Automating a broken process just speeds up the friction."}, {"text": "B) Map the AS-IS workflow and spot where work waits or repeats.", "ok": true, "fb": "Correct! Tracing reality exposes true bottlenecks before redesigning."}, {"text": "C) Delete financial review steps.", "ok": false, "fb": "Violates governance controls."}]}], "casesTitle": "5 Progressive SOP Redesign Cases (Spot Friction -> SCAMPER -> TO-BE)", "cases": [{"id": "m2l3s1", "level": 1, "dept": "Ops & QA", "tabName": "SOP Line Clearance", "title": "SOP-PRD-014 (Production & QA): Production Line Clearance & Changeover Approval", "story": "Review the current AS-IS SOP above and apply Process-Based Innovation to cut downtime while keeping cross-contamination controls 100% intact.", "chips": ["Process: Line Clearance", "Friction: 45-min wait + 3 sheets", "Control: Cross-contamination & QA"], "questions": [{"label": "1. Define: What is the objective and success measure?", "hint": "Link cutting idle minutes (45 min) with First-Time-Right clearance rate.", "opts": ["Objective: Cut clearance wait. Measure: Idle time from 45 min to <= 15 min + First-Time-Right clearance rate."]}, {"label": "2. Spot Friction: Identify 3 friction points in the current SOP:", "hint": "Look for: paper duplication, post-cleaning wait, and signature rework.", "opts": ["Duplication (3 sheets repeating batch #) + Waiting (45 min due to no advance QA alert) + Rework (missed supervisor sign-off)."]}, {"label": "3. Apply SCAMPER and outline the leaner TO-BE workflow (GMP-safe):", "hint": "Combine the 3 sheets into 1 page and alert QA 20 minutes before cleaning ends.", "opts": ["Combine + Rearrange: (1) Alert QA 20 min before cleaning ends -> (2) Unified 1-page signed form -> (3) QA arrives on time and releases within 15 min."]}], "models": [{"h": "1. Define", "ans": "Cut wait from 45 to <= 15 min + First-Time-Right clearance rate.", "why": "Balances speed with compliance."}, {"h": "2. Friction Points", "ans": "Duplication (3 sheets), Waiting (45 min), Rework (missing sign-off).", "why": "80% of delay is paperwork & coordination, not inspection."}, {"h": "3. SCAMPER & TO-BE", "ans": "Unified 1-page form + 20-min advance QA alert, keeping independent QA inspection 100% intact.", "why": "Saves 30 minutes per changeover at zero cost."}], "sop": {"code": "SOP-PRD-014", "dept": "Production & Quality Assurance (QA)", "steps": ["Operator finishes previous batch and cleans the line.", "Operator fills 3 separate paper checklists, rewriting the batch number on each.", "Supervisor calls QA inspector only after cleaning ends (no advance notice).", "Line sits idle 45 minutes waiting for QA to arrive.", "Missing supervisor signature on sheet 2 is occasionally found, triggering rework."], "challenge": "45-min idle wait per changeover, triple paperwork, and signature rework."}}, {"id": "m2l3s2", "level": 2, "dept": "Finance", "tabName": "SOP Vendor Invoices", "title": "SOP-FIN-021 (Finance & Procurement): Vendor Invoice & Urgent Purchase Approval", "story": "Review the Finance SOP above and propose a redesign that cuts approval time while protecting financial controls and signing authority.", "chips": ["Process: Invoice Approval", "Friction: 9 days + 40% rework", "Control: Signing authority & 3-way match"], "questions": [{"label": "1. Define: What is the objective and success measure?", "hint": "Focus on approval cycle days (9 days) and First-Time-Right submission rate.", "opts": []}, {"label": "2. Spot Friction: Identify 3 friction points in the current SOP:", "hint": "Notice paper routing, missing attachments, and no urgency flag.", "opts": []}, {"label": "3. Apply SCAMPER and outline a compliant TO-BE workflow:", "hint": "Try Combine (mandatory attachment gate) + Rearrange (check completeness before Director review).", "opts": []}], "models": [{"h": "1. Define", "ans": "Cut cycle time from 9 days to <= 3 days, and cut incomplete returns from 40% to <= 5%.", "why": "Protects supplier relationships and avoids supply holds."}, {"h": "2. Friction Points", "ans": "Rework (40% missing PO/GRN), slow physical paper routing, and no urgency tag.", "why": "Most delay happens due to missing attachments before reaching the Director."}, {"h": "3. SCAMPER & TO-BE", "ans": "Substitute (digital intake with mandatory Invoice+PO+GRN) + Rearrange (pre-check before Finance Director), keeping 3-way match and signing limits 100% intact.", "why": "Eliminates paper chasing and repeat returns."}], "sop": {"code": "SOP-FIN-021", "dept": "Finance & Procurement", "steps": ["Department receives paper invoice and sends it via internal mail to Procurement.", "In 40% of cases, Procurement finds a missing PO# or Goods Receipt Note and returns it.", "Once complete, it is printed and routed physically for Department Head then Finance Director signature.", "Folders pile up with no flag distinguishing urgent production-material suppliers.", "Cycle averages 9 working days amid repeated supplier chase calls."], "challenge": "9-day approval delay, 40% rework for missing attachments, and supplier complaints."}}, {"id": "m2l3s3", "level": 3, "dept": "Ops & QC", "tabName": "SOP QC Sample Handover", "title": "SOP-QC-029 (Production & QC): In-Process Sample Logging & QC Lab Handover", "story": "Inspect SOP-QC-029 above and redesign logging & handover while strengthening Data Integrity (ALCOA+).", "chips": ["Process: IPC Handover", "Friction: Triple entry + handwriting", "Control: ALCOA+ Data Integrity"], "questions": [{"label": "1. Define: What is the objective and success measure?", "hint": "Link rejected/clarified samples and manual logging minutes.", "opts": []}, {"label": "2. Spot Friction: Identify the top 3 friction points:", "hint": "Triple entry, handwriting, and no status visibility.", "opts": []}, {"label": "3. Apply SCAMPER and outline the TO-BE workflow strengthening ALCOA+:", "hint": "Try Substitute (printed label) + Eliminate (duplicate logs).", "opts": []}], "models": [{"h": "1. Define", "ans": "Zero unclear-data rejections + >60% faster sample logging.", "why": "Links speed directly to Data Integrity."}, {"h": "2. Friction Points", "ans": "Triple manual entry, illegible handwriting, and zero status visibility.", "why": "Cuts transcription-error audit risks."}, {"h": "3. SCAMPER & TO-BE", "ans": "Substitute (printed/barcode label) + Eliminate (single shared log) + Adapt (live status tracker).", "why": "Strengthens ALCOA+ (Legible, Accurate, Contemporaneous)."}], "sop": {"code": "SOP-QC-029", "dept": "Production & QC Lab", "steps": ["Technician pulls an IPC sample and attaches a handwritten label.", "Logs details in Production's paper logbook and walks to QC.", "QC receiving copies the same details into QC's logbook and types them into Excel.", "Illegible handwriting triggers a call back to Production, delaying testing.", "No live status exists, causing repeated follow-up calls."], "challenge": "Triple manual entry, handwriting errors, and constant phone interruptions."}}, {"id": "m2l3s4", "level": 4, "dept": "HR & Admin", "tabName": "SOP New-Hire IT & Access", "title": "SOP-HR-011 (HR, IT & Admin): New Employee Workstation, Email & System Access Setup", "story": "Analyze SOP-HR-011 above and redesign the process so every new hire starts Day 1 with full tools and access without weakening IT security.", "chips": ["Process: New-Hire Setup", "Friction: 5 days without laptop/email", "Control: InfoSec & access governance"], "questions": [{"label": "1. Define: What is the objective and success measure?", "hint": "", "opts": []}, {"label": "2. Spot Friction: Identify 3 clear friction points in the current SOP:", "hint": "", "opts": []}, {"label": "3. Apply SCAMPER and outline a security-compliant TO-BE workflow:", "hint": "", "opts": []}], "models": [{"h": "1. Define", "ans": "100% Day-1 laptop & email readiness by 9 AM (cutting wait from 5 days to 0).", "why": "Eliminates Week-1 productivity loss."}, {"h": "2. Friction Points", "ans": "Late trigger (Day 1 itself), 3 separate forms (IT/Security/Admin), and unclear coordination owner.", "why": "The flaw is the late trigger and fragmented forms."}, {"h": "3. SCAMPER & TO-BE", "ans": "Rearrange (auto-trigger on offer sign-off 2 weeks prior) + Combine (one unified ticket for IT/Security/Admin using role-based access bundles).", "why": "Strengthens InfoSec via standardized role-based access."}], "sop": {"code": "SOP-HR-011", "dept": "HR, IT & Administration", "steps": ["New hire arrives on Day 1 and signs onboarding contract at HR.", "After Day-1 arrival, HR sends 3 separate emails to IT (laptop/email), Admin (desk/badge), and Line Manager (system access).", "IT starts preparing the laptop only after receiving the email and waits for manager access sign-off.", "New hire spends the first 4–5 working days with no email or laptop.", "HR and the manager chase each team individually to check status."], "challenge": "New hire spends 5 days without tools amid fragmented ownership across 3 teams."}}, {"id": "m2l3s5", "level": 5, "dept": "Warehouse & Ops", "tabName": "SOP Material Return", "title": "SOP-WH-008 (Warehouse & Production): Raw Material Dispensing & Leftover Return", "story": "Analyze SOP-WH-008 above and redesign leftover material returns while protecting full GMP traceability and ERP stock accuracy.", "chips": ["Process: Material Return", "Friction: Stranded 3 days + ERP mismatch", "Control: GMP Traceability & Stock"], "questions": [{"label": "1. Define: What is the objective and success measure?", "hint": "", "opts": []}, {"label": "2. Spot Friction: Identify 3 clear friction points in the current SOP:", "hint": "", "opts": []}, {"label": "3. Apply SCAMPER and outline a traceability-safe TO-BE workflow:", "hint": "", "opts": []}], "models": [{"h": "1. Define", "ans": "Cut return-bay wait from 48–72 hrs to < 4 hrs + 100% same-day ERP posting.", "why": "Fixes ERP stock accuracy and frees floor space."}, {"h": "2. Friction Points", "ans": "Unstructured email, 3-day wait with no pickup window, and return halted due to missing label/signature.", "why": "Friction sits squarely at the inter-department handoff."}, {"h": "3. SCAMPER & TO-BE", "ans": "Combine (pre-attached Return Slip in Manufacturing Order) + Rearrange (verify label/sign-off before staging + two fixed daily pickup windows at 11 AM & 3 PM).", "why": "Strengthens traceability and ensures same-day closure."}], "sop": {"code": "SOP-WH-008", "dept": "Warehouse & Production", "steps": ["Warehouse dispenses raw materials per Manufacturing Order.", "At batch end, Production stages leftover materials in the return bay.", "Production sends an unstructured email missing batch number or exact quantity.", "Warehouse clerk arrives, re-weighs, finds a missing label/signature, and halts pickup.", "Materials sit stranded 2–3 days causing ERP stock mismatches."], "challenge": "Materials stranded 3 days, ERP mismatches, and repeat chase emails."}}]}}}, "mod3": {"hash": "#module-3", "title": "Module 03: Make It Happen (Pilot, RACI & 3-Minute Pitch)", "pills": ["Slides: 61 – 71", "Focus: Small Pilot + RACI + 3-Minute Pitch"], "objTitle": "Module Objectives:", "objectives": ["Design a small pilot with a clear hypothesis and measurable Baseline vs. Target metrics.", "Assign clear accountability using a RACI matrix and realistic timeline.", "Anticipate the main execution risk and deliver a crisp 3-minute Innovation Pitch."], "sec1Title": "Core Concepts Summary", "boxes": [{"cls": "teal", "h": "1. Hypothesis & Small Pilot", "html": "<p>Never roll out untested changes plant-wide. Test a hypothesis in a small 2-week pilot and compare <strong>Baseline vs. Target</strong> to decide: <em>Continue, Adjust, or Stop</em>.</p>"}, {"cls": "", "h": "2. RACI Matrix & 3-Minute Pitch", "html": "<p><strong>R</strong> (Does work), <strong>A</strong> (Single outcome owner), <strong>C</strong> (Consulted e.g. QA), <strong>I</strong> (Informed). Close with a 6-point, 3-minute Innovation Pitch.</p>"}], "tableHeading": "Sample Pilot Validation Metrics", "tableCols": ["Measure", "Baseline", "Target", "Decision Rule"], "tableRows": [["Requests completed on time", "65%", "85% or higher", "Target met -> Scale (Continue)"], ["Manual follow-ups per request", "3", "1 or fewer", "Partial gain -> Adjust | No gain -> Stop"]], "tip": "<strong>Your Next Step:</strong> Complete the comprehension check below to unlock the 5 Pilot, RACI, and 3-Minute Pitch cases.", "quizTitle": "Interactive Comprehension Check — Module 03 (One-by-One)", "quiz": [{"scenario": "Pilot Design", "q": "Your team built a new shift handover tool. What is the smartest low-risk next step?", "options": [{"text": "A) Roll it out across all lines immediately.", "ok": false, "fb": "Scaling before validation creates unnecessary risk."}, {"text": "B) Pilot it on one line for two weeks and compare against Baseline.", "ok": true, "fb": "A time-boxed small pilot validates impact safely."}, {"text": "C) Send an opinion survey without testing.", "ok": false, "fb": "Opinions alone don't prove workflow impact."}]}, {"scenario": "RACI Matrix", "q": "In a maintenance form pilot, QA reviews SOP alignment before launch. What is QA's RACI letter?", "options": [{"text": "A) R — Responsible", "ok": false, "fb": "Maintenance executes the daily work."}, {"text": "B) C — Consulted", "ok": true, "fb": "QA provides compliance input pre-launch, making them Consulted (C)."}, {"text": "C) I — Informed", "ok": false, "fb": "Post-launch updates aren't enough for QA in pharma."}]}, {"scenario": "Pilot Decision", "q": "Review time dropped from 5 to 3 days (target: 2), with the extra day caused by a duplicate sign-off. What is the decision?", "options": [{"text": "A) Stop immediately.", "ok": false, "fb": "Strong progress was proven—don't stop."}, {"text": "B) Adjust by fixing the duplicate sign-off and re-measuring.", "ok": true, "fb": "Correct! Data confirms direction and pinpoints the exact tweak."}, {"text": "C) Ignore the target and scale as-is.", "ok": false, "fb": "Scaling an unfixed flaw spreads waste."}]}, {"scenario": "3-Minute Pitch", "q": "Which two elements carry the most weight to win leadership approval in a 3-minute pitch?", "options": [{"text": "A) Long history and heavy jargon.", "ok": false, "fb": "Consumes time and dilutes the ask."}, {"text": "B) Clear success metric (Baseline vs. Target) and realistic main-risk mitigation.", "ok": true, "fb": "Exactly! Leaders look for measurable impact and proactive risk control."}, {"text": "C) Promising zero risks.", "ok": false, "fb": "Sounds unrealistic and hurts credibility."}]}], "casesTitle": "5 Progressive Pilot, RACI & Pitch Cases (Ops, HR, BD, Finance, QA)", "cases": [{"id": "m3c1", "level": 1, "dept": "Ops & Production", "tabName": "Shift Handover Pilot", "title": "Case 1 (Production): Launching a Shift Handover Pilot on Packaging Line 2", "story": "Packaging Line 2 averages 4 missed tasks/week and 35 minutes lost per shift at handover. Selected solution: a standardized 1-page handover checklist + a 5-minute standing huddle between supervisors.", "chips": ["Baseline 1: 4 missed tasks/wk", "Baseline 2: 35 min lost/shift", "Scope: Line 2 for 2 weeks"], "questions": [{"label": "1. Write the Pilot Hypothesis and numeric Targets vs. Baseline:", "hint": "State solution + scope (2 weeks) + targets (e.g., <= 1 task and <= 10 min).", "opts": ["A 1-page checklist + 5-min huddle on Line 2 for 2 weeks will cut missed tasks from 4 to <= 1/week and lost time from 35 to <= 10 min/shift."]}, {"label": "2. Assign RACI roles to: Supervisors, Production Mgr, QA & Maintenance, and Plant Mgr:", "hint": "Remember: only one person holds (A), and QA is (C) before launch.", "opts": ["R: Shift Supervisors | A: Production Manager | C: QA & Maintenance | I: Plant Manager."]}, {"label": "3. What is the main Week-1 risk, mitigation, and Continue/Adjust/Stop rule?", "hint": "Risk: skipping under peak load. Mitigation: fast checkboxes + manager joins first 3 days.", "opts": ["Risk: skipping during peaks. Mitigation: fast 1-page checkboxes + Production Mgr joins first 3 days. Rule: if lost time < 15 min -> Continue/Scale."]}], "models": [{"h": "1. Hypothesis & Targets", "ans": "Cut missed tasks from 4 to <= 1/wk and lost time from 35 to <= 10 min over 2 weeks.", "why": "Objective before-and-after validation."}, {"h": "2. RACI Matrix", "ans": "R: Supervisors | A: Production Mgr | C: QA & Maintenance | I: Plant Mgr.", "why": "Prevents role confusion and protects compliance."}, {"h": "3. Risk & Decision Rule", "ans": "Mitigate via 1-page checkboxes & 3-day manager support; scale if target met.", "why": "Gives the Plant Manager confidence to green-light."}]}, {"id": "m3c2", "level": 2, "dept": "HR", "tabName": "Onboarding Buddy Pilot", "title": "Case 2 (HR): Launching a 30-Day Peer Buddy & Teach-Back Onboarding Pilot", "story": "Only 55% of new hires feel job-ready at Day 30, averaging 3 repeat errors per new hire. Selected solution: assigning a Peer Buddy + a Day-10 hands-on Teach-back check.", "chips": ["Baseline 1: 55% Day-30 readiness", "Baseline 2: 3 repeat errors", "Scope: 8 new hires for 30 days"], "questions": [{"label": "1. Write the Pilot Hypothesis and numeric Targets:", "hint": "Raise readiness (e.g., 55% -> 85%) and cut repeat errors to <= 1.", "opts": []}, {"label": "2. Assign RACI roles to: HR Coordinator, Buddies, Line Managers, and HR Director:", "hint": "Who executes daily (R), and who owns the pilot outcome (A)?", "opts": []}, {"label": "3. What is the main risk and how do you mitigate it in your 3-min pitch?", "hint": "Think about Buddies being too busy with their own workload.", "opts": []}], "models": [{"h": "1. Hypothesis & Targets", "ans": "Peer Buddy + Day-10 Teach-back will lift Day-30 readiness from 55% to >= 85% and cut errors from 3 to <= 1.", "why": "Clear numbers measurable at Day 30."}, {"h": "2. RACI Matrix", "ans": "R: Buddies & HR Coordinator | A: HR Director | C: Line Managers | I: Executive Team.", "why": "Ensures line managers back the Buddies."}, {"h": "3. Risk & Mitigation", "ans": "Risk: Buddy overload. Mitigation: cap at 20 min/day with a 1-page checklist and formal recognition.", "why": "Keeps the pilot lightweight and sustainable."}]}, {"id": "m3c3", "level": 3, "dept": "Business Development", "tabName": "Fast-Track BD Bid Pilot", "title": "Case 3 (Business Development): Fast-Track Export Quotation & Proposal Pilot", "story": "Export proposals average 20 working days, with only 45% sent on time. Selected solution: a pre-built kit for top 15 SKUs + a Day-1 15-min kickoff with Finance & Regulatory.", "chips": ["Baseline 1: 20 workdays/bid", "Baseline 2: 45% on time", "Scope: Next 5 bids over 1 month"], "questions": [{"label": "1. Write the Pilot Hypothesis and numeric Targets:", "hint": "Target <= 5 workdays and >= 85% on-time delivery.", "opts": []}, {"label": "2. Assign RACI to: BD Lead, Finance, Regulatory, and BD Director:", "hint": "Clarify who is Consulted (C) on pricing/dossiers and who is Accountable (A).", "opts": []}, {"label": "3. What is the main risk and mitigation for your leadership pitch?", "hint": "Think of raw-material price shifts or delayed team input.", "opts": []}], "models": [{"h": "1. Hypothesis & Targets", "ans": "Pre-built kit + Day-1 kickoff will cut turnaround from 20 to <= 5 days and lift on-time rate from 45% to >= 85%.", "why": "Direct, measurable commercial impact."}, {"h": "2. RACI Matrix", "ans": "R: BD Lead | A: BD Director | C: Finance, Regulatory & Planning | I: CEO/GM.", "why": "Ensures fast coordination without bypassing controls."}, {"h": "3. Risk & Mitigation", "ans": "Risk: outdated kit pricing. Mitigation: quarterly price-band refresh, 30-day validity tag, and fast Finance sign-off for exceptions.", "why": "Protects margin while preserving speed."}]}, {"id": "m3c4", "level": 4, "dept": "Finance & Admin", "tabName": "2-Page Exec Report Pilot", "title": "Case 4 (Finance & Admin): Piloting a 2-Page Executive Exception Summary Instead of 45 Slides", "story": "The monthly report consumes 24 manual hours and a 150-minute meeting. Selected solution: activate the automated dashboard and send a 2-page red-KPI Exception Summary 24 hours ahead for 2 monthly cycles.", "chips": ["Baseline 1: 24h prep", "Baseline 2: 150-min meeting", "Scope: 2 monthly cycles"], "questions": [{"label": "1. Write the Pilot Hypothesis and numeric Targets:", "hint": "", "opts": []}, {"label": "2. Assign RACI to: Financial Analyst, IT, Department Heads, and CFO:", "hint": "", "opts": []}, {"label": "3. What is the main risk and how do you win executive buy-in without pushback?", "hint": "", "opts": []}], "models": [{"h": "1. Hypothesis & Targets", "ans": "Cut prep time from 24h to <= 4h and meeting from 150 to <= 60 min with zero manual copy errors.", "why": "Saves both executive and analyst time."}, {"h": "2. RACI Matrix", "ans": "R: Financial Analyst | A: CFO | C: IT & Dept Heads | I: CEO.", "why": "CFO accountability secures adoption."}, {"h": "3. Risk & Mitigation", "ans": "Risk: leaders fearing lost detail. Mitigation: keep full tables linked as an appendix and frame it as a reversible 2-month pilot.", "why": "Reversible pilots eliminate executive resistance."}]}, {"id": "m3c5", "level": 5, "dept": "Ops & QA", "tabName": "Staged BMR Check Pilot", "title": "Case 5 (Ops & QA): Piloting Staged In-Process Batch Record Verification Before QA Handoff", "story": "35% of batch records are returned by QA to Production for minor omissions, adding an average 3-day release delay. Selected solution: a 3-minute staged supervisor verification at the end of each manufacturing stage using a color-coded checklist.", "chips": ["Baseline 1: 35% QA returns", "Baseline 2: +3 days release delay", "Scope: 10 consecutive batches"], "questions": [{"label": "1. Write the Pilot Hypothesis and numeric Targets:", "hint": "", "opts": []}, {"label": "2. Assign RACI to: Production Supervisors, Production Mgr, QA Reviewers, and QA Director:", "hint": "", "opts": []}, {"label": "3. Outline the main risk, mitigation, and your 6-point 3-minute Innovation Pitch:", "hint": "", "opts": []}], "models": [{"h": "1. Hypothesis & Targets", "ans": "Staged checks across 10 batches will cut QA returns from 35% to <= 8% and delay from 3 days to <= 1 day.", "why": "Connects Right-First-Time quality to faster supply."}, {"h": "2. RACI Matrix", "ans": "R: Production Supervisors | A: Production Mgr | C: QA Reviewers & QA Director | I: Plant Mgr & Planning.", "why": "Reinforces that record accuracy starts in Production."}, {"h": "3. Risk & 6-Point Pitch", "ans": "Risk: rubber-stamping the check. Mitigation: weekly Production-QA review of early catches; pitch all 6 points crisply in 3 minutes.", "why": "Ensures real impact rather than checkbox compliance."}]}]}, "formHintWithModel": "Write your answers clearly in all fields, then click \"Save & Submit Answers\" to compare your work with the explained model solution.", "formHintNoModel": "Independent practice: write your answers clearly and click \"Save & Submit Answers\" to save them for group discussion (no preset model answer).", "submitBtnNoModel": "Save & Submit Answers", "savedAlertNoModel": "Your answers were saved at {t}. This is an independent practice case (no preset model answer)—keep your responses ready to share in the session.", "independentSavedTitle": "Your Saved Answers (Independent Practice)", "independentSavedNote": "Well done! Your answers are saved. Levels 4 and 5 intentionally omit preset model solutions to encourage independent thinking and live discussion with your team.", "lockedTitle": "5 Applied Cases Locked", "lockedDesc": "Complete the interactive comprehension questions above first to automatically unlock the 5 progressive applied cases.", "lockedBtn": "Go to Comprehension Check"}};
+    const STORAGE_PREFIX = 'dad_innovation_participant_v7_';
+    const CHECK_SVG = '<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>';
+    const LINK_SVG = '<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" clip-rule="evenodd"/></svg>';
+    const LOCK_SVG = '<svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>';
+
+    const QUIZ_KEYS = ['mod1', 'm2l1', 'm2l2', 'm2l3', 'mod3'];
+    const ALL_CASE_IDS = [
+      'm1c1','m1c2','m1c3','m1c4','m1c5',
+      'm2l1c1','m2l1c2','m2l1c3','m2l1c4','m2l1c5',
+      'm2l2c1','m2l2c2','m2l2c3','m2l2c4','m2l2c5',
+      'm2l3s1','m2l3s2','m2l3s3','m2l3s4','m2l3s5',
+      'm3c1','m3c2','m3c3','m3c4','m3c5'
+    ];
+
+    const state = {
+      lang: 'ar',
+      activeMod: 'mod1',
+      activeM2Lesson: 'm2l1',
+      activeCases: { mod1: 'm1c1', m2l1: 'm2l1c1', m2l2: 'm2l2c1', m2l3: 'm2l3s1', mod3: 'm3c1' },
+      showAll: false,
+      quiz: {},
+      caseDrafts: {},
+      caseEditing: {},
+      caseAlerts: {},
+      openHints: {}
+    };
+
+    QUIZ_KEYS.forEach(k => { state.quiz[k] = { idx: 0, done: false, answers: {} }; });
+    ALL_CASE_IDS.forEach(id => {
+      state.caseDrafts[id] = { answers: ['', '', ''] };
+      state.caseEditing[id] = false;
+      state.caseAlerts[id] = null;
+    });
+
+    /* ===== Storage & Helpers ===== */
+    function getSavedCase(cid) {
+      try { const r = localStorage.getItem(STORAGE_PREFIX + cid); return r ? JSON.parse(r) : null; } catch (e) { return null; }
+    }
+    function isCaseDone(cid) { const s = getSavedCase(cid); return !!(s && s.submitted); }
+    function saveQuizState() {
+      try { localStorage.setItem(STORAGE_PREFIX + 'quiz', JSON.stringify(state.quiz)); } catch (e) {}
+    }
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
+    }
+    function captureDrafts() {
+      ALL_CASE_IDS.forEach(cid => {
+        for (let i = 0; i < 3; i++) {
+          const ta = document.getElementById(`${cid}-q${i + 1}`);
+          if (ta) state.caseDrafts[cid].answers[i] = ta.value;
+        }
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function getDirectUrl(hash) {
+      const base = window.location.href.split('#')[0].split('?')[0];
+      return base + hash;
+    }
+
+    function copyDirectLink(hash) {
+      const url = getDirectUrl(hash);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast(CONTENT[state.lang].copiedMsg)).catch(() => fallbackCopy(url));
+      } else {
+        fallbackCopy(url);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(CONTENT[state.lang].copiedMsg); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    /* ===== Direct Link Routing (Supports BOTH #hash and ?section= for GitHub Pages & QR Codes) ===== */
+    function resolveRouteTarget() {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = (params.get('lang') || '').toLowerCase();
+      if (qLang === 'en' || qLang === 'ar') state.lang = qLang;
+
+      const sec = (params.get('section') || '').toLowerCase().trim();
+      if (sec) return '#' + sec.replace(/^#/, '');
+      return (window.location.hash || '').toLowerCase().trim();
+    }
+
+    function navigateByHash(hash, shouldScroll) {
+      const h = (hash || '').toLowerCase().trim();
+      state.showAll = false;
+      let targetElId = null;
+
+      if (h === '#module-1') {
+        state.activeMod = 'mod1';
+        targetElId = 'mod1';
+      } else if (h === '#module-2' || h === '#module-2-lesson-1') {
+        state.activeMod = 'mod2';
+        state.activeM2Lesson = 'm2l1';
+        targetElId = 'm2l1';
+      } else if (h === '#module-2-lesson-2') {
+        state.activeMod = 'mod2';
+        state.activeM2Lesson = 'm2l2';
+        targetElId = 'm2l2';
+      } else if (h === '#module-2-lesson-3') {
+        state.activeMod = 'mod2';
+        state.activeM2Lesson = 'm2l3';
+        targetElId = 'm2l3';
+      } else if (h === '#module-3') {
+        state.activeMod = 'mod3';
+        targetElId = 'mod3';
+      } else {
+        return false;
+      }
+
+      renderAll();
+      if (shouldScroll) {
+        if (targetElId && targetElId.startsWith('m2l')) {
+          const el = document.getElementById(targetElId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+      return true;
+    }
+
+    function setHashSilently(hash) {
+      if (history && history.replaceState) {
+        const cleanUrl = window.location.pathname + hash;
+        history.replaceState(null, '', cleanUrl);
+      } else {
+        window.location.hash = hash;
+      }
+    }
+
+    /* ===== Progress Calculation ===== */
+    function unitProgress(quizKey, caseIds) {
+      const qDone = state.quiz[quizKey].done ? 1 : 0;
+      const cDone = caseIds.filter(isCaseDone).length;
+      const total = 1 + caseIds.length;
+      const count = qDone + cDone;
+      return { done: count === total, count, total };
+    }
+
+    function getAllProgress() {
+      const m1 = unitProgress('mod1', ['m1c1','m1c2','m1c3','m1c4','m1c5']);
+      const l1 = unitProgress('m2l1', ['m2l1c1','m2l1c2','m2l1c3','m2l1c4','m2l1c5']);
+      const l2 = unitProgress('m2l2', ['m2l2c1','m2l2c2','m2l2c3','m2l2c4','m2l2c5']);
+      const l3 = unitProgress('m2l3', ['m2l3s1','m2l3s2','m2l3s3','m2l3s4','m2l3s5']);
+      const m2LessonsDone = (l1.done?1:0) + (l2.done?1:0) + (l3.done?1:0);
+      const m2 = { done: l1.done && l2.done && l3.done, lessonsDone: m2LessonsDone, l1, l2, l3 };
+      const m3 = unitProgress('mod3', ['m3c1','m3c2','m3c3','m3c4','m3c5']);
+
+      const modsDone = (m1.done?1:0) + (m2.done?1:0) + (m3.done?1:0);
+      const itemsDone = m1.count + l1.count + l2.count + l3.count + m3.count;
+      const itemsAll = m1.total + l1.total + l2.total + l3.total + m3.total;
+      const pct = Math.round((itemsDone / itemsAll) * 100);
+      return { m1, m2, m3, modsDone, pct };
+    }
+
+    function badgeHtml(done, text, t) {
+      return done
+        ? `<span class="comp-badge done">${CHECK_SVG} ${t.completedLabel}</span>`
+        : `<span class="comp-badge">${text}</span>`;
+    }
+
+    /* ===== Step-by-Step Quiz Renderer ===== */
+    function renderStepperQuiz(quizKey, quizArr, titleText, t) {
+      const qs = state.quiz[quizKey];
+      const total = quizArr.length;
+      const okCount = Object.values(qs.answers).filter(a => a.ok).length;
+
+      const dotsHtml = quizArr.map((_, i) => {
+        const a = qs.answers[i];
+        let cls = 'q-dot';
+        if (a) cls += a.ok ? ' ok' : ' no';
+        else if (!qs.done && i === qs.idx) cls += ' current';
+        return `<div class="${cls}"></div>`;
+      }).join('');
+
+      let bodyHtml = '';
+      if (qs.done) {
+        bodyHtml = `
+          <div class="quiz-summary">
+            <h4>${t.quizDoneTitle}</h4>
+            <p>${t.quizDoneDesc.replace('{ok}', okCount).replace('{total}', total)}</p>
+            <button class="btn-secondary" onclick="retakeQuiz('${quizKey}')">${t.quizRetake}</button>
+          </div>
+        `;
+      } else {
+        const item = quizArr[qs.idx];
+        const ans = qs.answers[qs.idx];
+        const optsHtml = item.options.map((opt, oIdx) => {
+          let cls = 'opt-btn';
+          let dis = '';
+          if (ans) {
+            dis = 'disabled';
+            if (ans.sel === oIdx) cls += opt.ok ? ' correct' : ' wrong';
+          }
+          return `<button class="${cls}" ${dis} onclick="pickQuizOpt('${quizKey}', ${qs.idx}, ${oIdx})">${opt.text}</button>`;
+        }).join('');
+
+        let fbHtml = '';
+        let nextBtnHtml = '';
+        if (ans) {
+          const chosen = item.options[ans.sel];
+          fbHtml = `<div class="q-feedback ${ans.ok ? 'ok' : 'no'}"><strong>${ans.ok ? t.correctPrefix : t.wrongPrefix}</strong> ${chosen.fb}</div>`;
+          const isLast = qs.idx === total - 1;
+          nextBtnHtml = `
+            <div class="quiz-nav-row">
+              <button class="btn-next" onclick="advanceQuiz('${quizKey}', ${total})">${isLast ? t.quizFinish : t.quizNext}</button>
+            </div>
+          `;
+        }
+
+        bodyHtml = `
+          <div class="q-card">
+            <span class="q-scenario">${item.scenario}</span>
+            <div class="q-text">${item.q}</div>
+            <div class="options-list">${optsHtml}</div>
+            ${fbHtml}
+            ${nextBtnHtml}
+          </div>
+        `;
+      }
+
+      const progText = qs.done ? t.completedLabel : t.quizProgress.replace('{curr}', qs.idx + 1).replace('{total}', total);
+      return `
+        <div class="section-card" id="quiz-card-${quizKey}">
+          <div class="section-header">
+            <h3><span class="sec-tag teal">${t.quizSectionTag}</span> ${titleText}</h3>
+            <div class="quiz-meta">
+              <span class="pill ${qs.done ? 'done' : ''}">${qs.done ? CHECK_SVG + ' ' : ''}${progText}</span>
+              <span class="pill">${t.quizScore.replace('{ok}', okCount).replace('{total}', total)}</span>
+            </div>
+          </div>
+          <div class="quiz-dots">${dotsHtml}</div>
+          ${bodyHtml}
+        </div>
+      `;
+    }
+
+    /* ===== Gated Progressive 5-Case Block Renderer ===== */
+    function renderCaseSection(groupKey, titleText, casesArr, t) {
+      const unlocked = !!state.quiz[groupKey].done;
+
+      if (!unlocked) {
+        return `
+          <div class="section-card" id="cases-section-${groupKey}">
+            <div class="section-header">
+              <h3><span class="sec-tag crimson">5</span> ${titleText}</h3>
+            </div>
+            <div class="locked-gate">
+              <div class="locked-icon">${LOCK_SVG}</div>
+              <h4>${t.lockedTitle}</h4>
+              <p>${t.lockedDesc}</p>
+              <button class="btn-primary" onclick="scrollToQuiz('${groupKey}')">${t.lockedBtn}</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const activeId = state.activeCases[groupKey];
+      const tabsHtml = casesArr.map((c, idx) => {
+        const done = isCaseDone(c.id);
+        return `
+          <button class="case-tab-btn ${activeId === c.id ? 'active' : ''}" onclick="setActiveCase('${groupKey}', '${c.id}')">
+            <div class="ct-top">
+              <span class="ct-lvl l${c.level}">L${c.level}</span>
+              <span class="ct-dept">${c.dept}</span>
+            </div>
+            <span class="ct-name">${idx + 1}. ${c.tabName}</span>
+            <span class="ct-status ${done ? 'done' : ''}">${done ? CHECK_SVG + ' ' + t.statusDone : t.statusPending}</span>
+          </button>
+        `;
+      }).join('');
+
+      const panelsHtml = casesArr.map((c, idx) => {
+        const nextId = idx < casesArr.length - 1 ? casesArr[idx + 1].id : null;
+        const nextAction = nextId ? `setActiveCase('${groupKey}', '${nextId}')` : null;
+        return `
+          <div id="${c.id}" class="case-panel ${activeId === c.id ? 'active' : ''}">
+            ${renderSingleCase(c, t, nextAction)}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="section-card" id="cases-section-${groupKey}">
+          <div class="section-header">
+            <h3><span class="sec-tag crimson">5</span> ${titleText}</h3>
+          </div>
+          <div class="case-tabs">${tabsHtml}</div>
+          ${panelsHtml}
+        </div>
+      `;
+    }
+
+    function renderSingleCase(c, t, nextAction) {
+      const saved = getSavedCase(c.id);
+      const isSubmitted = !!(saved && saved.submitted);
+      const isEditing = state.caseEditing[c.id];
+      const locked = isSubmitted && !isEditing;
+      const showModelSolution = c.level <= 3; // Cases 1, 2, 3 show model answer; Cases 4 & 5 do NOT
+
+      const ansVals = (isEditing || !isSubmitted) ? state.caseDrafts[c.id].answers : (saved.answers || ['', '', '']);
+
+      let alertHtml = '';
+      if (state.caseAlerts[c.id] === 'error') {
+        alertHtml = `<div class="form-alert error">${t.missingAlert}</div>`;
+      } else if (isSubmitted && !isEditing) {
+        const msgTemplate = showModelSolution ? t.savedAlert : t.savedAlertNoModel;
+        alertHtml = `<div class="form-alert success">${msgTemplate.replace('{t}', saved.savedAt)}</div>`;
+      }
+
+      let assumptionsHtml = '';
+      if (c.assumptions) {
+        assumptionsHtml = `
+          <div class="assumptions-box">
+            <h5>${t.assumptionsBoxTitle}</h5>
+            <ul class="assumptions-list">
+              ${c.assumptions.map((a, i) => `<li><span class="assump-num">${i + 1}</span><span>${a}</span></li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      let sopHtml = '';
+      if (c.sop) {
+        sopHtml = `
+          <div class="sop-card">
+            <div class="sop-header">
+              <span class="sop-code">${c.sop.code}</span>
+              <span class="sop-dept">${c.sop.dept}</span>
+            </div>
+            <p style="font-weight:700; font-size:0.88rem; color:var(--navy); margin-bottom:5px;">${t.sopStepsTitle}</p>
+            <ol class="sop-steps">${c.sop.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+            <div class="sop-challenge"><strong>${t.sopChallengeLabel}</strong> ${c.sop.challenge}</div>
+          </div>
+        `;
+      }
+
+      const fieldsHtml = c.questions.map((q, idx) => {
+        let scaffoldHtml = '';
+        if (!locked) {
+          if (c.level === 1) {
+            if (q.hint) scaffoldHtml += `<div class="support-hint-box"><strong>${t.hintLabel}</strong> ${q.hint}</div>`;
+            if (q.opts && q.opts.length) {
+              scaffoldHtml += `
+                <select class="helper-select" onchange="applyHelperOpt('${c.id}', ${idx + 1}, this)">
+                  <option value="">${t.dropdownDefault}</option>
+                  ${q.opts.map(opt => `<option value="${escapeHtml(opt)}">${opt}</option>`).join('')}
+                </select>
+              `;
+            }
+          } else if (c.level === 2 && q.hint) {
+            const hk = `${c.id}-${idx}`;
+            const isOpen = !!state.openHints[hk];
+            scaffoldHtml += `<button type="button" class="hint-toggle-btn" onclick="toggleHint('${hk}')">${isOpen ? t.hintToggleHide : t.hintToggleShow}</button>`;
+            if (isOpen) scaffoldHtml += `<div class="support-hint-box"><strong>${t.hintLabel}</strong> ${q.hint}</div>`;
+          } else if (c.level === 3 && q.hint) {
+            scaffoldHtml += `<div class="support-hint-box light"><strong>${t.hintLabel}</strong> ${q.hint}</div>`;
+          }
+        }
+
+        return `
+          <div class="answer-field">
+            <label for="${c.id}-q${idx + 1}">${q.label}</label>
+            ${scaffoldHtml}
+            <textarea id="${c.id}-q${idx + 1}" class="answer-textarea" ${locked ? 'disabled' : ''} placeholder="${t.textareaPh}">${escapeHtml(ansVals[idx]).replace(/<br>/g, '\n')}</textarea>
+          </div>
+        `;
+      }).join('');
+
+      let postSubmitPanelHtml = '';
+      if (showModelSolution) {
+        const modelsHtml = c.models.map((m, idx) => `
+          <div class="model-item">
+            <h5>${m.h}</h5>
+            ${isSubmitted ? `<div class="user-recap"><strong>${t.recapPrefix}</strong> ${escapeHtml(saved.answers[idx])}</div>` : ''}
+            <p>${m.ans}</p>
+            <div class="why-box">${m.why}</div>
+          </div>
+        `).join('');
+        postSubmitPanelHtml = `
+          <div class="suggested-panel ${isSubmitted ? 'show' : ''}" id="suggested-${c.id}">
+            <div class="suggested-header">
+              <h4>${c.title}</h4>
+              ${isSubmitted ? `<span class="saved-badge">${t.savedBadge.replace('{t}', saved.savedAt)}</span>` : ''}
+            </div>
+            ${modelsHtml}
+          </div>
+        `;
+      } else {
+        // Level 4 & 5: Save answers ONLY, NO preset model solution
+        const recapsHtml = isSubmitted ? c.questions.map((q, idx) => `
+          <div class="user-recap">
+            <div style="font-weight:700;margin-bottom:3px;color:var(--navy);">${q.label}</div>
+            <div>${escapeHtml(saved.answers[idx])}</div>
+          </div>
+        `).join('') : '';
+        postSubmitPanelHtml = `
+          <div class="suggested-panel independent ${isSubmitted ? 'show' : ''}" id="suggested-${c.id}">
+            <div class="suggested-header">
+              <h4>${t.independentSavedTitle}</h4>
+              ${isSubmitted ? `<span class="saved-badge">${t.savedBadge.replace('{t}', saved.savedAt)}</span>` : ''}
+            </div>
+            <p style="font-size:0.89rem;color:#1e3a8a;margin-bottom:12px;">${t.independentSavedNote}</p>
+            ${recapsHtml}
+          </div>
+        `;
+      }
+
+      const submitLabel = isEditing
+        ? t.updateBtn
+        : (showModelSolution ? t.submitBtn : t.submitBtnNoModel);
+
+      return `
+        <div class="case-box">
+          <span class="level-banner l${c.level}">${t.levels[String(c.level)]}</span>
+          <div class="case-title">${c.title}</div>
+          <p>${c.story}</p>
+          ${sopHtml}
+          ${assumptionsHtml}
+          <div class="case-data">${c.chips.map(ch => `<span class="data-chip">${ch}</span>`).join('')}</div>
+
+          <form class="answer-form" onsubmit="submitCase(event, '${c.id}')">
+            <p class="form-hint">${showModelSolution ? t.formHintWithModel : t.formHintNoModel}</p>
+            ${fieldsHtml}
+            <div class="form-actions">
+              ${!locked ? `<button type="submit" class="btn-primary">${submitLabel}</button>` : ''}
+              ${locked ? `<button type="button" class="btn-secondary" onclick="editCase('${c.id}')">${t.editBtn}</button>` : ''}
+              ${isSubmitted ? `<button type="button" class="btn-danger" onclick="resetCase('${c.id}')">${t.resetBtn}</button>` : ''}
+              ${(isSubmitted && nextAction) ? `<button type="button" class="btn-next" onclick="${nextAction}">${t.nextCaseBtn}</button>` : ''}
+            </div>
+            ${alertHtml}
+          </form>
+
+          ${postSubmitPanelHtml}
+        </div>
+      `;
+    }
+
+    function renderAdaptiveTable(cols, rows) {
+      return `
+        <div class="table-wrap">
+          <table class="adaptive-table">
+            <thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+            <tbody>
+              ${rows.map(r => `<tr>${r.map((cell, i) => `<td data-label="${cols[i]}">${cell}</td>`).join('')}</tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    /* ===== Main Render ===== */
+    function renderAll() {
+      const t = CONTENT[state.lang];
+      const prog = getAllProgress();
+
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+      document.title = t.pageTitle;
+
+      document.getElementById('heroTitle').textContent = t.heroTitle;
+      document.getElementById('heroSub').textContent = t.heroSub;
+      document.getElementById('langToggleBtn').textContent = t.langBtn;
+      document.getElementById('linksModalBtn').textContent = t.linksBtn;
+      document.getElementById('toggleAllBtn').textContent = state.showAll ? t.showOne : t.showAll;
+      document.getElementById('printBtn').textContent = t.printBtn;
+
+      document.getElementById('overallProgressLabel').textContent = `${t.overallProgress}: ${prog.modsDone}/3 ${t.modsCompleted}`;
+      document.getElementById('overallProgressFill').style.width = `${prog.pct}%`;
+      document.getElementById('overallProgressPct').textContent = `${prog.pct}%`;
+
+      const modMap = {
+        mod1: { done: prog.m1.done, txt: `${prog.m1.count}/${prog.m1.total}` },
+        mod2: { done: prog.m2.done, txt: `${prog.m2.lessonsDone}/3` },
+        mod3: { done: prog.m3.done, txt: `${prog.m3.count}/${prog.m3.total}` }
+      };
+
+      document.getElementById('tabsInner').innerHTML = t.tabs.map(tab => {
+        const st = modMap[tab.id];
+        return `
+          <button class="tab-btn ${state.activeMod === tab.id ? 'active' : ''} ${st.done ? 'is-completed' : ''}" onclick="openModule('${tab.id}', '${tab.hash}')">
+            <div class="tab-top-row">
+              <span class="tab-num">${tab.num}</span>
+              ${badgeHtml(st.done, st.txt, t)}
+            </div>
+            <span class="tab-title">${tab.title}</span>
+            <span class="tab-slides">${tab.slides}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('mainContainer').innerHTML =
+        renderStandardModule('mod1', t.mod1, prog.m1, t) +
+        renderModule2(t.mod2, prog.m2, t) +
+        renderStandardModule('mod3', t.mod3, prog.m3, t);
+
+      renderLinksModalContent(t);
+      document.body.classList.toggle('show-all', state.showAll);
+    }
+
+    function renderStandardModule(modId, m, stat, t) {
+      return `
+        <section id="${modId}" class="module-panel ${state.activeMod === modId ? 'active' : ''}">
+          <div class="module-banner ${stat.done ? 'completed-banner' : ''}">
+            <div class="banner-top">
+              <div class="meta-pills">
+                ${m.pills.map(p => `<span class="pill">${p}</span>`).join('')}
+                ${stat.done ? `<span class="pill done">${CHECK_SVG} ${t.completedLabel}</span>` : ''}
+              </div>
+              <button class="copy-link-btn" onclick="copyDirectLink('${m.hash}')">${LINK_SVG} ${t.copyLinkBtn}</button>
+            </div>
+            <h2>${m.title}</h2>
+            <div class="objectives-box">
+              <h4>${m.objTitle}</h4>
+              <ul>${m.objectives.map(o => `<li>${o}</li>`).join('')}</ul>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-header"><h3><span class="sec-tag">1</span> ${m.sec1Title}</h3></div>
+            <div class="grid-2">${m.boxes.map(b => `<div class="info-box ${b.cls}"><h4>${b.h}</h4>${b.html}</div>`).join('')}</div>
+            <h4 class="sub-heading">${m.tableHeading}</h4>
+            ${renderAdaptiveTable(m.tableCols, m.tableRows)}
+            <div class="participant-tip">${m.tip}</div>
+          </div>
+
+          ${renderStepperQuiz(modId, m.quiz, m.quizTitle, t)}
+          ${renderCaseSection(modId, m.casesTitle, m.cases, t)}
+        </section>
+      `;
+    }
+
+    function renderModule2(m, stat, t) {
+      const lMap = { m2l1: stat.l1, m2l2: stat.l2, m2l3: stat.l3 };
+      const lTabsHtml = m.lessonTabs.map(lt => {
+        const ls = lMap[lt.id];
+        return `
+          <button class="lesson-tab-btn ${state.activeM2Lesson === lt.id ? 'active' : ''} ${ls.done ? 'is-completed' : ''}" onclick="openM2Lesson('${lt.id}', '${lt.hash}')">
+            <div class="lt-top">
+              <span class="lt-num">${lt.num}</span>
+              ${badgeHtml(ls.done, `${ls.count}/${ls.total}`, t)}
+            </div>
+            <span class="lt-title">${lt.title}</span>
+            <span class="lt-sub">${lt.sub}</span>
+          </button>
+        `;
+      }).join('');
+
+      const lessonsHtml = ['m2l1', 'm2l2', 'm2l3'].map((lid, idx) => {
+        const l = m.lessons[lid];
+        const ls = lMap[lid];
+        return `
+          <div id="${lid}" class="lesson-panel ${state.activeM2Lesson === lid ? 'active' : ''}">
+            <div class="section-card">
+              <div class="section-header">
+                <h3><span class="sec-tag">L${idx + 1}</span> ${l.sec1Title}</h3>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  ${badgeHtml(ls.done, `${ls.count}/${ls.total}`, t)}
+                  <button class="copy-link-btn" onclick="copyDirectLink('${l.hash}')">${LINK_SVG} ${t.copyLinkBtn}</button>
+                </div>
+              </div>
+              <div class="grid-2">${l.boxes.map(b => `<div class="info-box ${b.cls}"><h4>${b.h}</h4>${b.html}</div>`).join('')}</div>
+              <div class="participant-tip">${l.tip}</div>
+            </div>
+
+            ${renderStepperQuiz(lid, l.quiz, l.quizTitle, t)}
+            ${renderCaseSection(lid, l.casesTitle, l.cases, t)}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <section id="mod2" class="module-panel ${state.activeMod === 'mod2' ? 'active' : ''}">
+          <div class="module-banner ${stat.done ? 'completed-banner' : ''}">
+            <div class="banner-top">
+              <div class="meta-pills">
+                ${m.pills.map(p => `<span class="pill">${p}</span>`).join('')}
+                ${stat.done ? `<span class="pill done">${CHECK_SVG} ${t.completedLabel}</span>` : ''}
+              </div>
+            </div>
+            <h2>${m.title}</h2>
+            <div class="objectives-box">
+              <h4>${m.objTitle}</h4>
+              <ul>${m.objectives.map(o => `<li>${o}</li>`).join('')}</ul>
+            </div>
+          </div>
+
+          <div class="lesson-tabs">${lTabsHtml}</div>
+          ${lessonsHtml}
+        </section>
+      `;
+    }
+
+    function renderLinksModalContent(t) {
+      document.getElementById('linksModalTitle').textContent = t.linksModalTitle;
+      document.getElementById('linksModalHint').textContent = t.linksModalHint;
+      document.getElementById('closeModalBtn').textContent = t.closeBtn;
+      const isHttp = window.location.protocol.startsWith('http');
+      document.getElementById('linksModalBody').innerHTML = t.directLinks.map(dl => {
+        const displayLink = isHttp ? getDirectUrl(dl.hash) : dl.hash;
+        return `
+          <div class="link-row">
+            <div class="link-info">
+              <strong>${dl.label}</strong>
+              <small>${dl.desc}</small>
+              <span class="link-hash-code">${displayLink}</span>
+            </div>
+            <div class="link-btns">
+              <button class="copy-link-btn" onclick="jumpToDirectLink('${dl.hash}')">${state.lang === 'ar' ? 'انتقال' : 'Go'}</button>
+              <button class="copy-link-btn" onclick="copyDirectLink('${dl.hash}')">${LINK_SVG} ${t.copyLinkBtn}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ===== Event Handlers ===== */
+    function openLinksModal() { document.getElementById('linksModal').classList.add('open'); }
+    function closeLinksModal() { document.getElementById('linksModal').classList.remove('open'); }
+    function jumpToDirectLink(hash) {
+      closeLinksModal();
+      setHashSilently(hash);
+      navigateByHash(hash, true);
+    }
+
+    function scrollToQuiz(quizKey) {
+      const el = document.getElementById(`quiz-card-${quizKey}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function toggleLanguage() {
+      captureDrafts();
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      try { localStorage.setItem(STORAGE_PREFIX + 'lang', state.lang); } catch (e) {}
+      renderAll();
+    }
+
+    function openModule(modId, hash) {
+      captureDrafts();
+      state.showAll = false;
+      state.activeMod = modId;
+      setHashSilently(hash);
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openM2Lesson(lid, hash) {
+      captureDrafts();
+      state.activeM2Lesson = lid;
+      setHashSilently(hash);
+      renderAll();
+    }
+
+    function setActiveCase(groupKey, cid) {
+      captureDrafts();
+      state.activeCases[groupKey] = cid;
+      renderAll();
+    }
+
+    function toggleShowAll() {
+      captureDrafts();
+      state.showAll = !state.showAll;
+      renderAll();
+    }
+
+    function pickQuizOpt(quizKey, qIdx, oIdx) {
+      if (state.quiz[quizKey].answers[qIdx]) return;
+      captureDrafts();
+      const quizArr = quizKey.startsWith('m2l')
+        ? CONTENT[state.lang].mod2.lessons[quizKey].quiz
+        : CONTENT[state.lang][quizKey].quiz;
+      const opt = quizArr[qIdx].options[oIdx];
+      state.quiz[quizKey].answers[qIdx] = { sel: oIdx, ok: opt.ok };
+      saveQuizState();
+      renderAll();
+    }
+
+    function advanceQuiz(quizKey, total) {
+      captureDrafts();
+      const justFinished = state.quiz[quizKey].idx >= total - 1;
+      if (!justFinished) {
+        state.quiz[quizKey].idx += 1;
+      } else {
+        state.quiz[quizKey].done = true;
+      }
+      saveQuizState();
+      renderAll();
+      if (justFinished) {
+        const casesEl = document.getElementById(`cases-section-${quizKey}`);
+        if (casesEl) casesEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function retakeQuiz(quizKey) {
+      captureDrafts();
+      state.quiz[quizKey] = { idx: 0, done: false, answers: {} };
+      saveQuizState();
+      renderAll();
+    }
+
+    function applyHelperOpt(cid, qNum, selEl) {
+      if (!selEl.value) return;
+      const ta = document.getElementById(`${cid}-q${qNum}`);
+      if (ta) {
+        ta.value = selEl.value;
+        state.caseDrafts[cid].answers[qNum - 1] = selEl.value;
+      }
+    }
+
+    function toggleHint(hk) {
+      captureDrafts();
+      state.openHints[hk] = !state.openHints[hk];
+      renderAll();
+    }
+
+    function submitCase(event, cid) {
+      event.preventDefault();
+      captureDrafts();
+      const d = state.caseDrafts[cid];
+      const trimmed = d.answers.map(a => a.trim());
+      if (trimmed.some(a => !a)) {
+        state.caseAlerts[cid] = 'error';
+        renderAll();
+        return;
+      }
+      const now = new Date().toLocaleTimeString(state.lang === 'ar' ? 'ar-JO' : 'en-US', { hour: '2-digit', minute: '2-digit' });
+      const payload = { answers: trimmed, savedAt: now, submitted: true };
+      try { localStorage.setItem(STORAGE_PREFIX + cid, JSON.stringify(payload)); } catch (e) {}
+      state.caseEditing[cid] = false;
+      state.caseAlerts[cid] = null;
+      renderAll();
+      const el = document.getElementById(`suggested-${cid}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function editCase(cid) {
+      const s = getSavedCase(cid);
+      if (s) state.caseDrafts[cid] = { answers: [...s.answers] };
+      state.caseEditing[cid] = true;
+      state.caseAlerts[cid] = null;
+      renderAll();
+    }
+
+    function resetCase(cid) {
+      try { localStorage.removeItem(STORAGE_PREFIX + cid); } catch (e) {}
+      state.caseDrafts[cid] = { answers: ['', '', ''] };
+      state.caseEditing[cid] = false;
+      state.caseAlerts[cid] = null;
+      renderAll();
+    }
+
+    window.addEventListener('hashchange', () => navigateByHash(window.location.hash, true));
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const sl = localStorage.getItem(STORAGE_PREFIX + 'lang');
+        if (sl === 'en' || sl === 'ar') state.lang = sl;
+        const sq = localStorage.getItem(STORAGE_PREFIX + 'quiz');
+        if (sq) {
+          const parsed = JSON.parse(sq);
+          QUIZ_KEYS.forEach(k => { if (parsed[k]) state.quiz[k] = parsed[k]; });
+        }
+      } catch (e) {}
+
+      const initialHash = resolveRouteTarget();
+      if (!navigateByHash(initialHash, !!initialHash)) {
+        renderAll();
+      }
+    });
+  </script>
+</body>
+</html>
