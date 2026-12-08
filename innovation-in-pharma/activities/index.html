@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Innovation in Pharma | Activities</title>
+<style>
+  :root { color-scheme: light; --navy:#0c2245; --teal:#007980; --pale:#e8f8f7; --line:#b8d4dd; --paper:#fff; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; background:#f1f8fa; color:var(--navy); font:clamp(17px,1.65vw,24px)/1.5 system-ui,sans-serif; }
+  header { background:var(--navy); color:#fff; }
+  .wrap { width:min(100% - 32px, 1350px); margin:auto; padding:14px 0; }
+  .bar,.tools { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .bar { justify-content:space-between; }
+  h1,h2,h3,p { margin:0 0 .65em; }
+  h1 { font-size:clamp(1.65rem,4vw,3rem); line-height:1.18; margin-block:18px 8px; }
+  h2 { font-size:1.17em; }
+  h3 { font-size:1em; }
+  .brand { font-size:.8em; font-weight:750; }
+  nav { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 16px; }
+  a, button, select, input, textarea { font:inherit; }
+  a, button { border-radius:11px; }
+  button, nav a, .back { min-height:46px; padding:7px 13px; font-weight:760; cursor:pointer; }
+  nav a, .back { display:inline-flex; align-items:center; gap:8px; text-decoration:none; }
+  button, nav a { color:var(--navy); background:#fff; border:1px solid var(--line); }
+  button:hover, nav a:hover, button[aria-pressed="true"], nav a[aria-current] { background:var(--pale); border-color:var(--teal); }
+  button[aria-pressed="true"] { outline:2px solid var(--teal); outline-offset:-3px; }
+  button:focus-visible, a:focus-visible, canvas:focus-visible { outline:3px solid #c55214; outline-offset:3px; }
+  button.primary { background:var(--teal); color:#fff; border-color:var(--teal); }
+  button:disabled { opacity:.55; cursor:default; }
+  .back { color:#fff; border:1px solid #82a5bd; }
+  .lead,.panel { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:clamp(12px,2vw,24px); margin-bottom:14px; }
+  .lead { border-inline-start:6px solid var(--teal); }
+  .lead p:last-child, .panel p:last-child { margin-bottom:0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr)); gap:12px; margin:12px 0; }
+  .lane { background:var(--pale); border:1px solid var(--line); border-radius:12px; padding:12px; min-height:114px; }
+  [data-do="note-select"], [data-do="fact-card"] { touch-action:none; }
+  .lane .card { background:var(--paper); }
+  .choice-list { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  .card { text-align:start; touch-action:manipulation; }
+  [data-do="note-select"], [data-do="fact-card"] { touch-action:none; }
+  .lane .card { margin-block:4px; }
+  .drop { width:100%; margin-bottom:8px; }
+  .note { background:#fff5cb !important; }
+  .card-row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .card-row + .card-row { margin-top:8px; }
+  .order { padding-inline-start:1.6em; }
+  .order li { margin-bottom:8px; }
+  .order span { flex:1 1 220px; }
+  .order button { min-width:48px; }
+  .field { display:grid; gap:5px; font-weight:700; margin:12px 0; }
+  input, textarea, select { width:100%; min-height:46px; padding:8px; border:1px solid #7697a7; border-radius:9px; color:var(--navy); background:#fff; }
+  textarea { resize:vertical; }
+  .feedback { font-weight:680; margin-top:10px; }
+  .feedback:empty { display:none; }
+  .result { background:#fff5cb; border-color:#debf69; }
+  .board { display:block; width:100%; height:clamp(210px,35vh,350px); border:1px solid var(--line); border-radius:10px; background:repeating-linear-gradient(#fff 0 32px,#e3edf2 32px 33px); touch-action:none; cursor:crosshair; }
+  .board-tools { margin-top:9px; }
+  .section-footer { display:flex; justify-content:flex-end; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="bar"><span class="brand">DAD ACADEMY · INNOVATION IN PHARMA</span><a class="back" id="back" href="../"></a></div>
+  <h1 id="title"></h1>
+</div></header>
+<main id="main" class="wrap">
+  <nav id="nav"></nav>
+  <div id="content"></div>
+  <section id="writing" class="panel" hidden aria-labelledby="boardTitle">
+    <h2 id="boardTitle"></h2>
+    <canvas class="board" id="board"></canvas>
+    <div class="tools board-tools">
+      <button id="undoInk" type="button"></button>
+      <button id="clearInk" type="button"></button>
+    </div>
+  </section>
+  <div class="section-footer"><button type="button" id="reset" hidden></button></div>
+</main>
+<script>
+'use strict';
+const params = new URLSearchParams(location.search);
+const ar = params.get('lang') !== 'en';
+const t = (arabic, english) => ar ? arabic : english;
+document.documentElement.lang = t('ar', 'en');
+document.documentElement.dir = t('rtl', 'ltr');
+const $ = id => document.getElementById(id);
+const pair = words => t(...words);
+const pages = {
+  mod1: {title:['اقلبوا «هيك تعوّدنا»','Challenge “That’s how we’ve always done it”'], short:['عقلية الابتكار','Innovation mindset'], time:4, anchor:'module-1',
+    scenario:['اقترح مشرف جديد تغيير ترتيب الفحص، فقال زميله: «ليش نغيّر؟ إحنا هيك بنشتغل من 12 سنة».','A new supervisor suggested changing the inspection sequence. A colleague replied, “Why change? We’ve done it this way for 12 years.”'],
+    guide:['حدّدوا العائق، ثم اكتبوا على اللوح سؤالًا يفتح النقاش ومعلومة تحتاجونها قبل الحكم.','Identify the barrier, then write a question that opens the discussion and one piece of evidence you need before deciding.']},
+  mod2: {title:['أنشطة الوحدة الثانية','Module 2 activities'], anchor:'module-2-lesson-1'},
+  m2l1: {title:['محقّق الافتراضات','Assumption detective'], short:['الحقيقة والافتراض','Fact vs. assumption'], time:5, anchor:'module-2-lesson-1',
+    scenario:['أرسلت طلبًا مهمًا لمديرك قبل يومين، ولحد الآن ما وصلك رد.','You emailed your manager an important request two days ago and have yet to receive a reply.'],
+    guide:['المسوا بطاقة ثم اختاروا العمود المناسب. ناقشوا أي معلومة تحتاجونها قبل ما تكتبوا سؤال «كيف ممكن نـ…؟».','Tap a card and then its destination column. Discuss what you need to verify before writing a “How might we…?” question.']},
+  m2l2: {title:['من أفكار كثيرة إلى فكرة نطوّرها','From many ideas to one we can develop'], short:['الابتكار القائم على التحدي','Challenge-based innovation'], time:10, anchor:'module-2-lesson-2',
+    scenario:['لاحظ فريق HR انخفاض تفاعل الموظفين خلال سنتهم الأولى. كيف ممكن نساعدهم يتواصلوا ويحصلوا على الدعم بوقت أبكر؟','HR noticed lower engagement among first-year employees. How might we help them connect and get support earlier?'],
+    guide:['ضيفوا أفكارًا أولًا. جمّعوا المتشابه وسمّوا المجموعات، ثم صوّتوا للفكرة الأكثر احتمالًا أن تساعد الموظفين الجدد.','Add ideas first. Group related notes, name the groups, then vote for the idea most likely to help new hires.']},
+  m2l3: {title:['وين علقت المعاملة؟','Where did the work get stuck?'], short:['الابتكار القائم على العمليات','Process-based innovation'], time:8, anchor:'module-2-lesson-3',
+    scenario:['الموظف الجديد يوصل ومكتبه وحسابه مش جاهزين. هذه أوقات افتراضية من حالة تجهيز الموظف بين HR والإدارة وIT.','A new hire arrives before their desk and account are ready. These are illustrative timings from a handover between HR, Admin and IT.'],
+    guide:['رتّبوا الخطوات الحالية، وحدّدوا مكان الانتظار. بعدها جرّبوا تعديل خطوة واحدة وارسموا المسار المقترح.','Put the current steps in order and identify the wait. Then try moving one step and sketch the proposed flow.']},
+  mod3: {title:['غرفة قرار التجربة المصغّرة','Pilot decision room'], short:['التنفيذ والتجربة المصغّرة','Pilot & implementation'], time:8, anchor:'module-3',
+    scenario:['فريق الإنتاج اقترح قائمة تحقق جديدة لتسليم الوردية. صمّموا تجربة محدودة، واتفقوا كيف رح تعرفوا إذا نجحت.','Production proposed a new shift-handover checklist. Design a small pilot and agree on how you will judge success.'],
+    guide:['اختاروا المسؤول والنطاق ومؤشرًا. حدّدوا النجاح قبل كشف النتيجة، وبعدها خذوا قراركم بناءً على البيانات.','Choose an owner, scope and measure. Define success before revealing the results, then make a decision based on the data.']}
+};
+const ids = ['mod1', 'm2l1', 'm2l2', 'm2l3', 'mod3'];
+let active;
+let data;
+let drag;
+let activeStroke;
+const demoIdeas = [
+  ['زميل مرشد في أول أسبوع','Assign a peer buddy in week one'],
+  ['لقاء متابعة بالأسبوع الثاني','Hold a week-two check-in'],
+  ['قائمة واضحة بمن يتواصل معه الموظف','Share a clear contact list'],
+  ['لقاء تعارف مع الأقسام الأخرى','Introduce other departments'],
+  ['سؤال أسبوعي عن عوائق الشغل','Ask about work obstacles each week']
+];
+const defaults = {
+  mod1: () => ({choice:null, checked:false}),
+  m2l1: () => ({groups:[-1,-1,-1,-1], selected:null, checked:false}),
+  m2l2: () => ({notes:demoIdeas.map((text, id) => ({id, text, group:-1})),
+    groupNames:['','',''], team:'1', votes:{}, shortlist:false, idea:'', scamper:'', revision:''}),
+  m2l3: () => ({order:[2,0,3,1], wait:'', checked:false, proposed:false}),
+  mod3: () => ({owner:'', scale:'', metric:'', target:'', shown:false, decision:'', reason:''})
+};
+const key = id => 'pharma-screen-activity:' + id;
+function load(id) {
+  try {
+    const saved = sessionStorage.getItem(key(id));
+    if (saved) return JSON.parse(saved);
+  } catch {}
+  return {...defaults[id](), ink:[], fields:{}};
+}
+function save() {
+  try { sessionStorage.setItem(key(active), JSON.stringify(data)); } catch {}
+}
+const escape = value => String(value ?? '').replace(/[&<>"']/g, char =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+const button = (action, label, opts = '') =>
+  `<button type="button" data-do="${action}" ${opts}>${escape(label)}</button>`;
+const field = (name, label, value = '', area = false, locked = false) =>
+  `<label class="field">${escape(label)}${area
+    ? `<textarea data-field="${name}" rows="2">${escape(value)}</textarea>`
+    : `<input data-field="${name}" value="${escape(value)}" maxlength="160" ${locked ? 'readonly' : ''}>`}</label>`;
+const select = (name, label, items, value, locked = false, placeholder = true) =>
+  `<label class="field">${escape(label)}<select data-field="${name}" ${locked ? 'disabled' : ''}>
+  ${placeholder ? `<option value="">${t('اختاروا…','Choose…')}</option>` : ''}
+  ${items.map(([id, text]) => `<option value="${escape(id)}" ${String(id) === String(value) ? 'selected' : ''}>${escape(text)}</option>`).join('')}
+  </select></label>`;
+const feedback = text => `<p class="feedback" role="status">${escape(text || '')}</p>`;
+function draftFields(fields) {
+  return `<div class="grid">${fields.map(([name,label]) => field('draft.' + name, pair(label), data.fields[name], true)).join('')}</div>`;
+}
+
+function mindset() {
+  const options = [
+    ['التحيز للوضع الراهن','Status quo bias'],
+    ['التثبيت الوظيفي','Functional fixedness'],
+    ['الخوف من الفشل','Fear of failure']
+  ];
+  return `<section class="panel"><h2>${t('أي عائق واضح من كلامه؟','Which barrier is evident?')}</h2>
+    <div class="choice-list">${options.map((option, i) => button('mind-choice', pair(option),
+      `data-id="${i}" aria-pressed="${data.choice === i}"`)).join('')}</div>
+    ${button('mind-check', t('تحقّقوا','Check'), `class="primary" ${data.choice === null ? 'disabled' : ''}`)}
+    ${feedback(data.checked && (data.choice === 0
+      ? t('صحيح. حجّته الأساسية إن الطريقة الحالية مألوفة.','Correct. The argument rests on familiarity with the current way of working.')
+      : t('ارجعوا لعبارة «من 12 سنة». أي عائق بيعتمد على التمسّك بالوضع الحالي؟','Look at “for 12 years.” Which barrier is about sticking with the current approach?')))}
+    ${draftFields([['question',['السؤال اللي بيفتح النقاش','Question that opens discussion']],['evidence',['المعلومة اللي بدنا نتحقّق منها','Evidence we need before deciding']]])}
+  </section>`;
+}
+const statements = [
+  ['مرّ يومان بدون رد.','Two days passed without a reply.'],
+  ['مديري يتجاهلني عمدًا.','My manager is deliberately ignoring me.'],
+  ['أرسلت طلبًا بالإيميل.','I sent the request by email.'],
+  ['الطلب مش مهم عند مديري.','The request is unimportant to my manager.']
+];
+function detective() {
+  const labels = [['حقيقة','Fact'],['افتراض','Assumption']];
+  const cards = group => statements.map((text,i) => data.groups[i] === group ? button('fact-card',pair(text),
+    `class="card" data-id="${i}" aria-pressed="${data.selected === i}"`) : '').join('');
+  const hits = data.groups.filter((group,i) => group === i % 2).length;
+  return `<section class="panel"><h2>${t('صنّفوا البطاقات','Sort the cards')}</h2>
+    <div class="choice-list">${cards(-1)}</div>
+    <div class="grid">${labels.map((word,i) => `<div class="lane">
+      ${button('fact-drop',pair(word),`class="drop" data-drop="fact" data-id="${i}"`)}${cards(i)}</div>`).join('')}</div>
+    ${button('fact-check',t('تحقّقوا من التصنيف','Check the sort'),`class="primary" ${data.groups.includes(-1) ? 'disabled' : ''}`)}
+    ${feedback(data.checked && (hits === 4
+      ? t('تصنيف صحيح. الآن اكتبوا كيف تتحقّقوا من أحد الافتراضات.','All four are correct. Now write how you would test one assumption.')
+      : t(`${hits} من 4 في المكان الصحيح. أي جملة نقدر نثبتها من الموقف نفسه؟`,`${hits} of 4 are correct. Which statements can you confirm from the scenario itself?`)))}
+    ${draftFields([['validate',['سؤال تحقّق','Validation question']],['hmw',['كيف ممكن نـ…؟','How might we…?']]])}
+  </section>`;
+}
+
+const scamper = [
+  ['S','استبدل','Substitute'],['C','ادمج','Combine'],['A','كيّف','Adapt'],
+  ['M','عدّل','Modify'],['P','استخدم لغرض آخر','Put to another use'],
+  ['E','احذف','Eliminate'],['R','أعد الترتيب','Rearrange']
+];
+const noteText = note => Array.isArray(note.text) ? pair(note.text) : note.text;
+const totalVotes = id => Object.values(data.votes).flat().filter(vote => vote === id).length;
+const teamVotes = () => data.votes[data.team] || [];
+function brainstorm() {
+  const cards = group => data.notes.filter(note => note.group === group).map(note => `<div class="card-row">
+    ${button('note-select', noteText(note), `class="card note" data-id="${note.id}" aria-pressed="${data.selected === note.id}"`)}
+    ${button('vote', t('صوّت','Vote') + ' · ' + totalVotes(note.id),
+      `data-id="${note.id}" aria-label="${escape(t('صوّت لـ ','Vote for ') + noteText(note) + ' · ' + totalVotes(note.id))}" ${teamVotes().length >= 2 ? 'disabled' : ''}`)}</div>`).join('');
+  const choices = [...data.notes].filter(note => totalVotes(note.id) > 0)
+    .sort((a,b) => totalVotes(b.id) - totalVotes(a.id));
+  const cutoff = choices[Math.min(2, choices.length - 1)];
+  const shortlist = cutoff ? choices.filter(note => totalVotes(note.id) >= totalVotes(cutoff.id)) : [];
+  return `<section class="panel">
+    <h2>${t('اكتبوا الأفكار وجمّعوها','Add and group ideas')}</h2>
+    <form id="addIdea" class="tools">
+      <label class="field" for="newIdea">${t('فكرة جديدة','New idea')}</label>
+      <input required maxlength="120" id="newIdea" style="flex:1;min-width:160px;width:auto">
+      <button class="primary" type="submit">${t('أضيفوا','Add idea')}</button>
+    </form>
+    <p>${t('حرّكوا الملاحظات بالسحب، أو المسوا فكرة ثم وجهتها.','Drag a note, or tap a note and then its destination.')}</p>
+    <div class="tools">${select('team',t('الفريق اللي بصوّت','Voting team'),
+      Array.from({length:8},(_,i) => [i+1,t('فريق ','Team ') + (i+1)]),data.team,false,false)}
+      <p role="status">${t('نقاط هذا الفريق المتبقية: ','Votes left for this team: ')}${2-teamVotes().length}</p>
+      ${button('undo-vote',t('تراجع عن آخر تصويت','Undo last vote'),teamVotes().length ? '' : 'disabled')}
+    </div>
+    <div class="lane">
+      ${button('note-drop',t('أفكار غير مجمّعة','Ungrouped ideas'), 'class="drop" data-drop="note" data-id="-1"')}
+      ${cards(-1)}
+    </div>
+    <div class="grid">${data.groupNames.map((name,i) => `<div class="lane">
+      ${button('note-drop',t('انقلوا للمجموعة ','Move to group ') +(i+1),`class="drop" data-drop="note" data-id="${i}"`)}
+      ${field('group.'+i,t('اسم المجموعة ','Group name ')+(i+1),name)}
+      ${cards(i)}</div>`).join('')}</div>
+    ${button('shortlist',t('اعرضوا أعلى الأفكار تصويتًا','Show the top ideas'),`class="primary" ${choices.length ? '' : 'disabled'}`)}
+  </section>
+  ${data.shortlist ? `<section class="panel result">
+    <h2>${t('طوّروا فكرة من القائمة باستخدام SCAMPER','Develop one shortlisted idea with SCAMPER')}</h2>
+    <p>${t('الأفكار المتعادلة على الحدّ تظهر معًا. اختاروا فكرة باتفاق المجموعة.','Ideas tied at the cutoff appear together. Agree on one as a group.')}</p>
+    <ol>${shortlist.map(note => `<li>${escape(noteText(note))} · ${totalVotes(note.id)}</li>`).join('')}</ol>
+    <div class="grid">
+      ${select('idea',t('الفكرة','Idea'),shortlist.map(note => [note.id,noteText(note)]),data.idea)}
+      ${select('scamper',t('أداة SCAMPER','SCAMPER prompt'),scamper.map(([letter,a,e]) => [letter,letter+' — '+t(a,e)]),data.scamper)}
+    </div>
+    ${field('revision',t('كيف صارت الفكرة بعد التعديل؟','What did the idea become after the change?'),data.revision,true)}
+  </section>` : ''}`;
+}
+
+const steps = [
+  ['HR يؤكّد تاريخ المباشرة — يوم 0','HR confirms the start date — day 0'],
+  ['الإدارة تحدّد مكان الموظف — يوم عمل','Admin assigns a desk — one working day'],
+  ['طلب IT ينتظر دورة تجميع الطلبات الأسبوعية — 4 أيام','The IT request waits for the weekly queue — four days'],
+  ['IT يجهّز الحساب والجهاز — يوم عمل','IT sets up the account and device — one working day']
+];
+function processGame() {
+  const correct = data.order.every((id,i) => id === i);
+  const summary = data.proposed ? t('المسار المقترح','Proposed flow') : t('المسار الحالي','Current flow');
+  return `<section class="panel"><h2>${summary}</h2>
+    <ol class="order">${data.order.map((id,i) => `<li><div class="card-row">
+      <span>${pair(steps[id])}</span>
+      ${button('step-up','↑',`data-id="${i}" aria-label="${escape(t('حرّك للأعلى: ','Move up: ')+pair(steps[id]))}" ${i === 0 ? 'disabled' : ''}`)}
+      ${button('step-down','↓',`data-id="${i}" aria-label="${escape(t('حرّك للأسفل: ','Move down: ')+pair(steps[id]))}" ${i === 3 ? 'disabled' : ''}`)}
+    </div></li>`).join('')}</ol>
+    ${data.proposed ? `<p>${t('استخدموا الأزرار لاقتراح ترتيب جديد. إذا بدكم تغيّروا قاعدة الانتظار نفسها، اكتبوا التعديل وسببه.','Use the arrows for a new order. If you would change the waiting rule, write the change and why.')}</p>
+      ${draftFields([['change',['التعديل وسبب اختياره','Change and rationale']],['measure',['كيف نقيس إن الانتظار قلّ؟','How will we measure a shorter wait?']]])}
+      ${button('process-back',t('اعرضوا المسار الحالي','Show the current flow'))}` :
+      `${select('wait',t('وين أطول انتظار؟','Where is the longest wait?'),steps.map((words,i)=>[i,pair(words)]),data.wait)}
+      ${button('process-check',t('تحقّقوا من المسار','Check the flow'),`class="primary" ${data.wait === '' ? 'disabled' : ''}`)}
+      ${feedback(data.checked && (correct && data.wait === '2'
+        ? t('صحيح. الانتظار الأكبر قبل ما يبدأ IT بالتجهيز.','Correct. The biggest wait is before IT starts setup.')
+        : t('راجعوا ترتيب تسليم الطلب وأوقات الخطوات.','Review the handoff sequence and the step timings.')))}
+      ${data.checked && correct && data.wait === '2' ? button('process-propose',t('ابنوا المسار المقترح','Build the proposed flow')) : ''}`}
+  </section>`;
+}
+
+function pilot() {
+  const values = [
+    ['owner',['مين مسؤول عن التجربة؟','Who owns the pilot?'],[['shift','مشرف الوردية','Shift supervisor'],['production','ممثل الإنتاج','Production representative'],['qa','ممثل QA','QA representative']]],
+    ['scale',['وين رح تجرّبوا؟','Where will you test?'],[['one','وردية واحدة','One shift'],['line','خط واحد','One line'],['two','ورديتان على خط واحد','Two shifts on one line']]],
+    ['metric',['شو رح تقيسوا أولًا؟','What will you measure first?'],[['errors','عدد النواقص عند التسليم','Missing items per handover'],['time','وقت التسليم','Handover time'],['both','النواقص ووقت التسليم','Missing items and handover time']]]
+  ];
+  return `<section class="panel"><h2>${t('صمّموا التجربة','Design the pilot')}</h2>
+    <div class="grid">${values.map(([name,label,options]) => select(name,pair(label),options.map(([id,a,e])=>[id,t(a,e)]),data[name],data.shown)).join('')}</div>
+    ${field('target',t('حدّ النجاح قبل كشف النتيجة','Success threshold before revealing results'),data.target,false,data.shown)}
+    ${button('pilot-reveal',t('اكشفوا النتيجة','Reveal the result'),`class="primary" ${data.owner && data.scale && data.metric && data.target.trim() && !data.shown ? '' : 'disabled'}`)}
+  </section>
+  ${data.shown ? `<section class="panel result"><h2>${t('نتيجة افتراضية بعد أسبوع','Illustrative result after one week')}</h2>
+    <p>${t('النواقص نزلت من 8 إلى 3 لكل 20 عملية تسليم. متوسط الوقت زاد من 6 إلى 9 دقائق.','Missing items fell from 8 to 3 per 20 handovers. Average handover time rose from 6 to 9 minutes.')}</p>
+    <div class="choice-list">${[['expand','نوسّع','Expand'],['adapt','نعدّل ونعيد التجربة','Adapt and retest'],['stop','نوقف','Stop']].map(([id,a,e]) =>
+      button('decision',t(a,e),`data-id="${id}" aria-pressed="${data.decision === id}"`)).join('')}</div>
+    ${field('reason',t('حضّروا عرض 30 ثانية: قراركم، الرقم اللي استندتوا له، والخطوة الجاية','Prepare a 30-second pitch: decision, supporting number, and next step'),data.reason,true)}
+    ${feedback(data.decision && t('قارنوا قراركم بحدّ النجاح اللي كتبتوه قبل النتيجة.','Compare your decision with the success threshold you set before the result.'))}
+  </section>` : ''}`;
+}
+
+const games = {mod1:mindset,m2l1:detective,m2l2:brainstorm,m2l3:processGame,mod3:pilot};
+function renderGame() {
+  const page = pages[active];
+  $('back').href = '../#'+page.anchor;
+  $('title').textContent = pair(page.title);
+  $('nav').innerHTML = (active === 'mod2' ? ids.slice(1,4) : ids).map(id =>
+    `<a href="#${id}" ${active === id ? 'aria-current="page"' : ''}>${pair(pages[id].short)}</a>`).join('');
+  $('writing').hidden = !games[active];
+  $('reset').hidden = !games[active];
+  $('content').innerHTML = games[active]
+    ? `<section class="lead"><p><strong>${page.time} ${t('دقائق','min')}</strong> · ${pair(page.scenario)}</p>
+      <p>${pair(page.guide)}</p></section><div id="game">${games[active]()}</div>`
+    : `<div class="lead"><p>${t('اختاروا نشاط أحد الدروس الثلاثة.','Choose an activity for one of the three lessons.')}</p></div>`;
+  draw();
+}
+function route() {
+  const hash = location.hash.slice(1);
+  active = Object.hasOwn(pages,hash) ? hash : 'mod1';
+  data = games[active] ? load(active) : null;
+  drag = activeStroke = null;
+  renderGame();
+}
+function change() {
+  save();
+  const el = document.activeElement;
+  const match = el?.dataset.do
+    ? [...$('game').querySelectorAll('[data-do]')].indexOf(el) : -1;
+  $('game').innerHTML = games[active]();
+  if (match !== -1) $('game').querySelectorAll('[data-do]')[match]?.focus({preventScroll:true});
+}
+const actions = {
+  'mind-choice': id => { data.choice = Number(id); data.checked = false; },
+  'mind-check': () => { data.checked = true; },
+  'fact-card': id => { data.selected = Number(id); },
+  'fact-drop': id => {
+    if (data.selected == null) return;
+    data.groups[data.selected] = Number(id);
+    data.selected = null;
+    data.checked = false;
+  },
+  'fact-check': () => { if (!data.groups.includes(-1)) data.checked = true; },
+  'note-select': id => { data.selected = Number(id); },
+  'note-drop': id => {
+    const note = data.notes.find(note => note.id === data.selected);
+    if (note) note.group = Number(id);
+    data.selected = null;
+  },
+  vote: id => {
+    if (teamVotes().length >= 2) return;
+    data.votes[data.team] = [...teamVotes(),Number(id)];
+    data.shortlist = false;
+    data.idea = '';
+  },
+  'undo-vote': () => {
+    data.votes[data.team] = teamVotes().slice(0,-1);
+    data.shortlist = false;
+    data.idea = '';
+  },
+  shortlist: () => { data.shortlist = true; },
+  'step-up': id => moveStep(Number(id), -1),
+  'step-down': id => moveStep(Number(id), 1),
+  'process-check': () => { data.checked = true; },
+  'process-propose': () => {
+    data.currentOrder = [...data.order];
+    data.order = data.proposedOrder || [...data.order];
+    data.proposed = true;
+  },
+  'process-back': () => {
+    data.proposedOrder = [...data.order];
+    data.order = [...data.currentOrder];
+    data.proposed = false;
+  },
+  'pilot-reveal': () => { if (data.owner && data.scale && data.metric && data.target.trim()) data.shown = true; },
+  decision: id => { data.decision = id; }
+};
+function moveStep(i,offset) {
+  const j = i + offset;
+  if (i < 0 || j < 0 || i >= data.order.length || j >= data.order.length) return;
+  [data.order[i],data.order[j]] = [data.order[j],data.order[i]];
+  if (!data.proposed) data.checked = false;
+}
+
+$('content').addEventListener('click', event => {
+  const button = event.target.closest('[data-do]');
+  if (!button || !actions[button.dataset.do]) return;
+  actions[button.dataset.do](button.dataset.id);
+  change();
+});
+$('content').addEventListener('input', event => {
+  const name = event.target.dataset.field;
+  if (!name) return;
+  const value = event.target.value;
+  if (name.startsWith('draft.')) data.fields[name.slice(6)] = value;
+  else if (name.startsWith('group.')) data.groupNames[Number(name.slice(6))] = value;
+  else data[name] = value;
+  if (name === 'target') {
+    const reveal = $('game').querySelector('[data-do="pilot-reveal"]');
+    reveal.disabled = !(data.owner && data.scale && data.metric && data.target.trim()) || data.shown;
+  }
+  save();
+});
+$('content').addEventListener('change', event => {
+  if (event.target.tagName !== 'SELECT') return;
+  const name = event.target.dataset.field;
+  if (!name) return;
+  data[name] = event.target.value;
+  if (name === 'wait') data.checked = false;
+  if (['owner','scale','metric','wait','team'].includes(name)) change();
+  else save();
+});
+$('content').addEventListener('submit', event => {
+  if (event.target.id !== 'addIdea') return;
+  event.preventDefault();
+  const text = $('newIdea').value.trim();
+  if (!text) return;
+  data.notes.push({id:data.notes.length,text,group:-1});
+  change();
+  $('newIdea').focus();
+});
+$('content').addEventListener('pointerdown', event => {
+  const card = event.target.closest('[data-do="note-select"],[data-do="fact-card"]');
+  if (!card || event.button !== 0) return;
+  drag = {id:Number(card.dataset.id), type:card.dataset.do === 'note-select' ? 'note' : 'fact',
+    x:event.clientX,y:event.clientY,pointer:event.pointerId};
+});
+window.addEventListener('pointercancel', () => { drag = null; });
+window.addEventListener('pointerup', event => {
+  if (!drag || event.pointerId !== drag.pointer) return;
+  const origin = drag;
+  drag = null;
+  if (Math.hypot(event.clientX-origin.x,event.clientY-origin.y) < 12) return;
+  const target = document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-drop]');
+  if (target?.dataset.drop !== origin.type) return;
+  data.selected = origin.id;
+  actions[origin.type+'-drop'](target.dataset.id);
+  change();
+});
+
+const board = $('board');
+const ctx = board.getContext('2d');
+function draw() {
+  if (!data || $('writing').hidden) return;
+  const {width,height} = board.getBoundingClientRect();
+  if (!width || !height) return;
+  const pixels = Math.min(devicePixelRatio || 1, 3);
+  if (board.width !== Math.round(width * pixels) || board.height !== Math.round(height * pixels)) {
+    board.width = Math.round(width * pixels);
+    board.height = Math.round(height * pixels);
+  }
+  ctx.setTransform(pixels,0,0,pixels,0,0);
+  ctx.clearRect(0,0,width,height);
+  ctx.strokeStyle = ctx.fillStyle = '#0c2245';
+  ctx.lineWidth = 3;
+  ctx.lineCap = ctx.lineJoin = 'round';
+  for (const stroke of data.ink) {
+    const [x,y] = stroke[0];
+    ctx.beginPath();
+    if (stroke.length === 1) {
+      ctx.arc(x*width,y*height,1.5,0,2*Math.PI);
+      ctx.fill();
+    } else {
+      ctx.moveTo(x*width,y*height);
+      for (const [px,py] of stroke.slice(1)) ctx.lineTo(px*width,py*height);
+      ctx.stroke();
+    }
+  }
+  $('undoInk').disabled = $('clearInk').disabled = !data.ink.length;
+}
+function point(event) {
+  const rect = board.getBoundingClientRect();
+  return [(event.clientX-rect.left)/rect.width,(event.clientY-rect.top)/rect.height];
+}
+board.addEventListener('pointerdown', event => {
+  if (event.button !== 0 || activeStroke) return;
+  const stroke = [point(event)];
+  data.ink.push(stroke);
+  activeStroke = {stroke,id:event.pointerId};
+  board.setPointerCapture(event.pointerId);
+  draw();
+});
+board.addEventListener('pointermove', event => {
+  if (event.pointerId !== activeStroke?.id) return;
+  const previous = activeStroke.stroke.at(-1);
+  const next = point(event);
+  if (Math.hypot(next[0]-previous[0],next[1]-previous[1]) < .002) return;
+  activeStroke.stroke.push(next);
+  draw();
+});
+for (const name of ['pointerup','pointercancel','lostpointercapture']) {
+  board.addEventListener(name,event => {
+    if (event.pointerId !== activeStroke?.id) return;
+    activeStroke = null;
+    save();
+  });
+}
+new ResizeObserver(draw).observe(board);
+$('undoInk').addEventListener('click',() => { data.ink.pop(); save(); draw(); });
+$('clearInk').addEventListener('click',() => {
+  if (!confirm(t('تمسحوا كل الكتابة على اللوح؟','Clear all handwriting from the board?'))) return;
+  data.ink = []; save(); draw();
+});
+$('reset').addEventListener('click',() => {
+  if (!confirm(t('تبدأوا النشاط من جديد؟ راح تنمسح إجابات وكتابة هذا النشاط.','Start this activity over? Its answers and handwriting will be cleared.'))) return;
+  data = {...defaults[active](),ink:[],fields:{}};
+  save();
+  renderGame();
+});
+$('boardTitle').textContent = t('لوح كتابة للمجموعة','Group writing board');
+board.setAttribute('aria-label',t('لوح للكتابة بالإصبع أو القلم','Writing board for touch or pen'));
+$('undoInk').textContent = t('تراجع عن آخر خط','Undo last stroke');
+$('clearInk').textContent = t('امسح اللوح','Clear board');
+$('reset').textContent = t('ابدؤوا النشاط من جديد','Start activity over');
+$('nav').setAttribute('aria-label',t('الأنشطة','Activities'));
+$('back').textContent = t('رجوع للدليل','Back to manual');
+if (window.parent !== window) {
+  $('back').hidden = true;
+  window.addEventListener('keydown', event => {
+    if (event.key === 'Escape') window.parent.postMessage('close-innovation-activity',location.origin);
+  });
+}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
