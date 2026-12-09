@@ -1158,7 +1158,8 @@
     let completedScreenActivities = new Set(SCREEN_ACTIVITY_IDS.filter(id => {
       try {
         const status = JSON.parse(localStorage.getItem(SCREEN_ACTIVITY_PREFIX + id));
-        return status?.left === 5 && status?.right === 5;
+        return status?.left === 5 && status?.right === 5 &&
+          status.creative?.left?.submitted === true && status.creative?.right?.submitted === true;
       } catch { return false; }
     }));
 

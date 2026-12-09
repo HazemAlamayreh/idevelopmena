@@ -11,7 +11,7 @@
   body { margin:0; background:#f1f8fa; color:var(--navy); font:clamp(16px,1.6vw,23px)/1.45 system-ui,sans-serif; }
   header { background:var(--navy); color:white; }
   .wrap { width:min(100% - 28px,1500px); margin:auto; padding-block:14px; }
-  main.wrap { width:calc(100% - clamp(24px, 3vw, 64px)); }
+  main.wrap { width:calc(100% - clamp(20px, 2.2vw, 54px)); }
   .header-row,.side-head,.summary { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
   h1,h2,p { margin:0; }
   h1 { font-size:clamp(1.45rem,3.1vw,2.85rem); line-height:1.2; margin-top:5px; }
@@ -33,7 +33,7 @@
   .summary { padding:8px 12px; border-radius:10px; background:#e0f3f6; margin-bottom:12px; }
   .summary.done { background:#dff3e8; color:#145b39; }
   .count { white-space:nowrap; }
-  .board { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(34px, 7vw, 150px); direction:ltr; }
+  .board { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(60px, 17vw, 400px); direction:ltr; }
   .side { padding:clamp(13px,2vw,25px); border:2px solid #82bfc3; border-radius:17px; min-width:0; background:#edf9f8; }
   .side[data-side="right"] { border-color:#adc6ea; background:#eff5ff; }
   .side-head { border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:15px; }
@@ -60,13 +60,23 @@
   .confetti i:nth-child(3n+2) { background:#486fb7; }
   @keyframes fall { to { transform:translate(28px,220px) rotate(300deg); opacity:0; } }
   @media (prefers-reduced-motion:reduce) { .confetti { display:none; } }
+  .creative-title { margin-bottom:6px; }
+  .creative-prompt { margin-bottom:12px; }
+  .ink-pad { display:block; width:100%; height:clamp(185px,29vh,325px); border:2px solid var(--line); border-radius:12px;
+    background:repeating-linear-gradient(#fff 0 31px,#e6edf2 31px 32px); touch-action:none; cursor:crosshair; }
+  .creative-input { display:block; width:100%; margin-top:10px; padding:8px 12px; font:inherit; color:var(--navy);
+    background:white; border:1px solid #829eae; border-radius:9px; resize:vertical; }
+  .creative-controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:8px; }
+  .creative-controls .next { margin-top:0; margin-inline-start:auto; }
+  button:disabled { opacity:.6; cursor:default; }
+  .written { padding:8px 0; white-space:pre-wrap; overflow-wrap:anywhere; }
   .talk,.welcome {
     margin-top:12px; background:white; border:1px solid var(--line); border-radius:12px;
     padding:11px 15px;
   }
   .talk strong { margin-inline-end:5px; }
   .foot { display:flex; justify-content:flex-end; margin-top:12px; }
-  @media (max-width:620px) { .board { grid-template-columns:1fr; gap:14px; } .question { min-height:auto; } }
+  @media (max-width:720px) { .board { grid-template-columns:1fr; gap:14px; } .question { min-height:auto; } }
 </style>
 </head>
 <body>
@@ -201,7 +211,8 @@ let progress;
 let feedback;
 let pending;
 const memory = new Map();
-const empty = () => ({left:0,right:0,first:{left:[],right:[]}});
+const blankCreative = () => ({submitted:false,text:'',ink:[]});
+const empty = () => ({left:0,right:0,first:{left:[],right:[]},creative:{left:blankCreative(),right:blankCreative()}});
 
 function getProgress(id) {
   if (memory.has(id)) return memory.get(id);
@@ -216,6 +227,15 @@ function getProgress(id) {
           first.every(value => typeof value === 'boolean')) {
         result[side] = count;
         result.first[side] = first;
+        const savedCreative = saved?.creative?.[side];
+        if (count === games[id][side].length && savedCreative) {
+          const text = typeof savedCreative.text === 'string' ? savedCreative.text.slice(0,240) : '';
+          const ink = Array.isArray(savedCreative.ink) ? savedCreative.ink.slice(0,75).filter(stroke =>
+            Array.isArray(stroke) && stroke.length > 0 && stroke.length <= 240 &&
+            stroke.every(point => Array.isArray(point) && point.length === 2 &&
+              point.every(value => Number.isFinite(value) && value >= 0 && value <= 1))) : [];
+          result.creative[side] = {text,ink,submitted:savedCreative.submitted === true && Boolean(text.trim() || ink.length)};
+        }
       }
     }
   } catch {}
@@ -224,7 +244,7 @@ function getProgress(id) {
 }
 function isComplete(id) {
   const result = getProgress(id);
-  return sides.every(side => result[side] === games[id][side].length);
+  return sides.every(side => result[side] === games[id][side].length && result.creative[side].submitted);
 }
 function score(side) {
   const correct = progress.first[side].filter(Boolean).length;
@@ -248,7 +268,7 @@ function renderUnit() {
   const summary = $('summary');
   summary.classList.toggle('done',complete === unit.games.length);
   const guide = gameId
-    ? t('كل فريق يلمس الإجابة في جهته. السكور من أول محاولة.','Each team taps an answer on its side. Only the first attempt counts.')
+    ? t('السكور من أول محاولة في الأسئلة الخمسة. بعدها تحدّي رسم أو كتابة.','Only first attempts on the five questions count. Then comes a drawing or writing challenge.')
     : t('اختاروا نشاط الدرس.','Choose a lesson activity.');
   summary.replaceChildren();
   const instructions = document.createElement('span');
@@ -275,8 +295,183 @@ function renderUnit() {
   }));
 }
 
+const creativePrompts = {
+  mod1: {
+    left: ['ارسم زرًّا سحريًّا بيحوّل «هيك تعوّدنا» إلى «خلّينا نجرّب». شو بتسمّيه؟','Draw a magic button that turns “We’ve always done it this way” into “Let’s try.” What would you call it?'],
+    right: ['اكتب شعار إعلان مدته 3 ثوانٍ يقنع زميلك يجرّب طريقة جديدة.','Write a three-second ad slogan that gets a colleague to try a new way of working.']
+  },
+  m2l1: {
+    left: ['ارسم فقاعة تفكير فوق راس شخص ما وصله رد. اكتب فيها افتراضًا طريفًا، وتحته سؤال تحقّق.','Draw a thought bubble over someone waiting for a reply. Add a funny assumption and a question to check it.'],
+    right: ['حوّل «الكل بنسى الطلبات» إلى سؤال «كيف ممكن…؟» لو كان عنوان فيلم كوميدي.','Turn “Everyone forgets requests” into a “How might we…?” question that could be the title of a comedy.']
+  },
+  m2l2: {
+    left: ['ارسم فكرة ممكن تخلي الموظف الجديد يطلب المساعدة بلا تردّد. اعطِ الفكرة اسم اختراع مضحك.','Draw an idea that makes it easy for a new hire to ask for help. Give the invention a funny name.'],
+    right: ['ادمج «مرشد» و«قائمة مهام» على طريقة SCAMPER. ارسم الاختراع أو اكتب شعاره.','Use SCAMPER to combine a buddy and a checklist. Draw the invention or write its slogan.']
+  },
+  m2l3: {
+    left: ['ارسم الطلب وهو عالق بزحمة خطوات. حطّ نجمة عند المكان اللي بتنقذه منه.','Draw a request stuck in a traffic jam of steps. Put a star where you would rescue it.'],
+    right: ['ارسم سجلًّا بيقول «رجّعوني مرة ثانية!». اكتب له نصيحة من 5 كلمات تساعده يوصل كامل.','Draw a record saying, “They sent me back again!” Give it five words of advice to get through complete.']
+  },
+  mod3: {
+    left: ['ارسم أصغر تجربة ممكنة لفكرة كبيرة. شو بتحط على لافتة «افتتاح التجربة»؟','Draw the smallest possible pilot for a big idea. What would its opening-day sign say?'],
+    right: ['اكتب إعلان نتيجة التجربة بأسلوب معلّق مباراة. اذكر رقمًا واحدًا وخطوة جاية.','Announce a pilot result like a sports commentator. Include one number and the next step.']
+  }
+};
+
+function paint(canvas) {
+  const draft = progress?.creative[canvas.dataset.inkSide];
+  const rect = canvas.getBoundingClientRect();
+  if (!draft || !rect.width || !rect.height) return;
+  const ratio = Math.min(devicePixelRatio || 1,3);
+  const width = Math.round(rect.width * ratio);
+  const height = Math.round(rect.height * ratio);
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width;
+    canvas.height = height;
+  }
+  const context = canvas.getContext('2d');
+  context.clearRect(0,0,width,height);
+  context.strokeStyle = context.fillStyle = '#0c2245';
+  context.lineWidth = 3 * ratio;
+  context.lineCap = context.lineJoin = 'round';
+  for (const stroke of draft.ink) {
+    const [x,y] = stroke[0];
+    context.beginPath();
+    if (stroke.length === 1) {
+      context.arc(x*width,y*height,1.6*ratio,0,2*Math.PI);
+      context.fill();
+    } else {
+      context.moveTo(x*width,y*height);
+      for (const [px,py] of stroke.slice(1)) context.lineTo(px*width,py*height);
+      context.stroke();
+    }
+  }
+}
+const padObserver = new ResizeObserver(entries => entries.forEach(({target}) => paint(target)));
+
+function drawWithPointer(canvas,draft,refresh) {
+  let active;
+  function point(event) {
+    const rect = canvas.getBoundingClientRect();
+    const clamp = value => Math.round(Math.min(1,Math.max(0,value))*1000)/1000;
+    return [clamp((event.clientX-rect.left)/rect.width),clamp((event.clientY-rect.top)/rect.height)];
+  }
+  canvas.addEventListener('pointerdown',event => {
+    if (event.button !== 0 || active || draft.ink.length >= 75) return;
+    const stroke = [point(event)];
+    draft.ink.push(stroke);
+    active = {id:event.pointerId,stroke};
+    canvas.setPointerCapture(event.pointerId);
+    refresh();
+  });
+  canvas.addEventListener('pointermove',event => {
+    if (event.pointerId !== active?.id) return;
+    const next = point(event);
+    const last = active.stroke.at(-1);
+    if (Math.hypot(next[0]-last[0],next[1]-last[1]) < .003) return;
+    if (active.stroke.length >= 240) {
+      active.stroke = [last];
+      if (draft.ink.length >= 75) return;
+      draft.ink.push(active.stroke);
+    }
+    active.stroke.push(next);
+    paint(canvas);
+  });
+  for (const name of ['pointerup','pointercancel','lostpointercapture']) {
+    canvas.addEventListener(name,event => {
+      if (event.pointerId !== active?.id) return;
+      active = null;
+      storeProgress();
+    });
+  }
+}
+
+function hasCreativeAnswer(draft) {
+  return Boolean(draft.ink.length || draft.text.trim());
+}
+function submitCreative(side) {
+  const draft = progress.creative[side];
+  if (!hasCreativeAnswer(draft)) return;
+  draft.submitted = true;
+  storeProgress();
+  renderUnit();
+  $('replay').hidden = !isComplete(gameId);
+}
+function renderCreative(side,board) {
+  const draft = progress.creative[side];
+  const finished = isComplete(gameId);
+  const heading = document.createElement('h2');
+  heading.className = 'creative-title';
+  heading.tabIndex = -1;
+  heading.textContent = finished ? t('إبداع الفريق','Your team’s creation') : t('✎ جولة الرسم والكتابة','✎ Draw or write');
+  const prompt = document.createElement('p');
+  prompt.className = 'creative-prompt';
+  prompt.textContent = words(creativePrompts[gameId][side]);
+  const canvas = document.createElement('canvas');
+  canvas.className = 'ink-pad';
+  canvas.dataset.inkSide = side;
+  canvas.setAttribute('aria-label',t('لوح الكتابة والرسم','Drawing and handwriting pad'));
+  board.append(heading,prompt,canvas);
+  padObserver.observe(canvas);
+  paint(canvas);
+
+  if (draft.submitted) {
+    if (draft.text.trim()) {
+      const written = document.createElement('p');
+      written.className = 'written';
+      written.textContent = draft.text;
+      board.append(written);
+    }
+    if (!finished) {
+      const waiting = document.createElement('p');
+      waiting.className = 'response';
+      waiting.setAttribute('role','status');
+      waiting.textContent = t('✓ وصل إبداعكم. بنستنى الفريق الثاني قبل النتيجة.','✓ Submitted. Results appear when the other team is done.');
+      board.append(waiting);
+    }
+    return;
+  }
+
+  const typed = document.createElement('textarea');
+  typed.className = 'creative-input';
+  typed.rows = 2;
+  typed.maxLength = 240;
+  typed.value = draft.text;
+  typed.placeholder = t('أو اكتبوا هون بالكيبورد…','Or type here…');
+  typed.setAttribute('aria-label',t('إجابة مكتوبة بالكيبورد','Typed response'));
+  const controls = document.createElement('div');
+  controls.className = 'creative-controls';
+  const makeButton = (label,action) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.dataset[action] = '';
+    return button;
+  };
+  const undo = makeButton(t('تراجع','Undo'),'undoInk');
+  const clear = makeButton(t('مسح الرسم','Clear drawing'),'clearInk');
+  const submit = makeButton(t('سلّموا التحدّي','Submit challenge'),'submitCreative');
+  submit.className = 'next';
+  controls.append(undo,clear,submit);
+  board.append(typed,controls);
+  function refresh() {
+    undo.disabled = clear.disabled = !draft.ink.length;
+    submit.disabled = !hasCreativeAnswer(draft);
+    paint(canvas);
+  }
+  typed.addEventListener('input',() => {
+    draft.text = typed.value;
+    submit.disabled = !hasCreativeAnswer(draft);
+    storeProgress();
+  });
+  drawWithPointer(canvas,draft,refresh);
+  refresh();
+}
+
 function renderSide(side) {
   const board = $(side);
+  const oldPad = board.querySelector(".ink-pad");
+  if (oldPad) padObserver.unobserve(oldPad);
   const questions = games[gameId][side];
   const name = side === 'left' ? t('فريق اليسار','Left team') : t('فريق اليمين','Right team');
   const advance = pending[side];
@@ -289,9 +484,13 @@ function renderSide(side) {
   label.textContent = name;
   const count = document.createElement('span');
   count.className = 'status';
-  count.textContent = Math.min(index+1,questions.length) + '/' + questions.length;
+  count.textContent = (index+1) + '/' + (questions.length+1);
   header.append(label,count);
   board.replaceChildren(header);
+  if (index >= questions.length && !isComplete(gameId)) {
+    renderCreative(side,board);
+    return;
+  }
   if (index >= questions.length) {
     const complete = document.createElement('div');
     complete.className = 'lane-done';
@@ -303,35 +502,30 @@ function renderSide(side) {
     scoreLine.dir = 'ltr';
     scoreLine.textContent = score(side) + '/100';
     complete.append(title,scoreLine);
-    if (!isComplete(gameId)) {
-      const waiting = document.createElement('p');
-      waiting.textContent = t('بانتظار الفريق الثاني','Waiting for the other team');
-      complete.append(waiting);
-    } else {
-      const other = side === 'left' ? 'right' : 'left';
-      const difference = score(side) - score(other);
-      if (difference === 0) {
-        complete.dataset.result = 'tie';
-        title.textContent = t('تعادل','Tie');
-      } else if (difference > 0) {
-        complete.dataset.result = 'win';
-        title.textContent = t('🏆 مبروك، فزتوا!','🏆 Congratulations, you won!');
-        const confetti = document.createElement('div');
-        confetti.className = 'confetti';
-        confetti.setAttribute('aria-hidden','true');
-        for (let i=0;i<14;i++) {
-          const piece = document.createElement('i');
-          piece.style.setProperty('--x',(i*7+3)+'%');
-          piece.style.setProperty('--delay',(i%5*90)+'ms');
-          confetti.append(piece);
-        }
-        complete.append(confetti);
-      } else {
-        complete.dataset.result = 'loss';
-        title.textContent = t('خسرتوا هالجولة','You lost this round');
+    const other = side === 'left' ? 'right' : 'left';
+    const difference = score(side) - score(other);
+    if (difference === 0) {
+      complete.dataset.result = 'tie';
+      title.textContent = t('تعادل','Tie');
+    } else if (difference > 0) {
+      complete.dataset.result = 'win';
+      title.textContent = t('🏆 مبروك، فزتوا!','🏆 Congratulations, you won!');
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.setAttribute('aria-hidden','true');
+      for (let i=0;i<14;i++) {
+        const piece = document.createElement('i');
+        piece.style.setProperty('--x',(i*7+3)+'%');
+        piece.style.setProperty('--delay',(i%5*90)+'ms');
+        confetti.append(piece);
       }
+      complete.append(confetti);
+    } else {
+      complete.dataset.result = 'loss';
+      title.textContent = t('خسرتوا هالجولة','You lost this round');
     }
     board.append(complete);
+    renderCreative(side,board);
     return;
   }
   const [prompt,options,answer] = questions[index];
@@ -365,7 +559,7 @@ function renderSide(side) {
     next.type = 'button';
     next.className = 'next';
     next.dataset.next = '';
-    next.textContent = progress[side] === questions.length ? t('إنهاء','Finish') : t('السؤال التالي','Next question');
+    next.textContent = progress[side]+1 === questions.length ? t('الجولة السادسة','Round six') : t('السؤال التالي','Next question');
     board.append(next);
   }
 }
@@ -393,14 +587,26 @@ function goNext(side) {
 function play(event,button) {
   const lane = button.closest('.side');
   const side = lane.dataset.side;
-  const isNext = 'next' in button.dataset;
-  if (isNext) goNext(side);
-  else answerQuestion(side,Number(button.dataset.answer));
+  const action = button.dataset;
+  if ('undoInk' in action || 'clearInk' in action) {
+    const ink = progress.creative[side].ink;
+    if ('undoInk' in action) ink.pop();
+    else ink.length = 0;
+    storeProgress();
+    paint(lane.querySelector('.ink-pad'));
+    lane.querySelector('[data-undo-ink]').disabled = lane.querySelector('[data-clear-ink]').disabled = !ink.length;
+    lane.querySelector('[data-submit-creative]').disabled = !hasCreativeAnswer(progress.creative[side]);
+    return;
+  }
+  const submitted = 'submitCreative' in action;
+  if (submitted) submitCreative(side);
+  else if ('next' in action) goNext(side);
+  else answerQuestion(side,Number(action.answer));
   renderSide(side);
-  if (isNext && isComplete(gameId)) renderSide(side === 'left' ? 'right' : 'left');
+  if (submitted && isComplete(gameId)) renderSide(side === 'left' ? 'right' : 'left');
   if (event.type === 'click' && !event.detail) {
-    const focus = isNext ? lane.querySelector('h2') :
-      lane.querySelector('.next') || lane.querySelector('.answer:not(.retry)');
+    const focus = 'answer' in action ? lane.querySelector('.next') || lane.querySelector('.answer:not(.retry)') :
+      lane.querySelector('h2');
     focus?.focus({preventScroll:true});
   }
 }
@@ -451,7 +657,7 @@ function route() {
   renderUnit();
   publishProgress();
 }
-$('welcome').textContent = t('لكل فريق خمسة أسئلة متدرّجة، وثلاثة خيارات بكل سؤال.','Each team gets five questions of increasing difficulty, with three choices each.');
+$('welcome').textContent = t('لكل فريق خمسة أسئلة متدرّجة، وبعدها تحدّي رسم أو كتابة.','Each team gets five questions of increasing difficulty, then a drawing or writing challenge.');
 $('talkLabel').textContent = t('سؤال للنقاش (اختياري)','Optional discussion');
 $('replay').textContent = t('إعادة هذا النشاط','Play this activity again');
 $('replay').addEventListener('click',() => {
