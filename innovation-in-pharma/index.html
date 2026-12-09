@@ -1176,7 +1176,7 @@
 
     function activityLink(id) {
       return `<a class="activity-link ${isScreenActivityComplete(id) ? 'is-complete' : ''}"
-        href="activities/?lang=${state.lang}#${id}" data-screen-activity="${id}"
+        href="activities/?lang=${state.lang}&amp;v=round6#${id}" data-screen-activity="${id}"
         onclick="return openActivity(event, this)">${screenActivityLabel(id)}</a>`;
     }
 
