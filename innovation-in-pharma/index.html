@@ -1154,11 +1154,11 @@
 
     /* ===== Main Render ===== */
     const SCREEN_ACTIVITY_IDS = ['mod1', 'm2l1', 'm2l2', 'm2l3', 'mod3'];
-    const SCREEN_ACTIVITY_PREFIX = 'pharma-touch-activity-v2:';
+    const SCREEN_ACTIVITY_PREFIX = 'pharma-touch-activity-v3:';
     let completedScreenActivities = new Set(SCREEN_ACTIVITY_IDS.filter(id => {
       try {
         const status = JSON.parse(localStorage.getItem(SCREEN_ACTIVITY_PREFIX + id));
-        return status?.left === 2 && status?.right === 2;
+        return status?.left === 5 && status?.right === 5;
       } catch { return false; }
     }));
 

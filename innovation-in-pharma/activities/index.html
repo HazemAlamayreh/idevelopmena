@@ -11,6 +11,7 @@
   body { margin:0; background:#f1f8fa; color:var(--navy); font:clamp(16px,1.6vw,23px)/1.45 system-ui,sans-serif; }
   header { background:var(--navy); color:white; }
   .wrap { width:min(100% - 28px,1500px); margin:auto; padding-block:14px; }
+  main.wrap { width:calc(100% - clamp(24px, 3vw, 64px)); }
   .header-row,.side-head,.summary { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
   h1,h2,p { margin:0; }
   h1 { font-size:clamp(1.45rem,3.1vw,2.85rem); line-height:1.2; margin-top:5px; }
@@ -32,7 +33,7 @@
   .summary { padding:8px 12px; border-radius:10px; background:#e0f3f6; margin-bottom:12px; }
   .summary.done { background:#dff3e8; color:#145b39; }
   .count { white-space:nowrap; }
-  .board { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; direction:ltr; }
+  .board { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(34px, 7vw, 150px); direction:ltr; }
   .side { padding:clamp(13px,2vw,25px); border:2px solid #82bfc3; border-radius:17px; min-width:0; background:#edf9f8; }
   .side[data-side="right"] { border-color:#adc6ea; background:#eff5ff; }
   .side-head { border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:15px; }
@@ -47,13 +48,25 @@
   .next { margin-top:6px; background:var(--teal); border-color:var(--teal); color:white; }
   .next:hover { background:#00666d; color:white; }
   .lane-done { display:grid; place-content:center; min-height:190px; text-align:center; color:#145b39; gap:8px; }
+  .score { font-size:clamp(2rem,5vw,4rem); font-weight:900; line-height:1.1; }
+  .lane-done { position:relative; overflow:hidden; }
+  .lane-done[data-result="loss"] { color:#82343a; }
+  .lane-done[data-result="tie"] { color:var(--navy); }
+  .confetti { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .confetti i { position:absolute; width:8px; height:13px; top:-18px; left:var(--x);
+    background:#f5ae2c; border-radius:2px; animation:fall 1.6s ease-in both;
+    animation-delay:var(--delay); }
+  .confetti i:nth-child(3n+1) { background:#007980; }
+  .confetti i:nth-child(3n+2) { background:#486fb7; }
+  @keyframes fall { to { transform:translate(28px,220px) rotate(300deg); opacity:0; } }
+  @media (prefers-reduced-motion:reduce) { .confetti { display:none; } }
   .talk,.welcome {
     margin-top:12px; background:white; border:1px solid var(--line); border-radius:12px;
     padding:11px 15px;
   }
   .talk strong { margin-inline-end:5px; }
   .foot { display:flex; justify-content:flex-end; margin-top:12px; }
-  @media (max-width:620px) { .board { grid-template-columns:1fr; } .question { min-height:auto; } }
+  @media (max-width:620px) { .board { grid-template-columns:1fr; gap:14px; } .question { min-height:auto; } }
 </style>
 </head>
 <body>
@@ -92,65 +105,95 @@ const games = {
     unit:'mod1', anchor:'module-1', title:['جرّب زاوية ثانية','Try another angle'],
     talk:['شو مثال على «هيك تعوّدنا» بنسمعه بالشغل؟','Where do we hear “we’ve always done it this way” at work?'],
     left:[
-      [['«من زمان بنعمل هيك.» أي عائق؟','“We’ve always done it this way.” Which barrier is this?'], [['التمسّك بالمألوف','Sticking with the familiar'],['الخوف من الخطأ','Fear of making a mistake']],0],
-      [['أي سؤال بيفتح مجال للتغيير؟','Which question opens the door to change?'], [['ليش نتعب حالنا؟','Why even bother?'],['شو خطوة صغيرة ممكن نجرّبها؟','What small step could we try?']],1]
+      [["شو يعني الابتكار؟", "What is innovation?"], [["فكرة مطبّقة بتضيف قيمة", "An idea applied to create value"], ["أي فكرة جديدة", "Any new idea"], ["أي جهاز جديد", "Any new device"]], 0],
+      [["«من زمان بنعمل هيك». أي عائق؟", "“We’ve always done it this way.” Which barrier?"], [["التثبيت الوظيفي", "Functional fixedness"], ["الخوف من الفشل", "Fear of failure"], ["التمسّك بالمألوف", "Sticking with the familiar"]], 2],
+      [["المراجعون انزعجوا من الانتظار. شو سؤال يفتح أكثر من حل؟", "Visitors dislike waiting. Which question opens up more solutions?"], [["أي جهاز نشتري؟", "Which device should we buy?"], ["كيف نحسّن تجربة الانتظار؟", "How could we improve the waiting experience?"], ["وين نركّب شاشة؟", "Where can we install a screen?"]], 1],
+      [["زميل قال «الأداة هاي بس للتقارير». أي عائق ظاهر؟", "A colleague says, “This tool is only for reports.” Which barrier is evident?"], [["التثبيت الوظيفي", "Functional fixedness"], ["التمسّك بالمألوف", "Sticking with the familiar"], ["الخوف من تقييم الآخرين", "Fear of being judged"]], 0],
+      [["الكل مفكّر إن النموذج لازم يضل ورقي. شو نعمل أولاً؟", "Everyone assumes the form must stay on paper. What should we do first?"], [["نطلب نظام إلكتروني فوراً", "Request a digital system immediately"], ["نعمّم النموذج الحالي", "Roll out the current form"], ["نراجع المتطلب ونتأكد شو بيفرض", "Check what the requirement actually specifies"]], 2]
     ],
     right:[
-      [['شو خلا تجربة جهاز الرنين أسهل للطفل؟','What made the MRI experience easier for the child?'], [['تغيير تجربة الطفل','Changing the child’s experience'],['شراء جهاز أسرع','Buying a faster machine']],0],
-      [['متى بتصير الفكرة ابتكار؟','When does an idea become an innovation?'], [['لما نحكي عنها','When we talk about it'],['لما نطبّقها وتضيف قيمة','When we apply it and it adds value']],1]
+      [["شو تغيّر في قصة جهاز الرنين للأطفال؟", "What changed in the children’s MRI example?"], [["سرعة الجهاز", "The scanner’s speed"], ["موقع المستشفى", "The hospital’s location"], ["تجربة الطفل", "The child’s experience"]], 2],
+      [["بنحكي عن الخطأ بدون لوم. شو هالشي بيسهّل؟", "We discuss mistakes without blame. What does this make easier?"], [["اختيار أول فكرة", "Picking the first idea"], ["مشاركة الأفكار والتعلّم", "Sharing ideas and learning"], ["إلغاء المراجعة", "Removing review"]], 1],
+      [["زميل عنده فكرة وساكت لأنه خايف الناس تنتقده. شو العائق؟", "A colleague keeps an idea to themselves for fear of criticism. What is the barrier?"], [["الخوف من الحكم عليه", "Fear of being judged"], ["التثبيت الوظيفي", "Functional fixedness"], ["نقص الأدوات", "Lack of tools"]], 0],
+      [["فريق جرّب نموذج أبسط. أي نتيجة بتبيّن قيمة؟", "A team tried a simpler form. Which result shows value?"], [["ألوان أكثر بالنموذج", "More colors on the form"], ["اقتراحات أكثر خلال الاجتماع", "More suggestions during the meeting"], ["أخطاء أقل بنفس وقت التعبئة", "Fewer errors with the same completion time"]], 2],
+      [["قبل شراء جهاز أسرع بسبب شكاوى الانتظار، شو نتحقّق منه؟", "Before buying a faster device due to wait complaints, what should we check?"], [["شو لون الجهاز الأنسب؟", "What color suits the device?"], ["أي جزء من تجربة الانتظار مزعج؟", "Which part of the waiting experience is frustrating?"], ["أي علامة تجارية أغلى؟", "Which brand costs more?"]], 1]
     ]
   },
   m2l1: {
     unit:'mod2', anchor:'module-2-lesson-1', title:['حقيقة أم افتراض؟','Fact or assumption?'],
     talk:['أي معلومة بتساعدنا نفهم سبب تأخّر الرد؟','What could help us understand why the reply is late?'],
     left:[
-      [['«مرّ يومان ولسّه ما وصل رد.»','“Two days have passed and there’s no reply yet.”'], [['حقيقة','Fact'],['افتراض','Assumption']],0],
-      [['«مديري عم يتجاهلني عمدًا.»','“My manager is ignoring me on purpose.”'], [['حقيقة','Fact'],['افتراض','Assumption']],1]
+      [["«بعثت الإيميل يوم الأحد». حقيقة أم افتراض؟", "“I sent the email on Sunday.” Fact or assumption?"], [["افتراض عن النية", "Assumption about intent"], ["حل للمشكلة", "A solution"], ["حقيقة قابلة للتحقّق", "Verifiable fact"]], 2],
+      [["«ما ردّ لأنه ما بهتم». شو هاي؟", "“They didn’t reply because they don’t care.” What is this?"], [["سؤال تحقّق", "A validation question"], ["افتراض عن السبب", "An assumption about the cause"], ["حقيقة مثبتة", "An established fact"]], 1],
+      [["ما وصلك رد. أي سؤال بيساعدك تتحقّق؟", "You haven’t received a reply. Which question helps you check?"], [["هل وصلك الإيميل؟", "Did you receive my email?"], ["ليش طنّشتني؟", "Why did you ignore me?"], ["كيف نوقف الإيميلات؟", "How do we stop emails?"]], 0],
+      [["أي سؤال «كيف ممكن» بيفتح خيارات أكثر؟", "Which “How might we” question opens up more options?"], [["كيف نفرض الرد خلال ساعة؟", "How might we enforce a one-hour reply?"], ["كيف نركّب تطبيق معين؟", "How might we install a specific app?"], ["كيف نسهّل الرد على الطلبات العاجلة؟", "How might we make it easier to respond to urgent requests?"]], 2],
+      [["وصل طلبين متأخرين. كيف نتحقّق إن المشكلة بتتكرر؟", "Two requests arrived late. How do we check whether it keeps happening?"], [["نختار حل قبل مراجعة السجلات", "Choose a solution before reviewing records"], ["نقارن مواعيد تسليم آخر مجموعة طلبات", "Compare delivery dates across a recent set of requests"], ["نسأل عن رأي شخص واحد", "Ask one person for their opinion"]], 1]
     ],
     right:[
-      [['أي سؤال بيساعدنا نتحقّق؟','Which question helps us check what happened?'], [['ليش تجاهلتني؟','Why did you ignore me?'],['هل وصلك الإيميل؟','Did you receive my email?']],1],
-      [['أي صياغة بتفتح مجال لأكثر من حل؟','Which wording leaves room for several solutions?'], [['كيف ممكن نسهّل الرد على الطلبات العاجلة؟','How might we make it easier to respond to urgent requests?'],['كيف نفرض رد خلال ساعة؟','How do we enforce a one-hour reply?']],0]
+      [["أي عبارة حقيقة إذا النظام بسجّل وقت التسليم؟", "Which statement is factual if the system logs submission time?"], [["التقرير تأخّر بسبب الازدحام", "Traffic delayed the report"], ["التقرير وصل الساعة 3", "The report was submitted at 3"], ["الفريق ما كان مهتم", "The team didn’t care"]], 1],
+      [["«شكلهم ما فهموا المطلوب». شو هاي؟", "“They probably didn’t understand the request.” What is this?"], [["افتراض", "An assumption"], ["معلومة مؤكدة", "A confirmed fact"], ["هدف للتجربة", "A pilot objective"]], 0],
+      [["QA رجّعت الملف بملاحظة عامة. أي سؤال أوضح؟", "QA returned a file with a general comment. Which question is clearest?"], [["ليش بترجّعوا كل إشي؟", "Why do you return everything?"], ["مين لازم يتحمّل الخطأ؟", "Who should take the blame?"], ["أي خانة أو مستند ناقص؟", "Which field or document is missing?"]], 2],
+      [["أي سؤال بيوصف الهدف ويترك الحل مفتوح؟", "Which question states the goal and leaves the solution open?"], [["كيف نضيف توقيع ثالث؟", "How might we add a third signature?"], ["كيف نسهّل تسليم ملف مكتمل من أول مرة؟", "How might we make first-time complete submission easier?"], ["كيف نخلي الجميع يستخدم القالب الجديد؟", "How might we make everyone use the new template?"]], 1],
+      [["موظف كرر خطأ بعد التدريب. شو أفضل تحقّق قبل إعادة التدريب؟", "A new hire repeated an error after training. What should you check before retraining?"], [["نلاحظ تنفيذ الخطوة ونسأله كيف فهمها", "Observe the step and ask how they understood it"], ["نفترض إنه ما ركّز", "Assume they weren’t paying attention"], ["نغيّر المدرّب مباشرة", "Replace the trainer immediately"]], 0]
     ]
   },
   m2l2: {
     unit:'mod2', anchor:'module-2-lesson-2', title:['من التحدّي إلى الفكرة','From challenge to idea'],
     talk:['أي فكرة صغيرة بتساعد الموظف الجديد بأول أسبوع؟','What small idea could help a new hire in week one?'],
     left:[
-      [['أول ما نبلّش Brainstorming، شو بنعمل؟','What do we do at the start of brainstorming?'], [['نطرح أفكار متنوعة','Generate different ideas'],['نختار أفضل فكرة فورًا','Pick the best idea immediately']],0],
-      [['عنا فكرتين متشابهتين. شو نعمل؟','We have two similar ideas. What could we do?'], [['نحذفهم الثنتين','Remove both'],['نجمّعهم سوا','Group them together']],1]
+      [["بأول الـBrainstorming، شو الهدف؟", "What is the goal at the start of brainstorming?"], [["نحدّد الميزانية", "Set a budget"], ["نطلع أفكار متنوعة", "Generate a range of ideas"], ["نختار فكرة واحدة", "Choose one idea"]], 1],
+      [["شو نعمل بالملاحظات المتشابهة؟", "What should we do with similar notes?"], [["نجمّعها", "Group them"], ["نصوّت قبل ما نقرأها", "Vote before reading them"], ["نحذفها كلها", "Delete them all"]], 0],
+      [["دمج فكرتين بأي حرف من SCAMPER؟", "Which SCAMPER letter combines two ideas?"], [["A — كيّف", "A — Adapt"], ["E — احذف", "E — Eliminate"], ["C — ادمج", "C — Combine"]], 2],
+      [["أي معيار أنسب للتصويت على تحدّي التهيئة؟", "Which criterion fits voting on an onboarding challenge?"], [["الفكرة شكلها ملفت", "The idea looks impressive"], ["الفكرة بتسهّل حصول الموظف الجديد على الدعم", "The idea makes support easier to access"], ["الفكرة اقترحها المدير", "The manager suggested the idea"]], 1],
+      [["فكرتان: مرشد ولقاء متابعة. أي اختيار بدمجهم؟", "Two ideas are a buddy and a check-in. Which option combines them?"], [["المرشد يعمل لقاء متابعة بالأسبوع الأول", "The buddy holds a week-one check-in"], ["نجرّب المرشد وحده", "We try only the buddy"], ["نعمل استبيان بنهاية السنة", "We run a year-end survey"]], 0]
     ],
     right:[
-      [['بعد ما نجمّع الأفكار، كيف نختار شو نطوّر؟','After grouping ideas, how can we choose what to develop?'], [['نصوّت حسب فائدتها للتحدّي','Vote based on how well they address the challenge'],['نختار الفكرة اللي اسمها أطول','Choose the idea with the longest name']],0],
-      [['دمجنا فكرتين في حل واحد. أي حرف من SCAMPER؟','We merged two ideas into one solution. Which SCAMPER letter fits?'], [['S — استبدل','S — Substitute'],['C — ادمج','C — Combine']],1]
+      [["متى بنقيّم أفكار العصف الذهني؟", "When do we evaluate brainstorming ideas?"], [["بعد ما نعطي فرصة لتوليد الأفكار", "After giving people time to generate ideas"], ["مع كل فكرة فور اقتراحها", "Immediately after each idea"], ["قبل ما نسمع الأفكار", "Before we hear the ideas"]], 0],
+      [["شو الغرض من التصويت؟", "What is voting for?"], [["نثبت إن الحل ناجح", "Prove the solution works"], ["نحدّد مين ينفّذ", "Assign implementation owners"], ["نختار أفكار للتطوير", "Shortlist ideas to develop"]], 2],
+      [["استعرنا فكرة تتبّع الشحنات لمتابعة الطلبات. أي حرف؟", "We borrowed parcel tracking for request updates. Which letter fits?"], [["S — استبدل", "S — Substitute"], ["A — كيّف", "A — Adapt"], ["E — احذف", "E — Eliminate"]], 1],
+      [["أي اقتراح بيمثّل Eliminate؟", "Which idea is an example of Eliminate?"], [["نشيل إدخال نفس الرقم مرتين", "Remove duplicate entry of the same number"], ["نكبّر الخط في الحقول", "Enlarge field labels"], ["ندمج نموذجين", "Combine two forms"]], 0],
+      [["فكرة أخذت أعلى تصويت وبدها تطوير. شو الخطوة الأنسب؟", "A top-voted idea needs development. What is the best next step?"], [["نعمّمها مباشرة بناءً على الأصوات", "Roll it out based on votes alone"], ["نرجع نصوّت بدون تعديل", "Vote again without refining anything"], ["نعدّلها بـSCAMPER ونجهّز نسخة للتجربة", "Refine it with SCAMPER and prepare a test version"]], 2]
     ]
   },
   m2l3: {
     unit:'mod2', anchor:'module-2-lesson-3', title:['وين علقت المعاملة؟','Where did it get stuck?'],
     talk:['وين في خطوة بشغلكم ممكن نفحصها بوقت أبكر؟','Which step at work could you check earlier?'],
     left:[
-      [['تجهيز الحساب بياخد يوم. انتظار الطلب 4 أيام. وين التأخير الأكبر؟','Setup takes one day. The request waits four days. Where is the biggest delay?'], [['انتظار الطلب','Waiting for the request'],['تجهيز الحساب','Setting up the account']],0],
-      [['أي مسار بنرسم أولًا؟','Which flow do we map first?'], [['المسار المقترح','Proposed flow'],['المسار اللي بنمشي عليه اليوم','Current flow']],1]
+      [["شو يعني المسار الحالي؟", "What is the current flow?"], [["كيف الشغل ماشي اليوم", "How work happens today"], ["كيف بنتمنى يمشي بكرا", "How we want work to happen tomorrow"], ["مين بقود الورشة", "Who leads the workshop"]], 0],
+      [["خطوة يوم وخطوة انتظار 4 أيام. وين التأخير الأكبر؟", "One step takes a day, another waits four. Where is the longest delay?"], [["خطوة اليوم الواحد", "The one-day step"], ["بداية العملية", "The start of the process"], ["انتظار الأربعة أيام", "The four-day wait"]], 2],
+      [["متى نفحص الخانات الناقصة إذا QA بترجّع السجل؟", "When should we check for missing fields if QA keeps returning records?"], [["بعد إغلاق الطلب", "After closing the request"], ["قبل الإرسال", "Before submission"], ["بعد الإرجاع", "After the record is returned"]], 1],
+      [["نقلنا الفحص لقبل الإرسال. أي تغيير عملنا؟", "We moved the check before submission. What did we change?"], [["ترتيب الخطوات", "The order of steps"], ["اسم النموذج فقط", "Only the form name"], ["هدف الـQA", "QA’s objective"]], 0],
+      [["بدنا نعرف إذا التعديل خفّف الإرجاع. شو نقارن؟", "We want to know if the change reduced returns. What should we compare?"], [["عدد الحقول في كل سجل", "The number of fields in each record"], ["عدد المشاركين بالتدريب", "The number of trainees"], ["نسبة السجلات المرتجعة قبل وبعد لنفس السبب", "The rate of returns for the same reason before and after"]], 2]
     ],
     right:[
-      [['الـQA برجع السجل بسبب خانات ناقصة. متى أنسب وقت نفحصها؟','QA returns the record because fields are missing. When should we check them?'], [['بعد ما يرجع السجل','After the record is returned'],['قبل إرسال السجل','Before sending the record']],1],
-      [['كيف نعرف إذا قلّت النواقص؟','How do we know whether missing entries decreased?'], [['نقارن نسبة السجلات المرتجعة قبل وبعد','Compare the share of returned records before and after'],['نعدّ عدد صفحات النموذج','Count pages in the form']],0]
+      [["شو يعني نقطة الاحتكاك؟", "What is a friction point?"], [["أول خطوة بأي عملية", "The first step of any process"], ["النتيجة اللي بدنا نوصلها", "The outcome we want"], ["خطوة بتسبب انتظار أو إعادة شغل", "A step that causes waiting or rework"]], 2],
+      [["شو بنرسم بعد ما نفهم المسار الحالي؟", "What do we map after understanding the current flow?"], [["جدول الدورات", "The training calendar"], ["المسار المقترح", "The proposed flow"], ["هيكل الإدارة", "The organizational chart"]], 1],
+      [["وين نبحث إذا الطلب بيوقف بين HR وIT؟", "Where do we look if a request stalls between HR and IT?"], [["نقطة تسليم الطلب بين الفريقين", "The handoff between the teams"], ["جلسة تعريف الموظف", "The employee welcome session"], ["لون نموذج IT", "The color of the IT form"]], 0],
+      [["بعد إضافة قائمة تحقق، بدنا نتأكد إنها ما أخّرت الشغل. شو نتابع؟", "After adding a checklist, how do we check it hasn’t slowed the work?"], [["عدد بنود القائمة فقط", "Number of checklist items alone"], ["عدد الخطوط بالمصنع", "Number of production lines"], ["وقت تجهيز وإرسال السجل", "Time to prepare and submit the record"]], 2],
+      [["إذا أكبر تأخير هو انتظار تجميع الطلبات كل أسبوع، أي فكرة بتعالجه مباشرة؟", "If requests wait for weekly batching, which idea directly addresses that delay?"], [["تغيير اسم الطلب", "Rename the request"], ["إرسال الطلب عند جاهزيته", "Send the request once it is ready"], ["تدريب على كتابة الإيميل", "Train staff to write emails"]], 1]
     ]
   },
   mod3: {
     unit:'mod3', anchor:'module-3', title:['جرّبها على نطاق صغير','Start with a small pilot'],
     talk:['وين ممكن نجرّب فكرة صغيرة قبل تعميمها؟','Where could we test a small idea before rolling it out?'],
     left:[
-      [['بدنا نجرّب قائمة تسليم جديدة. من وين نبلّش؟','We want to try a new handover checklist. Where should we start?'], [['وردية واحدة','One shift'],['كل الورديات فورًا','All shifts immediately']],0],
-      [['بدنا نقلّل النواقص في التسليم. شو نقيس؟','We want fewer missing items at handover. What should we measure?'], [['عدد المدن اللي بنشتغل فيها','Number of cities we work in'],['عدد النواقص عند التسليم','Number of missing items at handover']],1]
+      [["شو المقصود بـPilot؟", "What is a pilot?"], [["تعميم كامل", "A full rollout"], ["عرض تقديمي فقط", "A presentation only"], ["تجربة محدودة", "A small-scale test"]], 2],
+      [["وين منجرّب قائمة تسليم جديدة أول مرة؟", "Where should we first try a new handover checklist?"], [["كل الأقسام دفعة واحدة", "All departments at once"], ["وردية واحدة", "One shift"], ["كل الورديات فوراً", "All shifts immediately"]], 1],
+      [["في RACI، مين مسؤول عن تنفيذ المهمة؟", "In RACI, who does the work?"], [["Responsible", "Responsible"], ["Consulted", "Consulted"], ["Informed", "Informed"]], 0],
+      [["هدفنا نقلّل النواقص عند التسليم. شو معيار نجاح مناسب؟", "We want fewer missing items at handover. Which success criterion fits?"], [["قائمة من 4 صفحات", "A checklist with 4 pages"], ["اجتماع أسبوعي إضافي", "One extra weekly meeting"], ["أقل من 4 نواقص لكل 20 تسليم", "Fewer than 4 missing items per 20 handovers"]], 2],
+      [["الهدف أقل من 4 نواقص وبحد أقصى 7 دقائق. النتيجة 3 نواقص و9 دقائق. شو القرار الأنسب؟", "The targets are fewer than 4 missing items and at most 7 minutes. The result is 3 and 9. What fits best?"], [["نعتبر الهدفين تحقّقوا", "Treat both targets as met"], ["نختصر الفحص ونعيد التجربة", "Shorten the check and retest"], ["نعمّمها فوراً", "Roll it out immediately"]], 1]
     ],
     right:[
-      [['في RACI، مين الـResponsible؟','In RACI, who is Responsible?'], [['الشخص اللي بنبلّغه بالنتيجة','The person informed of the result'],['الشخص اللي بنفّذ المهمة','The person who does the work']],1],
-      [['التجربة ما حقّقت الهدف. شو الخطوة الأقرب؟','The pilot missed its target. What is the best next step?'], [['نراجع ونعدّل ونعيد التجربة','Review, adjust and test again'],['نعمّمها على كل الخطوط','Roll it out to every line']],0]
+      [["ليش منجرّب على نطاق صغير؟", "Why do we start with a small test?"], [["نعتمد الحل للأبد", "Approve the solution forever"], ["نتعلّم بسرعة وبأثر محدود", "Learn quickly with limited impact"], ["نتجنّب قياس النتيجة", "Avoid measuring results"]], 1],
+      [["في عرض قصير عن الـPilot، شو لازم نذكر؟", "What belongs in a short pilot pitch?"], [["المشكلة والنتيجة والخطوة الجاية", "The problem, result and next step"], ["كل نقاشات الفريق", "Every team discussion"], ["أسماء كل المشاركين", "Every participant’s name"]], 0],
+      [["متى منحدّد معيار النجاح؟", "When should we set our success criteria?"], [["بعد ما نشوف النتيجة", "After seeing the results"], ["بعد التعميم", "After rollout"], ["قبل ما نبدأ التجربة", "Before we start the pilot"]], 2],
+      [["تجربة واحدة حقّقت الهدف على وردية. شو خطوة منطقية؟", "A one-shift pilot met its goal. What is a sensible next step?"], [["نلغي القياس", "Stop measuring"], ["نجرّب على وردية ثانية بنفس القياس", "Test on a second shift using the same measure"], ["نغيّر المؤشر ونعمّم فوراً", "Change the measure and roll out immediately"]], 1],
+      [["كان في 8 نواقص من 20 قبل التجربة و3 من 20 بعدها. أي جملة أدق؟", "There were 8 missing items per 20 handovers before and 3 per 20 after. Which statement is accurate?"], [["النواقص قلّت بـ5 لكل 20 تسليم", "Missing items fell by 5 per 20 handovers"], ["ما عاد في نواقص نهائياً", "Missing items were eliminated"], ["الوقت قلّ 5 دقائق", "Handover time fell by 5 minutes"]], 0]
     ]
   }
 };
 const sides = ['left','right'];
-const prefix = 'pharma-touch-activity-v2:';
+const prefix = 'pharma-touch-activity-v3:';
 const completionLabel = () => t('مكتمل','Completed');
 let gameId;
 let unitId;
@@ -158,7 +201,7 @@ let progress;
 let feedback;
 let pending;
 const memory = new Map();
-const empty = () => ({left:0,right:0});
+const empty = () => ({left:0,right:0,first:{left:[],right:[]}});
 
 function getProgress(id) {
   if (memory.has(id)) return memory.get(id);
@@ -167,7 +210,13 @@ function getProgress(id) {
     const saved = JSON.parse(localStorage.getItem(prefix + id));
     for (const side of sides) {
       const count = saved?.[side];
-      if (Number.isInteger(count) && count >= 0 && count <= games[id][side].length) result[side] = count;
+      const first = saved?.first?.[side];
+      if (Number.isInteger(count) && count >= 0 && count <= games[id][side].length &&
+          Array.isArray(first) && first.length >= count && first.length <= Math.min(count+1,games[id][side].length) &&
+          first.every(value => typeof value === 'boolean')) {
+        result[side] = count;
+        result.first[side] = first;
+      }
     }
   } catch {}
   memory.set(id,result);
@@ -176,6 +225,10 @@ function getProgress(id) {
 function isComplete(id) {
   const result = getProgress(id);
   return sides.every(side => result[side] === games[id][side].length);
+}
+function score(side) {
+  const correct = progress.first[side].filter(Boolean).length;
+  return Math.round(correct * 100 / games[gameId][side].length);
 }
 function publishProgress() {
   if (window.parent !== window) {
@@ -195,7 +248,7 @@ function renderUnit() {
   const summary = $('summary');
   summary.classList.toggle('done',complete === unit.games.length);
   const guide = gameId
-    ? t('كل مشارك يلمس الإجابة في جهته.','Each player taps an answer on their side.')
+    ? t('كل فريق يلمس الإجابة في جهته. السكور من أول محاولة.','Each team taps an answer on its side. Only the first attempt counts.')
     : t('اختاروا نشاط الدرس.','Choose a lesson activity.');
   summary.replaceChildren();
   const instructions = document.createElement('span');
@@ -225,7 +278,7 @@ function renderUnit() {
 function renderSide(side) {
   const board = $(side);
   const questions = games[gameId][side];
-  const name = side === 'left' ? t('المشارك على اليسار','Left player') : t('المشارك على اليمين','Right player');
+  const name = side === 'left' ? t('فريق اليسار','Left team') : t('فريق اليمين','Right team');
   const advance = pending[side];
   const index = progress[side];
   board.dir = document.documentElement.dir;
@@ -245,7 +298,39 @@ function renderSide(side) {
     const title = document.createElement('h2');
     title.textContent = '✓ ' + completionLabel();
     title.tabIndex = -1;
-    complete.append(title);
+    const scoreLine = document.createElement('p');
+    scoreLine.className = 'score';
+    scoreLine.dir = 'ltr';
+    scoreLine.textContent = score(side) + '/100';
+    complete.append(title,scoreLine);
+    if (!isComplete(gameId)) {
+      const waiting = document.createElement('p');
+      waiting.textContent = t('بانتظار الفريق الثاني','Waiting for the other team');
+      complete.append(waiting);
+    } else {
+      const other = side === 'left' ? 'right' : 'left';
+      const difference = score(side) - score(other);
+      if (difference === 0) {
+        complete.dataset.result = 'tie';
+        title.textContent = t('تعادل','Tie');
+      } else if (difference > 0) {
+        complete.dataset.result = 'win';
+        title.textContent = t('🏆 مبروك، فزتوا!','🏆 Congratulations, you won!');
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.setAttribute('aria-hidden','true');
+        for (let i=0;i<14;i++) {
+          const piece = document.createElement('i');
+          piece.style.setProperty('--x',(i*7+3)+'%');
+          piece.style.setProperty('--delay',(i%5*90)+'ms');
+          confetti.append(piece);
+        }
+        complete.append(confetti);
+      } else {
+        complete.dataset.result = 'loss';
+        title.textContent = t('خسرتوا هالجولة','You lost this round');
+      }
+    }
     board.append(complete);
     return;
   }
@@ -273,7 +358,7 @@ function renderSide(side) {
   result.className = 'response';
   result.setAttribute('role','status');
   result.textContent = advance ? t('✓ صح!','✓ Correct!') :
-    feedback[side] === null ? '' : t('جرّب الخيار الثاني.','Try the other choice.');
+    feedback[side] === null ? '' : t('جرّبوا خيار ثاني.','Try another choice.');
   board.append(result);
   if (advance) {
     const next = document.createElement('button');
@@ -287,7 +372,13 @@ function renderSide(side) {
 
 function answerQuestion(side,index) {
   if (pending[side] || progress[side] >= games[gameId][side].length) return;
-  const correct = games[gameId][side][progress[side]][2] === index;
+  const question = progress[side];
+  const correct = games[gameId][side][question][2] === index;
+  const first = progress.first[side];
+  if (first.length === question) {
+    first.push(correct);
+    storeProgress();
+  }
   if (correct) pending[side] = true;
   feedback[side] = correct ? null : index;
 }
@@ -306,6 +397,7 @@ function play(event,button) {
   if (isNext) goNext(side);
   else answerQuestion(side,Number(button.dataset.answer));
   renderSide(side);
+  if (isNext && isComplete(gameId)) renderSide(side === 'left' ? 'right' : 'left');
   if (event.type === 'click' && !event.detail) {
     const focus = isNext ? lane.querySelector('h2') :
       lane.querySelector('.next') || lane.querySelector('.answer:not(.retry)');
@@ -359,7 +451,7 @@ function route() {
   renderUnit();
   publishProgress();
 }
-$('welcome').textContent = t('اللعبة مقسومة لجهتين، وفي كل جهة سؤالين سريعين.','Each activity has two sides, with two quick questions per side.');
+$('welcome').textContent = t('لكل فريق خمسة أسئلة متدرّجة، وثلاثة خيارات بكل سؤال.','Each team gets five questions of increasing difficulty, with three choices each.');
 $('talkLabel').textContent = t('سؤال للنقاش (اختياري)','Optional discussion');
 $('replay').textContent = t('إعادة هذا النشاط','Play this activity again');
 $('replay').addEventListener('click',() => {
