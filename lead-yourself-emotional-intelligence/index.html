@@ -284,6 +284,14 @@ h2,h3 { line-height: 1.36; }
 .review-section .section-header { align-items:baseline; }
 .review-section .btn { margin-top:.65rem; }
 .progress-label,.progress-pct { white-space: nowrap; }
+.case-reflection-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:12px; margin-block:14px; }
+.case-reflection { background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:14px; }
+.case-reflection h4,.reflection-box h4 { color:var(--navy); margin-bottom:6px; }
+.case-reflection p + p { margin-top:.6rem; }
+.reflection-box { padding:15px; background:var(--teal-soft); border:1px solid #bedfe8; border-radius:12px; }
+.reflection-box label { display:block; margin-top:.8rem; color:var(--navy); font-weight:750; }
+.reflection-box textarea { display:block; width:100%; resize:vertical; min-height:76px; margin-top:.26rem; border:1px solid #8cabb6; border-radius:9px; padding:8px 10px; background:#fff; color:var(--text); }
+.reflection-box .participant-tip { margin-top:.8rem; }
 .baseline-option[aria-pressed="true"] { border-color:var(--teal-dark); background:var(--teal-soft); }
 .question-context { font-size:.88em; }
 #practice { scroll-margin-top: 100px; }
@@ -390,6 +398,7 @@ body.activity-open { overflow:hidden; }
 <main class="container">
   <section id="manual"></section>
   <section class="section-card review-section" id="knowledge"></section>
+  <section class="section-card" id="unitReflection" aria-labelledby="reflectionTitle" hidden></section>
   <section class="section-card" id="practice"></section>
 </main>
 <dialog class="screen" id="activity" aria-labelledby="caseTitle">
@@ -617,9 +626,65 @@ const unitActivities = [
   }
 ];
 
+const practicalReflections = [
+  {
+    cases: [
+      {
+        title: pair("تغيّرت الأولويات قبل التسليم", "Priorities changed before delivery"),
+        story: pair("جهّزت عرضًا مع فريقك، وقبل التسليم طلب المدير تعديل الأولويات. أول ردّ خطر ببالك: «هيك كل شغلنا راح»، وكنت على وشك تبعت رسالة حادّة.", "Your team prepared a presentation. Just before delivery, your manager asked you to change the priorities. Your first thought was, “All our work was wasted,” and you were about to send a sharp message."),
+        prompt: pair("وين كان بإمكانك توقف دورة ردّ الفعل؟ شو السؤال اللي ممكن تسأله قبل ما تبعت الرسالة؟", "Where could you interrupt the reaction cycle? What could you ask before sending the message?")
+      },
+      {
+        title: pair("تفصيل مهم فاتك أثناء التسليم", "You missed a key handover detail"),
+        story: pair("زميلك عم يسلّمك مهمة قبل ما يطلع. وأنت بتسمعه، عم تردّ على رسائل الشغل. بعد ما راح، اكتشفت إنك ما سمعت مين لازم يراجع الملف قبل الإرسال.", "A colleague briefs you before leaving. You reply to work messages while they speak. Afterward, you realize you missed who needed to review the file before it went out."),
+        prompt: pair("شو تغيير واحد بيساعدك تعطي التسليم كامل انتباهك؟ وكيف تتأكد إنك فهمت المطلوب؟", "What one change would give the handover your full attention? How would you check that you understood it?")
+      }
+    ],
+    idea: pair("مثال لخطة عمل: في التسليم القادم، رح أسكّر الإشعارات وألخّص المطلوب قبل ما ننهي الحديث. رح أتأكد إن اسم المراجع والموعد واضحين.", "Example action plan: At the next handover, I’ll silence notifications and recap the task before we finish. I’ll check that the reviewer and deadline are clear.")
+  },
+  {
+    cases: [
+      {
+        title: pair("رسالة مختصرة من زميل", "A brief message from a colleague"),
+        story: pair("أرسلت اقتراحًا لزميل، وردّ «منحكي فيها بعدين». فسّرت الجملة إنه رافض فكرتك، مع إنك ما سألت عن السبب.", "You sent a colleague a proposal. They replied, “Let’s discuss it later.” You read this as rejection and had yet to ask why."),
+        prompt: pair("شو الحقيقة، وشو القصة اللي أضفتها؟ اكتب سؤالًا واحدًا يساعدك تتحقّق.", "What is the fact, and what story did you add? Write one question that would help you check.")
+      },
+      {
+        title: pair("اعتراض قدّام الفريق", "A challenge in front of the team"),
+        story: pair("باجتماع تخطيط، زميل قال إن اقتراحك ممكن يعمل ضغط على فريقه. لاحظت إنك بدأت تدافع عن خطتك وتقاطعه وهو بيوضّح.", "In a planning meeting, a colleague says your proposal could put pressure on their team. You notice yourself defending the plan and interrupting while they explain."),
+        prompt: pair("شو الإشارة اللي لاحظتها عندك؟ كيف بتستكشف قلق زميلك وبنفس الوقت تضلّوا تشتغلوا على القرار؟", "What did you notice in yourself? How could you explore your colleague’s concern and keep working toward a decision?")
+      }
+    ],
+    idea: pair("مثال لخطة عمل: في اجتماع التخطيط القادم، رح أسأل عن سبب أول اعتراض قبل ما أدافع عن فكرتي. بعدها رح ألخّص السبب وأتأكد إني فهمته.", "Example action plan: At the next planning meeting, I’ll ask about the first concern before defending my idea. I’ll summarize the concern and check my understanding.")
+  },
+  {
+    cases: [
+      {
+        title: pair("خطأ تكرّر بعد الاتفاق", "An error recurred after you agreed a process"),
+        story: pair("اتّفقت مع الفريق على مراجعة ملف قبل إرساله. تكرّر نفس الخطأ، وحسّيت إنك بدك تبعت تعليقًا غاضبًا على مجموعة الفريق فورًا.", "Your team agreed to review a file before sending it. The same error occurs again, and you feel like posting an angry message in the team chat immediately."),
+        prompt: pair("كيف بتطبّق STOP؟ شو المعلومة اللي بدك تتحقّق منها، وشو أول خطوة ضمن سيطرتك؟", "How would you apply STOP? What information would you check, and what first step would be within your control?")
+      },
+      {
+        title: pair("زميل أخذ تقدير على إنجاز", "A colleague received recognition"),
+        story: pair("في الاجتماع تم تقدير زميل على طريقة عرضه للنتائج. لقيت حالك عم تقارن أداءك بأدائه وعم تفكّر إنك أقل منه.", "A colleague is recognized in a meeting for how they presented results. You find yourself comparing your performance with theirs and feeling less capable."),
+        prompt: pair("شو المهارة المحددة اللي لفتت انتباهك عنده؟ كيف بتحوّل المقارنة لخطوة تتدرّب عليها؟", "Which specific skill stood out? How could you turn the comparison into something you can practise?")
+      }
+    ],
+    idea: pair("مثال لخطة عمل: إذا تكرّر الخطأ، رح أوقف قبل الردّ وأسأل وين تعطّلت المراجعة. خلال أسبوع، رح أراجع إذا خطوة التصحيح ساعدت.", "Example action plan: If the error recurs, I’ll pause before replying and ask where the review broke down. Within a week, I’ll check whether the fix helped.")
+  }
+];
+
 </script>
 <script>
 const ui = {
+  practicalCases: pair("حالتان عمليّتان قبل النشاط", "Two practical cases before the activity"),
+  reflectIntro: pair("اقرأ الحالتين وفكّر بردّك لحالك. بعدين اكتب عن موقف مشابه مرّ عليك وكيف بدك تتصرّف بالمرة الجاية.", "Read both cases and consider your response individually. Then reflect on a similar situation and decide what you want to do next time."),
+  reflectionTitle: pair("Reflection Box | تأمّل فردي", "Reflection Box"),
+  personalSituation: pair("موقف مرّيت فيه", "A situation you experienced"),
+  personalSituationHint: pair("شو اللي صار؟ كيف تصرّفت وقتها؟", "What happened? How did you respond at the time?"),
+  personalPlan: pair("خطة العمل للفترة القادمة", "Action plan for the coming period"),
+  personalPlanHint: pair("شو رح تعمل بشكل مختلف؟ متى رح تجرّبه؟ وكيف رح تعرف إذا عمل فرق؟", "What will you do differently? When will you try it? How will you know whether it made a difference?"),
+  reflectionPrivacy: pair("اكتب على جهازك الشخصي. الملاحظات بتظل بهالتبويب خلال الزيارة وبتختفي عند إغلاق الصفحة أو تحديثها.", "Write on your own device. Your notes stay in this tab during your visit and clear when you close or reload the page."),
   title: pair("دليل المتدرّب التفاعلي | Lead Yourself", "Interactive Participant Manual | Lead Yourself"),
   subtitle: pair("الذكاء العاطفي · اقرأ شرح الوحدة، جاوب أسئلتها، وطبّق على الشاشة التفاعلية.", "Emotional Intelligence · Read the unit, check your understanding, and put it into practice on the interactive screen."),
   progress: pair("تقدّم مراجعة الوحدات", "Unit review progress"),
@@ -729,6 +794,7 @@ const focusTips = [
 ];
 const makeReview = () => ({ index: 0, answers: [] });
 const reviewStates = modules.map(makeReview);
+const reflectionDrafts = modules.map(() => ({ situation: "", plan: "" }));
 const activity = el("activity");
 let timerDeadline = 0;
 let timerInterval = null;
@@ -788,12 +854,14 @@ function showModules() {
   el("jumpActivity").hidden = showBaseline;
   el("knowledge").hidden = showBaseline;
   el("practice").hidden = showBaseline;
+  el("unitReflection").hidden = showBaseline;
   if (showBaseline) {
     renderBaseline();
     return;
   }
   showUnit();
   showKnowledge();
+  showUnitReflection();
   showCases();
 }
 
@@ -909,6 +977,29 @@ function renderBaseline(focus = false) {
     heading.focus({preventScroll:true});
     heading.scrollIntoView({block:"nearest"});
   }
+}
+
+function showUnitReflection() {
+  const exercise = practicalReflections[currentModule];
+  const draft = reflectionDrafts[currentModule];
+  el("unitReflection").innerHTML = `
+    <div class="section-header"><h3 id="reflectionTitle">${t("practicalCases")}</h3></div>
+    <p class="lede">${t("reflectIntro")}</p>
+    <div class="case-reflection-grid">${exercise.cases.map(item => `
+      <article class="case-reflection">
+        <h4>${tr(item.title)}</h4>
+        <p>${tr(item.story)}</p>
+        <p><strong>${tr(item.prompt)}</strong></p>
+      </article>`).join("")}</div>
+    <div class="reflection-box">
+      <h4>${t("reflectionTitle")}</h4>
+      <p class="lede">${t("reflectionPrivacy")}</p>
+      <label for="reflectionSituation">${t("personalSituation")}</label>
+      <textarea id="reflectionSituation" data-reflection-field="situation" maxlength="2000" placeholder="${t("personalSituationHint")}">${escape(draft.situation)}</textarea>
+      <label for="reflectionPlan">${t("personalPlan")}</label>
+      <textarea id="reflectionPlan" data-reflection-field="plan" maxlength="2000" placeholder="${t("personalPlanHint")}">${escape(draft.plan)}</textarea>
+      <p class="participant-tip">${tr(exercise.idea)}</p>
+    </div>`;
 }
 
 function showCases() {
@@ -1177,6 +1268,10 @@ el("knowledge").addEventListener("click", event => {
     reviewStates[currentModule] = makeReview();
   } else return;
   showKnowledge(true);
+});
+el("unitReflection").addEventListener("input", event => {
+  const field = event.target.dataset.reflectionField;
+  if (field && currentModule >= 0) reflectionDrafts[currentModule][field] = event.target.value;
 });
 el("practice").addEventListener("click", event => {
   const target = event.target.closest("[data-case]");
