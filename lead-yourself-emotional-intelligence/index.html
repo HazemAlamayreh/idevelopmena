@@ -249,27 +249,6 @@
     }
     .quiz-summary h4 { color: #14532d; font-size: 1.1rem; margin-bottom: 6px; }
     .quiz-summary p { font-size: 0.92rem; color: #1f2937; margin-bottom: 12px; }
-    .case-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
-    .case-tab-btn {
-      background: #f1f5f9;
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 10px;
-      font-family: inherit;
-      text-align: start;
-      cursor: pointer;
-      transition: 0.2s;
-      min-height: 58px;
-    }
-    .case-tab-btn:hover { border-color: var(--teal); background: var(--teal-soft); }
-    .case-tab-btn.active { background: var(--navy); color: #fff; border-color: var(--teal); }
-    .ct-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-bottom: 2px; }
-    .ct-lvl { font-size: 0.69rem; font-weight: 800; padding: 1px 6px; border-radius: 4px; background: #dbeafe; color: #1e40af; }
-    .ct-lvl.l1 { background: #dcfce7; color: #166534; }
-    .ct-lvl.l2 { background: #e0f2fe; color: #075985; }
-    .ct-lvl.l3 { background: #fef3c7; color: #92400e; }
-    .ct-lvl.l4, .ct-lvl.l5 { background: #fee2e2; color: #991b1b; }
-    .ct-dept { display: block; font-size: 0.71rem; font-weight: 700; color: var(--teal-dark); }
     .btn-primary, .btn-secondary, .btn-danger, .btn-next {
       min-height: 44px;
       padding: 9px 17px;
@@ -305,15 +284,21 @@ h2,h3 { line-height: 1.36; }
 .review-section .section-header { align-items:baseline; }
 .review-section .btn { margin-top:.65rem; }
 .progress-label,.progress-pct { white-space: nowrap; }
-.case-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); margin-block:12px 0; }
-.case-btn { min-height:56px; display:flex; align-items:center; justify-content:space-between; gap:.55rem; color:var(--navy); font-weight:800; }
-.case-btn small { font-weight:650; white-space:nowrap; }
+.case-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-block:12px 0; }
+#practice { scroll-margin-top: 100px; }
+#jumpActivity, .case-card a { text-decoration:none; }
+.case-card { display:grid; gap:.6rem; padding:14px; border:1px solid var(--border); border-radius:12px; background:#f1f5f9; }
+.case-card h4 { color:var(--navy); }
+.case-card .btn { display:inline-flex; align-items:center; }
+.case-card small { color:var(--muted); }
 .btn { min-height:45px; padding:7px 14px; border:1px solid var(--border); border-radius:10px; font-weight:750; color:var(--navy); background:#fff; cursor:pointer; }
 .btn.primary { background:var(--teal-dark); color:#fff; border-color:var(--teal-dark); }
 .btn:hover:not(:disabled) { filter:brightness(.94); }
 .btn:disabled { opacity:.6; cursor:default; }
 .buttons { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; }
 .screen { --screen-navy:#0c2245; --screen-teal:#007980; --screen-line:#b8d5de; width:100%; max-width:none; height:100dvh; max-height:none; padding:0; border:0; color:var(--screen-navy); background:#f1f8fa; overflow:auto; }
+.screen[data-fallback] { position:fixed; inset:0; z-index:80; margin:0; }
+body.activity-open { overflow:hidden; }
 .screen::backdrop { background:var(--screen-navy); }
 .screen-top { background:var(--screen-navy); color:#fff; }
 .case-head { width:min(100% - 28px,1500px); margin:auto; padding-block:14px; }
@@ -346,9 +331,12 @@ h2,h3 { line-height: 1.36; }
 .option .marker { margin-inline-start:auto; }
 .feedback { margin-top:.65rem; font-size:.92em; }
 .team .buttons { margin-top:.7rem; }
+.team .creative-title { color:var(--screen-navy); min-height:0; margin-bottom:.35rem; }
+.creative-prompt { margin-bottom:.48rem; }
+.team .creative-controls .primary { margin-inline-start:auto; }
 .team .btn.primary { background:var(--screen-teal); border-color:var(--screen-teal); }
 .reflection { display:block; width:100%; min-height:65px; resize:vertical; border:1px solid #829eae; border-radius:9px; padding:8px 12px; margin-top:.5rem; }
-.draw { display:block; width:100%; height:clamp(140px,23vh,240px); touch-action:none; background:repeating-linear-gradient(#fff 0 31px,#e6edf2 31px 32px); border:2px solid var(--screen-line); border-radius:12px; margin-top:.55rem; }
+.draw { display:block; width:100%; height:clamp(150px,24vh,255px); touch-action:none; cursor:crosshair; background:repeating-linear-gradient(#fff 0 31px,#e6edf2 31px 32px); border:2px solid var(--screen-line); border-radius:12px; margin-top:.55rem; }
 .result { margin-top:.9rem; background:#dff3e8; border:1px solid #9ad9b8; border-radius:12px; padding:12px 15px; text-align:center; }
 .score { font-size:clamp(2rem,5vw,4rem); font-weight:900; line-height:1.15; overflow-wrap:anywhere; }
 .result-copy { margin-top:.5rem; color:#284638; overflow-wrap:anywhere; }
@@ -371,9 +359,9 @@ h2,h3 { line-height: 1.36; }
   .tab-btn { padding-inline:5px; }
   .tab-btn .tab-title { font-size:.75rem; }
   .section-card,.module-banner { padding:14px; }
-  .arena { grid-template-columns:1fr; gap:12px; }
+  .arena { gap:12px; }
 }
-@media (max-width:470px) { .case-tabs { grid-template-columns:1fr; } }
+@media (max-width:550px) { .arena,.case-tabs { grid-template-columns:1fr; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; scroll-behavior:auto!important; } }
 
 </style>
@@ -387,7 +375,7 @@ h2,h3 { line-height: 1.36; }
     </div>
     <div class="hero-actions">
       <button class="btn-lang" id="lang" type="button"></button>
-      <button class="btn-outline" id="mode" type="button"></button>
+      <a class="btn-outline" id="jumpActivity" href="#practice"></a>
       <button class="btn-outline" id="full" type="button"></button>
     </div>
   </div>
@@ -489,7 +477,7 @@ const cases = [
   {
     module: 1, page: "38–47", title: pair("الصمت بعد الملاحظة", "Silence After Feedback"),
     story: pair("بعد ملاحظة عن تأخّر تقرير، يصمت الموظف ويتجنّب التواصل البصري. يفكّر المدير: «أكيد هي شايفتني مدير سيّئ، والفريق كله رح يفقد ثقته فيّ».", "After feedback about a delayed report, an employee goes quiet and avoids eye contact. The manager thinks, “She must think I’m a bad manager. Now the whole team will lose trust in me.”"),
-    write: pair("اكتب سؤالًا مفتوحًا يحافظ على هدف الملاحظة ويعطي الموظف مساحة للرد.", "Write one open question that preserves the purpose of the feedback and gives the employee room to respond."),
+    write: pair("اكتب سؤالًا مفتوحًا تعطي فيه الموظف مساحة للرد، أو ارسم مربعين يفصلان بين ما لاحظته وما افترضته.", "Write an open question that gives the employee room to respond, or sketch two boxes to separate what you observed from what you assumed."),
     debrief: pair("قارنوا بين سؤالين: أيهما يترك مساحة لرأي الموظف ويُبقي التوقع واضحًا؟", "Compare two questions. Which invites the employee’s perspective while keeping the expectation clear?"),
     qs: [
       question(pair("أي جزء يمكن ملاحظته مباشرة؟", "Which detail can be observed directly?"), [pair("هي ترفض الملاحظة", "She rejects the feedback"), pair("الفريق فقد ثقته", "The team has lost trust"), pair("الموظف صمت بعد الملاحظة", "The employee went quiet after the feedback")], 2, pair("الصمت قابل للملاحظة، ومعناه ما زال بحاجة للتحقّق.", "Silence is observable. Its meaning still needs checking.")),
@@ -515,7 +503,7 @@ const cases = [
   {
     module: 2, page: "62–64, 70–71", title: pair("خطأ يحتاج إصلاحًا", "A Mistake That Needs Repair"),
     story: pair("اكتشف المدير أنه ارتكب خطأ غير مقصود في العمل. انشغل بما قد يظنه الآخرون، وانتابته رغبة في الصمت والانسحاب بدل معالجة الخطأ.", "A manager discovers they made an unintentional mistake at work. They worry what others may think and feel like staying quiet and withdrawing from the issue."),
-    write: pair("اكتب أول جملة تحمّل فيها المسؤولية وحدّد خطوة إصلاح واحدة.", "Write your first line of ownership and one repair action."),
+    write: pair("اكتب أول جملة تتحمّل فيها المسؤولية، أو ارسم خطوتين: ما الذي ستصححه وكيف ستتابعه؟", "Write your first line of ownership, or sketch two steps: what you will repair and how you will follow up."),
     debrief: pair("أي صياغة تجمع بين تحمّل المسؤولية وبقاء المدير حاضرًا؟ ما الذي سيتابعه بعد الحوار؟", "Which wording shows ownership and keeps the manager engaged? What will they follow up on after the conversation?"),
     qs: [
       question(pair("ما رد الفعل التلقائي الظاهر في القصة؟", "What automatic reaction is visible in this case?"), [pair("طلب ملاحظات حول الإصلاح", "Asking for input on a repair"), pair("الصمت والانسحاب", "Staying quiet and withdrawing"), pair("مراجعة أثر الخطأ مع المعنيين", "Checking the impact with those affected")], 1, pair("الرغبة في الانسحاب هي الإشارة التي تحتاج ملاحظتها هنا.", "The urge to withdraw is the cue to notice here.")),
@@ -607,8 +595,10 @@ const ui = {
   page: pair("شرائح مرجع Canva", "Canva source slides"),
   explanation: pair("شرح الوحدة", "Unit explanation"),
   commitment: pair("التزام شخصي", "Personal commitment"),
-  individual: pair("وضع فردي", "Individual mode"),
-  teams: pair("وضع الفريقين", "Two-team mode"),
+  activityLink: pair("أنشطة الفريقين والرسم", "Team activities and drawing"),
+  launchTeams: pair("ابدأ نشاط الفريقين", "Start two-team activity"),
+  launchSolo: pair("تدرّب فرديًا", "Practice individually"),
+  lastQuestionLock: pair("ثبّت الإجابة وافتح الرسم", "Lock answer and open drawing"),
   full: pair("ملء الشاشة", "Full screen"),
   exit: pair("خروج من ملء الشاشة", "Exit full screen"),
   noFull: pair("ملء الشاشة غير متاح هنا. افتح الملف مباشرة في المتصفح.", "Full screen is unavailable here. Open the file directly in your browser."),
@@ -625,13 +615,14 @@ const ui = {
   correct: pair("إجابة صحيحة", "Correct"),
   review: pair("راجع الإجابة", "Review the answer"),
   locked: pair("تم تثبيت الإجابة. المراجعة بعد الجولة.", "Answer locked. Review after the round."),
-  write: pair("نشاط ختامي · اكتب أو ارسم", "Closing challenge · Write or draw"),
-  writing: pair("اكتب ردّك هنا", "Type your response here"),
-  drawing: pair("مساحة رسم باللمس أو الماوس", "Drawing area for touch or mouse"),
+  write: pair("جولة الرسم والكتابة", "Drawing and writing round"),
+  writing: pair("أو اكتب فكرتك هون…", "Or type your idea here…"),
+  drawing: pair("ارسم هون بإصبعك أو بالقلم أو بالماوس", "Draw here with touch, a pen, or a mouse"),
+  undo: pair("تراجع", "Undo"),
   clear: pair("امسح الرسم", "Clear drawing"),
-  finish: pair("أنهِ الجولة", "Finish round"),
-  skip: pair("تخطَّ ثم أنهِ الجولة", "Skip and finish"),
-  waitingTeam: pair("تم. بانتظار الفريق الثاني.", "Done. Waiting for the other team."),
+  finish: pair("سلّم الرسم أو الفكرة", "Submit drawing or idea"),
+  skipSolo: pair("اعرض نتيجتي", "Show my result"),
+  waitingTeam: pair("تم تسليم التحدّي. النتيجة بعد ما يسلّم الفريق الثاني.", "Challenge submitted. Results appear after the other team submits."),
   scored: pair("العلامة من ١٠٠", "Score out of 100"),
   join: pair("تعادل الفريقان", "The teams tied"),
   winner: pair("الفريق الفائز", "Winning team"),
@@ -642,19 +633,18 @@ const ui = {
   reset: pair("أعد الجولة", "Restart round"),
   resetConfirm: pair("تمسح إجابات الجولة الحالية وتبدأ من جديد؟", "Clear the current round and start again?"),
   privacy: pair("استخدم تفاصيل الحالة فقط. الكتابة والرسم يظهران على شاشة الجولة ويُمسحان عند تبديل الحالة أو الوضع، أو إغلاق الصفحة. تُحفظ آخر نتيجة في هذا المتصفح.", "Use the case details only. Writing and drawings appear on the round screen and clear when you switch cases or modes, or close the page. The last score is kept in this browser."),
-  format: pair("ستة أسئلة محسوبة لكل فريق، ثم تحدّي كتابة أو رسم اختياري قبل النتيجة.", "Six scored questions per team, followed by an optional writing or drawing challenge before the result."),
+  format: pair("اختاروا حالة وافتحوا نشاط الفريقين. لكل فريق ستة أسئلة، وبعد آخر إجابة بتفتح لوحة الرسم والكتابة مباشرة.", "Choose a case and start the two-team activity. Each team has six questions. The drawing and writing pad opens right after the final answer."),
   completed: pair("آخر نتيجة", "Last score"),
   answers: pair("الإجابة الأنسب", "Best answer")
 };
 const el = id => document.getElementById(id);
 const storageKey = "dad-lead-yourself-v1";
-let preferences = { language: "ar", mode: "teams", scores: {}, reviewScores: {} };
+let preferences = { language: "ar", scores: {}, reviewScores: {} };
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
   if (saved?.scores && typeof saved.scores === "object") {
     preferences = {
       language: saved.language === "en" ? "en" : "ar",
-      mode: saved.mode === "solo" ? "solo" : "teams",
       scores: saved.scores,
       reviewScores: saved.reviewScores && typeof saved.reviewScores === "object" ? saved.reviewScores : {}
     };
@@ -675,14 +665,15 @@ let timerDeadline = 0;
 let timerInterval = null;
 let activeCase = null;
 let round = null;
+let roundMode = "teams";
 const makeTeam = () => ({ index: 0, selected: null, answers: [], note: "", strokes: [], finished: false });
-const sides = () => preferences.mode === "solo" ? ["solo"] : ["left", "right"];
+const sides = () => roundMode === "solo" ? ["solo"] : ["left", "right"];
 const makeRound = () => Object.fromEntries(sides().map(side => [side, makeTeam()]));
 const correctCount = (questions, answers) =>
   answers.filter((option, index) => option === questions[index].correct).length;
 const score = (game, team) => Math.round(100 * correctCount(game.qs, team.answers) / game.qs.length);
 const isComplete = () => round && sides().every(side => round[side].finished);
-const roundKey = index => preferences.mode + "-" + index;
+const roundKey = (index, mode = roundMode) => mode + "-" + index;
 const escape = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
 
 function header() {
@@ -692,7 +683,7 @@ function header() {
   el("subtitle").textContent = t("subtitle");
   el("lang").textContent = preferences.language === "ar" ? "English" : "العربية";
   el("lang").lang = preferences.language === "ar" ? "en" : "ar";
-  el("mode").textContent = t(preferences.mode === "teams" ? "individual" : "teams");
+  el("jumpActivity").textContent = t("activityLink");
   el("full").textContent = document.fullscreenElement ? t("exit") : t("full");
   const screenFull = el("screenFull");
   if (screenFull) screenFull.textContent = el("full").textContent;
@@ -788,17 +779,23 @@ function showCases() {
     <div class="section-header"><h3>${t("cases")}</h3><span class="pill">${t("activity")}</span></div><p class="lede">${t("format")}</p>
     <div class="case-tabs">${cases.map((game, index) => {
       if (game.module !== currentModule) return "";
-      const previous = preferences.scores[roundKey(index)];
+      const previous = preferences.scores[roundKey(index, "teams")];
       const saved = Array.isArray(previous) && previous.length
         ? `<small>${t("completed")} <bdi>${previous.map(numeral).join(" / ")}</bdi></small>` : "";
-      return `<button class="case-tab-btn case-btn" type="button" data-case="${index}" aria-haspopup="dialog"><span>${tr(game.title)}</span>${saved}</button>`;
+      return `<article class="case-card">
+        <h4>${tr(game.title)}</h4>
+        <div class="buttons">
+          <a class="btn primary" href="?activity=${index + 1}" data-case="${index}" aria-haspopup="dialog">${t("launchTeams")}</a>
+          <button class="btn" type="button" data-case="${index}" data-solo aria-haspopup="dialog">${t("launchSolo")}</button>
+        </div>${saved}
+      </article>`;
     }).join("")}</div>`;
 }
 
 function showRound() {
   if (activeCase === null) return;
   const game = cases[activeCase];
-  el("arena").className = preferences.mode === "solo" ? "arena solo" : "arena";
+  el("arena").className = roundMode === "solo" ? "arena solo" : "arena";
   el("caseHeader").innerHTML = `
     <div class="case-head">
       <div class="case-bar"><span class="round-note">${t("module")} ${numeral(game.module + 1)} · ${t("activity")}</span>
@@ -846,23 +843,26 @@ function showTeam(side) {
     <div class="track" aria-hidden="true">${Array.from({length: count}, (_, i) => `<i class="${team.finished || i < stage ? "done" : i === stage ? "now" : ""}"></i>`).join("")}</div>
     <div id="team-body-${side}"></div>`;
   const body = el("team-body-" + side);
-  if (team.finished) {
-    body.innerHTML = `<p class="question" tabindex="-1">${t("waitingTeam")}</p>`;
-    return;
-  }
   if (stage === count) {
     body.innerHTML = `
-      <h3 class="question" tabindex="-1">${t("write")}</h3><p class="round-note">${tr(game.write)}</p>
-      <textarea class="reflection" rows="2" maxlength="360" data-note="${side}" aria-label="${t("writing")}" placeholder="${t("writing")}">${escape(team.note)}</textarea>
+      <h3 class="question creative-title" tabindex="-1">${t("write")}</h3>
+      <p class="creative-prompt">${tr(game.write)}</p>
+      <p class="round-note">${t("drawing")}</p>
       <canvas class="draw" data-drawing="${side}" aria-label="${t("drawing")}"></canvas>
-      <div class="buttons"><button type="button" class="btn draw-clear" data-clear="${side}">${t("clear")}</button>
-      <button type="button" class="btn primary" data-finish="${side}">${t(hasReflection(team) ? "finish" : "skip")}</button></div>`;
-    setupCanvas(side);
+      ${team.finished ? `
+        ${team.note.trim() ? `<p class="result-copy">${escape(team.note)}</p>` : ""}
+        <p class="feedback" role="status">${t("waitingTeam")}</p>` : `
+        <textarea class="reflection" rows="2" maxlength="360" data-note="${side}" aria-label="${t("writing")}" placeholder="${t("writing")}">${escape(team.note)}</textarea>
+        <div class="buttons creative-controls"><button type="button" class="btn" data-undo="${side}">${t("undo")}</button>
+        <button type="button" class="btn" data-clear="${side}">${t("clear")}</button>
+        <button type="button" class="btn primary" data-finish="${side}">${t("finish")}</button></div>`}`;
+    setupCanvas(side, !team.finished);
+    if (!team.finished) updateCreativeControls(side);
     return;
   }
   const q = game.qs[stage];
   const answered = team.answers.length > stage;
-  const showFeedback = answered && preferences.mode === "solo";
+  const showFeedback = answered && roundMode === "solo";
   const offset = (stage + (side === "right" ? 1 : 0)) % 3;
   const options = [0, 1, 2].map(n => (n + offset) % 3);
   body.innerHTML = `
@@ -876,7 +876,7 @@ function showTeam(side) {
     ${answered ? `<p class="feedback" tabindex="-1"><strong>${showFeedback ? `${t(team.selected === q.correct ? "correct" : "review")}</strong> · ${tr(q.feedback)}` : `${t("locked")}</strong>`}</p>` : ""}
     <div class="buttons">${answered
       ? `<button type="button" class="btn primary" data-next="${side}">${t(stage + 1 === count ? "write" : "next")}</button>`
-      : `<button type="button" class="btn primary" data-lock="${side}" ${team.selected === null ? "disabled" : ""}>${t(team.selected === null ? "waitingAnswer" : "confirm")}</button>`}</div>`;
+      : `<button type="button" class="btn primary" data-lock="${side}" ${team.selected === null ? "disabled" : ""}>${t(team.selected === null ? "waitingAnswer" : stage + 1 === count && roundMode === "teams" ? "lastQuestionLock" : "confirm")}</button>`}</div>`;
 }
 
 function showResults() {
@@ -884,7 +884,7 @@ function showResults() {
   if (!isComplete()) return;
   const game = cases[activeCase];
   const totals = sides().map(side => score(game, round[side]));
-  const solo = preferences.mode === "solo";
+  const solo = roundMode === "solo";
   const tied = !solo && totals[0] === totals[1];
   const winner = !solo && !tied ? sides()[totals[0] > totals[1] ? 0 : 1] : null;
   sides().forEach((side, index) => {
@@ -895,8 +895,8 @@ function showResults() {
     body.innerHTML = `
       <p class="score"><bdi>${numeral(totals[index])} / ${numeral(100)}</bdi></p>
       ${winner ? `<p>${t(side === winner ? "winnerTeam" : "notWinner")}</p>` : ""}
-      ${hasReflection(team) ? `<p class="result-copy">${escape(team.note).replace(/\n/g, "<br>")}</p>
-        ${team.strokes.length ? `<canvas class="draw" data-drawing="${side}" aria-label="${t("drawing")}"></canvas>` : ""}` : ""}
+      ${team.note.trim() ? `<p class="result-copy">${escape(team.note).replace(/\n/g, "<br>")}</p>` : ""}
+      ${team.strokes.length ? `<canvas class="draw" data-drawing="${side}" aria-label="${t("drawing")}"></canvas>` : ""}
       <details class="review"><summary>${t("details")}</summary><ol>${game.qs.map((q, i) => `
         <li><strong>${team.answers[i] === q.correct ? "✓" : "×"} ${tr(q.prompt)}</strong><br>
         ${t("answers")} · ${tr(q.options[q.correct])}<br>${tr(q.feedback)}</li>`).join("")}</ol></details>`;
@@ -953,11 +953,11 @@ function setupCanvas(side, enabled = true) {
   canvas.addEventListener("pointerdown", event => {
     if (pointer !== null || event.button !== 0) return;
     pointer = event.pointerId;
-    canvas.setPointerCapture(pointer);
+    canvas.setPointerCapture?.(pointer);
     stroke = [point(event)];
     team.strokes.push(stroke);
     redraw();
-    updateFinish(side);
+    updateCreativeControls(side);
   });
   canvas.addEventListener("pointermove", event => {
     if (event.pointerId !== pointer) return;
@@ -970,19 +970,34 @@ function setupCanvas(side, enabled = true) {
   canvas.addEventListener("lostpointercapture", end);
 }
 
-function updateFinish(side) {
-  el("team-" + side).querySelector("[data-finish]").textContent = t(hasReflection(round[side]) ? "finish" : "skip");
+function updateCreativeControls(side) {
+  const panel = el("team-" + side);
+  const team = round[side];
+  const finish = panel.querySelector("[data-finish]");
+  const answered = hasReflection(team);
+  finish.disabled = side !== "solo" && !answered;
+  finish.textContent = t(side === "solo" && !answered ? "skipSolo" : "finish");
+  panel.querySelector("[data-undo]").disabled = !team.strokes.length;
+  panel.querySelector("[data-clear]").disabled = !team.strokes.length;
 }
 
-function openCase(index) {
+function openCase(index, mode = "teams") {
   activeCase = index;
+  roundMode = mode;
   round = makeRound();
   resetTimer();
   showRound();
-  if (!activity.open) activity.showModal();
+  if (!activity.open) {
+    if (typeof activity.showModal === "function") {
+      activity.showModal();
+    } else {
+      activity.setAttribute("data-fallback", "");
+      activity.setAttribute("open", "");
+    }
+    document.body.classList.add("activity-open");
+  }
   activity.scrollTop = 0;
   el("caseTitle").focus({preventScroll: true});
-
 }
 
 function render() {
@@ -993,17 +1008,6 @@ function render() {
 
 el("lang").addEventListener("click", () => {
   preferences.language = preferences.language === "ar" ? "en" : "ar";
-  keep();
-  render();
-});
-el("mode").addEventListener("click", () => {
-  if (round && !isComplete() && sides().some(side => {
-    const team = round[side];
-    return team.selected !== null || team.answers.length || hasReflection(team);
-  }) && !confirm(t("resetConfirm"))) return;
-  preferences.mode = preferences.mode === "teams" ? "solo" : "teams";
-  round = activeCase === null ? null : makeRound();
-  resetTimer();
   keep();
   render();
 });
@@ -1047,15 +1051,26 @@ el("knowledge").addEventListener("click", event => {
 });
 el("practice").addEventListener("click", event => {
   const target = event.target.closest("[data-case]");
-  if (target) openCase(Number(target.dataset.case));
+  if (!target || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openCase(Number(target.dataset.case), target.hasAttribute("data-solo") ? "solo" : "teams");
 });
 el("caseHeader").addEventListener("click", event => {
-  if (event.target.closest("[data-reset]") && confirm(t("resetConfirm"))) openCase(activeCase);
-  else if (event.target.closest("[data-close]")) activity.close();
+  if (event.target.closest("[data-reset]") && confirm(t("resetConfirm"))) openCase(activeCase, roundMode);
+  else if (event.target.closest("[data-close]")) {
+    if (activity.hasAttribute("data-fallback")) {
+      activity.removeAttribute("open");
+      activity.removeAttribute("data-fallback");
+      closeActivity();
+    } else {
+      activity.close();
+    }
+  }
   else if (event.target.closest("#screenFull")) toggleFullscreen();
 });
-activity.addEventListener("close", () => {
+function closeActivity() {
   const previous = activeCase;
+  document.body.classList.remove("activity-open");
   resetTimer();
   activeCase = null;
   round = null;
@@ -1063,8 +1078,9 @@ activity.addEventListener("close", () => {
   el("arena").replaceChildren();
   el("results").replaceChildren();
   updateTimer();
-  el("practice").querySelector(`[data-case="${previous}"]`)?.focus({preventScroll:true});
-});
+  el("practice").querySelector(`[data-case="${previous}"]${roundMode === "solo" ? "[data-solo]" : ":not([data-solo])"}`)?.focus({preventScroll:true});
+}
+activity.addEventListener("close", closeActivity);
 el("startTimer").addEventListener("click", () => {
   clearInterval(timerInterval);
   timerDeadline = Date.now() + 60000;
@@ -1075,12 +1091,12 @@ el("arena").addEventListener("input", event => {
   const side = event.target.dataset.note;
   if (!side) return;
   round[side].note = event.target.value;
-  updateFinish(side);
+  updateCreativeControls(side);
 });
 el("arena").addEventListener("click", event => {
   const button = event.target.closest("button");
   if (!button || button.disabled) return;
-  const {option, side, lock, next, clear, finish} = button.dataset;
+  const {option, side, lock, next, clear, undo, finish} = button.dataset;
   if (side) {
     const team = round[side];
     team.selected = Number(option);
@@ -1091,23 +1107,22 @@ el("arena").addEventListener("click", event => {
     const team = round[lock];
     if (team.selected === null || team.answers.length !== team.index) return;
     team.answers.push(team.selected);
-    showTeam(lock);
-    el("team-" + lock).querySelector(".feedback").focus({preventScroll: true});
+    if (roundMode === "teams" && team.answers.length === cases[activeCase].qs.length) {
+      advanceTeam(lock);
+    } else {
+      showTeam(lock);
+      el("team-" + lock).querySelector(".feedback").focus({preventScroll: true});
+    }
   }
-  if (next) {
-    const team = round[next];
-    team.index++;
-    team.selected = null;
-    showTeam(next);
-    el("team-" + next).querySelector(".question").focus({preventScroll: true});
-    updateTimer();
+  if (next) advanceTeam(next);
+  if (clear || undo) {
+    const team = round[clear || undo];
+    if (clear) team.strokes.length = 0;
+    else team.strokes.pop();
+    showTeam(clear || undo);
+    el("team-" + (clear || undo)).querySelector("[data-finish]:enabled, .question").focus({preventScroll: true});
   }
-  if (clear) {
-    round[clear].strokes = [];
-    showTeam(clear);
-    el("team-" + clear).querySelector("[data-clear]").focus({preventScroll: true});
-  }
-  if (finish) {
+  if (finish && (finish === "solo" || hasReflection(round[finish]))) {
     round[finish].finished = true;
     showTeam(finish);
     updateTimer();
@@ -1123,7 +1138,22 @@ el("arena").addEventListener("click", event => {
     }
   }
 });
+function advanceTeam(side) {
+  const team = round[side];
+  team.index++;
+  team.selected = null;
+  showTeam(side);
+  const title = el("team-" + side).querySelector(".question");
+  title.focus({preventScroll: true});
+  if (title.classList.contains("creative-title")) title.scrollIntoView({block:"nearest"});
+  updateTimer();
+}
+
+const activityNumber = Number(new URLSearchParams(location.search).get("activity"));
+const linkedCase = Number.isInteger(activityNumber) ? cases[activityNumber - 1] : undefined;
+if (linkedCase) currentModule = linkedCase.module;
 render();
+if (linkedCase) openCase(activityNumber - 1);
 </script>
 </body>
 </html>
