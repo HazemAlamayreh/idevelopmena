@@ -118,7 +118,7 @@
 
     /* Sticky Tabs */
     .tabs-bar { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-    .tabs-inner { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 9px 16px; }
+    .tabs-inner { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 9px 16px; }
     .tab-btn {
       background: #f1f5f9;
       border: 2px solid transparent;
@@ -284,7 +284,8 @@ h2,h3 { line-height: 1.36; }
 .review-section .section-header { align-items:baseline; }
 .review-section .btn { margin-top:.65rem; }
 .progress-label,.progress-pct { white-space: nowrap; }
-.case-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-block:12px 0; }
+.baseline-option[aria-pressed="true"] { border-color:var(--teal-dark); background:var(--teal-soft); }
+.question-context { font-size:.88em; }
 #practice { scroll-margin-top: 100px; }
 #jumpActivity, .case-card a { text-decoration:none; }
 .case-card { display:grid; gap:.6rem; padding:14px; border:1px solid var(--border); border-radius:12px; background:#f1f5f9; }
@@ -311,7 +312,6 @@ body.activity-open { overflow:hidden; }
 .round-help,.round-note { font-size:.85rem; color:var(--muted); }
 .round-help { margin-bottom:.75rem; }
 .arena { direction:ltr; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(60px,17vw,400px); }
-.arena.solo { grid-template-columns:minmax(0,750px); justify-content:center; }
 .team { min-width:0; padding:clamp(13px,2vw,25px); border:2px solid #82bfc3; border-radius:17px; background:#edf9f8; }
 .team.right { border-color:#adc6ea; background:#eff5ff; }
 .team-head { display:flex; flex-wrap:wrap; gap:.65rem; justify-content:space-between; align-items:center; padding-bottom:8px; margin-bottom:12px; border-bottom:1px solid var(--screen-line); }
@@ -355,13 +355,13 @@ body.activity-open { overflow:hidden; }
 .status { color:var(--muted); font-size:.88rem; }
 .screen-top .status:not(:empty) { color:#fff; }
 @media (max-width:720px) {
-  .tabs-inner { padding-inline:8px; }
+  .tabs-inner { grid-template-columns:repeat(2,minmax(0,1fr)); padding-inline:8px; }
   .tab-btn { padding-inline:5px; }
   .tab-btn .tab-title { font-size:.75rem; }
   .section-card,.module-banner { padding:14px; }
   .arena { gap:12px; }
 }
-@media (max-width:550px) { .arena,.case-tabs { grid-template-columns:1fr; } }
+@media (max-width:550px) { .arena { grid-template-columns:1fr; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; scroll-behavior:auto!important; } }
 
 </style>
@@ -449,10 +449,7 @@ const modules = [
 ];
 const cases = [
   {
-    module: 0, page: "10, 13–18", title: pair("موعد تسليم فات", "The Missed Deadline"),
     story: pair("فات زميلك موعد تسليم مهم من غير ما يبلغك مسبقًا. أول فكرة خطرت ببالك: «هو ما بهتم بشغل الفريق». شعرت بالانزعاج وهممت بإرسال رسالة حادة.", "A colleague misses an important deadline without updating you. Your first thought is, “They don't care about the team's work.” You feel frustrated and are about to send a sharp message."),
-    write: pair("اكتب أول جملة ستقولها أو ارسم دورة السلوك وحدّد مكان تدخّلك.", "Write your opening line or sketch the behavior cycle and mark where you would intervene."),
-    debrief: pair("ما الذي يتغيّر لو عرف الفريق أن هناك عائقًا في العمل؟ اطلب سؤالًا للتحقّق واتفاقًا واحدًا للمرة القادمة.", "What changes if there was a genuine blocker? Ask for one clarification question and one agreement for the next deadline."),
     qs: [
       question(pair("ما الموقف الذي بدأ الدورة؟", "What triggered the cycle?"), [pair("فوات الموعد دون تحديث مسبق", "The deadline passed without an update"), pair("الانزعاج", "Feeling frustrated"), pair("الرغبة بإرسال رسالة حادة", "Wanting to send a sharp message")], 0, pair("الموقف هو ما حدث ويمكن ملاحظته.", "The trigger is the observable event.")),
       question(pair("أي عبارة تمثّل التفسير الأول؟", "Which statement is your first interpretation?"), [pair("«الموعد كان اليوم»", "“The deadline was today”"), pair("«هو ما بهتم بشغل الفريق»", "“They don't care about the team's work”"), pair("«شعرت بالانزعاج»", "“I felt frustrated”")], 1, pair("نسبت له دافعًا دون أن تتحقّق منه.", "You assigned a motive you had yet to verify.")),
@@ -462,10 +459,7 @@ const cases = [
     ]
   },
   {
-    module: 0, page: "19–26", title: pair("المدير الذي يصغي بنصف انتباه", "The Half-Listening Manager"),
     story: pair("خلال حديث توجيهي، يحاول الموظف شرح صعوبة في مهمة. ينظر المدير إلى الإشعارات وهو يستمع، ويفوته جزء من الشرح. في الجولة الثانية يعيد الحوار بتركيز كامل.", "During coaching, an employee explains a difficulty with a task. The manager checks notifications while listening and misses part of the account. In round two, the manager repeats the conversation with full attention."),
-    write: pair("اكتب جملة تستعيد بها الحوار، أو ارسم الفرق بين الجولتين.", "Write one line to regain the thread, or sketch the difference between the two rounds."),
-    debrief: pair("ما الذي شعر به المتحدث في كل جولة؟ وما السلوك المرئي الذي أعطاه هذا الانطباع؟", "How did the speaker feel each round? Which observable action created that impression?"),
     qs: [
       question(pair("ما السلوك الذي قسّم انتباه المدير؟", "What divided the manager’s attention?"), [pair("سؤال الموظف", "The employee's question"), pair("مراجعة الإشعارات أثناء الشرح", "Checking notifications during the explanation"), pair("تكرار الحوار", "Repeating the conversation")], 1, pair("مراجعة الإشعارات جذبت الانتباه بعيدًا عن الحوار.", "Notifications pulled attention away from the conversation.")),
       question(pair("ماذا يحدث عندما ينتقل المدير بين الشرح والهاتف؟", "What happens when the manager alternates between the explanation and the phone?"), [pair("تنقّل سريع بين مهمّتين", "Rapid task-switching"), pair("إصغاء كامل", "Full listening"), pair("تحديد للأولويات مع الموظف", "Setting priorities with the employee")], 0, pair("التنقّل السريع قد يضيّع تفاصيل مهمة.", "Rapid switching can cost important details.")),
@@ -475,10 +469,7 @@ const cases = [
     ]
   },
   {
-    module: 1, page: "38–47", title: pair("الصمت بعد الملاحظة", "Silence After Feedback"),
     story: pair("بعد ملاحظة عن تأخّر تقرير، يصمت الموظف ويتجنّب التواصل البصري. يفكّر المدير: «أكيد هي شايفتني مدير سيّئ، والفريق كله رح يفقد ثقته فيّ».", "After feedback about a delayed report, an employee goes quiet and avoids eye contact. The manager thinks, “She must think I’m a bad manager. Now the whole team will lose trust in me.”"),
-    write: pair("اكتب سؤالًا مفتوحًا تعطي فيه الموظف مساحة للرد، أو ارسم مربعين يفصلان بين ما لاحظته وما افترضته.", "Write an open question that gives the employee room to respond, or sketch two boxes to separate what you observed from what you assumed."),
-    debrief: pair("قارنوا بين سؤالين: أيهما يترك مساحة لرأي الموظف ويُبقي التوقع واضحًا؟", "Compare two questions. Which invites the employee’s perspective while keeping the expectation clear?"),
     qs: [
       question(pair("أي جزء يمكن ملاحظته مباشرة؟", "Which detail can be observed directly?"), [pair("هي ترفض الملاحظة", "She rejects the feedback"), pair("الفريق فقد ثقته", "The team has lost trust"), pair("الموظف صمت بعد الملاحظة", "The employee went quiet after the feedback")], 2, pair("الصمت قابل للملاحظة، ومعناه ما زال بحاجة للتحقّق.", "Silence is observable. Its meaning still needs checking.")),
       question(pair("ما نمط التفكير في «هي شايفتني مدير سيّئ»؟", "What pattern appears in “She thinks I’m a bad manager”?"), [pair("قراءة الأفكار", "Mind reading"), pair("التعميم", "Overgeneralizing"), pair("«يجب» القاسية", "A harsh “should”")], 0, pair("المدير افترض ما يفكّر به شخص آخر.", "The manager assumed what another person was thinking.")),
@@ -488,10 +479,7 @@ const cases = [
     ]
   },
   {
-    module: 2, page: "43–47, 51–53, 59–60, 70–71", title: pair("الخوف قبل عرض النتائج", "Fear Before Presenting"),
     story: pair("قبل عرض النتائج على الإدارة، يفكّر المدير: «أكيد العرض رح يمشي بشكل سيّئ. كان لازم أجهّز بشكل مثالي». يشعر بتوتر شديد ويريد تأجيل العرض دون أن يتحقّق من جاهزيته.", "Before presenting results to senior leadership, a manager thinks, “This will definitely go badly. I should have prepared perfectly.” They feel highly anxious and want to postpone without checking their readiness."),
-    write: pair("اكتب أو ارسم ثلاث خانات: حقيقة، توقّع، وخطوة ضمن سيطرتك.", "Write or sketch three boxes: one fact, one prediction, and one action within your control."),
-    debrief: pair("أي فرق عملي يصنعه الانتقال من الرغبة في التأجيل إلى مراجعة الحقائق والتحضير؟", "What changes in practice when you move from an urge to postpone to checking the facts and preparing?"),
     qs: [
       question(pair("أين يقع هذا الخوف الشديد على خريطة المشاعر؟", "Where does this intense fear fall on the emotional map?"), [pair("غير مريح وتنشيط مرتفع", "Unpleasant and high activation"), pair("مريح وتنشيط منخفض", "Pleasant and low activation"), pair("مريح وتنشيط مرتفع", "Pleasant and high activation")], 0, pair("التوتر الشديد في هذا المثال يشير إلى تنشيط مرتفع.", "The intense tension in this example signals high activation.")),
       question(pair("ما نمط «أكيد العرض رح يمشي بشكل سيّئ»؟", "What pattern appears in “This will definitely go badly”?"), [pair("إطلاق الأحكام", "Labeling"), pair("قراءة الأفكار", "Mind reading"), pair("التنبّؤ دون أدلة", "Fortune telling")], 2, pair("المدير حسم نتيجة مستقبلية قبل حدوثها.", "The manager concluded what would happen before the event.")),
@@ -501,10 +489,7 @@ const cases = [
     ]
   },
   {
-    module: 2, page: "62–64, 70–71", title: pair("خطأ يحتاج إصلاحًا", "A Mistake That Needs Repair"),
     story: pair("اكتشف المدير أنه ارتكب خطأ غير مقصود في العمل. انشغل بما قد يظنه الآخرون، وانتابته رغبة في الصمت والانسحاب بدل معالجة الخطأ.", "A manager discovers they made an unintentional mistake at work. They worry what others may think and feel like staying quiet and withdrawing from the issue."),
-    write: pair("اكتب أول جملة تتحمّل فيها المسؤولية، أو ارسم خطوتين: ما الذي ستصححه وكيف ستتابعه؟", "Write your first line of ownership, or sketch two steps: what you will repair and how you will follow up."),
-    debrief: pair("أي صياغة تجمع بين تحمّل المسؤولية وبقاء المدير حاضرًا؟ ما الذي سيتابعه بعد الحوار؟", "Which wording shows ownership and keeps the manager engaged? What will they follow up on after the conversation?"),
     qs: [
       question(pair("ما رد الفعل التلقائي الظاهر في القصة؟", "What automatic reaction is visible in this case?"), [pair("طلب ملاحظات حول الإصلاح", "Asking for input on a repair"), pair("الصمت والانسحاب", "Staying quiet and withdrawing"), pair("مراجعة أثر الخطأ مع المعنيين", "Checking the impact with those affected")], 1, pair("الرغبة في الانسحاب هي الإشارة التي تحتاج ملاحظتها هنا.", "The urge to withdraw is the cue to notice here.")),
       question(pair("ما السؤال الذي ينقل التركيز إلى الإصلاح؟", "Which question shifts attention towards repair?"), [pair("مين ممكن يعرف بالخطأ؟", "Who might find out about the mistake?"), pair("كيف أضمن أن رأي الجميع عني يظل ممتازًا؟", "How can I guarantee everyone still thinks highly of me?"), pair("مين تأثر، وما الذي أقدر أصحّحه الآن؟", "Who was affected, and what can I correct now?")], 2, pair("تحديد الأثر والإصلاح يعيد التركيز إلى عمل يمكن تنفيذه.", "Identifying the impact and repair returns attention to an actionable step.")),
@@ -572,6 +557,60 @@ const sixthQuestions = [
 ];
 cases.forEach((game, index) => game.qs.push(sixthQuestions[index]));
 
+const baselinePrompts = [
+  pair("لما تتغيّر الأولويات فجأة، أي مهارة حاب تتدرّب عليها أكثر؟", "When priorities change suddenly, which skill would you most like to practise?"),
+  pair("لما حدا يعترض على فكرتك في اجتماع، شو بتحب تطوّر باستجابتك؟", "When someone challenges your idea in a meeting, what would you like to improve?"),
+  pair("بعد يوم مليان مقاطعات، وين بتفيدك ممارسة أكثر؟", "After a day full of interruptions, where would more practice help?"),
+  pair("لما يتأخر زميل في تسليم شغله، شو بدك تتمرّن عليه؟", "When a colleague misses a deadline, what would you like to practise?"),
+  pair("لما يكون ردّ زميلك مختصر على رسالة، شو بدك تستكشف؟", "When a colleague sends a brief reply, what would you like to explore?"),
+  pair("قبل ما تعرض النتائج على الإدارة، شو بدك تقوّي؟", "Before presenting results to leadership, what would you like to strengthen?"),
+  pair("لما تلاحظ إن موظف صار ساكت بعد ملاحظتك، شو بدك تتدرّب عليه؟", "When an employee goes quiet after your feedback, what would you like to practise?"),
+  pair("لما تغلط بشغلك، أي جانب بدك تركّز عليه؟", "When you make a mistake at work, what would you like to focus on?"),
+  pair("لما يقترح زميل طريقة مختلفة عن طريقتك، شو حاب تتدرّب عليه؟", "When a colleague proposes a different approach, what would you like to practise?"),
+  pair("لما ينحكى عن إنجاز زميل في الاجتماع، شو بدك تنتبه له أكثر؟", "When a colleague’s success is recognised in a meeting, what would you like to notice?"),
+  pair("بمحادثة صعبة ونبرتها تغيّرت، وين بتفيدك ممارسة أكثر؟", "In a difficult conversation where the tone shifts, where would more practice help?"),
+  pair("بأول أسبوع بعد التدريب، شو المهارة اللي حاب تجرّبها أولًا؟", "In the first week after training, which skill would you like to try first?")
+];
+
+const baselineChoices = [
+  [["أنتبه لأول ردّ فعل قبل ما أتصرف","Notice my first reaction before acting"],["أفصل بين اللي تغيّر وتفسيري إله","Separate what changed from my interpretation"],["أحدّد شو ضمن سيطرتي وأبلّش فيه","Identify what I can control and start there"]],
+  [["آخذ وقفة قبل ما أردّ في الاجتماع","Pause briefly before replying in the meeting"],["أستوضح وجهة نظر الزميل بسؤال مفتوح","Explore my colleague’s view with an open question"],["أتعامل مع الانزعاج وأختار نبرة هادئة","Handle frustration and choose a calm tone"]],
+  [["أعيد تركيزي على المهمة الموجودة قدّامي","Bring my attention back to the task at hand"],["ألاحظ كيف أثّر الانشغال على فهمي للحوار","Notice how being busy affected my understanding"],["أختار خطوة عملية تخفّف أثر الضغط","Choose a practical way to reduce the pressure"]],
+  [["أنتبه للرغبة بالرد السريع وآخذ وقفة","Notice the urge to reply and take a pause"],["أتحقّق من سبب التأخير قبل ما أفترضه","Check what caused the delay before assuming"],["أراجع توقّعي وأضبط نبرتي قبل المتابعة","Review my expectation and steady my tone"]],
+  [["ألاحظ ردّي الأول وأنا بقرأ الرسالة","Notice my first reaction as I read the message"],["أميّز بين نص الرسالة والمعنى اللي أضفته","Separate the message from the meaning I added"],["أتعامل مع التوتر وأختار خطوة متابعة","Work with the tension and choose a follow-up"]],
+  [["أنتبه كيف بيتشتّت تركيزي وأرجعه للعرض","Notice distraction and bring my focus back"],["أراجع الافتراضات اللي عندي عن رأي الحضور","Check my assumptions about the audience’s views"],["أتعامل مع الخوف وأرتّب التحضير المتاح","Manage my fear and organise the preparation I can do"]],
+  [["أرجّع كامل انتباهي للحوار وأنتظر رده","Give the conversation my full attention and wait"],["أسأل كيف وصلت الملاحظة وأصغي لإجابته","Ask how the feedback landed and listen"],["أهدّي توتري وأختار كيف أكمّل الحوار","Steady my tension and choose how to continue"]],
+  [["ألاحظ التصرف اللي بسويه تلقائيًا بعد الخطأ","Notice what I do automatically after a mistake"],["أفصل بين الخطأ وحكمي على قدراتي","Separate the mistake from a judgment of my ability"],["أتعامل مع الشعور وأحدّد خطوة إصلاح","Work with the feeling and select a repair step"]],
+  [["أوقف الردّ السريع وأسمع الفكرة للآخر","Pause my reply and hear the idea through"],["أفهم وجهة نظر الزميل قبل ما أقارن","Understand my colleague’s view before comparing"],["أتعامل مع الانزعاج وأختار ردّي التالي","Handle frustration and choose my next response"]],
+  [["ألتقط أول ردّ فعل تلقائي بيطلع عندي","Catch the first automatic reaction I notice"],["أميّز بين الإنجاز وتفسيري لسبب تقديره","Separate the achievement from why I think it was praised"],["أحوّل المقارنة لمهارة حاب أتعلمها","Turn comparison into a skill I want to learn"]],
+  [["أرجّع انتباهي لكلام الشخص في اللحظة","Return my attention to what is being said"],["أفهم الإشارة من الطرف الآخر بسؤال واضح","Check the other person’s cue with a clear question"],["أهدّي نبرتي وأختار الخطوة ضمن سيطرتي","Steady my tone and choose a step I control"]],
+  [["ألتقط دورة ردّ الفعل قبل ما تكمل","Catch my reaction cycle before it plays out"],["أفرّق بين الحقائق والقصص في موقف واحد","Separate facts from stories in one situation"],["أستخدم خطوات STOP مع شعور صعب","Use the STOP steps with a difficult emotion"]]
+];
+
+const getCaseQuestions = (index, indexes) =>
+  indexes.map(n => ({...cases[index].qs[n], context: cases[index].story}));
+const getReviewQuestions = (index, indexes) => indexes.map(n => reviews[index][n]);
+const unitActivities = [
+  {
+    left: [...getCaseQuestions(0,[0,2,4]), ...getCaseQuestions(1,[0,2,4])],
+    right: [...getCaseQuestions(0,[1,3,5]), ...getCaseQuestions(1,[1,3,5])],
+    write: pair("ارسم دورة السلوك لزميل فات عليه موعد التسليم. حطّ علامة عند نقطة تدخّل، أو اكتب كيف رح توقف الردّ التلقائي.", "Sketch the behavior cycle for a missed deadline and mark an intervention point, or write how you would interrupt the automatic response."),
+    debrief: pair("كيف خلت الوقفة أو الإصغاء الكامل ردّكم أنسب للموقف؟", "How did a pause or full attention help you respond to the situation?")
+  },
+  {
+    left: [...getCaseQuestions(2,[0,1,3]), ...getReviewQuestions(1,[0,1,3])],
+    right: [...getCaseQuestions(2,[2,4,5]), ...getReviewQuestions(1,[1,2,4])],
+    write: pair("ارسم خانتين: شو اللي لاحظته وشو اللي افترضته بعد الملاحظة؟ أو اكتب سؤالًا مفتوحًا يساعدك تتحقّق.", "Draw two boxes for what you observed and what you assumed after the feedback, or write one open question to check your interpretation."),
+    debrief: pair("شو الفرق بين اللي لاحظتوه واللي افترضتوه؟ كيف انعكس هالفرق على السؤال اللي اخترتوه؟", "What did you observe and what did you assume? How did that distinction affect the question you chose?")
+  },
+  {
+    left: [...getCaseQuestions(3,[0,2]), ...getCaseQuestions(4,[1,4]), ...getReviewQuestions(2,[1,3])],
+    right: [...getCaseQuestions(3,[1,4]), ...getCaseQuestions(4,[2,3]), ...getReviewQuestions(2,[1,3])],
+    write: pair("اختار موقف الخوف قبل عرض النتائج أو خطأ يحتاج إصلاح. ارسم خطوات STOP أو اكتب تصرّفًا واحدًا ضمن سيطرتك.", "Choose fear before presenting or a mistake that needs repair. Sketch the STOP steps or write one action within your control."),
+    debrief: pair("شو بتقدر تتحكّم فيه في الموقف؟ وكيف راح تتأكد إنك نفّذت الخطوة اللي اخترتها؟", "What can you control in this situation? How will you check that you followed through?")
+  }
+];
+
 </script>
 <script>
 const ui = {
@@ -590,21 +629,27 @@ const ui = {
   timerAgain: pair("أعد تشغيل الدقيقة", "Restart the minute"),
   timerOver: pair("خلصت الدقيقة. اعرضوا إجاباتكم لما تجهزوا.", "Time is up. Share your responses when ready."),
   modules: pair("وحدات المانيوال", "Manual units"),
-  cases: pair("الحالات التطبيقية", "Practice cases"),
   module: pair("الوحدة", "Unit"),
   page: pair("شرائح مرجع Canva", "Canva source slides"),
   explanation: pair("شرح الوحدة", "Unit explanation"),
   commitment: pair("التزام شخصي", "Personal commitment"),
-  activityLink: pair("أنشطة الفريقين والرسم", "Team activities and drawing"),
-  launchTeams: pair("ابدأ نشاط الفريقين", "Start two-team activity"),
-  launchSolo: pair("تدرّب فرديًا", "Practice individually"),
+  activityLink: pair("النشاط التفاعلي", "Interactive activity"),
+  baseline: pair("التقييم الذاتي", "Self-assessment"),
+  before: pair("قبل التدريب", "Before training"),
+  baselineIntro: pair("في كل موقف اختار المهارة اللي بدك تتمرّن عليها أكثر. كل الخيارات مناسبة، وإجاباتك بتساعدك تعرف شو تركز عليه خلال التدريب. الإجابات بتظل عندك في هذه الصفحة.", "For each situation, choose the skill you most want to practise. All choices are valid. Your choices suggest what to focus on during training and stay on this page."),
+  baselineResult: pair("مجال تركيزك خلال التدريب", "Your training focus"),
+  baselineResults: pair("مجالات تركيزك خلال التدريب", "Your training focus areas"),
+  previous: pair("السؤال السابق", "Previous question"),
+  baselineAgain: pair("أعد التقييم الذاتي", "Retake self-assessment"),
+  startTraining: pair("ابدأ الوحدة الأولى", "Start Unit 1"),
+  activityIntro: pair("لكل فريق ستة أسئلة من الوحدة، وبعدها جولة رسم أو كتابة. النتيجة بتظهر بعد ما يسلّم الفريقان.", "Each team answers six questions from this unit, then draws or writes. Results appear after both teams submit."),
+  launchTeams: pair("نشاط تفاعلي", "Interactive activity"),
   lastQuestionLock: pair("ثبّت الإجابة وافتح الرسم", "Lock answer and open drawing"),
   full: pair("ملء الشاشة", "Full screen"),
   exit: pair("خروج من ملء الشاشة", "Exit full screen"),
   noFull: pair("ملء الشاشة غير متاح هنا. افتح الملف مباشرة في المتصفح.", "Full screen is unavailable here. Open the file directly in your browser."),
   left: pair("الفريق اليسار", "Left team"),
   right: pair("الفريق اليمين", "Right team"),
-  solo: pair("تطبيق فردي", "Individual practice"),
   results: pair("نتيجة الجولة", "Round result"),
   question: pair("السؤال", "Question"),
   questions: pair("أسئلة", "questions"),
@@ -615,13 +660,12 @@ const ui = {
   correct: pair("إجابة صحيحة", "Correct"),
   review: pair("راجع الإجابة", "Review the answer"),
   locked: pair("تم تثبيت الإجابة. المراجعة بعد الجولة.", "Answer locked. Review after the round."),
-  write: pair("جولة الرسم والكتابة", "Drawing and writing round"),
+  write: pair("السؤال الختامي · ارسم أو اكتب", "Final question · Draw or write"),
   writing: pair("أو اكتب فكرتك هون…", "Or type your idea here…"),
   drawing: pair("ارسم هون بإصبعك أو بالقلم أو بالماوس", "Draw here with touch, a pen, or a mouse"),
   undo: pair("تراجع", "Undo"),
   clear: pair("امسح الرسم", "Clear drawing"),
   finish: pair("سلّم الرسم أو الفكرة", "Submit drawing or idea"),
-  skipSolo: pair("اعرض نتيجتي", "Show my result"),
   waitingTeam: pair("تم تسليم التحدّي. النتيجة بعد ما يسلّم الفريق الثاني.", "Challenge submitted. Results appear after the other team submits."),
   scored: pair("العلامة من ١٠٠", "Score out of 100"),
   join: pair("تعادل الفريقان", "The teams tied"),
@@ -632,8 +676,7 @@ const ui = {
   debrief: pair("سؤال للنقاش", "Debrief prompt"),
   reset: pair("أعد الجولة", "Restart round"),
   resetConfirm: pair("تمسح إجابات الجولة الحالية وتبدأ من جديد؟", "Clear the current round and start again?"),
-  privacy: pair("استخدم تفاصيل الحالة فقط. الكتابة والرسم يظهران على شاشة الجولة ويُمسحان عند تبديل الحالة أو الوضع، أو إغلاق الصفحة. تُحفظ آخر نتيجة في هذا المتصفح.", "Use the case details only. Writing and drawings appear on the round screen and clear when you switch cases or modes, or close the page. The last score is kept in this browser."),
-  format: pair("اختاروا حالة وافتحوا نشاط الفريقين. لكل فريق ستة أسئلة، وبعد آخر إجابة بتفتح لوحة الرسم والكتابة مباشرة.", "Choose a case and start the two-team activity. Each team has six questions. The drawing and writing pad opens right after the final answer."),
+  privacy: pair("استخدموا مواقف النشاط فقط. الكتابة والرسم تظهر على شاشة الجولة وتُمسح عند إغلاقها. تُحفظ آخر نتيجة في هذا المتصفح.", "Use the situations in the activity. Writing and drawings appear on the round screen and clear when you close it. The last score is kept in this browser."),
   completed: pair("آخر نتيجة", "Last score"),
   answers: pair("الإجابة الأنسب", "Best answer")
 };
@@ -657,7 +700,14 @@ const tr = item => item[preferences.language];
 const t = key => tr(ui[key]);
 const numeral = number => Number(number).toLocaleString(preferences.language === "ar" ? "ar-JO" : "en");
 const direction = () => preferences.language === "ar" ? "rtl" : "ltr";
-let currentModule = 0;
+let currentModule = -1;
+let baselineIndex = 0;
+const baselineAnswers = [];
+const focusTips = [
+  pair("راقب أول ردّ فعل عندك وجرّب الوقفة قبل التفسير أو قبل التصرّف.", "Notice your first reaction and try pausing before interpreting or acting."),
+  pair("فرّق بين الحقيقة وتفسيرها، وجرّب سؤالًا مفتوحًا يتحقّق من وجهة نظر الطرف الآخر.", "Separate fact from interpretation and try an open question to check the other person’s perspective."),
+  pair("حدّد الشعور، واستخدم STOP لاختيار خطوة ضمن سيطرتك.", "Name the emotion and use STOP to choose an action within your control.")
+];
 const makeReview = () => ({ index: 0, answers: [] });
 const reviewStates = modules.map(makeReview);
 const activity = el("activity");
@@ -665,15 +715,15 @@ let timerDeadline = 0;
 let timerInterval = null;
 let activeCase = null;
 let round = null;
-let roundMode = "teams";
 const makeTeam = () => ({ index: 0, selected: null, answers: [], note: "", strokes: [], finished: false });
-const sides = () => roundMode === "solo" ? ["solo"] : ["left", "right"];
+const sides = () => ["left", "right"];
 const makeRound = () => Object.fromEntries(sides().map(side => [side, makeTeam()]));
 const correctCount = (questions, answers) =>
   answers.filter((option, index) => option === questions[index].correct).length;
-const score = (game, team) => Math.round(100 * correctCount(game.qs, team.answers) / game.qs.length);
+const unitQuestions = side => unitActivities[activeCase][side];
+const score = side => Math.round(100 * correctCount(unitQuestions(side), round[side].answers) / unitQuestions(side).length);
 const isComplete = () => round && sides().every(side => round[side].finished);
-const roundKey = (index, mode = roundMode) => mode + "-" + index;
+const roundKey = index => "unit-" + index;
 const escape = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
 
 function header() {
@@ -684,6 +734,7 @@ function header() {
   el("lang").textContent = preferences.language === "ar" ? "English" : "العربية";
   el("lang").lang = preferences.language === "ar" ? "en" : "ar";
   el("jumpActivity").textContent = t("activityLink");
+  el("jumpActivity").hidden = currentModule < 0;
   el("full").textContent = document.fullscreenElement ? t("exit") : t("full");
   const screenFull = el("screenFull");
   if (screenFull) screenFull.textContent = el("full").textContent;
@@ -701,7 +752,9 @@ function updateProgress() {
 
 function showModuleNav() {
   el("moduleNav").setAttribute("aria-label", t("modules"));
-  el("modules").innerHTML = modules.map((module, index) => {
+  el("modules").innerHTML = `<button type="button" class="tab-btn${currentModule < 0 ? " active" : ""}" data-module="-1" aria-pressed="${currentModule < 0}">
+    <span class="tab-top-row"><span class="tab-num">${t("before")}</span></span><span class="tab-title">${t("baseline")}</span>
+  </button>` + modules.map((module, index) => {
     const complete = Object.hasOwn(preferences.reviewScores, index);
     return `<button class="tab-btn${currentModule === index ? " active" : ""}${complete ? " is-completed" : ""}" type="button" data-module="${index}" aria-pressed="${currentModule === index}">
       <span class="tab-top-row"><span class="tab-num">${t("module")} ${numeral(index + 1)}</span>${complete ? `<span class="comp-badge done">✓ ${t("completedModule")}</span>` : ""}</span>
@@ -712,6 +765,14 @@ function showModuleNav() {
 
 function showModules() {
   showModuleNav();
+  const showBaseline = currentModule < 0;
+  el("jumpActivity").hidden = showBaseline;
+  el("knowledge").hidden = showBaseline;
+  el("practice").hidden = showBaseline;
+  if (showBaseline) {
+    renderBaseline();
+    return;
+  }
   showUnit();
   showKnowledge();
   showCases();
@@ -774,37 +835,72 @@ function showKnowledge(focus = false) {
   if (focus && q && state.answers[state.index] === undefined) body.querySelector(".q-text").focus({preventScroll:true});
 }
 
+function renderBaseline(focus = false) {
+  const finished = baselineIndex === baselinePrompts.length;
+  const panel = el("manual");
+  panel.innerHTML = `<div class="module-banner">
+    <div class="banner-top"><span class="pill">${t("before")}</span></div>
+    <h2>${t("baseline")}</h2><p class="lede">${t("baselineIntro")}</p>
+  </div><div class="section-card" id="baselineCard"></div>`;
+  const card = el("baselineCard");
+  if (finished) {
+    const totals = modules.map((_, index) => baselineAnswers.filter(answer => answer === index).length);
+    const recommended = totals.flatMap((total, index) => total === Math.max(...totals) ? [index] : []);
+    card.innerHTML = `<div class="section-header"><h3 tabindex="-1">${t(recommended.length > 1 ? "baselineResults" : "baselineResult")}</h3></div>
+      ${recommended.map(index => `<div class="unit-topic">
+        <p><strong>${t("module")} ${numeral(index + 1)} · ${tr(modules[index].title)}</strong></p>
+        <p>${tr(focusTips[index])}</p>
+      </div>`).join("")}
+      <div class="buttons" style="margin-top:1rem"><button class="btn primary" type="button" data-baseline-start>${t("startTraining")}</button>
+        <button class="btn" type="button" data-baseline-reset>${t("baselineAgain")}</button></div>`;
+  } else {
+    const choices = baselineChoices[baselineIndex];
+    const picked = baselineAnswers[baselineIndex];
+    card.innerHTML = `
+      <div class="quiz-dots" aria-hidden="true">${baselinePrompts.map((_, i) => `<i class="q-dot ${i === baselineIndex ? "current" : baselineAnswers[i] !== undefined ? "ok" : ""}"></i>`).join("")}</div>
+      <div class="q-card">
+        <span class="q-scenario">${t("question")} ${numeral(baselineIndex+1)} ${t("of")} ${numeral(baselinePrompts.length)}</span>
+        <p class="q-text" tabindex="-1">${tr(baselinePrompts[baselineIndex])}</p>
+        <div class="options-list">${[0,1,2].map(position => {
+          const index = (position + baselineIndex) % choices.length;
+          return `<button class="opt-btn baseline-option" aria-pressed="${picked === index}" data-baseline-choice="${index}" type="button">${choices[index][preferences.language === "ar" ? 0 : 1]}</button>`;
+        }).join("")}</div>
+        <div class="buttons" style="margin-top:.8rem">
+          ${baselineIndex ? `<button class="btn" type="button" data-baseline-prev>${t("previous")}</button>` : ""}
+          <button class="btn primary" type="button" data-baseline-next ${picked === undefined ? "disabled" : ""}>${t(baselineIndex + 1 === baselinePrompts.length ? "showScore" : "next")}</button>
+        </div>
+      </div>`;
+  }
+  if (focus) {
+    const heading = card.querySelector("[tabindex]");
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:"nearest"});
+  }
+}
+
 function showCases() {
+  const previous = preferences.scores[roundKey(currentModule)];
+  const saved = Array.isArray(previous) && previous.length
+    ? `<small>${t("completed")} <bdi>${previous.map(numeral).join(" / ")}</bdi></small>` : "";
   el("practice").innerHTML = `
-    <div class="section-header"><h3>${t("cases")}</h3><span class="pill">${t("activity")}</span></div><p class="lede">${t("format")}</p>
-    <div class="case-tabs">${cases.map((game, index) => {
-      if (game.module !== currentModule) return "";
-      const previous = preferences.scores[roundKey(index, "teams")];
-      const saved = Array.isArray(previous) && previous.length
-        ? `<small>${t("completed")} <bdi>${previous.map(numeral).join(" / ")}</bdi></small>` : "";
-      return `<article class="case-card">
-        <h4>${tr(game.title)}</h4>
-        <div class="buttons">
-          <a class="btn primary" href="?activity=${index + 1}" data-case="${index}" aria-haspopup="dialog">${t("launchTeams")}</a>
-          <button class="btn" type="button" data-case="${index}" data-solo aria-haspopup="dialog">${t("launchSolo")}</button>
-        </div>${saved}
-      </article>`;
-    }).join("")}</div>`;
+    <div class="section-header"><h3>${t("activityLink")}</h3></div>
+    <div class="case-card">
+      <p>${t("activityIntro")}</p>
+      <div class="buttons"><button class="btn primary" type="button" data-case="${currentModule}" aria-haspopup="dialog">${t("launchTeams")}</button>${saved}</div>
+    </div>`;
 }
 
 function showRound() {
   if (activeCase === null) return;
-  const game = cases[activeCase];
-  el("arena").className = roundMode === "solo" ? "arena solo" : "arena";
   el("caseHeader").innerHTML = `
     <div class="case-head">
-      <div class="case-bar"><span class="round-note">${t("module")} ${numeral(game.module + 1)} · ${t("activity")}</span>
+      <div class="case-bar"><span class="round-note">${t("module")} ${numeral(activeCase + 1)} · ${t("activity")}</span>
         <div class="buttons"><button class="btn" id="screenFull" type="button">${t(document.fullscreenElement ? "exit" : "full")}</button>
         <button class="btn" type="button" data-reset>${t("reset")}</button><button class="btn" type="button" data-close>${t("back")}</button></div>
       </div>
-      <h2 id="caseTitle" tabindex="-1">${tr(game.title)}</h2><p class="status" id="screenStatus" role="status"></p>
+      <h2 id="caseTitle" tabindex="-1">${tr(modules[activeCase].title)}</h2><p class="status" id="screenStatus" role="status"></p>
     </div>`;
-  el("caseStory").innerHTML = `<p>${tr(game.story)}</p><p class="round-note">${t("page")} <bdi>${game.page}</bdi></p>`;
+  el("caseStory").textContent = t("activityIntro");
   el("roundHelp").textContent = t("privacy");
   el("arena").innerHTML = sides().map(side => `<section id="team-${side}" class="team ${side}" dir="${direction()}" aria-label="${t(side)}"></section>`).join("");
   sides().forEach(side => showTeam(side));
@@ -813,7 +909,7 @@ function showRound() {
 }
 
 function updateTimer() {
-  const ready = round && !isComplete() && sides().every(side => round[side].index >= cases[activeCase].qs.length);
+  const ready = round && !isComplete() && sides().every(side => round[side].index >= unitQuestions(side).length);
   el("timer").hidden = !ready;
   const remaining = timerDeadline ? Math.max(0, Math.ceil((timerDeadline - Date.now()) / 1000)) : null;
   el("startTimer").textContent = t(remaining === null ? "timerStart" : "timerAgain");
@@ -832,9 +928,10 @@ function resetTimer() {
 }
 
 function showTeam(side) {
-  const game = cases[activeCase];
+  const game = unitActivities[activeCase];
   const team = round[side];
-  const count = game.qs.length;
+  const questions = unitQuestions(side);
+  const count = questions.length;
   const stage = team.index;
   const element = el("team-" + side);
   const position = team.finished ? t("results") : stage === count ? t("write") : `${t("question")} ${numeral(stage + 1)} ${t("of")} ${numeral(count)}`;
@@ -860,33 +957,33 @@ function showTeam(side) {
     if (!team.finished) updateCreativeControls(side);
     return;
   }
-  const q = game.qs[stage];
+  const q = questions[stage];
   const answered = team.answers.length > stage;
-  const showFeedback = answered && roundMode === "solo";
+  
   const offset = (stage + (side === "right" ? 1 : 0)) % 3;
   const options = [0, 1, 2].map(n => (n + offset) % 3);
   body.innerHTML = `
+    ${q.context ? `<p class="case-story question-context">${tr(q.context)}</p>` : ""}
     <h3 class="question" tabindex="-1">${tr(q.prompt)}</h3>
     <div class="options">${options.map((index, position) => {
       const picked = team.selected === index;
-      const mark = showFeedback && (index === q.correct ? "✓" : picked ? "×" : "");
-      return `<button class="option${showFeedback && index === q.correct ? " good" : picked ? (showFeedback ? " chosen" : " selected") : ""}" aria-pressed="${picked}" type="button" data-option="${index}" data-side="${side}" ${answered ? "disabled" : ""}>
-        <b aria-hidden="true">${numeral(position + 1)}</b><span>${tr(q.options[index])}</span>${mark ? `<span class="marker" aria-hidden="true">${mark}</span>` : ""}</button>`;
+      
+      return `<button class="option${picked ? " selected" : ""}" aria-pressed="${picked}" type="button" data-option="${index}" data-side="${side}" ${answered ? "disabled" : ""}>
+        <b aria-hidden="true">${numeral(position + 1)}</b><span>${tr(q.options[index])}</span></button>`;
     }).join("")}</div>
-    ${answered ? `<p class="feedback" tabindex="-1"><strong>${showFeedback ? `${t(team.selected === q.correct ? "correct" : "review")}</strong> · ${tr(q.feedback)}` : `${t("locked")}</strong>`}</p>` : ""}
+    ${answered ? `<p class="feedback" tabindex="-1"><strong>${t("locked")}</strong></p>` : ""}
     <div class="buttons">${answered
       ? `<button type="button" class="btn primary" data-next="${side}">${t(stage + 1 === count ? "write" : "next")}</button>`
-      : `<button type="button" class="btn primary" data-lock="${side}" ${team.selected === null ? "disabled" : ""}>${t(team.selected === null ? "waitingAnswer" : stage + 1 === count && roundMode === "teams" ? "lastQuestionLock" : "confirm")}</button>`}</div>`;
+      : `<button type="button" class="btn primary" data-lock="${side}" ${team.selected === null ? "disabled" : ""}>${t(team.selected === null ? "waitingAnswer" : stage + 1 === count ? "lastQuestionLock" : "confirm")}</button>`}</div>`;
 }
 
 function showResults() {
   el("results").replaceChildren();
   if (!isComplete()) return;
-  const game = cases[activeCase];
-  const totals = sides().map(side => score(game, round[side]));
-  const solo = roundMode === "solo";
-  const tied = !solo && totals[0] === totals[1];
-  const winner = !solo && !tied ? sides()[totals[0] > totals[1] ? 0 : 1] : null;
+  const game = unitActivities[activeCase];
+  const totals = sides().map(score);
+  const tied = totals[0] === totals[1];
+  const winner = !tied ? sides()[totals[0] > totals[1] ? 0 : 1] : null;
   sides().forEach((side, index) => {
     const team = round[side];
     const card = el("team-" + side);
@@ -897,7 +994,7 @@ function showResults() {
       ${winner ? `<p>${t(side === winner ? "winnerTeam" : "notWinner")}</p>` : ""}
       ${team.note.trim() ? `<p class="result-copy">${escape(team.note).replace(/\n/g, "<br>")}</p>` : ""}
       ${team.strokes.length ? `<canvas class="draw" data-drawing="${side}" aria-label="${t("drawing")}"></canvas>` : ""}
-      <details class="review"><summary>${t("details")}</summary><ol>${game.qs.map((q, i) => `
+      <details class="review"><summary>${t("details")}</summary><ol>${unitQuestions(side).map((q, i) => `
         <li><strong>${team.answers[i] === q.correct ? "✓" : "×"} ${tr(q.prompt)}</strong><br>
         ${t("answers")} · ${tr(q.options[q.correct])}<br>${tr(q.feedback)}</li>`).join("")}</ol></details>`;
     if (team.strokes.length) setupCanvas(side, false);
@@ -905,7 +1002,7 @@ function showResults() {
   el("results").innerHTML = `
     <div class="result">
       ${winner ? '<div class="celebrate" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>' : ""}
-      <h2 id="resultTitle" tabindex="-1">${solo ? t("results") : tied ? t("join") : `${t("winner")} · ${t(winner)}`}</h2>
+      <h2 id="resultTitle" tabindex="-1">${tied ? t("join") : `${t("winner")} · ${t(winner)}`}</h2>
       <div class="debrief"><strong>${t("debrief")}</strong><p>${tr(game.debrief)}</p></div>
     </div>`;
 }
@@ -975,15 +1072,13 @@ function updateCreativeControls(side) {
   const team = round[side];
   const finish = panel.querySelector("[data-finish]");
   const answered = hasReflection(team);
-  finish.disabled = side !== "solo" && !answered;
-  finish.textContent = t(side === "solo" && !answered ? "skipSolo" : "finish");
+  finish.disabled = !answered;
   panel.querySelector("[data-undo]").disabled = !team.strokes.length;
   panel.querySelector("[data-clear]").disabled = !team.strokes.length;
 }
 
-function openCase(index, mode = "teams") {
+function openCase(index) {
   activeCase = index;
-  roundMode = mode;
   round = makeRound();
   resetTimer();
   showRound();
@@ -1028,7 +1123,8 @@ el("modules").addEventListener("click", event => {
   if (index === currentModule) return;
   currentModule = index;
   showModules();
-  el("modules").querySelector("[aria-pressed=true]").focus();
+  el("modules").querySelector("[aria-pressed=true]").focus({preventScroll:true});
+  window.scrollTo(0,0);
 });
 el("knowledge").addEventListener("click", event => {
   const choice = event.target.closest("[data-review-choice]");
@@ -1053,10 +1149,10 @@ el("practice").addEventListener("click", event => {
   const target = event.target.closest("[data-case]");
   if (!target || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  openCase(Number(target.dataset.case), target.hasAttribute("data-solo") ? "solo" : "teams");
+  openCase(Number(target.dataset.case));
 });
 el("caseHeader").addEventListener("click", event => {
-  if (event.target.closest("[data-reset]") && confirm(t("resetConfirm"))) openCase(activeCase, roundMode);
+  if (event.target.closest("[data-reset]") && confirm(t("resetConfirm"))) openCase(activeCase);
   else if (event.target.closest("[data-close]")) {
     if (activity.hasAttribute("data-fallback")) {
       activity.removeAttribute("open");
@@ -1078,7 +1174,7 @@ function closeActivity() {
   el("arena").replaceChildren();
   el("results").replaceChildren();
   updateTimer();
-  el("practice").querySelector(`[data-case="${previous}"]${roundMode === "solo" ? "[data-solo]" : ":not([data-solo])"}`)?.focus({preventScroll:true});
+  el("practice").querySelector(`[data-case="${previous}"]`)?.focus({preventScroll:true});
 }
 activity.addEventListener("close", closeActivity);
 el("startTimer").addEventListener("click", () => {
@@ -1107,7 +1203,7 @@ el("arena").addEventListener("click", event => {
     const team = round[lock];
     if (team.selected === null || team.answers.length !== team.index) return;
     team.answers.push(team.selected);
-    if (roundMode === "teams" && team.answers.length === cases[activeCase].qs.length) {
+    if (team.answers.length === unitQuestions(lock).length) {
       advanceTeam(lock);
     } else {
       showTeam(lock);
@@ -1122,12 +1218,12 @@ el("arena").addEventListener("click", event => {
     showTeam(clear || undo);
     el("team-" + (clear || undo)).querySelector("[data-finish]:enabled, .question").focus({preventScroll: true});
   }
-  if (finish && (finish === "solo" || hasReflection(round[finish]))) {
+  if (finish && hasReflection(round[finish])) {
     round[finish].finished = true;
     showTeam(finish);
     updateTimer();
     if (isComplete()) {
-      preferences.scores[roundKey(activeCase)] = sides().map(team => score(cases[activeCase], round[team]));
+      preferences.scores[roundKey(activeCase)] = sides().map(score);
       keep();
       showCases();
       showResults();
@@ -1149,11 +1245,31 @@ function advanceTeam(side) {
   updateTimer();
 }
 
-const activityNumber = Number(new URLSearchParams(location.search).get("activity"));
-const linkedCase = Number.isInteger(activityNumber) ? cases[activityNumber - 1] : undefined;
-if (linkedCase) currentModule = linkedCase.module;
+el("manual").addEventListener("click", event => {
+  if (currentModule >= 0) return;
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button.hasAttribute("data-baseline-choice")) {
+    baselineAnswers[baselineIndex] = Number(button.dataset.baselineChoice);
+    renderBaseline();
+    el("baselineCard").querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+    return;
+  }
+  if (button.hasAttribute("data-baseline-next") && baselineAnswers[baselineIndex] !== undefined) {
+    baselineIndex++;
+  } else if (button.hasAttribute("data-baseline-prev") && baselineIndex > 0) {
+    baselineIndex--;
+  } else if (button.hasAttribute("data-baseline-reset")) {
+    baselineAnswers.length = 0;
+    baselineIndex = 0;
+  } else if (button.hasAttribute("data-baseline-start")) {
+    el("modules").querySelector('[data-module="0"]').click();
+    window.scrollTo(0,0);
+    return;
+  } else return;
+  renderBaseline(true);
+});
 render();
-if (linkedCase) openCase(activityNumber - 1);
 </script>
 </body>
 </html>
