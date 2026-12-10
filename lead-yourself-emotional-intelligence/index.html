@@ -602,8 +602,76 @@ const baselineChoices = [
   [["أستعيد تركيزي وأحدد شو أعمل هلأ","Refocus and decide what to work on now"],["أفصل بين قرار التغيير وتفسيري إله","Separate the change decision from my interpretation"],["أحدّد شو بقدر أتحكّم فيه بعد التغيير","Identify what I can still control after the change"]]
 ];
 
+const shortItem = (ar, en, options) => ({prompt:pair(ar,en), options:options.map(([a,e])=>pair(a,e))});
+const shortContexts = [
+  pair("زميل فوّت الموعد بلا تنبيه. فكّرت: «ما بهتم»، وانزعجت.", "A colleague missed the deadline without warning. You thought, “They don’t care,” and felt frustrated."),
+  pair("المدير قرأ إشعارات أثناء الشرح. بالجولة الثانية ركّز مع الموظف.", "The manager checked alerts while listening. In round two, they gave the employee full attention."),
+  pair("بعد ملاحظة عن تقرير متأخر، سكتت الموظفة. المدير فكّر: «شايفتني سيّئ، والفريق رح يفقد ثقته فيّ».", "After feedback on a late report, the employee went quiet. The manager thought, “She thinks I’m bad, and the team will lose trust.”"),
+  pair("قبل العرض توقّع المدير الفشل وتوتّر بشدّة.", "Before presenting, the manager expected failure and felt very anxious."),
+  pair("المدير اكتشف غلطًا بشغله وفكّر ينسحب من النقاش.", "The manager found a mistake in their work and wanted to withdraw.")
+];
+
+const shortRounds = [
+  {
+    left: [
+      shortItem("شو بدأ دورة ردّ الفعل؟","What started the reaction?", [["فوات الموعد","Missed deadline"],["الانزعاج","Frustration"],["الرغبة بردّ حاد","Urge to reply sharply"]]),
+      shortItem("قبل ما تفسّر التأخير، شو تسأل؟","Before judging the delay, what do you ask?", [["شو العقوبة؟","What’s the penalty?"],["متى أردّ؟","When do I reply?"],["شو سبب التأخير؟","What caused the delay?"]]),
+      shortItem("أي اتفاق بيمنع المفاجأة؟","Which agreement prevents surprises?", [["ننتظر الموعد","Wait for the deadline"],["نبلّغ مبكرًا عن العائق","Flag blockers early"],["نطلب تقارير يومية","Require daily reports"]]),
+      shortItem("شو شتّت المدير؟","What distracted the manager?", [["سؤال الموظف","The employee’s question"],["قراءة الإشعارات","Checking alerts"],["تكرار الحديث","Repeating the talk"]]),
+      shortItem("أي تصرّف فيه يقظة؟","Which action shows mindfulness?", [["أقرأ تنبيهًا أخيرًا","Check one last alert"],["أقترح حل بسرعة","Offer a quick fix"],["أترك الهاتف وأسمع","Put the phone away and listen"]]),
+      shortItem("وصلك تنبيه عاجل. شو تعمل؟","An urgent alert arrives. What do you do?", [["أردّ وأنا بسمع","Reply while listening"],["أطلب وقفة وأرجع للحوار","Ask to pause, then resume"],["أنهي الحديث","End the conversation"]])
+    ],
+    right: [
+      shortItem("أي جملة كانت تفسيرك؟","Which was your interpretation?", [["«الموعد كان اليوم»","“It was due today”"],["«هو ما بهتم»","“They don’t care”"],["«أنا انزعجت»","“I felt upset”"]]),
+      shortItem("قبل الردّ الحاد، شو تعمل؟","What do you do before replying sharply?", [["أهدأ وأسأل عن العائق","Pause and ask what got in the way"],["أعيد إرسال الموعد","Resend the deadline"],["أعمّم الخطأ على الفريق","Raise the mistake with everyone"]]),
+      shortItem("ردّ بدفاع على رسالتك. شو موقع ردّه بالدورة؟","They reply defensively. Where does that fit?", [["الشعور الأول","First emotion"],["نتيجة وموقف جديد","An outcome and a new event"],["أول نقطة تدخّل","First intervention"]]),
+      shortItem("شو اسم التنقّل بين الحديث والهاتف؟","What is switching between the talk and phone?", [["تبديل مهام","Task-switching"],["إصغاء كامل","Full listening"],["ترتيب أولويات","Prioritizing"]]),
+      shortItem("كيف تعرف شو فاتك؟","How do you check what you missed?", [["«وين كانت الصعوبة؟»","“Where did you get stuck?”"],["«واضح، جرّب مرة ثانية»","“Got it. Try again.”"],["«بعرف المشكلة»","“I know the problem.”"]]),
+      shortItem("كيف تعرف أثر الإصغاء؟","How do you check the impact of listening?", [["أسأل شو تغيّر عنده","Ask what changed for them"],["أعدّ الإشعارات","Count the alerts"],["أقيس سرعة الحوار","Time the conversation"]])
+    ]
+  },
+  {
+    left: [
+      shortItem("شو اللي صار فعلًا؟","What actually happened?", [["رفضت الملاحظة","She rejected the feedback"],["الفريق فقد الثقة","The team lost trust"],["سكتت بعد الملاحظة","She went quiet"]]),
+      shortItem("«شايفتني مدير سيّئ». شو هاد؟","“She thinks I’m a bad manager.” What is that?", [["قراءة الأفكار","Mind reading"],["التعميم","Overgeneralizing"],["«يجب» القاسية","A harsh “should”"]]),
+      shortItem("أي ردّ فيه وعي اجتماعي؟","Which reply shows social awareness?", [["«واضح إنك رافضة»","“You’re clearly against it.”"],["«بنترك الموضوع»","“Let’s drop it.”"],["«كيف وصلك كلامي؟»","“How did that land?”"]]),
+      shortItem("كيف تبيّن وعيك بذاتك؟","How do you show self-awareness?", [["أحدد موعدًا","Set a date"],["أسمّي شعوري وأعرف سببه","Name my feeling and its cause"],["أسأل عن رأي زميلي","Ask for my colleague’s view"]]),
+      shortItem("زميل اعترض. أي ردّ فيه فضول؟","A colleague objects. Which reply shows curiosity?", [["«شو المخاطرة اللي شايفها؟»","“What risk do you see?”"],["«بتحاول تضعف موقفي»","“You’re undermining me.”"],["«نغيّر الموضوع»","“Let’s change the subject.”"]]),
+      shortItem("وين فكرة «يجب» القاسية؟","Which is a harsh “should”?", [["«الاجتماع رح يفشل»","“The meeting will fail.”"],["«كان لازم أشرح بشكل مثالي»","“I should have explained it perfectly.”"],["«هي شايفتني غلطان»","“She thinks I’m wrong.”"]])
+    ],
+    right: [
+      shortItem("«الفريق كله رح يفقد ثقته». أي انحياز؟","“The whole team will lose trust.” Which distortion?", [["إطلاق الأحكام","Labeling"],["التهويل","Catastrophizing"],["«يجب» القاسية","A harsh “should”"]]),
+      shortItem("بعد ما تسمعها، شو تعمل؟","After hearing her out, what do you do?", [["نتفق على المطلوب والمتابعة","Agree on expectations and follow-up"],["أكرّر الملاحظة وأغادر","Repeat the feedback and leave"],["أستنى التقرير الجاي","Wait for the next report"]]),
+      shortItem("لاحظ المدير خوفه. شو سمّينا هاد؟","The manager notices their fear. Which skill?", [["التصرّف المقصود","Intentional action"],["الوعي الاجتماعي","Social awareness"],["الوعي بالذات","Self-awareness"]]),
+      shortItem("زميل اعترض. شو ردّ الذات الطبيعية؟","A colleague objects. What reflects the Natural Self?", [["«شو اللي مقلقك؟»","“What concerns you?”"],["«بدك تضعف موقفي»","“You’re undermining me.”"],["«نروح لاقتراح ثاني»","“Let’s move on.”"]]),
+      shortItem("«دايمًا بيسببوا مشاكل». أي انحياز؟","“They always cause trouble.” Which distortion?", [["التنبّؤ","Fortune telling"],["قراءة الأفكار","Mind reading"],["التعميم","Overgeneralizing"]]),
+      shortItem("الموظف سكت. كيف تتحقّق؟","The employee went quiet. How do you check?", [["أسأله كيف وصلته الملاحظة","Ask how the feedback landed"],["أفترض إنه موافق","Assume they agree"],["أغيّر الموضوع","Change the topic"]])
+    ],
+    midpoint: pair("حوّلوا «أنت بتحاول تضعف موقفي» لسؤال فضولي. احكوه بست كلمات أو أقل.", "Turn “You’re undermining me” into a curious question. Say it in six words or fewer.")
+  },
+  {
+    left: [
+      shortItem("كيف توصف هالخوف الشديد؟","How would you describe this intense fear?", [["غير مريح وطاقة عالية","Unpleasant, high energy"],["مريح وطاقة قليلة","Pleasant, low energy"],["مريح وطاقة عالية","Pleasant, high energy"]]),
+      shortItem("شو السؤال اللي يراجع توقّع الفشل؟","What question tests the fear of failure?", [["شو رأي كل شخص؟","What does everyone think?"],["شو الدليل؟ شو الأرجح؟","What’s the evidence? What’s likely?"],["كيف أضمن ما يسألوا؟","How do I prevent questions?"]]),
+      shortItem("أي سؤال يساعدك تصلّح الغلط؟","Which question helps repair the error?", [["مين رح يعرف؟","Who will find out?"],["كيف أضمن صورتي؟","How do I protect my image?"],["مين تأثّر وشو أصلّح؟","Who was affected and what can I fix?"]]),
+      shortItem("بعد التصحيح، شو تتابع؟","After the fix, what do you follow up on?", [["أبتعد عن المهمة","Avoid the task"],["أفكّر بنظرة الناس","Dwell on others’ opinions"],["أتأكّد من الإصلاح وأمنع التكرار","Confirm the fix and prevent a repeat"]]),
+      shortItem("أنت غضبان لأن التوقّع ما تحقق. شو تراجع؟","You’re angry about an unmet expectation. What do you check?", [["هل التوقّع واضح والصورة كاملة؟","Was it clear, and do I know the full story?"],["كيف أثبت إنهم غلطوا؟","How do I prove they were wrong?"],["ليش ما فهموا لحالهم؟","Why didn’t they work it out?"]]),
+      shortItem("نجح زميلك. شو سؤال التعلّم؟","A colleague succeeds. What could you learn?", [["ليش اختاروه؟","Why choose them?"],["كيف أمنع المقارنة؟","How do I stop comparisons?"],["شو مهارة أتعلمها منه؟","What skill can I learn from them?"]])
+    ],
+    right: [
+      shortItem("«العرض أكيد رح يفشل». شو هاد؟","“The presentation will fail.” What is that?", [["إطلاق الأحكام","Labeling"],["قراءة الأفكار","Mind reading"],["التنبّؤ دون دليل","Fortune telling"]]),
+      shortItem("أي ترتيب بيطبّق STOP؟","Which sequence follows STOP?", [["أؤجّل وبعدين أبرّر","Postpone, then justify"],["أحضّر وأتجاهل التوتر","Prepare and ignore the tension"],["أوقف، أراجع، أرتّب، أتصرف","Pause, rethink, organize, act"]]),
+      shortItem("غلطت. شو التصحيح الذاتي؟","You made a mistake. What is self-correction?", [["أصلّح وأراجع السبب","Fix it and review the cause"],["أحكم على نفسي","Judge myself"],["أكرّر الاعتذار","Keep apologizing"]]),
+      shortItem("بأي جملة تفتح حوار الإصلاح؟","Which line opens a repair conversation?", [["«خلّينا ننسى الموضوع»","“Let’s forget about it.”"],["«غلطت. خلّينا نصلّح الأثر»","“I made a mistake. Let’s fix the impact.”"],["«ما بنفع لهالمسؤولية»","“I’m not fit for this role.”"]]),
+      shortItem("توقّعك ما تحقق. قبل الرد، شو تسأل؟","Your expectation wasn’t met. What do you ask before replying?", [["هل كان واضح؟ شو اللي فاتني؟","Was it clear? What might I be missing?"],["مين ألوم؟","Who should I blame?"],["ليش ما عرفوا لحالهم؟","Why didn’t they figure it out?"]]),
+      shortItem("قارنت حالك بزميل. كيف بتحوّلها لتعلّم؟","You compare yourself with a colleague. How do you learn from it?", [["أسأل ليش اختاروه","Ask why they were chosen"],["أحاول أوقف المقارنة","Try to stop the comparison"],["أحدّد مهارة أتدرّب عليها","Pick a skill to practise"]])
+    ],
+    midpoint: pair("اعملوا «وقفة STOP»: واحد يمثّل إشارة توقّف، والثاني يحكي خطوة ضمن سيطرته قبل العرض.", "Do a STOP pause: one person mimes a stop sign, the other says one action they control before presenting.")
+  }
+];
+
 const getCaseQuestions = (index, indexes) =>
-  indexes.map(n => ({...cases[index].qs[n], context: cases[index].story}));
+  indexes.map(n => ({...cases[index].qs[n], context: shortContexts[index]}));
 const getReviewQuestions = (index, indexes) => indexes.map(n => reviews[index][n]);
 const unitActivities = [
   {
@@ -625,6 +693,14 @@ const unitActivities = [
     debrief: pair("شو بتقدر تتحكّم فيه في الموقف؟ وكيف راح تتأكد إنك نفّذت الخطوة اللي اخترتها؟", "What can you control in this situation? How will you check that you followed through?")
   }
 ];
+
+unitActivities.forEach((unit, index) => {
+  const shortened = shortRounds[index];
+  for (const side of ["left", "right"]) {
+    unit[side] = unit[side].map((question, position) => ({...question, ...shortened[side][position]}));
+  }
+  unit.midpoint = shortened.midpoint;
+});
 
 const practicalReflections = [
   {
@@ -677,6 +753,9 @@ const practicalReflections = [
 </script>
 <script>
 const ui = {
+  midpointTitle: pair("تحدّي سريع", "Quick challenge"),
+  midpointHint: pair("جاوبوا بصوتكم أو اكتبوا فكرة قصيرة. التحدّي بدون علامات.", "Say your answer or type a short idea. This challenge is unscored."),
+  midpointNext: pair("كمّل للسؤال الرابع", "Continue to Question 4"),
   practicalCases: pair("حالتان عمليّتان قبل النشاط", "Two practical cases before the activity"),
   reflectIntro: pair("اقرأ الحالتين وفكّر بردّك لحالك. بعدين اكتب عن موقف مشابه مرّ عليك وكيف بدك تتصرّف بالمرة الجاية.", "Read both cases and consider your response individually. Then reflect on a similar situation and decide what you want to do next time."),
   reflectionTitle: pair("Reflection Box | تأمّل فردي", "Reflection Box"),
@@ -800,7 +879,7 @@ let timerDeadline = 0;
 let timerInterval = null;
 let activeCase = null;
 let round = null;
-const makeTeam = () => ({ index: 0, selected: null, answers: [], note: "", strokes: [], finished: false });
+const makeTeam = () => ({ index: 0, selected: null, answers: [], midpointDone: false, midpointNote: "", note: "", strokes: [], finished: false });
 const sides = () => ["left", "right"];
 const makeRound = () => Object.fromEntries(sides().map(side => [side, makeTeam()]));
 const correctCount = (questions, answers) =>
@@ -1058,12 +1137,22 @@ function showTeam(side) {
   const count = questions.length;
   const stage = team.index;
   const element = el("team-" + side);
-  const position = team.finished ? t("results") : stage === count ? t("write") : `${t("question")} ${numeral(stage + 1)} ${t("of")} ${numeral(count)}`;
+  const midpoint = stage === 3 && game.midpoint && !team.midpointDone;
+  const position = midpoint ? t("midpointTitle") : team.finished ? t("results") : stage === count ? t("write") : `${t("question")} ${numeral(stage + 1)} ${t("of")} ${numeral(count)}`;
   element.innerHTML = `
     <div class="team-head"><h3>${t(side)}</h3><span class="chip">${position}</span></div>
     <div class="track" aria-hidden="true">${Array.from({length: count}, (_, i) => `<i class="${team.finished || i < stage ? "done" : i === stage ? "now" : ""}"></i>`).join("")}</div>
     <div id="team-body-${side}"></div>`;
   const body = el("team-body-" + side);
+  if (midpoint) {
+    body.innerHTML = `
+      <h3 class="question creative-title" tabindex="-1">${t("midpointTitle")}</h3>
+      <p class="creative-prompt">${tr(game.midpoint)}</p>
+      <p class="round-note">${t("midpointHint")}</p>
+      <textarea class="reflection" rows="1" maxlength="160" data-midpoint-note="${side}" aria-label="${t("writing")}" placeholder="${t("writing")}">${escape(team.midpointNote)}</textarea>
+      <div class="buttons"><button type="button" class="btn primary" data-midpoint-next="${side}">${t("midpointNext")}</button></div>`;
+    return;
+  }
   if (stage === count) {
     body.innerHTML = `
       <h3 class="question creative-title" tabindex="-1">${t("write")}</h3>
@@ -1116,6 +1205,7 @@ function showResults() {
     body.innerHTML = `
       <p class="score"><bdi>${numeral(totals[index])} / ${numeral(100)}</bdi></p>
       ${winner ? `<p>${t(side === winner ? "winnerTeam" : "notWinner")}</p>` : ""}
+      ${team.midpointNote.trim() ? `<p class="result-copy"><strong>${t("midpointTitle")}</strong> · ${escape(team.midpointNote)}</p>` : ""}
       ${team.note.trim() ? `<p class="result-copy">${escape(team.note).replace(/\n/g, "<br>")}</p>` : ""}
       ${team.strokes.length ? `<canvas class="draw" data-drawing="${side}" aria-label="${t("drawing")}"></canvas>` : ""}
       <details class="review"><summary>${t("details")}</summary><ol>${unitQuestions(side).map((q, i) => `
@@ -1312,6 +1402,11 @@ el("startTimer").addEventListener("click", () => {
   updateTimer();
 });
 el("arena").addEventListener("input", event => {
+  const midpoint = event.target.dataset.midpointNote;
+  if (midpoint) {
+    round[midpoint].midpointNote = event.target.value;
+    return;
+  }
   const side = event.target.dataset.note;
   if (!side) return;
   round[side].note = event.target.value;
@@ -1320,7 +1415,11 @@ el("arena").addEventListener("input", event => {
 el("arena").addEventListener("click", event => {
   const button = event.target.closest("button");
   if (!button || button.disabled) return;
-  const {option, side, lock, next, clear, undo, finish} = button.dataset;
+  const {option, side, lock, next, clear, undo, finish, midpointNext} = button.dataset;
+  if (midpointNext) {
+    round[midpointNext].midpointDone = true;
+    focusTeamQuestion(midpointNext);
+  }
   if (side) {
     const team = round[side];
     team.selected = Number(option);
@@ -1366,11 +1465,15 @@ function advanceTeam(side) {
   const team = round[side];
   team.index++;
   team.selected = null;
+  focusTeamQuestion(side);
+  updateTimer();
+}
+
+function focusTeamQuestion(side) {
   showTeam(side);
   const title = el("team-" + side).querySelector(".question");
   title.focus({preventScroll: true});
   if (title.classList.contains("creative-title")) title.scrollIntoView({block:"nearest"});
-  updateTimer();
 }
 
 el("manual").addEventListener("click", event => {
