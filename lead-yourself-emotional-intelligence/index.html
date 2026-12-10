@@ -569,7 +569,10 @@ const baselinePrompts = [
   pair("لما يقترح زميل طريقة مختلفة عن طريقتك، شو حاب تتدرّب عليه؟", "When a colleague proposes a different approach, what would you like to practise?"),
   pair("لما ينحكى عن إنجاز زميل في الاجتماع، شو بدك تنتبه له أكثر؟", "When a colleague’s success is recognised in a meeting, what would you like to notice?"),
   pair("بمحادثة صعبة ونبرتها تغيّرت، وين بتفيدك ممارسة أكثر؟", "In a difficult conversation where the tone shifts, where would more practice help?"),
-  pair("بأول أسبوع بعد التدريب، شو المهارة اللي حاب تجرّبها أولًا؟", "In the first week after training, which skill would you like to try first?")
+  pair("بأول أسبوع بعد التدريب، شو المهارة اللي حاب تجرّبها أولًا؟", "In the first week after training, which skill would you like to try first?"),
+  pair("لما حدا يقاطعك وأنت بتحكي، شو بدك تطوّر بردّك؟", "When someone interrupts you, what would you like to improve in your response?"),
+  pair("إذا تكرّر خطأ في مهمة شرحتها، شو بتفضّل تتمرّن عليه؟", "If an error recurs in a task you explained, what would you prefer to practise?"),
+  pair("لما يتغيّر اتجاه مشروع اشتغلت عليه، شو المهارة اللي بدك تجرّبها؟", "When a project you worked on changes direction, which skill would you like to try?")
 ];
 
 const baselineChoices = [
@@ -584,7 +587,10 @@ const baselineChoices = [
   [["أوقف الردّ السريع وأسمع الفكرة للآخر","Pause my reply and hear the idea through"],["أفهم وجهة نظر الزميل قبل ما أقارن","Understand my colleague’s view before comparing"],["أتعامل مع الانزعاج وأختار ردّي التالي","Handle frustration and choose my next response"]],
   [["ألتقط أول ردّ فعل تلقائي بيطلع عندي","Catch the first automatic reaction I notice"],["أميّز بين الإنجاز وتفسيري لسبب تقديره","Separate the achievement from why I think it was praised"],["أحوّل المقارنة لمهارة حاب أتعلمها","Turn comparison into a skill I want to learn"]],
   [["أرجّع انتباهي لكلام الشخص في اللحظة","Return my attention to what is being said"],["أفهم الإشارة من الطرف الآخر بسؤال واضح","Check the other person’s cue with a clear question"],["أهدّي نبرتي وأختار الخطوة ضمن سيطرتي","Steady my tone and choose a step I control"]],
-  [["ألتقط دورة ردّ الفعل قبل ما تكمل","Catch my reaction cycle before it plays out"],["أفرّق بين الحقائق والقصص في موقف واحد","Separate facts from stories in one situation"],["أستخدم خطوات STOP مع شعور صعب","Use the STOP steps with a difficult emotion"]]
+  [["ألتقط دورة ردّ الفعل قبل ما تكمل","Catch my reaction cycle before it plays out"],["أفرّق بين الحقائق والقصص في موقف واحد","Separate facts from stories in one situation"],["أستخدم خطوات STOP مع شعور صعب","Use the STOP steps with a difficult emotion"]],
+  [["آخذ وقفة قصيرة قبل ما أكمّل كلامي","Take a brief pause before continuing to speak"],["أستوضح شو فهم الطرف الثاني من كلامي","Check what the other person understood"],["أنتبه لانزعاجي وأختار نبرة مناسبة","Notice my frustration and choose an appropriate tone"]],
+  [["ألاحظ أول ردّ تلقائي قبل ما أعلّق","Notice my automatic reaction before commenting"],["أسأل وين صار الالتباس في تنفيذ المهمة","Ask where the confusion happened in the task"],["أراجع توقّعي وأختار خطوة تصحيح","Review my expectation and choose a corrective step"]],
+  [["أستعيد تركيزي وأحدد شو أعمل هلأ","Refocus and decide what to work on now"],["أفصل بين قرار التغيير وتفسيري إله","Separate the change decision from my interpretation"],["أحدّد شو بقدر أتحكّم فيه بعد التغيير","Identify what I can still control after the change"]]
 ];
 
 const getCaseQuestions = (index, indexes) =>
@@ -640,6 +646,10 @@ const ui = {
   baselineResult: pair("مجال تركيزك خلال التدريب", "Your training focus"),
   baselineResults: pair("مجالات تركيزك خلال التدريب", "Your training focus areas"),
   previous: pair("السؤال السابق", "Previous question"),
+  baselineStrengths: pair("نقطتا قوة تبني عليهما", "Two strengths to build on"),
+  baselineStrengthsHint: pair("هذه ممارسات اخترتها بنفسك في مواقف التقييم.", "These are practices you chose in the assessment scenarios."),
+  baselineScore: pair("سكور أولوية التركيز", "Focus priority score"),
+  baselineScoreHint: pair("نسبة اختياراتك التي أشارت إلى كل محور. بتساعدك تحدّد وين تقضي وقت أكثر أثناء التدريب.", "The share of your choices that pointed to each area shows where to spend more practice time."),
   baselineAgain: pair("أعد التقييم الذاتي", "Retake self-assessment"),
   startTraining: pair("ابدأ الوحدة الأولى", "Start Unit 1"),
   activityIntro: pair("لكل فريق ستة أسئلة من الوحدة، وبعدها جولة رسم أو كتابة. النتيجة بتظهر بعد ما يسلّم الفريقان.", "Each team answers six questions from this unit, then draws or writes. Results appear after both teams submit."),
@@ -704,9 +714,18 @@ let currentModule = -1;
 let baselineIndex = 0;
 const baselineAnswers = [];
 const focusTips = [
-  pair("راقب أول ردّ فعل عندك وجرّب الوقفة قبل التفسير أو قبل التصرّف.", "Notice your first reaction and try pausing before interpreting or acting."),
-  pair("فرّق بين الحقيقة وتفسيرها، وجرّب سؤالًا مفتوحًا يتحقّق من وجهة نظر الطرف الآخر.", "Separate fact from interpretation and try an open question to check the other person’s perspective."),
-  pair("حدّد الشعور، واستخدم STOP لاختيار خطوة ضمن سيطرتك.", "Name the emotion and use STOP to choose an action within your control.")
+  [
+    pair("دورة السلوك: في موقف تأخّر التسليم، اكتب الموقف والفكرة والشعور والتصرّف والنتيجة. حدّد نقطة التدخّل الأولى قبل اعتماد التفسير، والثانية قبل التصرّف.", "Behavior cycle: For a missed deadline, map the event, thought, emotion, action, and consequence. Mark the first intervention before accepting the interpretation and the second before acting."),
+    pair("اليقظة والانتباه: في تمرين المدير الذي يصغي بنصف انتباه، جرّب وضع الهاتف جانبًا وتلخيص ما سمعت قبل الرد.", "Mindfulness and attention: In the Half-Listening Manager exercise, put the phone aside and summarize what you heard before responding.")
+  ],
+  [
+    pair("حقيقة أم قصة؟ في موقف الموظف الصامت بعد الملاحظة، اكتب ما لاحظته وحدّد إذا تفسيرك فيه قراءة أفكار أو تهويل.", "Fact or story? In the quiet employee scenario, write down what you observed and check your interpretation for mind reading or catastrophizing."),
+    pair("الوعي الاجتماعي والتصرّف المقصود: جهّز سؤالًا مفتوحًا مثل «كيف وصلك كلامي؟» وبناء على الرد اتفقوا على خطوة متابعة واضحة.", "Social awareness and intentional action: Prepare an open question such as “How did that land?” and use the answer to agree on a clear follow-up.")
+  ],
+  [
+    pair("خريطة المشاعر: في موقف العرض أو الخطأ، سمّي الشعور وحدّد مدى ارتياحك إله ومستوى طاقته قبل ما تختار الاستجابة.", "Emotional map: In the presentation or mistake scenario, name the emotion and identify its pleasantness and activation before choosing a response."),
+    pair("STOP ودائرة السيطرة: خذ وقفة، راجع أول تفسير، رتّب الحقائق والخيارات، واختر فعلًا ضمن سيطرتك مثل التحضير أو إصلاح الخطأ.", "STOP and locus of control: Pause, check your first interpretation, organize facts and options, and choose an action you control, such as preparation or repair.")
+  ]
 ];
 const makeReview = () => ({ index: 0, answers: [] });
 const reviewStates = modules.map(makeReview);
@@ -845,12 +864,26 @@ function renderBaseline(focus = false) {
   const card = el("baselineCard");
   if (finished) {
     const totals = modules.map((_, index) => baselineAnswers.filter(answer => answer === index).length);
-    const recommended = totals.flatMap((total, index) => total === Math.max(...totals) ? [index] : []);
+    const ordered = modules.map((_, i) => i).sort((a, b) => totals[b] - totals[a]);
+    const recommended = ordered.filter(index => totals[index] === totals[ordered[0]]);
+    const strengthQuestions = [baselineAnswers.indexOf(ordered[0])];
+    const secondArea = ordered.find(index => index !== ordered[0] && totals[index] > 0);
+    strengthQuestions.push(secondArea === undefined
+      ? baselineAnswers.lastIndexOf(ordered[0])
+      : baselineAnswers.indexOf(secondArea));
     card.innerHTML = `<div class="section-header"><h3 tabindex="-1">${t(recommended.length > 1 ? "baselineResults" : "baselineResult")}</h3></div>
       ${recommended.map(index => `<div class="unit-topic">
         <p><strong>${t("module")} ${numeral(index + 1)} · ${tr(modules[index].title)}</strong></p>
-        <p>${tr(focusTips[index])}</p>
+        <ul style="padding-inline-start:1.3rem">${focusTips[index].map(tip => `<li>${tr(tip)}</li>`).join("")}</ul>
       </div>`).join("")}
+      <div class="unit-topic"><h4>${t("baselineStrengths")}</h4>
+        <p>${t("baselineStrengthsHint")}</p>
+        <ul style="padding-inline-start:1.3rem">${strengthQuestions.map(i => `<li>${baselineChoices[i][baselineAnswers[i]][preferences.language === "ar" ? 0 : 1]}</li>`).join("")}</ul>
+      </div>
+      <div class="unit-topic"><h4>${t("baselineScore")}</h4>
+        <p class="lede">${t("baselineScoreHint")}</p>
+        <ul style="padding-inline-start:1.3rem">${ordered.map(index => `<li>${t("module")} ${numeral(index + 1)} · ${tr(modules[index].title)} <strong><bdi>${numeral(Math.round(totals[index] * 100 / baselinePrompts.length))} / ${numeral(100)}</bdi></strong></li>`).join("")}</ul>
+      </div>
       <div class="buttons" style="margin-top:1rem"><button class="btn primary" type="button" data-baseline-start>${t("startTraining")}</button>
         <button class="btn" type="button" data-baseline-reset>${t("baselineAgain")}</button></div>`;
   } else {
