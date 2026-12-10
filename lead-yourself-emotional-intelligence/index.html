@@ -150,7 +150,6 @@
       color: #475569;
       white-space: nowrap;
     }
-    .tab-btn.active .comp-badge, .lesson-tab-btn.active .comp-badge { background: rgba(255,255,255,0.16); color: #e2e8f0; }
     .comp-badge.done { background: var(--green) !important; color: #fff !important; }
     .comp-badge svg { width: 12px; height: 12px; flex-shrink: 0; }
 
@@ -182,26 +181,6 @@
       gap: 5px;
     }
     .pill.done { background: var(--green); color: #fff; }
-    .lesson-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
-    .lesson-tab-btn {
-      background: #fff;
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      text-align: start;
-      cursor: pointer;
-      font-family: inherit;
-      transition: 0.2s;
-    }
-    .lesson-tab-btn:hover { border-color: var(--teal); background: var(--teal-soft); }
-    .lesson-tab-btn.active { background: linear-gradient(135deg, var(--navy), var(--navy-light)); color: #fff; border-color: var(--teal); }
-    .lesson-tab-btn.is-completed { border-color: var(--green); }
-    .lt-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
-    .lt-num { font-size: 0.75rem; font-weight: 800; color: var(--teal-dark); }
-    .lesson-tab-btn.active .lt-num { color: #8be2f7; }
-    .lt-title { display: block; font-size: 0.94rem; font-weight: 800; line-height: 1.3; }
-    .lt-sub { display: block; font-size: 0.76rem; opacity: 0.78; margin-top: 2px; }
-
     /* Section Cards */
     .section-card {
       background: var(--card);
@@ -318,12 +297,11 @@ h2,h3 { line-height: 1.36; }
 .references { font-size:.8rem; margin-top: .6rem; }
 .tabs-inner .tab-btn { color:var(--navy); }
 .tabs-inner .tab-btn.active { color:#fff; }
+.unit-content p { max-width: 86ch; }
+.unit-content p + p { margin-top: .45rem; }
+.unit-topic + .unit-topic { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--border); }
+.unit-content .participant-tip { margin-top: 1rem; }
 .section-card h2 { color:var(--navy); font-size:clamp(1.12rem,2.5vw,1.45rem); }
-.lesson-tabs { grid-template-columns: repeat(4,minmax(0,1fr)); }
-.lesson-card p + p { margin-top:.9rem; }
-.lesson-card p { max-width:86ch; }
-.lesson-card .participant-tip { margin-top:1rem; }
-.lesson-card h3 { font-size:1.1rem; color:var(--navy); }
 .review-section .section-header { align-items:baseline; }
 .review-section .btn { margin-top:.65rem; }
 .progress-label,.progress-pct { white-space: nowrap; }
@@ -392,7 +370,6 @@ h2,h3 { line-height: 1.36; }
   .tabs-inner { padding-inline:8px; }
   .tab-btn { padding-inline:5px; }
   .tab-btn .tab-title { font-size:.75rem; }
-  .lesson-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .section-card,.module-banner { padding:14px; }
   .arena { grid-template-columns:1fr; gap:12px; }
 }
@@ -449,7 +426,7 @@ const modules = [
     title: pair("اليقظة الذهنية وكسر السلوك التلقائي", "Mindfulness & Breaking Automatic Behavior"),
     summary: pair("لاحظ لحظة الانتقال من الموقف إلى ردّ الفعل، واختر أين تتدخّل.", "Notice how an event becomes a reaction and choose where to intervene."),
     pages: "7–27",
-    lessons: [
+    topics: [
       [pair("التلقائية ودورة السلوك", "Automaticity & the Behavior Cycle"), pair("التلقائية هي الاستجابة للموقف دون تفكير واعٍ. في الدورة، يؤدي الموقف إلى أفكار ومشاعر، ثم إلى تصرف قد يخلق موقفًا جديدًا. عند تحليل مثال، اكتب الموقف ثم الفكرة ثم الشعور ثم التصرف ثم النتيجة.", "Automaticity is responding without conscious thought. An event leads to thoughts and feelings, which can drive an action that creates a new event. To map an example, write the event, thought, emotion, action, and consequence.")],
       [pair("نقطتا التدخّل", "Two Intervention Points"), pair("١. قبل اعتماد التفسير الأول، اسأل: ما الحقيقة؟ وما تفسير آخر ممكن؟ ٢. قبل التصرف من الشعور، اسأل: ما نتيجة هذا الرد؟ وما التصرف الأنسب للموقف؟", "1. Before accepting your first interpretation, ask what you know and what else the event could mean. 2. Before acting on the emotion, ask what your response would cause and what action would better serve the situation.")],
       [pair("وهم تعدّد المهام", "The Myth of Multitasking"), pair("عند التنقّل السريع بين مهمّتين معقّدتين، قد تفوتك معلومات وتزيد الأخطاء. جرّب كتابة أحرف عبارة Multitasking is a crime والأرقام 1–20. اكتب كل مجموعة على حدة، ثم جرّب التناوب بين حرف ورقم وقارن الوقت والأخطاء.", "Rapid switching between demanding tasks can increase errors and cause you to miss information. Try writing the letters of “Multitasking is a crime” and the numbers 1–20. Complete each series separately, then alternate a letter and a number. Compare time and errors.")],
@@ -460,20 +437,20 @@ const modules = [
   {
     title: pair("الذكاء العاطفي والأنا", "Emotional Intelligence & the Ego Self"),
     summary: pair("ميّز بين ما حدث وما افترضته، ثم اختر ردًا يخدم الحوار.", "Separate what happened from what you assumed, then choose a response that serves the conversation."),
-    pages: "28–47",
-    lessons: [
+    pages: "28–49",
+    topics: [
       [pair("الذات الطبيعية والأنا", "The Natural Self & the Ego Self"), pair("عند الاعتراض على توصيتك، قد تدفعك الأنا للدفاع عن مكانتك. جرّب منظور الذات الطبيعية في المانيوال: تعامل مع الاعتراض بفضول، واطلب فهم ما يراه الطرف الآخر.", "When someone challenges your recommendation, the Ego Self can push you to defend your standing. Try the Natural Self lens from the course: get curious about what the other person sees and ask them to explain.")],
       [pair("الوعي بالذات، الوعي الاجتماعي، والتصرّف المقصود", "Self-Awareness, Social Awareness & Intentional Action"), pair("سمِّ شعورك وافهم سببه. لاحظ إشارات الطرف الآخر وتحقّق من معناها بسؤال مفتوح. استخدم هذه المعلومات لاختيار ردّ يدعم الهدف والعلاقة.", "Name your emotion and understand why it arose. Notice the other person's cues and check their meaning with an open question. Use this information to choose a response that supports your goal and the relationship.")],
       [pair("ستة انحيازات في التفكير", "Six Cognitive Distortions"), pair("التهويل: توقّع الأسوأ. قراءة الأفكار: افتراض ما يفكر فيه الآخر. التنبّؤ: الجزم بنتيجة بلا دليل. التعميم: تحويل واقعة إلى نمط دائم. إطلاق الأحكام: اختزال شخص في صفة. «يجب» القاسية: فرض توقع جامد على نفسك أو غيرك.", "Catastrophizing assumes the worst. Mind reading assigns thoughts to others. Fortune telling predicts an outcome without evidence. Overgeneralizing turns one event into a permanent pattern. Labeling reduces a person to a tag. A harsh “should” applies a rigid expectation to yourself or others.")],
-      [pair("حقيقة أم قصة؟", "Fact or Story?"), pair("الحقيقة: زميل اعترض على فكرة في الاجتماع. القصة: زميلي يريد إضعاف موقفي. افصل بينهما واسأل: «ما النقطة التي تقلقك في الاقتراح؟» يبدأ التطبيق على خريطة المشاعر في الوحدة الثالثة.", "Fact: a colleague challenged an idea in the meeting. Story: the colleague wants to undermine me. Separate the two and ask, “Which aspect of the proposal concerns you?” The next module applies the emotional map.")]
+      [pair("حقيقة أم قصة؟", "Fact or Story?"), pair("الحقيقة: زميل اعترض على فكرة في الاجتماع. القصة: زميلي يريد إضعاف موقفي. افصل بينهما واسأل: «ما النقطة التي تقلقك في الاقتراح؟» يبدأ التطبيق على خريطة المشاعر في الوحدة الثالثة.", "Fact: a colleague challenged an idea in the meeting. Story: the colleague wants to undermine me. Separate the two and ask, “Which aspect of the proposal concerns you?” The next unit applies the emotional map.")]
     ],
     commitment: pair("ما السؤال الذي سيساعدك على التحقّق من تفسيرك قبل الرد؟", "Which question will help you check your interpretation before responding?")
   },
   {
     title: pair("إدارة المشاعر الصعبة وبناء الاتزان", "Managing Difficult Emotions & Building Inner Strength"),
     summary: pair("حدّد الشعور ومستوى طاقته، واختر تصرّفًا ضمن سيطرتك.", "Identify the emotion and its energy level, then choose an action within your control."),
-    pages: "48–69",
-    lessons: [
+    pages: "50–71",
+    topics: [
       [pair("خريطة المشاعر", "Mapping the Emotional Landscape"), pair("حدّد مدى ارتياحك للشعور ومستوى تنشيطه. قد يظهر الغضب أو الخوف بطاقة عالية تدفع لرد سريع، بينما قد يدفع الخجل أو الذنب إلى الانسحاب. استخدم الخريطة لتقدير ما تحتاجه قبل التصرف.", "Notice how pleasant or unpleasant the emotion feels and how activated you are. Anger or fear can bring high energy and a fast response. Shame or guilt may prompt withdrawal. Use the map to judge what you need before acting.")],
       [pair("الغضب والخوف", "Anger & Fear"), pair("مع الغضب، اسأل إن كان التوقّع واضحًا وإن كانت الصورة كاملة. مع الخوف، اسأل عن الأدلة والسيناريو الواقعي وما يقع ضمن سيطرتك.", "With anger, check whether the expectation was clear and whether you have the full picture. With fear, check the evidence, the realistic scenario, and what you can control.")],
       [pair("الخجل، الذنب، والمقارنة بالآخرين", "Shame, Guilt & Envy"), pair("بعد الخطأ، حدّد الإصلاح المطلوب وما يمكنك تعلّمه، وابقَ حاضرًا في الحوار. عندما تثير مقارنة نفسك بنجاح زميل شعورًا بالحسد، حدّد المهارة التي تقدّرها فيه وما تستطيع أن تتعلّمه منها.", "After a mistake, identify what you can repair and learn, and stay engaged. When someone’s success stirs envy, identify the strength you admire and what you can learn from it.")],
@@ -510,7 +487,7 @@ const cases = [
     ]
   },
   {
-    module: 1, page: "37–42", title: pair("الصمت بعد الملاحظة", "Silence After Feedback"),
+    module: 1, page: "38–47", title: pair("الصمت بعد الملاحظة", "Silence After Feedback"),
     story: pair("بعد ملاحظة عن تأخّر تقرير، يصمت الموظف ويتجنّب التواصل البصري. يفكّر المدير: «أكيد هي شايفتني مدير سيّئ، والفريق كله رح يفقد ثقته فيّ».", "After feedback about a delayed report, an employee goes quiet and avoids eye contact. The manager thinks, “She must think I’m a bad manager. Now the whole team will lose trust in me.”"),
     write: pair("اكتب سؤالًا مفتوحًا يحافظ على هدف الملاحظة ويعطي الموظف مساحة للرد.", "Write one open question that preserves the purpose of the feedback and gives the employee room to respond."),
     debrief: pair("قارنوا بين سؤالين: أيهما يترك مساحة لرأي الموظف ويُبقي التوقع واضحًا؟", "Compare two questions. Which invites the employee’s perspective while keeping the expectation clear?"),
@@ -523,7 +500,7 @@ const cases = [
     ]
   },
   {
-    module: 2, page: "43, 49–51, 57–58, 68–69", title: pair("الخوف قبل عرض النتائج", "Fear Before Presenting"),
+    module: 2, page: "43–47, 51–53, 59–60, 70–71", title: pair("الخوف قبل عرض النتائج", "Fear Before Presenting"),
     story: pair("قبل عرض النتائج على الإدارة، يفكّر المدير: «أكيد العرض رح يمشي بشكل سيّئ. كان لازم أجهّز بشكل مثالي». يشعر بتوتر شديد ويريد تأجيل العرض دون أن يتحقّق من جاهزيته.", "Before presenting results to senior leadership, a manager thinks, “This will definitely go badly. I should have prepared perfectly.” They feel highly anxious and want to postpone without checking their readiness."),
     write: pair("اكتب أو ارسم ثلاث خانات: حقيقة، توقّع، وخطوة ضمن سيطرتك.", "Write or sketch three boxes: one fact, one prediction, and one action within your control."),
     debrief: pair("أي فرق عملي يصنعه الانتقال من الرغبة في التأجيل إلى مراجعة الحقائق والتحضير؟", "What changes in practice when you move from an urge to postpone to checking the facts and preparing?"),
@@ -536,7 +513,7 @@ const cases = [
     ]
   },
   {
-    module: 2, page: "60–62, 68–69", title: pair("خطأ يحتاج إصلاحًا", "A Mistake That Needs Repair"),
+    module: 2, page: "62–64, 70–71", title: pair("خطأ يحتاج إصلاحًا", "A Mistake That Needs Repair"),
     story: pair("اكتشف المدير أنه ارتكب خطأ غير مقصود في العمل. انشغل بما قد يظنه الآخرون، وانتابته رغبة في الصمت والانسحاب بدل معالجة الخطأ.", "A manager discovers they made an unintentional mistake at work. They worry what others may think and feel like staying quiet and withdrawing from the issue."),
     write: pair("اكتب أول جملة تحمّل فيها المسؤولية وحدّد خطوة إصلاح واحدة.", "Write your first line of ownership and one repair action."),
     debrief: pair("أي صياغة تجمع بين تحمّل المسؤولية وبقاء المدير حاضرًا؟ ما الذي سيتابعه بعد الحوار؟", "Which wording shows ownership and keeps the manager engaged? What will they follow up on after the conversation?"),
@@ -611,13 +588,11 @@ cases.forEach((game, index) => game.qs.push(sixthQuestions[index]));
 <script>
 const ui = {
   title: pair("دليل المتدرّب التفاعلي | Lead Yourself", "Interactive Participant Manual | Lead Yourself"),
-  subtitle: pair("الذكاء العاطفي · اقرأ شرح الوحدة، جاوب أسئلتها، وطبّق على الشاشة التفاعلية.", "Emotional Intelligence · Read the module, check your understanding, and put it into practice on the interactive screen."),
-  progress: pair("تقدّم مراجعة الوحدات", "Module review progress"),
-  lesson: pair("الدرس", "Lesson"),
-  lessons: pair("دروس الوحدة", "Module lessons"),
+  subtitle: pair("الذكاء العاطفي · اقرأ شرح الوحدة، جاوب أسئلتها، وطبّق على الشاشة التفاعلية.", "Emotional Intelligence · Read the unit, check your understanding, and put it into practice on the interactive screen."),
+  progress: pair("تقدّم مراجعة الوحدات", "Unit review progress"),
   knowledge: pair("اختبر فهمك بعد الشرح", "Check your understanding"),
-  knowledgeHint: pair("خمسة أسئلة من شرح الوحدة. بعد كل إجابة بيظهر السبب.", "Five questions from this module, with feedback after each answer."),
-  reviewResult: pair("نتيجة مراجعة الوحدة", "Module review result"),
+  knowledgeHint: pair("خمسة أسئلة من شرح الوحدة. بعد كل إجابة بيظهر السبب.", "Five questions from this unit, with feedback after each answer."),
+  reviewResult: pair("نتيجة مراجعة الوحدة", "Unit review result"),
   retry: pair("أعد المراجعة", "Retry review"),
   showScore: pair("اعرض النتيجة", "Show result"),
   back: pair("العودة للمانيوال", "Back to the manual"),
@@ -626,10 +601,11 @@ const ui = {
   timerStart: pair("ابدأ تحدّي الدقيقة", "Start the one-minute challenge"),
   timerAgain: pair("أعد تشغيل الدقيقة", "Restart the minute"),
   timerOver: pair("خلصت الدقيقة. اعرضوا إجاباتكم لما تجهزوا.", "Time is up. Share your responses when ready."),
-  modules: pair("وحدات المانيوال", "Manual modules"),
+  modules: pair("وحدات المانيوال", "Manual units"),
   cases: pair("الحالات التطبيقية", "Practice cases"),
-  module: pair("الوحدة", "Module"),
-  page: pair("صفحات المادة الأصلية", "Source pages"),
+  module: pair("الوحدة", "Unit"),
+  page: pair("شرائح مرجع Canva", "Canva source slides"),
+  explanation: pair("شرح الوحدة", "Unit explanation"),
   commitment: pair("التزام شخصي", "Personal commitment"),
   individual: pair("وضع فردي", "Individual mode"),
   teams: pair("وضع الفريقين", "Two-team mode"),
@@ -692,7 +668,6 @@ const t = key => tr(ui[key]);
 const numeral = number => Number(number).toLocaleString(preferences.language === "ar" ? "ar-JO" : "en");
 const direction = () => preferences.language === "ar" ? "rtl" : "ltr";
 let currentModule = 0;
-let currentLesson = 0;
 const makeReview = () => ({ index: 0, answers: [] });
 const reviewStates = modules.map(makeReview);
 const activity = el("activity");
@@ -746,28 +721,27 @@ function showModuleNav() {
 
 function showModules() {
   showModuleNav();
-  showLesson();
+  showUnit();
   showKnowledge();
   showCases();
 }
 
-function showLesson() {
-  const module = modules[currentModule];
-  const [title, explanation] = module.lessons[currentLesson];
+function showUnit() {
+  const unit = modules[currentModule];
   el("manual").innerHTML = `
     <div class="module-banner">
       <div class="banner-top"><span class="pill">${t("module")} ${numeral(currentModule + 1)}</span></div>
-      <h2>${tr(module.title)}</h2><p class="lede">${tr(module.summary)}</p>
-      <p class="references">${t("page")} <bdi>${module.pages}</bdi></p>
+      <h2>${tr(unit.title)}</h2><p class="lede">${tr(unit.summary)}</p>
+      <p class="references">${t("page")} <bdi>${unit.pages}</bdi></p>
     </div>
-    <div class="lesson-tabs" role="group" aria-label="${t("lessons")}">${module.lessons.map(([name], index) => `
-      <button type="button" class="lesson-tab-btn${index === currentLesson ? " active" : ""}" data-lesson="${index}" aria-pressed="${index === currentLesson}">
-        <span class="lt-num">${t("lesson")} ${numeral(index + 1)}</span><span class="lt-title">${tr(name)}</span>
-      </button>`).join("")}</div>
-    <div class="section-card lesson-card">
-      <div class="section-header"><h3 id="lessonTitle" tabindex="-1">${tr(title)}</h3></div>
-      <p>${tr(explanation)}</p><p>${tr(examples[currentModule][currentLesson])}</p>
-      ${currentLesson === module.lessons.length - 1 ? `<div class="participant-tip"><strong>${t("commitment")}</strong> · ${tr(module.commitment)}</div>` : ""}
+    <div class="section-card unit-content">
+      <div class="section-header"><h3>${t("explanation")}</h3></div>
+      ${unit.topics.map(([name, explanation], index) => `
+        <div class="unit-topic">
+          <p><strong>${tr(name)}</strong> · ${tr(explanation)}</p>
+          <p>${tr(examples[currentModule][index])}</p>
+        </div>`).join("")}
+      <div class="participant-tip"><strong>${t("commitment")}</strong> · ${tr(unit.commitment)}</div>
     </div>`;
 }
 
@@ -1049,16 +1023,8 @@ el("modules").addEventListener("click", event => {
   const index = Number(target.dataset.module);
   if (index === currentModule) return;
   currentModule = index;
-  currentLesson = 0;
   showModules();
   el("modules").querySelector("[aria-pressed=true]").focus();
-});
-el("manual").addEventListener("click", event => {
-  const button = event.target.closest("[data-lesson]");
-  if (!button) return;
-  currentLesson = Number(button.dataset.lesson);
-  showLesson();
-  el("lessonTitle").focus({preventScroll:true});
 });
 el("knowledge").addEventListener("click", event => {
   const choice = event.target.closest("[data-review-choice]");
