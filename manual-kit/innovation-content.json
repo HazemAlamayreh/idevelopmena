@@ -1,0 +1,2931 @@
+{
+  "meta": {
+    "slug": "innovation-in-pharma",
+    "title": {
+      "ar": "دليل المتدرّب التفاعلي | Innovation in Pharma",
+      "en": "Interactive Participant Manual | Innovation in Pharma"
+    },
+    "browserTitle": "Innovation in Pharma | DAD Academy",
+    "diagnosticHeading": {
+      "ar": "حاب أطوّر طريقتي بالابتكار، وبالأخص:",
+      "en": "I’d like to develop my innovation skills, especially:"
+    },
+    "legacy": "case-lab.html"
+  },
+  "units": [
+    {
+      "title": {
+        "ar": "بناء عقلية الابتكار",
+        "en": "Building the Innovation Mindset"
+      },
+      "summary": {
+        "ar": "لاحظ الاحتكاك، اكسر النمطية، وابدأ من تجربة الناس.",
+        "en": "Observe friction, challenge routines and start from the user experience."
+      },
+      "pages": "1–20",
+      "commitment": {
+        "ar": "أي عادة رح تتحقّق منها قبل ما تعتبرها قاعدة؟",
+        "en": "Which habit will you check before treating it as a rule?"
+      },
+      "lessons": [
+        {
+          "title": {
+            "ar": "ابدأ من تجربة الناس",
+            "en": "Start with the user experience"
+          },
+          "body": {
+            "ar": "راقب الناس وهم يمرّوا بالتجربة. أحيانًا اللي بحاجة لتغيير مش الأداة نفسها، بل الخطوة اللي بتخلي استخدامها مربك أو مرهق.",
+            "en": "Observe how people experience the work. The issue may not be the tool itself, but a step that makes it confusing or tiring."
+          },
+          "example": {
+            "ar": "إذا الموظف الجديد بيسأل ثلاثة أشخاص عن نفس الطلب، امشِ معه خطوة بخطوة قبل ما تقترح منصة جديدة.",
+            "en": "If a new hire asks three people about the same request, walk through the experience before proposing a new platform."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "شو بتعمل أول ما تلاحظ إن خطوة بتربك المستخدم؟",
+              "en": "What comes first when a step confuses users?"
+            },
+            "options": [
+              {
+                "ar": "براقب الخطوة وبسأل المستخدم شو صعّبها",
+                "en": "Observe the step and ask what made it hard"
+              },
+              {
+                "ar": "بختار أداة جديدة وبعدين بشوف المشكلة",
+                "en": "Choose a new tool before investigating"
+              }
+            ],
+            "correct": 0
+          },
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              {
+                "ar": "راقب التجربة",
+                "en": "Observe"
+              },
+              {
+                "ar": "افهم الاحتكاك",
+                "en": "Understand the friction"
+              },
+              {
+                "ar": "جرّب تغيير صغير",
+                "en": "Try a small change"
+              }
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "الابتكار وأثر عدم التغيير",
+            "en": "Innovation and the cost of doing nothing"
+          },
+          "body": {
+            "ar": "الفكرة لحالها مش أثر. الابتكار يعني فكرة مفيدة بتنجرّب وبتطبَّق وبتقدّم قيمة ممكن نلاحظها. قارنها بكلفة ترك الوضع زي ما هو.",
+            "en": "An idea alone is not impact. Innovation means putting a useful idea into practice and seeing value. Compare it with the cost of leaving the situation unchanged."
+          },
+          "example": {
+            "ar": "التقرير الشهري الطويل يكلّف وقت إعداد ومراجعة، لكن طول التقرير مش دليل إنه بيساعد على القرار.",
+            "en": "A long monthly report takes effort to prepare and review, but length does not show it helps decisions."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "كيف بتعرف إذا التغيير عمل فرق؟",
+              "en": "How can you tell whether a change made a difference?"
+            },
+            "options": [
+              {
+                "ar": "بعدد الأفكار اللي اقترحناها",
+                "en": "By counting brainstormed ideas"
+              },
+              {
+                "ar": "بقياس أثره على الشغل قبل وبعد",
+                "en": "By measuring the work before and after"
+              }
+            ],
+            "correct": 1
+          }
+        },
+        {
+          "title": {
+            "ar": "أربعة عوائق ذهنية",
+            "en": "Four mental barriers"
+          },
+          "body": {
+            "ar": "العائق الذهني ممكن يضيّق خياراتنا قبل ما نختبرها. ميّز بين طريقة تعوّدنا عليها ومتطلب حقيقي لازم نحافظ عليه.",
+            "en": "A mental barrier can narrow our choices before we test them. Separate a familiar habit from a real requirement that must remain."
+          },
+          "example": {
+            "ar": "قبل ما تقول «ما بنقدر»، حدّد إذا المنع مكتوب بطلب معتمد ولا مجرد توقع.",
+            "en": "Before saying “we can’t,” check whether the restriction is an approved requirement or an assumption."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "«هيك دايمًا بنشتغل». شو العائق الأوضح؟",
+              "en": "“This is how we’ve always worked.” What is the clearest barrier?"
+            },
+            "options": [
+              {
+                "ar": "تحيّز الوضع الراهن",
+                "en": "Status quo bias"
+              },
+              {
+                "ar": "التثبيت الوظيفي",
+                "en": "Functional fixedness"
+              }
+            ],
+            "correct": 0
+          },
+          "visual": {
+            "kind": "cards",
+            "hint": {
+              "ar": "افتح البطاقات وقارن بين العوائق.",
+              "en": "Open the cards and compare the barriers."
+            },
+            "cards": [
+              {
+                "title": {
+                  "ar": "تحيّز الوضع الراهن",
+                  "en": "Status quo bias"
+                },
+                "body": {
+                  "ar": "بنفضّل الطريقة المألوفة حتى لو مش الأفضل.",
+                  "en": "We prefer the familiar way even when it isn’t better."
+                },
+                "example": {
+                  "ar": "«ما منغيّر التقرير، هيك متعودين من سنين».",
+                  "en": "“We’ve always used this report.”"
+                },
+                "icon": "stack"
+              },
+              {
+                "title": {
+                  "ar": "التثبيت الوظيفي",
+                  "en": "Functional fixedness"
+                },
+                "body": {
+                  "ar": "بنحصر الأداة باستخدام واحد.",
+                  "en": "We see a tool as having only one use."
+                },
+                "example": {
+                  "ar": "نفس لوحة المهام ممكن توضح حالة الطلبات بدل ما نبدأ من الصفر.",
+                  "en": "An existing task board could also show request status."
+                },
+                "icon": "tag"
+              },
+              {
+                "title": {
+                  "ar": "القيود المفترضة",
+                  "en": "Assumed constraints"
+                },
+                "body": {
+                  "ar": "بنعتبر شيء ممنوع من غير ما نتحقّق.",
+                  "en": "We treat a restriction as fixed without checking it."
+                },
+                "example": {
+                  "ar": "«أكيد ممنوع نغيّر شكل النموذج» قبل مراجعة المتطلب.",
+                  "en": "“We can’t change the form layout” without checking the requirement."
+                },
+                "icon": "rules"
+              },
+              {
+                "title": {
+                  "ar": "الخوف من الفشل والحكم",
+                  "en": "Fear of failure or judgment"
+                },
+                "body": {
+                  "ar": "نتجنب التجربة خوفًا من النتيجة أو رأي الناس.",
+                  "en": "We avoid trying because of failure or judgment."
+                },
+                "example": {
+                  "ar": "«إذا نجرب على نطاق صغير وما زبط، الناس رح تلومنا».",
+                  "en": "“If the small trial fails, people will blame us.”"
+                },
+                "icon": "burst"
+              }
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "عقلية النمو ولغة التعلّم",
+            "en": "Growth mindset and learning language"
+          },
+          "body": {
+            "ar": "حوّل «ما بنقدر» إلى «لسه ما عرفنا شو بزبط»، وحدّد أصغر خطوة تعلّم. التجربة بتختبر الفكرة، مش قيمة الشخص.",
+            "en": "Replace “we can’t” with “we haven’t found what works yet,” then pick the smallest learning step. The test is about the idea, not the person."
+          },
+          "example": {
+            "ar": "إذا ما نفع التذكير الأول، اسأل مين ما وصله ومتى، قبل ما تعيد إرساله للجميع.",
+            "en": "If the first reminder didn’t help, check who missed it and when before resending it to everyone."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "أي جملة بتفتح باب التعلّم؟",
+              "en": "Which wording makes room for learning?"
+            },
+            "options": [
+              {
+                "ar": "«الفكرة ما زبطت، خلص».",
+                "en": "“The idea didn’t work; that’s it.”"
+              },
+              {
+                "ar": "«شو تعلّمنا، وشو بنغيّر بالمرة الجاية؟»",
+                "en": "“What did we learn, and what can we change next time?”"
+              }
+            ],
+            "correct": 1
+          }
+        }
+      ],
+      "review": [
+        {
+          "prompt": {
+            "ar": "اقترح مشرف جديد تحسين ترتيب فحص التعبئة، فردّ زميله الأقدم: «لا تغيّر شيئاً، نحن نعمل هكذا منذ 12 سنة». ما العائق الذهني الأوضح؟",
+            "en": "A new supervisor suggests reordering packaging checks, and a senior colleague replies: 'Don't change anything—we've done it this way for 12 years.' Which barrier is clearest?"
+          },
+          "options": [
+            {
+              "ar": "تحيز الوضع الراهن (Status Quo Bias)",
+              "en": "Status Quo Bias"
+            },
+            {
+              "ar": "التثبيت الوظيفي (Functional Fixedness)",
+              "en": "Functional Fixedness"
+            },
+            {
+              "ar": "الخوف من الفشل (Fear of Failure)",
+              "en": "Fear of Failure"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "ar": "التمسك بالطريقة المألوفة لمجرد التعود عليها هو جوهر تحيز الوضع الراهن.",
+            "en": "Sticking to familiar routines out of comfort is the essence of Status Quo Bias."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "اقترح مدرب استخدام عبوات التغليف الفارغة غير المستخدمة كنماذج لتدريب الجدد على كشف عيوب الطباعة. أي عائق تم كسره؟",
+            "en": "A trainer repurposes unused empty packaging cartons as hands-on props to train new hires on spotting print defects. Which barrier was broken?"
+          },
+          "options": [
+            {
+              "ar": "القيود المفترضة (Assumed Constraints)",
+              "en": "Assumed Constraints"
+            },
+            {
+              "ar": "التثبيت الوظيفي (Functional Fixedness)",
+              "en": "Functional Fixedness"
+            },
+            {
+              "ar": "تحيز الوضع الراهن (Status Quo Bias)",
+              "en": "Status Quo Bias"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "ar": "رؤية استخدام جديد ومفيد لشيء خارج وظيفته التقليدية يكسر التثبيت الوظيفي مباشرة.",
+            "en": "Seeing a valuable new function beyond traditional use directly breaks Functional Fixedness."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "ابتكر الفريق فكرة ذكية ووضعوها في عرض تقديمي نال إعجاب الجميع، لكنهم لم يطبقوها أبداً. هل تُعد ابتكاراً؟",
+            "en": "A team put a smart idea into a praised slide deck but never implemented it. Is it innovation?"
+          },
+          "options": [
+            {
+              "ar": "نعم، لأنها فكرة جديدة ومميزة.",
+              "en": "Yes, because it is creative and praised."
+            },
+            {
+              "ar": "لا، لأن الابتكار يشترط التطبيق العملي وتحقيق قيمة.",
+              "en": "No, innovation requires practical application creating value."
+            },
+            {
+              "ar": "نعم، بمجرد توثيقها في عرض تقديمي.",
+              "en": "Yes, once documented in slides."
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "ar": "الابتكار = فكرة + تطبيق عملي + قيمة حقيقية.",
+            "en": "Innovation = Idea + Application + Value."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "قال موظف: «الإدارة لن توافق أبداً على هذا التعديل». ما أفضل إعادة صياغة ابتكارية؟",
+            "en": "An employee says: 'Management will never approve this change.' What is the best innovative reframing?"
+          },
+          "options": [
+            {
+              "ar": "«دع الإدارة تقرر وحدها.»",
+              "en": "'Let management figure it out alone.'"
+            },
+            {
+              "ar": "«لننفذ التعديل دون إبلاغ الإدارة.»",
+              "en": "'Let's do it without telling management.'"
+            },
+            {
+              "ar": "«ما الأدلة والضمانات التي تساعد الإدارة على الموافقة على تجربة مصغرة؟»",
+              "en": "'What evidence and safeguards would help management approve a small pilot?'"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "ar": "يحوّل العبارة المغلقة إلى سؤال مفتوح يبحث عن شروط النجاح.",
+            "en": "Converts rejection into an open question focused on enabling approval."
+          }
+        }
+      ],
+      "practice": {
+        "idea": {
+          "ar": "أي عادة رح تتحقّق منها قبل ما تعتبرها قاعدة؟",
+          "en": "Which habit will you check before treating it as a rule?"
+        },
+        "cases": [
+          {
+            "title": {
+              "ar": "التقرير الشهري ذو 45 شريحة",
+              "en": "45-Slide Monthly Report"
+            },
+            "story": {
+              "ar": "يقضي موظفو المالية والإدارة 3 أيام شهرياً في نسخ الأرقام يدوياً إلى ملف إكسل من 18 ورقة وعرض من 45 شريحة لاجتماع مدته ساعتان ونصف، ولا يناقش المدراء سوى 4 مؤشرات حمراء فقط! رُفض الاختصار بحجة: «نعده هكذا منذ 8 سنوات ولا نريد أن نظهر مقصرين»، مع تجاهل لوحة معلومات موجودة بالنظام بحجة أنها «لقسم IT فقط».",
+              "en": "Finance and Admin staff spend 3 days/month manually copying numbers into an 18-tab Excel and a 45-slide deck for a 2.5-hour meeting where leaders only discuss 4 red KPIs. Cutting slides was rejected: 'We've done this for 8 years and don't want to look like we did less work,' while an existing dashboard is ignored as 'IT-only.'"
+            },
+            "prompt": {
+              "ar": "اختَر عائقين ذهنيين بتقدر تربطهم بالقصة.",
+              "en": "Choose two mental barriers you can support from the story."
+            }
+          },
+          {
+            "title": {
+              "ar": "تأهيل الموظف الجديد الورقي",
+              "en": "Rigid HR Onboarding"
+            },
+            "story": {
+              "ar": "في أول يوم للموظف الجديد في الشركة، يقضي 6 ساعات متواصلة في قراءة وتوقيع 14 نموذجاً ورقياً مكرراً (البيانات الشخصية، السياسات، التأمين، استلام الأجهزة)، ويشعر بالإرهاق قبل أن يلتقي بفريقه. عند اقتراح إرسال النماذج إلكترونياً قبل تاريخ المباشرة وتحويل اليوم الأول لجولة ترحيبية وتعارف، ردّ أحد الأقدمين: «الموظف يجب أن يوقّع كل شيء حضورياً في يومه الأول، هكذا نعمل دائماً، والمدققون لن يقبلوا غير ذلك».",
+              "en": "On a new hire's very first day, they spend 6 straight hours reading and signing 14 repetitive paper forms before even meeting their team. When someone suggested sending forms digitally before Day 1 and turning Day 1 into a welcoming team immersion, a senior staffer replied: 'New hires must sign everything in person on Day 1—that's how we've always done it, and auditors won't accept anything else.'"
+            },
+            "prompt": {
+              "ar": "اختَر عائقين ذهنيين بتقدر تربطهم بالقصة.",
+              "en": "Choose two mental barriers you can support from the story."
+            }
+          }
+        ],
+        "examples": [
+          {
+            "ar": "تحيز الوضع الراهن (8 سنوات)، القيود المفترضة (الإدارة لن تقبل)، الخوف من الحكم (نظهر مقصرين)، والتثبيت الوظيفي (اللوحة لـ IT فقط).",
+            "en": "Status Quo Bias (8 yrs), Assumed Constraints (leadership refusal), Fear of Judgment (less work), and Functional Fixedness (IT-only tool)."
+          },
+          {
+            "ar": "تحيز الوضع الراهن + قيود مفترضة (التدقيق يتطلب وجود المستند الموقع، لا إضاعة 6 ساعات من اليوم الأول في كتابة نفس الاسم 14 مرة).",
+            "en": "Status Quo Bias + Assumed Constraints (audits require signed records, not wasting 6 hours of Day 1 rewriting the same name 14 times)."
+          }
+        ]
+      },
+      "games": [
+        [
+          {
+            "kind": "sequence",
+            "name": {
+              "ar": "من تجربة إلى تحسين",
+              "en": "From experience to improvement"
+            },
+            "story": {
+              "ar": "طلبات الموافقة",
+              "en": "Approval requests"
+            },
+            "slots": [
+              {
+                "ar": "راقب",
+                "en": "Observe"
+              },
+              {
+                "ar": "حدّد الاحتكاك",
+                "en": "Find friction"
+              },
+              {
+                "ar": "جرّب تغيير",
+                "en": "Try a change"
+              },
+              {
+                "ar": "قِس الأثر",
+                "en": "Measure impact"
+              }
+            ],
+            "items": [
+              {
+                "ar": "أرافق مقدم الطلب",
+                "en": "Shadow a requester"
+              },
+              {
+                "ar": "ألاحظ وين بعلق الطلب",
+                "en": "Find where the request stalls"
+              },
+              {
+                "ar": "أجرّب قائمة قصيرة",
+                "en": "Try a short checklist"
+              },
+              {
+                "ar": "أقارن عدد الاستفسارات",
+                "en": "Compare follow-up counts"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "kind": "sequence",
+            "name": {
+              "ar": "من تجربة إلى تحسين",
+              "en": "From experience to improvement"
+            },
+            "story": {
+              "ar": "تهيئة الموظفين الجدد",
+              "en": "New-hire onboarding"
+            },
+            "slots": [
+              {
+                "ar": "راقب",
+                "en": "Observe"
+              },
+              {
+                "ar": "حدّد الاحتكاك",
+                "en": "Find friction"
+              },
+              {
+                "ar": "جرّب تغيير",
+                "en": "Try a change"
+              },
+              {
+                "ar": "قِس الأثر",
+                "en": "Measure impact"
+              }
+            ],
+            "items": [
+              {
+                "ar": "أتابع موظف بيومه الأول",
+                "en": "Watch a new hire’s first day"
+              },
+              {
+                "ar": "أحدد وين بتضيع المعلومة",
+                "en": "Find where information gets lost"
+              },
+              {
+                "ar": "أجرّب بطاقة توجيه",
+                "en": "Try an orientation card"
+              },
+              {
+                "ar": "أقارن المهام المكتملة",
+                "en": "Compare tasks completed"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "match",
+            "name": {
+              "ar": "وصّل العبارة بالعائق",
+              "en": "Connect each mental barrier"
+            },
+            "story": {
+              "ar": "فريق الإدارة",
+              "en": "Admin team"
+            },
+            "slots": [
+              {
+                "ar": "الوضع الراهن",
+                "en": "Status quo"
+              },
+              {
+                "ar": "التثبيت الوظيفي",
+                "en": "Functional fixedness"
+              },
+              {
+                "ar": "قيود مفترضة",
+                "en": "Assumed constraints"
+              },
+              {
+                "ar": "الخوف من الفشل",
+                "en": "Fear of failure"
+              }
+            ],
+            "items": [
+              {
+                "ar": "هيك عادتنا من زمان",
+                "en": "This has always been our routine"
+              },
+              {
+                "ar": "اللوحة بس للاجتماعات",
+                "en": "The board is only for meetings"
+              },
+              {
+                "ar": "أكيد ممنوع نعدّل الشكل",
+                "en": "The layout must be off limits"
+              },
+              {
+                "ar": "إذا فشلنا رح يلومونا",
+                "en": "They’ll blame us if it fails"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "kind": "match",
+            "name": {
+              "ar": "وصّل العبارة بالعائق",
+              "en": "Connect each mental barrier"
+            },
+            "story": {
+              "ar": "فريق الموارد البشرية",
+              "en": "HR team"
+            },
+            "slots": [
+              {
+                "ar": "الوضع الراهن",
+                "en": "Status quo"
+              },
+              {
+                "ar": "التثبيت الوظيفي",
+                "en": "Functional fixedness"
+              },
+              {
+                "ar": "قيود مفترضة",
+                "en": "Assumed constraints"
+              },
+              {
+                "ar": "الخوف من الفشل",
+                "en": "Fear of failure"
+              }
+            ],
+            "items": [
+              {
+                "ar": "ما منغيّر النموذج القديم",
+                "en": "We never change the old form"
+              },
+              {
+                "ar": "الجدول بس للحضور",
+                "en": "That sheet is only for attendance"
+              },
+              {
+                "ar": "أكيد لازم موافقة لكل تفصيل",
+                "en": "Every detail must need approval"
+              },
+              {
+                "ar": "ما بدي أظهر غلطان",
+                "en": "I don’t want to look wrong"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "sort",
+            "name": {
+              "ar": "فرّق بين التعلّم والدفاع",
+              "en": "Sort learning and defensive responses"
+            },
+            "story": {
+              "ar": "تجربة الطلبات تعثّرت",
+              "en": "The request pilot stalled"
+            },
+            "slots": [
+              {
+                "ar": "يفتح تعلّم",
+                "en": "Opens learning"
+              },
+              {
+                "ar": "يغلق التعلّم",
+                "en": "Closes learning"
+              }
+            ],
+            "items": [
+              {
+                "ar": "شو نغيّر بالنسخة الجاية؟",
+                "en": "What should change in the next version?"
+              },
+              {
+                "ar": "التغيير مش إلنا",
+                "en": "Change isn’t for us"
+              },
+              {
+                "ar": "خلينا نشوف وين صَعُب",
+                "en": "Let’s find where it became hard"
+              },
+              {
+                "ar": "المستخدمين هم المشكلة",
+                "en": "The users are the problem"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "kind": "sort",
+            "name": {
+              "ar": "فرّق بين التعلّم والدفاع",
+              "en": "Sort learning and defensive responses"
+            },
+            "story": {
+              "ar": "تجربة التهيئة ما ساعدت",
+              "en": "The onboarding pilot didn’t help"
+            },
+            "slots": [
+              {
+                "ar": "يفتح تعلّم",
+                "en": "Opens learning"
+              },
+              {
+                "ar": "يغلق التعلّم",
+                "en": "Closes learning"
+              }
+            ],
+            "items": [
+              {
+                "ar": "أي خطوة لازم نجرّبها بطريقة ثانية؟",
+                "en": "Which step should we try differently?"
+              },
+              {
+                "ar": "خلص ما بنقدر نطوّر",
+                "en": "There’s no way we can improve"
+              },
+              {
+                "ar": "اسأل المتدرّب وين احتار",
+                "en": "Ask where the learner got stuck"
+              },
+              {
+                "ar": "هيك الناس دايمًا",
+                "en": "People are just like that"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              0,
+              1
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "map",
+            "name": {
+              "ar": "خريطة كلفة بقاء الحال",
+              "en": "Map the cost of doing nothing"
+            },
+            "story": {
+              "ar": "مسار التقرير الشهري",
+              "en": "Monthly report"
+            },
+            "slots": [
+              {
+                "ar": "وقت ضايع",
+                "en": "Time lost"
+              },
+              {
+                "ar": "عمل متكرر",
+                "en": "Duplicate work"
+              },
+              {
+                "ar": "تجربة المستخدم",
+                "en": "User experience"
+              },
+              {
+                "ar": "تأخّر القرار",
+                "en": "Decision delayed"
+              }
+            ],
+            "items": [
+              {
+                "ar": "ساعة انتظار بالاجتماع",
+                "en": "An hour spent waiting in a meeting"
+              },
+              {
+                "ar": "نسخ الأرقام لملفين",
+                "en": "Copying figures to two files"
+              },
+              {
+                "ar": "المستخدم ما بعرف يبدأ وين",
+                "en": "The user doesn’t know where to start"
+              },
+              {
+                "ar": "القرار تأجّل لنهاية الأسبوع",
+                "en": "The decision moved to week’s end"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "kind": "map",
+            "name": {
+              "ar": "خريطة كلفة بقاء الحال",
+              "en": "Map the cost of doing nothing"
+            },
+            "story": {
+              "ar": "مسار التهيئة",
+              "en": "Onboarding flow"
+            },
+            "slots": [
+              {
+                "ar": "وقت ضايع",
+                "en": "Time lost"
+              },
+              {
+                "ar": "عمل متكرر",
+                "en": "Duplicate work"
+              },
+              {
+                "ar": "تجربة المستخدم",
+                "en": "User experience"
+              },
+              {
+                "ar": "تأخّر القرار",
+                "en": "Decision delayed"
+              }
+            ],
+            "items": [
+              {
+                "ar": "الموظف ينتظر نصف ساعة",
+                "en": "The employee waits thirty minutes"
+              },
+              {
+                "ar": "نفس الاسم في نموذجين",
+                "en": "Entering the same name twice"
+              },
+              {
+                "ar": "التعليمات بتوصل متفرقة",
+                "en": "Instructions arrive in fragments"
+              },
+              {
+                "ar": "المدير ما حسم صاحب الطلب",
+                "en": "The manager hasn’t decided who owns it"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      ],
+      "drawing": {
+        "ar": "ارسم شعار يمثل عادة قديمة وشيء صغير ممكن يغيّرها. اشرح رمز واحد للفريق.",
+        "en": "Draw a logo for an old habit and a small change that could challenge it. Explain one symbol."
+      },
+      "debrief": {
+        "ar": "أي قيد كان مجرد افتراض؟ شو المعلومة اللي بتتأكد منها؟",
+        "en": "Which constraint was only assumed? What would you verify?"
+      }
+    },
+    {
+      "title": {
+        "ar": "من المشكلة إلى الحل",
+        "en": "From Problem to Solution"
+      },
+      "summary": {
+        "ar": "تحقّق من السبب واختَر المسار والأداة الأنسب للتطوير.",
+        "en": "Check assumptions and choose the right path and tool."
+      },
+      "pages": "21–60",
+      "commitment": {
+        "ar": "اختَر شكوى من شغلك وحوّلها لسؤال HMW.",
+        "en": "Choose one work complaint and turn it into a How Might We question."
+      },
+      "lessons": [
+        {
+          "title": {
+            "ar": "الحقيقة والافتراض وسؤال HMW",
+            "en": "Facts, assumptions and HMW"
+          },
+          "body": {
+            "ar": "اكتب اللي بتقدر تثبته أولًا. سمّي افتراضك واسأل كيف تتحقق منه. بعدها حوّل الشكوى إلى سؤال «كيف يمكننا…؟» ما بيفرض الحل.",
+            "en": "Write what you can verify first. Name your assumption and check it. Then turn the complaint into a How Might We question without locking in the solution."
+          },
+          "example": {
+            "ar": "بدل «بدنا تطبيق»، اسأل «كيف نخلي حالة الطلب واضحة للمستخدم من دون متابعة يدوية؟».",
+            "en": "Instead of “we need an app,” ask how we might make request status visible without manual follow-up."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "أي عبارة بتقدر تتحقّق منها؟",
+              "en": "Which statement can you verify?"
+            },
+            "options": [
+              {
+                "ar": "مرّ يومان وما وصل ردّ",
+                "en": "Two days passed with no reply"
+              },
+              {
+                "ar": "الطرف الثاني قرّر يتجاهلني",
+                "en": "The other person chose to ignore me"
+              }
+            ],
+            "correct": 0
+          },
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              {
+                "ar": "حقيقة",
+                "en": "Fact"
+              },
+              {
+                "ar": "افتراض يحتاج تحقق",
+                "en": "Assumption to check"
+              },
+              {
+                "ar": "سؤال مفتوح",
+                "en": "Open question"
+              }
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "الابتكار القائم على التحدّي",
+            "en": "Challenge-based innovation"
+          },
+          "body": {
+            "ar": "إذا النتيجة واضحة لكن أسبابها ممكن تكون متعددة، ابدأ بالتحدّي. وسّع الخيارات أولًا، بعدين جمّعها وفلترها حسب القيمة والجدوى والمخاطر.",
+            "en": "If the outcome is clear but causes may vary, start with the challenge. Generate possibilities first, then cluster and filter by value, feasibility and risk."
+          },
+          "example": {
+            "ar": "انخفاض تفاعل الموظفين بأول سنة ممكن يرتبط بالتهيئة أو الدعم أو وضوح الدور؛ ما نبدأ بحل واحد مفروض.",
+            "en": "Lower first-year engagement might relate to onboarding, support, or role clarity; don’t assume one solution."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "بأي لحظة بتفلتر الأفكار؟",
+              "en": "When do you filter ideas?"
+            },
+            "options": [
+              {
+                "ar": "وقت اقتراح كل فكرة",
+                "en": "As each idea is proposed"
+              },
+              {
+                "ar": "بعد ما توسّع الخيارات وتجمّعها",
+                "en": "After expanding and clustering options"
+              }
+            ],
+            "correct": 1
+          },
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              {
+                "ar": "HMW",
+                "en": "HMW"
+              },
+              {
+                "ar": "ولّد أفكار",
+                "en": "Brainstorm"
+              },
+              {
+                "ar": "جمّع وصفّي",
+                "en": "Cluster and shortlist"
+              },
+              {
+                "ar": "حسّن ثم اختَر",
+                "en": "Refine and select"
+              }
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "الابتكار القائم على العمليات",
+            "en": "Process-based innovation"
+          },
+          "body": {
+            "ar": "إذا بتعرف مسار الشغل وفيه احتكاك متكرر، ارسم كيف يتم اليوم (AS-IS)، حدّد مكان التعطّل، ثم اختبر تغييرًا من دون إسقاط ضوابط معتمدة.",
+            "en": "When a known workflow has recurring friction, map the current process, locate the bottleneck, then test a change without removing required controls."
+          },
+          "example": {
+            "ar": "طلبات الشراء بتتعطل بين اعتمادين. سجّل توقيت كل خطوة وشوف وين بتتجمّع، بدل تغيير المسار كله.",
+            "en": "Requests stall between approvals. Record the timing of each step to locate the queue rather than changing the whole workflow."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "المسار معروف والتعطّل عند خطوة محددة. من وين تبدأ؟",
+              "en": "The workflow is known and one step stalls. Where do you start?"
+            },
+            "options": [
+              {
+                "ar": "برسم المسار الحالي وتحديد الانتظار",
+                "en": "Map the current flow and locate the wait"
+              },
+              {
+                "ar": "باقتراح حل عام من دون خريطة",
+                "en": "Propose a general fix without a map"
+              }
+            ],
+            "correct": 0
+          },
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              {
+                "ar": "حدّد",
+                "en": "Define"
+              },
+              {
+                "ar": "ارسم المسار",
+                "en": "Map AS-IS"
+              },
+              {
+                "ar": "حدّد الاحتكاك",
+                "en": "Find friction"
+              },
+              {
+                "ar": "طوّر البدائل",
+                "en": "Adapt options"
+              },
+              {
+                "ar": "قارن واختَر",
+                "en": "Compare and select"
+              }
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "SCAMPER لتطوير الأفكار",
+            "en": "SCAMPER for refining ideas"
+          },
+          "body": {
+            "ar": "SCAMPER سبع عدسات لتغيير فكرة موجودة. اختَر العدسة حسب الاحتكاك، وما تشيل أي خطوة لازمة للسلامة أو التوثيق أو الموافقة.",
+            "en": "SCAMPER offers seven ways to change an existing idea. Choose a lens based on the friction without dropping safety, documentation or approval steps."
+          },
+          "example": {
+            "ar": "إذا البيانات نفسها بتنكتب مرتين، جرّب دمج الإدخال أو حذف النسخ المكررة بعد ما تتأكد من متطلبات التوثيق.",
+            "en": "If people enter identical data twice, test combining entries or removing duplicate copies after checking documentation requirements."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "دمج حقلي إدخال في نموذج واحد مثال على؟",
+              "en": "Combining two entry fields is an example of what?"
+            },
+            "options": [
+              {
+                "ar": "عكس الترتيب",
+                "en": "Rearrange"
+              },
+              {
+                "ar": "الدمج",
+                "en": "Combine"
+              }
+            ],
+            "correct": 1
+          },
+          "visual": {
+            "kind": "cards",
+            "hint": {
+              "ar": "جرّب كل عدسة على طلب أو نموذج مألوف.",
+              "en": "Try each lens on a familiar request or form."
+            },
+            "cards": [
+              {
+                "title": {
+                  "ar": "S · استبدل",
+                  "en": "S · Substitute"
+                },
+                "body": {
+                  "ar": "بدّل عنصر أو وسيلة.",
+                  "en": "Replace an element or medium."
+                },
+                "example": {
+                  "ar": "استبدل متابعة بالإيميل بلوحة حالة مشتركة.",
+                  "en": "Replace status emails with a shared status board."
+                },
+                "icon": "path"
+              },
+              {
+                "title": {
+                  "ar": "C · ادمج",
+                  "en": "C · Combine"
+                },
+                "body": {
+                  "ar": "اجمع خطوات أو معلومات متكاملة.",
+                  "en": "Bring related steps or information together."
+                },
+                "example": {
+                  "ar": "ادمج حقلي إدخال لنفس البيانات.",
+                  "en": "Combine duplicate entry fields."
+                },
+                "icon": "stack"
+              },
+              {
+                "title": {
+                  "ar": "A · كيّف",
+                  "en": "A · Adapt"
+                },
+                "body": {
+                  "ar": "خذ طريقة ناجحة من سياق ثاني.",
+                  "en": "Borrow a working method from another context."
+                },
+                "example": {
+                  "ar": "كيّف قائمة تسليم من فريق ثاني.",
+                  "en": "Adapt another team’s handover checklist."
+                },
+                "icon": "people"
+              },
+              {
+                "title": {
+                  "ar": "M · عدّل",
+                  "en": "M · Modify"
+                },
+                "body": {
+                  "ar": "عدّل حجم أو ترتيب عرض الفكرة.",
+                  "en": "Change the size or presentation of an idea."
+                },
+                "example": {
+                  "ar": "كبّر التنبيه إذا الحقل ناقص.",
+                  "en": "Make a missing-field alert more visible."
+                },
+                "icon": "tag"
+              },
+              {
+                "title": {
+                  "ar": "P · استخدم لغرض ثاني",
+                  "en": "P · Put to another use"
+                },
+                "body": {
+                  "ar": "استخدم شيء موجود بهدف جديد.",
+                  "en": "Use an existing thing for a new purpose."
+                },
+                "example": {
+                  "ar": "استعمل لوحة التذاكر كعرض لحالة الطلب.",
+                  "en": "Use the ticket board to show request status."
+                },
+                "icon": "path"
+              },
+              {
+                "title": {
+                  "ar": "E · احذف",
+                  "en": "E · Eliminate"
+                },
+                "body": {
+                  "ar": "شيل تكرار لا يضيف قيمة مع الحفاظ على المطلوب.",
+                  "en": "Remove duplication while preserving required steps."
+                },
+                "example": {
+                  "ar": "ألغِ نسخة مكررة غير مطلوبة.",
+                  "en": "Remove a non-required duplicate copy."
+                },
+                "icon": "rules"
+              },
+              {
+                "title": {
+                  "ar": "R · اعكس أو أعد الترتيب",
+                  "en": "R · Reverse or Rearrange"
+                },
+                "body": {
+                  "ar": "بدّل تسلسل الخطوات إذا مسموح.",
+                  "en": "Change the order of steps where permitted."
+                },
+                "example": {
+                  "ar": "افحص اكتمال الطلب قبل تحويله.",
+                  "en": "Check form completeness before routing it."
+                },
+                "icon": "burst"
+              }
+            ]
+          }
+        }
+      ],
+      "review": [
+        {
+          "prompt": {
+            "ar": "مرّت 48 ساعة ولم يرد مديرك على إيميل مهم. أي عبارة تمثّل «حقيقة» وليست «افتراضاً»؟",
+            "en": "48 hours passed with no reply from your manager on an email. Which statement is a FACT, not an assumption?"
+          },
+          "options": [
+            {
+              "ar": "مديري يتجاهل طلبي عمداً.",
+              "en": "My manager is ignoring me on purpose."
+            },
+            {
+              "ar": "أُرسل الإيميل قبل 48 ساعة ولم يصل رد حتى الآن.",
+              "en": "The email was sent 48 hours ago with no reply yet."
+            },
+            {
+              "ar": "مديري غير مقتنع بالفكرة.",
+              "en": "My manager dislikes the idea."
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "ar": "دقيق! الحقيقة تصف ما حدث بموضوعية دون تفسير أو حكم.",
+            "en": "Exact! A fact states objectively what happened with zero interpretation."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "موظف جديد يكرر خطأً في إدخال البيانات بعد إنهاء التدريب النظري. ما أفضل سؤال تحقق (Validation Question)؟",
+            "en": "A new hire repeats a data-entry error after theory training. Which is the best Validation Question?"
+          },
+          "options": [
+            {
+              "ar": "«لماذا لا تركز أثناء العمل؟»",
+              "en": "'Why aren't you paying attention?'"
+            },
+            {
+              "ar": "«هل يمكنك تطبيق هذه الخطوة أمامي لنرى معاً أي جزء غير واضح في الدليل؟»",
+              "en": "'Could you walk me through this step so we can spot what part is unclear?'"
+            },
+            {
+              "ar": "«سأقوم بالمهمة بدلاً عنك.»",
+              "en": "'I'll just do it for you.'"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "ar": "سؤال محايد وداعم يكشف السبب الجذري بسرعة.",
+            "en": "Neutral and supportive—surfaces the real gap fast."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "تراجعت نسبة تفاعل موظفي السنة الأولى دون معرفة السبب المحدد. أي منهجية نبدأ بها؟",
+            "en": "First-year employee engagement dropped with no single clear cause. Which approach fits best?"
+          },
+          "options": [
+            {
+              "ar": "الابتكار القائم على التحدي (Challenge-Based Innovation)",
+              "en": "Challenge-Based Innovation"
+            },
+            {
+              "ar": "الابتكار القائم على العمليات (Process-Based Innovation)",
+              "en": "Process-Based Innovation"
+            },
+            {
+              "ar": "إلغاء الاستبيانات السنوية",
+              "en": "Cancel annual surveys"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "ar": "عندما تكون الأسباب والمسار غير محددين بعد، نبدأ بالابتكار القائم على التحدي.",
+            "en": "When causes and workflow are unclear, start with Challenge-Based Innovation."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "لماذا نبدأ بالكتابة الصامتة (Brainwriting) قبل النقاش الجماعي في جلسة العصف الذهني؟",
+            "en": "Why do we start with silent Brainwriting before group discussion?"
+          },
+          "options": [
+            {
+              "ar": "لتوفير وقت القاعة فقط.",
+              "en": "Only to save room time."
+            },
+            {
+              "ar": "لمنع هيمنة الصوت الأعلى أو المدير ومنح كل مشارك فرصة متساوية.",
+              "en": "To prevent senior voices from dominating and give everyone an equal voice."
+            },
+            {
+              "ar": "لمنع الموظفين من التحدث معاً نهائياً.",
+              "en": "To stop people from talking altogether."
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "ar": "صحيح! الكتابة الصامتة تحمي الأفكار الجريئة من التقييم المبكر.",
+            "en": "Correct! Silent writing protects bold ideas from early judgment."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "تُعاد 35% من سجلات التشغيلة لنقص التواقيع في الصفحة الثالثة. أي منهجية نبدأ بها؟",
+            "en": "35% of batch records are returned for missing signatures on page 3. Which approach fits best?"
+          },
+          "options": [
+            {
+              "ar": "الابتكار القائم على العمليات (Process-Based Innovation)",
+              "en": "Process-Based Innovation"
+            },
+            {
+              "ar": "الابتكار القائم على التحدي (Challenge-Based Innovation)",
+              "en": "Challenge-Based Innovation"
+            },
+            {
+              "ar": "فرض عقوبات فورية دون فحص النموذج.",
+              "en": "Issue penalties without inspecting the form."
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "ar": "المسار معروف والاحتكاك محدد، فنبدأ برسم AS-IS وتطبيق SCAMPER.",
+            "en": "The workflow is known and localized—start with AS-IS mapping and SCAMPER."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "أُلغيت ورقة الحضور الورقية المكررة مع الإبقاء على سجل نظام LMS الرسمي المعتمد. أي أداة من SCAMPER طُبّقت؟",
+            "en": "A duplicate paper attendance sheet was removed while keeping the official LMS record intact. Which SCAMPER prompt was used?"
+          },
+          "options": [
+            {
+              "ar": "Adapt — التكييف",
+              "en": "Adapt"
+            },
+            {
+              "ar": "Eliminate — الحذف",
+              "en": "Eliminate"
+            },
+            {
+              "ar": "Modify — التعديل",
+              "en": "Modify"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "ar": "إزالة خطوة مكررة لا تضيف قيمة مع حماية السجل الرسمي هي تطبيق مثالي لـ Eliminate.",
+            "en": "Removing a redundant step while keeping the official record is textbook Eliminate."
+          }
+        }
+      ],
+      "practice": {
+        "idea": {
+          "ar": "اختَر شكوى من شغلك وحوّلها لسؤال HMW.",
+          "en": "Choose one work complaint and turn it into a How Might We question."
+        },
+        "cases": [
+          {
+            "title": {
+              "ar": "مديري لم يرد على الإيميل",
+              "en": "Manager Didn't Reply"
+            },
+            "story": {
+              "ar": "أرسلت بريدًا إلكترونيًا لمديرك المباشر تطلب فيه الموافقة على إجراء عمل عاجل، ومضى 48 ساعة دون أي رد، رغم أنك رأيته متصلاً على Microsoft Teams خلال اليوم.",
+              "en": "You emailed your direct manager two days ago requesting approval on an urgent item. 48 hours passed with zero reply, even though you saw them green/online on Microsoft Teams."
+            },
+            "prompt": {
+              "ar": "ما هي الحقيقة المجردة هنا، وما أخطر افتراض (من الصندوق) قد يفسد العلاقة لو صدّقته فوراً؟",
+              "en": "What is the pure fact, and which assumption (from the box) is most risky to believe immediately?"
+            }
+          },
+          {
+            "title": {
+              "ar": "انخفاض تفاعل الموظفين الجدد",
+              "en": "First-Year Engagement"
+            },
+            "story": {
+              "ar": "أظهر تحليل الموارد البشرية أن 22% من الموظفين الجدد يغادرون خلال أول 12 شهراً دون سبب واحد واضح: هل المشكلة في وضوح المسار المهني، أم دعم المدير المباشر، أم عبء التدريب الأولي، أم الاندماج الثقافي؟",
+              "en": "HR analytics show 22% of new hires leave within their first 12 months with no single clear cause: unclear career path, manager support, onboarding load, or cultural belonging?"
+            },
+            "prompt": {
+              "ar": "صُغ سؤال HMW يفتح باب الحلول لرفع بقاء وتفاعل موظفي السنة الأولى:",
+              "en": "Frame an HMW to boost first-year engagement and retention:"
+            }
+          }
+        ],
+        "examples": [
+          {
+            "ar": "الحقيقة: مرّ 48 ساعة بلا رد. أخطر افتراض: «يتجاهلني عمداً» أو «يماطل في الرفض».",
+            "en": "Fact: 48h with no reply. Riskiest assumption: 'Deliberately ignoring me' or 'stalling rejection.'"
+          },
+          {
+            "ar": "«كيف يمكننا جعل السنة الأولى للموظف الجديد تجربة واضحة وداعمة ومحفّزة للنمو المهني؟»",
+            "en": "'How might we make a new hire's first year clear, supportive, and motivating for career growth?'"
+          }
+        ]
+      },
+      "games": [
+        [
+          {
+            "kind": "sort",
+            "name": {
+              "ar": "حقيقة أم افتراض؟",
+              "en": "Facts or assumptions?"
+            },
+            "story": {
+              "ar": "طلبات داخلية",
+              "en": "Internal requests"
+            },
+            "slots": [
+              {
+                "ar": "ممكن نتحقّق",
+                "en": "Verifiable"
+              },
+              {
+                "ar": "تفسير غير مؤكّد",
+                "en": "Unverified interpretation"
+              }
+            ],
+            "items": [
+              {
+                "ar": "طلبان رجعوا أمس",
+                "en": "Two requests came back yesterday"
+              },
+              {
+                "ar": "صاحب الطلب مستعجل فطنّش",
+                "en": "The requester rushed and ignored it"
+              },
+              {
+                "ar": "حقل التاريخ فاضي",
+                "en": "Date field is blank"
+              },
+              {
+                "ar": "المراجع ما بده يساعد",
+                "en": "The reviewer doesn’t want to help"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "kind": "sort",
+            "name": {
+              "ar": "حقيقة أم افتراض؟",
+              "en": "Facts or assumptions?"
+            },
+            "story": {
+              "ar": "دعوة اجتماع",
+              "en": "Meeting invite"
+            },
+            "slots": [
+              {
+                "ar": "ممكن نتحقّق",
+                "en": "Verifiable"
+              },
+              {
+                "ar": "تفسير غير مؤكّد",
+                "en": "Unverified interpretation"
+              }
+            ],
+            "items": [
+              {
+                "ar": "ما حضر حدا عند البداية",
+                "en": "Nobody joined at the start"
+              },
+              {
+                "ar": "الناس مش مهتمة",
+                "en": "People aren’t interested"
+              },
+              {
+                "ar": "الدعوة انبعتت صباح اليوم",
+                "en": "The invite went out this morning"
+              },
+              {
+                "ar": "اختاروا يطنّشوا الموعد",
+                "en": "They chose to ignore it"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              0,
+              1
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "sequence",
+            "name": {
+              "ar": "ابنِ مسار التحدّي",
+              "en": "Build the challenge roadmap"
+            },
+            "story": {
+              "ar": "تأخر الطلبات بلا سبب واحد واضح",
+              "en": "Requests are late with no single clear cause"
+            },
+            "slots": [
+              {
+                "ar": "صِغ التحدّي",
+                "en": "Frame"
+              },
+              {
+                "ar": "وسّع الأفكار",
+                "en": "Diverge"
+              },
+              {
+                "ar": "صفّي الخيارات",
+                "en": "Converge"
+              },
+              {
+                "ar": "حسّن المختار",
+                "en": "Refine"
+              }
+            ],
+            "items": [
+              {
+                "ar": "كيف نخلي الحالة واضحة؟",
+                "en": "How might we make status visible?"
+              },
+              {
+                "ar": "نقترح لوحة وتنبيه وملخص",
+                "en": "Suggest a board, alert and summary"
+              },
+              {
+                "ar": "نقارن النتائج والجهد",
+                "en": "Compare impact and effort"
+              },
+              {
+                "ar": "نحسّن فكرتين للعرض",
+                "en": "Refine two ideas to present"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "kind": "sequence",
+            "name": {
+              "ar": "ابنِ مسار التحدّي",
+              "en": "Build the challenge roadmap"
+            },
+            "story": {
+              "ar": "تفاعل التهيئة منخفض",
+              "en": "Onboarding engagement is low"
+            },
+            "slots": [
+              {
+                "ar": "صِغ التحدّي",
+                "en": "Frame"
+              },
+              {
+                "ar": "وسّع الأفكار",
+                "en": "Diverge"
+              },
+              {
+                "ar": "صفّي الخيارات",
+                "en": "Converge"
+              },
+              {
+                "ar": "حسّن المختار",
+                "en": "Refine"
+              }
+            ],
+            "items": [
+              {
+                "ar": "كيف ندعم الموظف بأول أسبوع؟",
+                "en": "How might we support the first week?"
+              },
+              {
+                "ar": "نولّد أفكار من زوايا مختلفة",
+                "en": "Generate ideas from different angles"
+              },
+              {
+                "ar": "نجمع المتشابه ونختار",
+                "en": "Cluster similar ideas and shortlist"
+              },
+              {
+                "ar": "نوضّح كيف تُجرّب الفكرة",
+                "en": "Refine how to try the idea"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "match",
+            "name": {
+              "ar": "وصّل الحركة بعدسة SCAMPER",
+              "en": "Connect the SCAMPER move"
+            },
+            "story": {
+              "ar": "طلب داخلي",
+              "en": "Internal request"
+            },
+            "slots": [
+              {
+                "ar": "استبدل",
+                "en": "Substitute"
+              },
+              {
+                "ar": "ادمج",
+                "en": "Combine"
+              },
+              {
+                "ar": "احذف",
+                "en": "Eliminate"
+              },
+              {
+                "ar": "أعد الترتيب",
+                "en": "Rearrange"
+              }
+            ],
+            "items": [
+              {
+                "ar": "بدّل الإيميل بنموذج",
+                "en": "Swap email for a form"
+              },
+              {
+                "ar": "ادمج حقلين",
+                "en": "Merge two fields"
+              },
+              {
+                "ar": "ألغِ نسخة مش مطلوبة",
+                "en": "Remove a non-required copy"
+              },
+              {
+                "ar": "افحصه قبل الإرسال",
+                "en": "Check before sending"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "kind": "match",
+            "name": {
+              "ar": "وصّل الحركة بعدسة SCAMPER",
+              "en": "Connect the SCAMPER move"
+            },
+            "story": {
+              "ar": "تسليم وردية",
+              "en": "Shift handoff"
+            },
+            "slots": [
+              {
+                "ar": "استبدل",
+                "en": "Substitute"
+              },
+              {
+                "ar": "ادمج",
+                "en": "Combine"
+              },
+              {
+                "ar": "احذف",
+                "en": "Eliminate"
+              },
+              {
+                "ar": "أعد الترتيب",
+                "en": "Rearrange"
+              }
+            ],
+            "items": [
+              {
+                "ar": "بدّل الملخص الشفهي ببطاقة",
+                "en": "Swap the spoken recap for a card"
+              },
+              {
+                "ar": "اجمع قائمتين بصفحة",
+                "en": "Put two lists on one page"
+              },
+              {
+                "ar": "شيل إدخالًا مكررًا غير مطلوب",
+                "en": "Remove duplicate optional entry"
+              },
+              {
+                "ar": "خلّي المراجعة قبل التسليم",
+                "en": "Move the review before handover"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "map",
+            "name": {
+              "ar": "خريطة مسار العملية",
+              "en": "Map the process work"
+            },
+            "story": {
+              "ar": "تحويل طلب داخلي",
+              "en": "Routing an internal request"
+            },
+            "slots": [
+              {
+                "ar": "ارسم الحالي",
+                "en": "Map AS-IS"
+              },
+              {
+                "ar": "حدّد الاحتكاك",
+                "en": "Find friction"
+              },
+              {
+                "ar": "طوّر بديل",
+                "en": "Design an alternative"
+              },
+              {
+                "ar": "اختبر مع الضوابط",
+                "en": "Test with guardrails"
+              }
+            ],
+            "items": [
+              {
+                "ar": "وثّق خطوتي الاعتماد",
+                "en": "Record the two approval steps"
+              },
+              {
+                "ar": "سجّل انتظار الطلب بين الخطوات",
+                "en": "Time the wait between steps"
+              },
+              {
+                "ar": "اقترح تحققًا مبكرًا من الحقول",
+                "en": "Suggest an early completeness check"
+              },
+              {
+                "ar": "جرّب مع بقاء الاعتمادات",
+                "en": "Pilot with approvals unchanged"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "kind": "map",
+            "name": {
+              "ar": "خريطة مسار العملية",
+              "en": "Map the process work"
+            },
+            "story": {
+              "ar": "مسار فاتورة",
+              "en": "Invoice workflow"
+            },
+            "slots": [
+              {
+                "ar": "ارسم الحالي",
+                "en": "Map AS-IS"
+              },
+              {
+                "ar": "حدّد الاحتكاك",
+                "en": "Find friction"
+              },
+              {
+                "ar": "طوّر بديل",
+                "en": "Design an alternative"
+              },
+              {
+                "ar": "اختبر مع الضوابط",
+                "en": "Test with guardrails"
+              }
+            ],
+            "items": [
+              {
+                "ar": "ارسم من الاستلام للموافقة",
+                "en": "Map receipt through approval"
+              },
+              {
+                "ar": "لاحظ مكان الملفات الراجعة",
+                "en": "Find where files return"
+              },
+              {
+                "ar": "اقترح قائمة للوثائق المطلوبة",
+                "en": "Propose a document checklist"
+              },
+              {
+                "ar": "قارن الوقت والنواقص",
+                "en": "Compare time and missing information"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      ],
+      "drawing": {
+        "ar": "ارسم خريطة لطلب عالق. حط نجمة بمكان الاحتكاك ورمز لعدسة SCAMPER اللي بتستخدمها.",
+        "en": "Draw the path of a stuck request. Star the friction point and add a symbol for the SCAMPER lens you’d use."
+      },
+      "debrief": {
+        "ar": "وين غيّر الفصل بين الحقيقة والافتراض الحل اللي فكرتم فيه؟",
+        "en": "Where did separating fact from assumption change your proposed solution?"
+      }
+    },
+    {
+      "title": {
+        "ar": "التنفيذ وتحويل الفكرة إلى أثر",
+        "en": "Make It Happen"
+      },
+      "summary": {
+        "ar": "اختبر على نطاق صغير وقِس الأثر قبل التعميم.",
+        "en": "Test on a small scale and measure impact before scaling."
+      },
+      "pages": "61–71",
+      "commitment": {
+        "ar": "حدّد مقياس واحد وموعد مراجعة لأول تجربة صغيرة.",
+        "en": "Set one measure and a review date for your first small trial."
+      },
+      "lessons": [
+        {
+          "title": {
+            "ar": "الفرضية والتجربة المصغّرة",
+            "en": "Hypothesis and small pilot"
+          },
+          "body": {
+            "ar": "اكتب: إذا جرّبنا تغيير محدّد مع فئة صغيرة لمدة واضحة، نتوقّع أثر قابل للقياس. اتفق على النطاق والضوابط قبل ما تبدأ.",
+            "en": "Write: If we test a specific change with a small group for a defined period, we expect a measurable outcome. Agree scope and guardrails before starting."
+          },
+          "example": {
+            "ar": "جرّب قالب تسليم معلومات مع فريق واحد أسبوعين بدل تعميمه فورًا.",
+            "en": "Try a handover template with one team for two weeks rather than rolling it out immediately."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "شو البداية الأأمن لاختبار تغيير؟",
+              "en": "What is a safer way to start testing a change?"
+            },
+            "options": [
+              {
+                "ar": "تجربة محدودة بوقت ونطاق ومقياس",
+                "en": "A time-boxed pilot with a defined scope and measure"
+              },
+              {
+                "ar": "تعميم ثم سؤال الناس عن رأيهم",
+                "en": "Roll it out and then ask people what they think"
+              }
+            ],
+            "correct": 0
+          }
+        },
+        {
+          "title": {
+            "ar": "خط الأساس ومؤشرات الأثر",
+            "en": "Baseline and impact measures"
+          },
+          "body": {
+            "ar": "خط الأساس هو القياس قبل التغيير. حدّد مقياس أثر ومقياس حماية، واستخدم نفس التعريف والطريقة قبل وبعد.",
+            "en": "A baseline is the measure before the change. Set an outcome and a guardrail measure and use the same definitions before and after."
+          },
+          "example": {
+            "ar": "قارن وقت معالجة الطلبات، وتأكد إن نسبة الطلبات المكتملة ما انخفضت.",
+            "en": "Compare processing time and check that request completeness did not fall."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "قبل ما تبدأ التجربة، شو بيثبّت المقارنة؟",
+              "en": "What makes the comparison possible before the pilot?"
+            },
+            "options": [
+              {
+                "ar": "خط الأساس وتعريف المقياس",
+                "en": "Baseline and measure definition"
+              },
+              {
+                "ar": "تقرير ختامي فقط",
+                "en": "A final report only"
+              }
+            ],
+            "correct": 0
+          },
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              {
+                "ar": "قِس قبل",
+                "en": "Measure before"
+              },
+              {
+                "ar": "جرّب",
+                "en": "Pilot"
+              },
+              {
+                "ar": "قِس بعد",
+                "en": "Measure after"
+              },
+              {
+                "ar": "قرّر بالبيانات",
+                "en": "Decide using evidence"
+              }
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "وضوح الأدوار مع RACI",
+            "en": "Clear roles with RACI"
+          },
+          "body": {
+            "ar": "حدّد مين بينفّذ، ومين صاحب القرار، ومين لازم تستشيره، ومين يكفي تبلّغه. خلّي المساءلة واضحة بدل توزيعها على الكل.",
+            "en": "Agree who does the work, who owns the decision, who is consulted, and who is informed. Make accountability clear rather than assigning it to everyone."
+          },
+          "example": {
+            "ar": "فريق التشغيل بجرّب النموذج، صاحب العملية يعتمد القرار، الجهة المختصة تُستشار، والفريق المتأثر يوصله تحديث.",
+            "en": "The operations team runs the test, the process owner decides, the relevant function is consulted, and affected teams receive updates."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "مين الـ Accountable؟",
+              "en": "Who is Accountable?"
+            },
+            "options": [
+              {
+                "ar": "أي شخص بيوصله تحديث",
+                "en": "Anyone receiving updates"
+              },
+              {
+                "ar": "صاحب القرار النهائي",
+                "en": "The person who owns the final decision"
+              }
+            ],
+            "correct": 1
+          },
+          "visual": {
+            "kind": "cards",
+            "hint": {
+              "ar": "افتح كل دور وشوف مكانه بالتجربة.",
+              "en": "Open each role and see where it fits."
+            },
+            "cards": [
+              {
+                "title": {
+                  "ar": "R · المنفّذ",
+                  "en": "R · Responsible"
+                },
+                "body": {
+                  "ar": "بينفّذ الشغل.",
+                  "en": "Does the work."
+                },
+                "example": {
+                  "ar": "الفريق اللي بجرّب النموذج.",
+                  "en": "The team testing the form."
+                },
+                "icon": "people"
+              },
+              {
+                "title": {
+                  "ar": "A · صاحب القرار",
+                  "en": "A · Accountable"
+                },
+                "body": {
+                  "ar": "بيتحمّل مسؤولية القرار.",
+                  "en": "Owns the final decision."
+                },
+                "example": {
+                  "ar": "صاحب العملية اللي بيقرّر الخطوة التالية.",
+                  "en": "The process owner deciding the next step."
+                },
+                "icon": "tag"
+              },
+              {
+                "title": {
+                  "ar": "C · يُستشار",
+                  "en": "C · Consulted"
+                },
+                "body": {
+                  "ar": "بيعطي رأي قبل القرار.",
+                  "en": "Gives input before the decision."
+                },
+                "example": {
+                  "ar": "الجهة المختصة بالمتطلب.",
+                  "en": "The team that owns the requirement."
+                },
+                "icon": "rules"
+              },
+              {
+                "title": {
+                  "ar": "I · يُبلَّغ",
+                  "en": "I · Informed"
+                },
+                "body": {
+                  "ar": "بيوصله تحديث.",
+                  "en": "Receives updates."
+                },
+                "example": {
+                  "ar": "الفريق اللي رح يتأثر لو وسّعنا التجربة.",
+                  "en": "Teams affected if the pilot expands."
+                },
+                "icon": "path"
+              }
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "قدّم الفكرة وخذ قرار",
+            "en": "Pitch and decide"
+          },
+          "body": {
+            "ar": "بعرض قصير احكي: المشكلة والدليل، شو جرّبتوا، شو طلع معكم، وشو القرار المطلوب. ممكن توسّع، تعدّل وتعيد، أو توقف حسب الدليل.",
+            "en": "A short pitch covers the problem and evidence, what you tested, what happened, and the decision you need. Scale, revise and retry, or stop based on evidence."
+          },
+          "example": {
+            "ar": "إذا الوقت قلّ لكن الطلبات الناقصة زادت، لا توسّع قبل ما تعدّل التجربة.",
+            "en": "If time fell but incomplete requests rose, don’t scale until you adapt the pilot."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "إذا تحسّنت السرعة وتراجع مقياس الحماية، شو الأنسب؟",
+              "en": "Speed improved but the guardrail worsened. What should you do?"
+            },
+            "options": [
+              {
+                "ar": "وسّع لأن الوقت قلّ",
+                "en": "Scale because it was faster"
+              },
+              {
+                "ar": "عدّل التجربة وتأكد من الأثر من جديد",
+                "en": "Adjust the pilot and retest"
+              }
+            ],
+            "correct": 1
+          }
+        }
+      ],
+      "review": [
+        {
+          "prompt": {
+            "ar": "طوّر فريقك أداة جديدة لتسليم الورديات. ما الخطوة الأذكى لاختبارها بأقل مخاطرة؟",
+            "en": "Your team built a new shift handover tool. What is the smartest low-risk next step?"
+          },
+          "options": [
+            {
+              "ar": "تعميمها فوراً على كل خطوط المصنع.",
+              "en": "Roll it out across all lines immediately."
+            },
+            {
+              "ar": "تجربتها على خط واحد لمدة أسبوعين ومقارنة النتائج بخط الأساس (Baseline).",
+              "en": "Pilot it on one line for two weeks and compare against Baseline."
+            },
+            {
+              "ar": "إرسال استبيان آراء فقط دون تطبيق.",
+              "en": "Send an opinion survey without testing."
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "ar": "التجربة المصغرة المحددة بوقت ونطاق توفر دليلاً عملياً بأقل مخاطرة.",
+            "en": "A time-boxed small pilot validates impact safely."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "في تجربة تحسين إجراء صيانة: يراجع قسم QA التوافق مع SOPs قبل الإطلاق. ما حرفه الصحيح في RACI؟",
+            "en": "In a maintenance form pilot, QA reviews SOP alignment before launch. What is QA's RACI letter?"
+          },
+          "options": [
+            {
+              "ar": "R — المنفذ",
+              "en": "R — Responsible"
+            },
+            {
+              "ar": "C — المستشار (Consulted)",
+              "en": "C — Consulted"
+            },
+            {
+              "ar": "I — المُبلَّغ (Informed)",
+              "en": "I — Informed"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "ar": "QA يقدم مدخلات الامتثال قبل الإطلاق، لذا دوره C.",
+            "en": "QA provides compliance input pre-launch, making them Consulted (C)."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "انخفض وقت المراجعة من 5 إلى 3 أيام (الهدف يومان)، وتبيّن أن اليوم الإضافي سببه توقيع مكرر. ما القرار؟",
+            "en": "Review time dropped from 5 to 3 days (target: 2), with the extra day caused by a duplicate sign-off. What is the decision?"
+          },
+          "options": [
+            {
+              "ar": "إيقاف التجربة فوراً (Stop).",
+              "en": "Stop immediately."
+            },
+            {
+              "ar": "تعديل التجربة (Adjust) بمعالجة التوقيع المكرر وإعادة القياس.",
+              "en": "Adjust by fixing the duplicate sign-off and re-measuring."
+            },
+            {
+              "ar": "تجاهل الهدف وتعميمها كما هي.",
+              "en": "Ignore the target and scale as-is."
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "ar": "صحيح! النتائج أثبتت الاتجاه وكشفت نقطة تحسين محددة.",
+            "en": "Correct! Data confirms direction and pinpoints the exact tweak."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "ما العنصران الأكثر حسماً لإقناع الإدارة العليا بالموافقة على التجربة في 3 دقائق؟",
+            "en": "Which two elements carry the most weight to win leadership approval in a 3-minute pitch?"
+          },
+          "options": [
+            {
+              "ar": "سرد تاريخ طويل ومصطلحات معقدة.",
+              "en": "Long history and heavy jargon."
+            },
+            {
+              "ar": "مقياس نجاح واضح (Baseline vs. Target) وخطة واقعية لاحتواء الخطر الرئيسي.",
+              "en": "Clear success metric (Baseline vs. Target) and realistic main-risk mitigation."
+            },
+            {
+              "ar": "الوعد بأن الحل بلا أي مخاطر نهائياً.",
+              "en": "Promising zero risks."
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "ar": "بالضبط! صانع القرار يبحث عن أثر قابل للقياس ووعي بالمخاطر.",
+            "en": "Exactly! Leaders look for measurable impact and proactive risk control."
+          }
+        }
+      ],
+      "practice": {
+        "idea": {
+          "ar": "حدّد مقياس واحد وموعد مراجعة لأول تجربة صغيرة.",
+          "en": "Set one measure and a review date for your first small trial."
+        },
+        "cases": [
+          {
+            "title": {
+              "ar": "تجربة مرافق التأهيل (Buddy)",
+              "en": "Onboarding Buddy Pilot"
+            },
+            "story": {
+              "ar": "أظهر استبيان الموظفين الجدد أن 55% فقط يشعرون بالجاهزية بعد أول 30 يوماً، بمعدل 3 أخطاء متكررة لكل موظف جديد. الحل المختار: تعيين مرافق إرشادي (Buddy) + جلسة تطبيق عملي (Teach-back) في اليوم العاشر.",
+              "en": "Only 55% of new hires feel job-ready at Day 30, averaging 3 repeat errors per new hire. Selected solution: assigning a Peer Buddy + a Day-10 hands-on Teach-back check."
+            },
+            "prompt": {
+              "ar": "اكتب فرضية التجربة والأهداف الرقمية مقابل خط الأساس:",
+              "en": "Write the Pilot Hypothesis and numeric Targets:"
+            }
+          },
+          {
+            "title": {
+              "ar": "تجربة التقرير التنفيذي المختصر",
+              "en": "2-Page Exec Report Pilot"
+            },
+            "story": {
+              "ar": "يستهلك التقرير الشهري 24 ساعة نسخ يدوي واجتماعاً مدته 150 دقيقة. الحل المختار: تفعيل لوحة النظام الآلية وإرسال ملخص من صفحتين للمؤشرات الحمراء فقط قبل الاجتماع بـ 24 ساعة، لمدة شهرين.",
+              "en": "The monthly report consumes 24 manual hours and a 150-minute meeting. Selected solution: activate the automated dashboard and send a 2-page red-KPI Exception Summary 24 hours ahead for 2 monthly cycles."
+            },
+            "prompt": {
+              "ar": "اكتب الفرضية والأهداف الرقمية للتجربة:",
+              "en": "Write the Pilot Hypothesis and numeric Targets:"
+            }
+          }
+        ],
+        "examples": [
+          {
+            "ar": "تعيين Buddy + جلسة Teach-back سترفع جاهزية اليوم 30 من 55% إلى ≥ 85% وتخفض الأخطاء المتكررة من 3 إلى ≤ 1.",
+            "en": "Peer Buddy + Day-10 Teach-back will lift Day-30 readiness from 55% to = 85% and cut errors from 3 to = 1."
+          },
+          {
+            "ar": "خفض وقت الإعداد من 24 ساعة إلى ≤ 4 ساعات، وتقليص الاجتماع من 150 إلى ≤ 60 دقيقة مع صفر أخطاء نسخ يدوي.",
+            "en": "Cut prep time from 24h to = 4h and meeting from 150 to = 60 min with zero manual copy errors."
+          }
+        ]
+      },
+      "games": [
+        [
+          {
+            "kind": "sequence",
+            "name": {
+              "ar": "رتّب تجربة صغيرة",
+              "en": "Sequence the pilot"
+            },
+            "story": {
+              "ar": "قالب تسليم الورديات",
+              "en": "Shift handover template"
+            },
+            "slots": [
+              {
+                "ar": "خط الأساس",
+                "en": "Baseline"
+              },
+              {
+                "ar": "الفرضية",
+                "en": "Hypothesis"
+              },
+              {
+                "ar": "تجربة محدودة",
+                "en": "Small pilot"
+              },
+              {
+                "ar": "قرار",
+                "en": "Decision"
+              }
+            ],
+            "items": [
+              {
+                "ar": "قِس المتابعات الحالية",
+                "en": "Measure follow-ups now"
+              },
+              {
+                "ar": "نتوقع متابعات أقل",
+                "en": "We expect fewer follow-ups"
+              },
+              {
+                "ar": "جرّب مع فريق واحد",
+                "en": "Try it with one team"
+              },
+              {
+                "ar": "قرّر بعد المقارنة",
+                "en": "Decide after comparison"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "kind": "sequence",
+            "name": {
+              "ar": "رتّب تجربة صغيرة",
+              "en": "Sequence the pilot"
+            },
+            "story": {
+              "ar": "تحسين طلب داخلي",
+              "en": "Improving an internal request"
+            },
+            "slots": [
+              {
+                "ar": "خط الأساس",
+                "en": "Baseline"
+              },
+              {
+                "ar": "الفرضية",
+                "en": "Hypothesis"
+              },
+              {
+                "ar": "تجربة محدودة",
+                "en": "Small pilot"
+              },
+              {
+                "ar": "قرار",
+                "en": "Decision"
+              }
+            ],
+            "items": [
+              {
+                "ar": "قِس وقت المعالجة الحالي",
+                "en": "Measure current processing time"
+              },
+              {
+                "ar": "نتوقع وقت أقصر ونفس الاكتمال",
+                "en": "Expect shorter time, same completeness"
+              },
+              {
+                "ar": "جرّب أسبوعين على عينة",
+                "en": "Pilot a sample for two weeks"
+              },
+              {
+                "ar": "اختَر التوسيع أو التعديل",
+                "en": "Choose whether to scale or revise"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "match",
+            "name": {
+              "ar": "وزّع أدوار RACI",
+              "en": "Match RACI roles"
+            },
+            "story": {
+              "ar": "تجربة طلبات الإدارة",
+              "en": "Admin request pilot"
+            },
+            "slots": [
+              {
+                "ar": "R · ينفّذ",
+                "en": "R · Does the work"
+              },
+              {
+                "ar": "A · يقرّر",
+                "en": "A · Owns the decision"
+              },
+              {
+                "ar": "C · يُستشار",
+                "en": "C · Gives input"
+              },
+              {
+                "ar": "I · يُبلَّغ",
+                "en": "I · Receives updates"
+              }
+            ],
+            "items": [
+              {
+                "ar": "مجرّب النموذج",
+                "en": "Form tester"
+              },
+              {
+                "ar": "صاحب العملية",
+                "en": "Process owner"
+              },
+              {
+                "ar": "خبير المتطلب",
+                "en": "Requirements adviser"
+              },
+              {
+                "ar": "الفريق المتأثر",
+                "en": "Affected team"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "kind": "match",
+            "name": {
+              "ar": "وزّع أدوار RACI",
+              "en": "Match RACI roles"
+            },
+            "story": {
+              "ar": "تجربة تهيئة الموظفين",
+              "en": "Onboarding pilot"
+            },
+            "slots": [
+              {
+                "ar": "R · ينفّذ",
+                "en": "R · Does the work"
+              },
+              {
+                "ar": "A · يقرّر",
+                "en": "A · Owns the decision"
+              },
+              {
+                "ar": "C · يُستشار",
+                "en": "C · Gives input"
+              },
+              {
+                "ar": "I · يُبلَّغ",
+                "en": "I · Receives updates"
+              }
+            ],
+            "items": [
+              {
+                "ar": "منسّق التجربة",
+                "en": "Pilot coordinator"
+              },
+              {
+                "ar": "صاحب قرار التوسيع",
+                "en": "Person who decides on rollout"
+              },
+              {
+                "ar": "مستشار جاهزية الأنظمة",
+                "en": "System readiness adviser"
+              },
+              {
+                "ar": "مشرفو الفرق المعنية",
+                "en": "Supervisors receiving updates"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "map",
+            "name": {
+              "ar": "خريطة أدلة التجربة",
+              "en": "Map the pilot evidence"
+            },
+            "story": {
+              "ar": "تجربة مراجعة الطلبات",
+              "en": "Request review trial"
+            },
+            "slots": [
+              {
+                "ar": "قبل",
+                "en": "Before"
+              },
+              {
+                "ar": "بعد",
+                "en": "After"
+              },
+              {
+                "ar": "مقياس حماية",
+                "en": "Guardrail"
+              },
+              {
+                "ar": "المفاضلة",
+                "en": "Trade-off"
+              }
+            ],
+            "items": [
+              {
+                "ar": "متوسط الوقت قبل التجربة",
+                "en": "Average time before the trial"
+              },
+              {
+                "ar": "متوسط الوقت خلال التجربة",
+                "en": "Average time during the trial"
+              },
+              {
+                "ar": "نسبة الطلبات المكتملة",
+                "en": "Share of complete requests"
+              },
+              {
+                "ar": "أسرع لكن نواقص أكثر",
+                "en": "Faster but more missing information"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "kind": "map",
+            "name": {
+              "ar": "خريطة أدلة التجربة",
+              "en": "Map the pilot evidence"
+            },
+            "story": {
+              "ar": "تجربة بطاقة التسليم",
+              "en": "Handover card trial"
+            },
+            "slots": [
+              {
+                "ar": "قبل",
+                "en": "Before"
+              },
+              {
+                "ar": "بعد",
+                "en": "After"
+              },
+              {
+                "ar": "مقياس حماية",
+                "en": "Guardrail"
+              },
+              {
+                "ar": "المفاضلة",
+                "en": "Trade-off"
+              }
+            ],
+            "items": [
+              {
+                "ar": "عدد المتابعات السابق",
+                "en": "Previous follow-up count"
+              },
+              {
+                "ar": "عدد المتابعات بالتجربة",
+                "en": "Follow-up count during pilot"
+              },
+              {
+                "ar": "وضوح البنود المطلوبة",
+                "en": "Completeness of required details"
+              },
+              {
+                "ar": "متابعات أقل لكن تعبئة أطول",
+                "en": "Fewer follow-ups but longer entry time"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "sequence",
+            "name": {
+              "ar": "ركّب عرض الثلاث دقائق",
+              "en": "Build the three-minute pitch"
+            },
+            "story": {
+              "ar": "تحسين التقارير",
+              "en": "Improving reports"
+            },
+            "slots": [
+              {
+                "ar": "المشكلة",
+                "en": "Problem"
+              },
+              {
+                "ar": "التجربة",
+                "en": "Pilot"
+              },
+              {
+                "ar": "الدليل",
+                "en": "Evidence"
+              },
+              {
+                "ar": "الطلب",
+                "en": "Ask"
+              }
+            ],
+            "items": [
+              {
+                "ar": "وقت طويل قبل القرار",
+                "en": "Decisions take too long"
+              },
+              {
+                "ar": "جرّبنا ملخص استثناءات",
+                "en": "We tried an exception summary"
+              },
+              {
+                "ar": "قارنّا وقت المراجعة",
+                "en": "We compared review time"
+              },
+              {
+                "ar": "نطلب جولة تجريبية ثانية",
+                "en": "We ask for a second pilot round"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "kind": "sequence",
+            "name": {
+              "ar": "ركّب عرض الثلاث دقائق",
+              "en": "Build the three-minute pitch"
+            },
+            "story": {
+              "ar": "تحسين تهيئة الموظف",
+              "en": "Improving onboarding"
+            },
+            "slots": [
+              {
+                "ar": "المشكلة",
+                "en": "Problem"
+              },
+              {
+                "ar": "التجربة",
+                "en": "Pilot"
+              },
+              {
+                "ar": "الدليل",
+                "en": "Evidence"
+              },
+              {
+                "ar": "الطلب",
+                "en": "Ask"
+              }
+            ],
+            "items": [
+              {
+                "ar": "خطوات غير واضحة بأول يوم",
+                "en": "First-day steps are unclear"
+              },
+              {
+                "ar": "جرّبنا بطاقة توجيه",
+                "en": "We tested an orientation card"
+              },
+              {
+                "ar": "قارنّا الاستفسارات المتكررة",
+                "en": "We compared repeat questions"
+              },
+              {
+                "ar": "نطلب تعديل البطاقة وإعادة الاختبار",
+                "en": "We ask to revise and retest"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      ],
+      "drawing": {
+        "ar": "ارسم ملصق من ثلاثة رموز لعرض تجربتك: قبل، بعد، والقرار المطلوب.",
+        "en": "Sketch a three-symbol poster for your pilot pitch: before, after, and the decision you need."
+      },
+      "debrief": {
+        "ar": "أي دليل بيسمح بالتوسيع، وأي دليل بيخلّيك تعدّل؟",
+        "en": "Which evidence supports scaling, and which would lead you to revise?"
+      }
+    }
+  ],
+  "focusLessons": [
+    [
+      {
+        "ar": "عقلية النمو وكلفة بقاء الحال",
+        "en": "Growth mindset and the cost of standing still"
+      },
+      {
+        "ar": "أحوّل تعثّر التجربة لسؤال: شو تعلّمت وشو أغيّر؟",
+        "en": "Turn a setback into a question: what did I learn and what should I change?"
+      }
+    ],
+    [
+      {
+        "ar": "الحقائق والافتراضات والسبب",
+        "en": "Facts, assumptions and causes"
+      },
+      {
+        "ar": "أفرّق بين اللي شفته والسبب اللي افترضته.",
+        "en": "Separate what I observed from the cause I assumed."
+      }
+    ],
+    [
+      {
+        "ar": "تحديد المشكلة وصياغة HMW",
+        "en": "Problem framing and HMW"
+      },
+      {
+        "ar": "أرسم المسار وأحوّل الشكوى لسؤال بيفتح أكثر من حل.",
+        "en": "Map the flow and turn the complaint into an open question."
+      }
+    ],
+    [
+      {
+        "ar": "التفكير التباعدي والتقاربي",
+        "en": "Divergent and convergent thinking"
+      },
+      {
+        "ar": "أولّد أفكار أولًا، وبعدين بجمّعها وبختار بمعايير واضحة.",
+        "en": "Generate ideas first, then group and shortlist using clear criteria."
+      }
+    ],
+    [
+      {
+        "ar": "تطوير الأفكار باستخدام SCAMPER",
+        "en": "Developing ideas with SCAMPER"
+      },
+      {
+        "ar": "أجرّب أستبدل أو أعيد ترتيب خطوة حتى أطلع ببديل.",
+        "en": "Try replacing or rearranging a step to produce an alternative."
+      }
+    ],
+    [
+      {
+        "ar": "اختبار الفكرة وقياس الأثر",
+        "en": "Testing the idea and measuring impact"
+      },
+      {
+        "ar": "أحدّد مقياس وأجرّب على نطاق صغير قبل التعميم.",
+        "en": "Choose a measure and run a small trial before scaling."
+      }
+    ]
+  ],
+  "diagnostic": [
+    [
+      0,
+      1,
+      [
+        "التأخير بيتكرر والفريق متمسّك بنفس الطريقة. شو أول خطوة؟",
+        "Delays recur and the team keeps its usual method. What is a good first step?"
+      ],
+      [
+        [
+          "نذكّر الفريق بالطريقة الحالية",
+          "Remind the team of the current steps"
+        ],
+        [
+          "نحدّد افتراض ونجرب بديل صغير",
+          "Identify an assumption and test a small alternative"
+        ],
+        [
+          "نسأل فريقًا يستخدم نفس الطريقة",
+          "Ask another team using the same method"
+        ]
+      ]
+    ],
+    [
+      0,
+      2,
+      [
+        "تجربة مبكرة ما نجحت. أي تعليق بيدلّ على عقلية نمو؟",
+        "An early trial didn’t work. Which response reflects a growth mindset?"
+      ],
+      [
+        [
+          "نرجع للحل المجرّب لحماية الموعد",
+          "Return to the proven option to protect the deadline"
+        ],
+        [
+          "نعيدها بنفس الخطوات كل مرة",
+          "Repeat the same steps every time"
+        ],
+        [
+          "نشوف شو تعلّمنا وشو نغيّر",
+          "Identify what we learned and what to change"
+        ]
+      ]
+    ],
+    [
+      1,
+      0,
+      [
+        "تأخرت طلبات. أي واحدة حقيقة؟",
+        "Requests were delayed. Which statement is factual?"
+      ],
+      [
+        [
+          "السجل بيبيّن ثلاثة طلبات تجاوزت الموعد",
+          "The log shows three requests missed the deadline"
+        ],
+        [
+          "التأخير لأن المسؤول كان مشغول",
+          "The owner’s workload caused the delay"
+        ],
+        [
+          "النموذج الطويل هو السبب",
+          "The long form caused the delay"
+        ]
+      ]
+    ],
+    [
+      1,
+      1,
+      [
+        "نماذج بترجع كل أسبوع. كيف تبدأ تدور على السبب؟",
+        "Forms come back every week. How do you start finding the cause?"
+      ],
+      [
+        [
+          "تطلب مراجعة كل نموذج مرتين",
+          "Ask staff to review each form twice"
+        ],
+        [
+          "تتبّع وين بدأ النقص بعينة النماذج",
+          "Trace where gaps started in a sample"
+        ],
+        [
+          "تقارن سرعة أفراد الفريق",
+          "Compare individual processing speed"
+        ]
+      ]
+    ],
+    [
+      2,
+      0,
+      [
+        "أي سؤال HMW بيفتح مجال لأكثر من حل؟",
+        "Which HMW question leaves room for multiple solutions?"
+      ],
+      [
+        [
+          "كيف نخلي المتطلبات واضحة من أول تعبئة؟",
+          "How might we make requirements clear on the first attempt?"
+        ],
+        [
+          "كيف نضيف تنبيه لكل حقل؟",
+          "How might we add an alert to every field?"
+        ],
+        [
+          "كيف نعمّم نموذج الفريق الثاني؟",
+          "How might we roll out the other team’s form?"
+        ]
+      ]
+    ],
+    [
+      2,
+      1,
+      [
+        "الطلب بعلق بين فريقين. شو بيوضّح موضع المشكلة؟",
+        "A request stalls between teams. What clarifies where the problem is?"
+      ],
+      [
+        [
+          "نصوّت على أسهل حل",
+          "Vote on the easiest solution"
+        ],
+        [
+          "نرسم المسار الحالي ونحدد مكان الانتظار",
+          "Map the current flow and locate the wait"
+        ],
+        [
+          "نقارن أدوات تسجيل الطلبات",
+          "Compare request-tracking tools"
+        ]
+      ]
+    ],
+    [
+      3,
+      2,
+      [
+        "معكم ثلاث أفكار وبدكم خيارات مختلفة. شو الخطوة التالية؟",
+        "You have three ideas and need different options. What comes next?"
+      ],
+      [
+        [
+          "نجمع الأفكار المتشابهة",
+          "Group similar ideas"
+        ],
+        [
+          "نقيّم حسب الأثر والجدوى",
+          "Rate ideas by impact and feasibility"
+        ],
+        [
+          "نولّد أفكار من زوايا جديدة بلا تقييم",
+          "Generate from new angles without rating"
+        ]
+      ]
+    ],
+    [
+      3,
+      0,
+      [
+        "بعد عصف ذهني طلع 12 فكرة. شو خطوة تقاربية؟",
+        "After brainstorming 12 ideas, what is a convergent move?"
+      ],
+      [
+        [
+          "نجمع المتشابه ونختار بمعايير",
+          "Cluster similar ideas and shortlist against criteria"
+        ],
+        [
+          "نضيف فكرة من كل شخص",
+          "Add an idea from every participant"
+        ],
+        [
+          "نفتح عصف من زاوية جديدة",
+          "Brainstorm again from another angle"
+        ]
+      ]
+    ],
+    [
+      4,
+      1,
+      [
+        "بدّلنا رسالة التسليم الحرة بقالب موحد. شو حركة SCAMPER؟",
+        "We replaced a free-form handover message with a standard template. Which SCAMPER move?"
+      ],
+      [
+        [
+          "ندمج قوالب",
+          "Combine templates"
+        ],
+        [
+          "نستبدل وسيلة",
+          "Substitute a method"
+        ],
+        [
+          "نعيد ترتيب خطوات",
+          "Rearrange steps"
+        ]
+      ]
+    ],
+    [
+      4,
+      2,
+      [
+        "نقلنا التحقق لما قبل الإرسال. شو الحركة؟",
+        "We moved the check to before sending. Which move is that?"
+      ],
+      [
+        [
+          "نكيّف فكرة من مكان ثاني",
+          "Adapt an idea from another setting"
+        ],
+        [
+          "نعدّل شكل التحقق",
+          "Modify the format of the check"
+        ],
+        [
+          "نغيّر ترتيب الخطوات",
+          "Rearrange the sequence"
+        ]
+      ]
+    ],
+    [
+      5,
+      1,
+      [
+        "كيف تختبر نموذج تسليم جديد بدون تعميم؟",
+        "How can you test a new handover form without rolling it out?"
+      ],
+      [
+        [
+          "نعرضه ونقيس الإعجاب",
+          "Show it and measure preference"
+        ],
+        [
+          "نجرّبه بعينة ونقارن النواقص",
+          "Try it with a sample and compare missing details"
+        ],
+        [
+          "نطبّقه بقسم كامل ونحسم النتيجة فورًا",
+          "Roll it out to a whole department and decide immediately"
+        ]
+      ]
+    ],
+    [
+      5,
+      2,
+      [
+        "الهدف نقلّل رجوع الطلبات الناقصة. شو بتقيس؟",
+        "The goal is fewer returns for incomplete requests. What should you measure?"
+      ],
+      [
+        [
+          "وقت شرح النموذج",
+          "Time spent explaining the form"
+        ],
+        [
+          "عدد الناس اللي جربوه",
+          "Number of staff who try it"
+        ],
+        [
+          "نسبة الطلبات الراجعة لنقص، قبل وبعد",
+          "Share returned for omissions, before and after"
+        ]
+      ]
+    ],
+    [
+      5,
+      0,
+      [
+        "النواقص قلّت بس وقت التعبئة زاد. شو تعمل قبل التوسيع؟",
+        "Omissions fell but completion time rose. What should you do before scaling?"
+      ],
+      [
+        [
+          "نراجع المفاضلة ونختبر نسخة أبسط",
+          "Review the trade-off and test a simpler version"
+        ],
+        [
+          "نوسّع مباشرة لأن النواقص قلّت",
+          "Scale immediately because omissions fell"
+        ],
+        [
+          "نوقف ونرجع للقديم بدون مراجعة",
+          "Stop and revert without reviewing"
+        ]
+      ]
+    ]
+  ]
+}

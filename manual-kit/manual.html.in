@@ -467,6 +467,7 @@ html{scroll-padding-top:calc(var(--course-sticky-height,170px) + 10px)}
     </div>
     <div class="hero-actions">
       <a href="../course-manuals/" class="course-hub-link">Course Manuals</a>
+      <a id="legacyCasesLink" class="course-hub-link" hidden></a>
       <button class="btn-lang" id="lang" type="button"></button>
       <button class="btn-outline" id="full" type="button"></button>
     </div>
@@ -618,6 +619,11 @@ function header() {
   document.documentElement.lang = preferences.language;
   document.documentElement.dir = direction();
   el("heroTitle").textContent = tr(course.meta.title);
+  const fullCases=el("legacyCasesLink");
+  if(course.meta.legacy){
+    fullCases.hidden=false;fullCases.href=course.meta.legacy;
+    fullCases.textContent=label("مختبر الحالات الكامل","Full case lab");
+  }
   el("subtitle").textContent = label("اقرأ شرح الوحدة وجاوب على سؤال قصير بعد كل درس.","Read the unit and answer a short poll after each lesson.");
   el("lang").textContent = preferences.language === "ar" ? "English" : "العربية";
   el("lang").lang = preferences.language === "ar" ? "en" : "ar";
@@ -1125,8 +1131,15 @@ el("manual").addEventListener("click",async e=>{
  }else return;
  renderBaseline(true);
 });
-header();
-showModules();
+const pageParams=new URLSearchParams(location.search);
+const legacySection=pageParams.get("section")||location.hash;
+if(course.meta.legacy&&/^#?module-(?:1|2(?:-lesson-[1-3])?|3)$/i.test(legacySection)){
+ const previous=new URL(course.meta.legacy,location.href);
+ previous.search=location.search;previous.hash=location.hash;location.replace(previous);
+}else{
+ if(["ar","en"].includes(pageParams.get("lang")))preferences.language=pageParams.get("lang");
+ header();showModules();
+}
 const measureCourseTop=()=>document.documentElement.style.setProperty("--course-sticky-height",el("courseTop").offsetHeight+"px");
 measureCourseTop();
 if(typeof ResizeObserver==="function")new ResizeObserver(measureCourseTop).observe(el("courseTop"));

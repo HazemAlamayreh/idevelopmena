@@ -17,6 +17,7 @@ const question = (q,n,where) => {
   q.options.forEach(x=>translations(x,where+" option"));
 };
 check(data.meta&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(data.meta.slug),"Set a unique lowercase hyphenated meta.slug");
+check(data.meta.legacy===undefined||/^[a-z0-9-]+\.html$/.test(data.meta.legacy),"Legacy case link must be a local HTML filename");
 translations(data.meta.title,"course title");
 translations(data.meta.diagnosticHeading,"diagnostic result heading");
 check(typeof data.meta.browserTitle==="string" && data.meta.browserTitle.trim(),"Set the browser title");
