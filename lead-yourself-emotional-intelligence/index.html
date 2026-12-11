@@ -372,6 +372,27 @@ body.activity-open { overflow:hidden; }
 @media (max-width:550px) { .arena { grid-template-columns:1fr; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; scroll-behavior:auto!important; } }
 
+
+[hidden]{display:none!important}
+.activity-entry{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:.75rem 0 1rem}.activity-entry small{color:inherit;opacity:.92}.activity-entry .btn{background:#155a72;color:#fff;border-color:#155a72;min-height:44px}.activity-entry .btn:hover{background:#0c4257;color:#fff}
+.learn-figure{margin:.8rem 0 .25rem;padding:1rem;border:1px solid #c4dce5;background:#f1f9fc;border-radius:14px}.learn-figure figcaption{margin-top:.7rem;color:#20465b}.cycle,.visual-fork{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}.cycle b,.visual-fork b{border-radius:.7rem;padding:.45rem .7rem;color:#124560;background:#fff;border:1px solid #a9d4e0}.cycle b:nth-of-type(2n),.visual-fork b:nth-of-type(2n){background:#fdf2dc;color:#674619;border-color:#e4cda0}
+.path-options{display:flex;gap:.75rem;flex-wrap:wrap;margin:1rem 0}.path-options .btn{flex:1 1 190px;min-height:52px}.review-explain{margin-bottom:.9rem}.review-explain p{margin:.55rem 0}.case-reflection details{margin-top:.6rem}summary{cursor:pointer}
+.screen .screen-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;padding:.65rem clamp(.75rem,3vw,1.6rem)}.screen .arena{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"left right";direction:ltr;gap:clamp(.6rem,4vw,3rem);margin:1rem 0}
+.game-team{padding:.65rem 1rem;background:#f4f7fa;border:2px solid #cbd8e4;border-radius:1rem;color:#142238;text-align:center;direction:rtl}.game-team.left{grid-area:left}.game-team.right{grid-area:right}
+html[dir=ltr] .game-team{direction:ltr}.game-team.on{background:#e3f5fb;border-color:#257d9a}.game-team p{font-weight:700}.game-team h3{font-size:clamp(1rem,2vw,1.6rem)}
+.game-board{background:#fff;color:#142238;border:1px solid #bccfdf;border-radius:1rem;padding:clamp(.85rem,2.2vw,1.5rem);margin-bottom:1rem}.game-board h3{font-size:clamp(1.25rem,2.4vw,1.85rem)}.game-board p{margin:.25rem 0 .6rem}.game-ready{text-align:center;padding:1.5rem}
+.board-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem}.board-heading strong{border-radius:1rem;padding:.25rem .85rem;background:#e8f6fa;white-space:nowrap}
+.board-layout{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem;margin:.75rem 0}.tile-bank,.tile-targets{display:flex;align-items:stretch;gap:.65rem;flex-wrap:wrap;min-width:0}.game-tile,.game-target{min-height:60px;min-width:0;overflow-wrap:anywhere;flex:1 1 124px;font:inherit;font-weight:800;line-height:1.35;padding:.5rem .65rem;border-radius:.85rem;cursor:pointer}
+.game-tile{background:#fff;border:2px solid #7898ae;color:#15314c;touch-action:none;user-select:none;position:relative;z-index:1}.game-tile[aria-pressed=true]{border-color:#124c7b;background:#d8ecfb;outline:2px solid #377cac;outline-offset:1px}
+.game-tile small,.game-target .placed{display:block;margin-top:.35rem;font-weight:700;font-size:.84em}
+.game-target{position:relative;z-index:1;background:#e8f6fa;border:2px dashed #237a96;color:#10465c;min-height:80px}.game-target.tone-1{background:#fff2da;border-color:#936516;color:#64400a}.game-target.tone-2{background:#eee8fe;border-color:#7654ba;color:#51338a}.game-target.tone-3{background:#e5f7ec;border-color:#318055;color:#185933}.game-target.hover{outline:3px solid currentColor;outline-offset:2px}.game-target .placed{border-radius:.35rem;padding:.28rem;background:#ffffffab}
+.drag-token{position:fixed;pointer-events:none;z-index:20;max-width:210px;transform:translate(-50%,-115%);color:#163553;background:#fff;padding:.35rem .65rem;border:2px solid #257d9a;border-radius:.65rem;box-shadow:0 5px 18px #14223838;font-weight:800}
+.game-tile:focus-visible,.game-target:focus-visible{outline:3px solid #1b4266;outline-offset:2px}
+.game-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.board-layout:not(.match) .game-links{display:none}.board-layout.match{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(2.15rem,12vw,12rem);min-height:190px}.board-layout.match .tile-bank,.board-layout.match .tile-targets{display:grid;grid-auto-rows:minmax(52px,auto);align-items:stretch}.board-layout.match .game-tile,.board-layout.match .game-target{min-height:52px}
+.board-layout.circles .tile-targets{justify-content:center;gap:clamp(.55rem,4vw,3rem)}.board-layout.circles .game-target{flex:0 1 250px;min-height:120px;border-radius:50%;padding:1.2rem}.game-status{min-height:1.2em}
+@media(max-width:540px){.game-tile,.game-target{flex-basis:42%;min-height:48px}.board-layout.circles .game-target{flex-basis:46%;min-height:100px;padding:.65rem}.board-layout.match{column-gap:2.35rem}.game-board{padding:.7rem}.game-board .btn{min-height:44px}.activity-entry small{flex-basis:100%}}
+.focus-list{display:grid;gap:.65rem;margin:1rem 0}.focus-list article{border-inline-start:4px solid #379fc0;background:#f4f8fb;padding:.65rem .85rem;border-radius:.55rem}.focus-list p{margin-top:.2rem}.turn-controls{margin-top:.8rem}
+
 </style>
 </head>
 <body>
@@ -383,7 +404,6 @@ body.activity-open { overflow:hidden; }
     </div>
     <div class="hero-actions">
       <button class="btn-lang" id="lang" type="button"></button>
-      <a class="btn-outline" id="jumpActivity" href="#practice"></a>
       <button class="btn-outline" id="full" type="button"></button>
     </div>
   </div>
@@ -399,18 +419,12 @@ body.activity-open { overflow:hidden; }
   <section id="manual"></section>
   <section class="section-card review-section" id="knowledge"></section>
   <section class="section-card" id="unitReflection" aria-labelledby="reflectionTitle" hidden></section>
-  <section class="section-card" id="practice"></section>
 </main>
 <dialog class="screen" id="activity" aria-labelledby="caseTitle">
   <header class="screen-top" id="caseHeader"></header>
   <div class="screen-main">
     <div class="case-story" id="caseStory"></div>
     <p class="round-help" id="roundHelp"></p>
-    <div id="timer" class="timer buttons" hidden>
-      <button class="btn" id="startTimer" type="button"></button>
-      <output id="timerValue" aria-live="off"></output>
-      <span id="timerEnd" role="status"></span>
-    </div>
     <div class="arena" id="arena"></div>
     <div id="results" aria-live="polite"></div>
   </div>
@@ -456,59 +470,6 @@ const modules = [
     commitment: pair("ما التصرف الذي يقع ضمن سيطرتك في أول موقف صعب هذا الأسبوع؟", "What action will be within your control in the first difficult situation you face this week?")
   }
 ];
-const cases = [
-  {
-    story: pair("فات زميلك موعد تسليم مهم من غير ما يبلغك مسبقًا. أول فكرة خطرت ببالك: «هو ما بهتم بشغل الفريق». شعرت بالانزعاج وهممت بإرسال رسالة حادة.", "A colleague misses an important deadline without updating you. Your first thought is, “They don't care about the team's work.” You feel frustrated and are about to send a sharp message."),
-    qs: [
-      question(pair("ما الموقف الذي بدأ الدورة؟", "What triggered the cycle?"), [pair("فوات الموعد دون تحديث مسبق", "The deadline passed without an update"), pair("الانزعاج", "Feeling frustrated"), pair("الرغبة بإرسال رسالة حادة", "Wanting to send a sharp message")], 0, pair("الموقف هو ما حدث ويمكن ملاحظته.", "The trigger is the observable event.")),
-      question(pair("أي عبارة تمثّل التفسير الأول؟", "Which statement is your first interpretation?"), [pair("«الموعد كان اليوم»", "“The deadline was today”"), pair("«هو ما بهتم بشغل الفريق»", "“They don't care about the team's work”"), pair("«شعرت بالانزعاج»", "“I felt frustrated”")], 1, pair("نسبت له دافعًا دون أن تتحقّق منه.", "You assigned a motive you had yet to verify.")),
-      question(pair("ما سؤال نقطة التدخّل الأولى؟", "Which question fits the first intervention point?"), [pair("ما العقوبة التي سأذكرها؟", "What consequence will I threaten?"), pair("متى أرسل نفس الرسالة؟", "When should I send the same message?"), pair("ما التفسيرات الأخرى لفوات الموعد؟", "What else could explain the missed deadline?")], 2, pair("التدخّل الأول يختبر التفسير قبل اعتماده.", "The first intervention tests the interpretation.")),
-      question(pair("أي استجابة تختارها عند نقطة التدخّل الثانية؟", "What response fits the second intervention point?"), [pair("أطلب توضيح العائق وأؤجّل صياغة ردّي الحاد", "Ask what got in the way and hold off on the sharp reply"), pair("أعيد إرسال الموعد من دون تعليق", "Resend the deadline without comment"), pair("أذكّر الفريق كله بالخطأ فورًا", "Immediately remind the whole team of the mistake")], 0, pair("السؤال يؤجّل رد الفعل ويفتح باب الحل.", "A question interrupts the reaction and opens a path to a solution.")),
-      question(pair("بعد التوضيح، أي اتفاق يساعد في منع تكرار المشكلة؟", "After clarifying, what agreement helps prevent a repeat?"), [pair("ننتظر الموعد لنرى ما يحدث", "Wait until the deadline and see what happens"), pair("نتفق على تحديث مبكر عند ظهور أي عائق", "Agree to send an early update when a blocker appears"), pair("نطلب تقريرًا يوميًا من الجميع", "Ask everyone for a daily report")], 1, pair("التحديث المبكر يعالج غياب الإبلاغ في هذه الحالة.", "An early update directly addresses the missed communication."))
-    ]
-  },
-  {
-    story: pair("خلال حديث توجيهي، يحاول الموظف شرح صعوبة في مهمة. ينظر المدير إلى الإشعارات وهو يستمع، ويفوته جزء من الشرح. في الجولة الثانية يعيد الحوار بتركيز كامل.", "During coaching, an employee explains a difficulty with a task. The manager checks notifications while listening and misses part of the account. In round two, the manager repeats the conversation with full attention."),
-    qs: [
-      question(pair("ما السلوك الذي قسّم انتباه المدير؟", "What divided the manager’s attention?"), [pair("سؤال الموظف", "The employee's question"), pair("مراجعة الإشعارات أثناء الشرح", "Checking notifications during the explanation"), pair("تكرار الحوار", "Repeating the conversation")], 1, pair("مراجعة الإشعارات جذبت الانتباه بعيدًا عن الحوار.", "Notifications pulled attention away from the conversation.")),
-      question(pair("ماذا يحدث عندما ينتقل المدير بين الشرح والهاتف؟", "What happens when the manager alternates between the explanation and the phone?"), [pair("تنقّل سريع بين مهمّتين", "Rapid task-switching"), pair("إصغاء كامل", "Full listening"), pair("تحديد للأولويات مع الموظف", "Setting priorities with the employee")], 0, pair("التنقّل السريع قد يضيّع تفاصيل مهمة.", "Rapid switching can cost important details.")),
-      question(pair("أي سلوك يعبّر عن اليقظة في الجولة الثانية؟", "Which behavior shows mindfulness in round two?"), [pair("قراءة إشعار أخير بينما يتكلم الموظف", "Read one last alert while the employee speaks"), pair("تقديم حل قبل أن يكمل الموظف", "Give a solution before the employee finishes"), pair("وضع الهاتف جانبًا والاستماع حتى نهاية الشرح", "Put the phone aside and listen to the full explanation")], 2, pair("جعل الحوار الحالي محور الانتباه يطبّق اليقظة.", "Making the current conversation your focus applies mindfulness.")),
-      question(pair("كيف يتحقّق المدير مما فاته؟", "How can the manager check what they missed?"), [pair("«خلّيني أتأكد إني فهمت. وين ظهرت الصعوبة؟»", "“Let me make sure I understood. Where did you get stuck?”"), pair("«واضح، جرّب مرة ثانية»", "“Got it. Try again.”"), pair("«اختصر لي، بعرف شو المشكلة»", "“Keep it brief. I know the problem.”")], 0, pair("السؤال يعيد الحوار للنقطة المفقودة ويتحقّق من الفهم.", "The question restores the missing detail and checks understanding.")),
-      question(pair("لو وصلك تنبيه عاجل، ما الخيار الذي يدعم الثقة؟", "If an urgent alert arrives, which choice protects trust?"), [pair("الرد عليه ومواصلة الحوار في الوقت نفسه", "Reply while continuing the conversation"), pair("طلب توقف وجيز والاتفاق على استئناف الحديث بانتباه كامل", "Ask for a short pause and agree to resume with full attention"), pair("إنهاء الحوار وإرسال الملاحظات لاحقًا", "End the conversation and send notes later")], 1, pair("توقّف واضح ثم عودة مقصودة يحافظان على جودة الإصغاء.", "A clear pause followed by a deliberate return protects listening quality."))
-    ]
-  },
-  {
-    story: pair("بعد ملاحظة عن تأخّر تقرير، يصمت الموظف ويتجنّب التواصل البصري. يفكّر المدير: «أكيد هي شايفتني مدير سيّئ، والفريق كله رح يفقد ثقته فيّ».", "After feedback about a delayed report, an employee goes quiet and avoids eye contact. The manager thinks, “She must think I’m a bad manager. Now the whole team will lose trust in me.”"),
-    qs: [
-      question(pair("أي جزء يمكن ملاحظته مباشرة؟", "Which detail can be observed directly?"), [pair("هي ترفض الملاحظة", "She rejects the feedback"), pair("الفريق فقد ثقته", "The team has lost trust"), pair("الموظف صمت بعد الملاحظة", "The employee went quiet after the feedback")], 2, pair("الصمت قابل للملاحظة، ومعناه ما زال بحاجة للتحقّق.", "Silence is observable. Its meaning still needs checking.")),
-      question(pair("ما نمط التفكير في «هي شايفتني مدير سيّئ»؟", "What pattern appears in “She thinks I’m a bad manager”?"), [pair("قراءة الأفكار", "Mind reading"), pair("التعميم", "Overgeneralizing"), pair("«يجب» القاسية", "A harsh “should”")], 0, pair("المدير افترض ما يفكّر به شخص آخر.", "The manager assumed what another person was thinking.")),
-      question(pair("أي نمط يظهر في القفز إلى خسارة ثقة الفريق كله كأسوأ نتيجة؟", "Which pattern appears in jumping to the worst-case loss of the whole team’s trust?"), [pair("إطلاق الأحكام", "Labeling"), pair("التهويل", "Catastrophizing"), pair("«يجب» القاسية", "A harsh “should”")], 1, pair("التركيز هنا على تضخيم أثر موقف واحد إلى أسوأ نتيجة.", "The focus is the leap from one event to a worst-case consequence.")),
-      question(pair("أي خيار يطبّق الوعي الاجتماعي؟", "Which response applies social awareness?"), [pair("«واضح إنك رافضة الملاحظة»", "“You’re obviously rejecting the feedback.”"), pair("«ما رح أرجع أحكي عن التقرير»", "“I won’t bring up the report again.”"), pair("«كيف وصلك كلامي؟ شو حابة توضّحي عن التقرير؟»", "“How did that land? What would you like to clarify about the report?”")], 2, pair("السؤال يستكشف تجربتها بدل اعتماد تفسير الصمت.", "The question checks the employee’s experience through her own account.")),
-      question(pair("كيف يجمع المدير بين الإصغاء والتصرّف المقصود؟", "How can the manager combine listening with intentional action?"), [pair("يسمع وجهة نظرها ويتفق معها على التوقع وخطوة المتابعة", "Hear her perspective and agree on the expectation and next step"), pair("يشرح سبب الملاحظة مرة أخرى ثم يغادر", "Repeat the feedback rationale and leave"), pair("يؤجّل أي اتفاق حتى يعود تقرير آخر", "Postpone any agreement until another report arrives")], 0, pair("الاستماع ثم الاتفاق يحافظان على العلاقة ووضوح المطلوب.", "Listening and agreeing on a next step support the relationship and clarify the work."))
-    ]
-  },
-  {
-    story: pair("قبل عرض النتائج على الإدارة، يفكّر المدير: «أكيد العرض رح يمشي بشكل سيّئ. كان لازم أجهّز بشكل مثالي». يشعر بتوتر شديد ويريد تأجيل العرض دون أن يتحقّق من جاهزيته.", "Before presenting results to senior leadership, a manager thinks, “This will definitely go badly. I should have prepared perfectly.” They feel highly anxious and want to postpone without checking their readiness."),
-    qs: [
-      question(pair("أين يقع هذا الخوف الشديد على خريطة المشاعر؟", "Where does this intense fear fall on the emotional map?"), [pair("غير مريح وتنشيط مرتفع", "Unpleasant and high activation"), pair("مريح وتنشيط منخفض", "Pleasant and low activation"), pair("مريح وتنشيط مرتفع", "Pleasant and high activation")], 0, pair("التوتر الشديد في هذا المثال يشير إلى تنشيط مرتفع.", "The intense tension in this example signals high activation.")),
-      question(pair("ما نمط «أكيد العرض رح يمشي بشكل سيّئ»؟", "What pattern appears in “This will definitely go badly”?"), [pair("إطلاق الأحكام", "Labeling"), pair("قراءة الأفكار", "Mind reading"), pair("التنبّؤ دون أدلة", "Fortune telling")], 2, pair("المدير حسم نتيجة مستقبلية قبل حدوثها.", "The manager concluded what would happen before the event.")),
-      question(pair("أي سؤال يعيد التفكير في التفسير الأول؟", "Which question supports Think Again?"), [pair("كيف أعرف رأي كل شخص قبل العرض؟", "How can I know everyone’s view before I present?"), pair("ما الدليل المتاح، وما السيناريو الأكثر واقعية؟", "What evidence do I have, and what is most realistic?"), pair("كيف أضمن ألا تُطرح أسئلة؟", "How can I guarantee there are no questions?")], 1, pair("مراجعة الدليل تُعيد التقدير إلى ما يمكن التحقّق منه.", "Checking evidence grounds the appraisal in what can be verified.")),
-      question(pair("أي خيار يقع ضمن سيطرة المدير؟", "What is within the manager's control?"), [pair("مراجعة الأرقام والتدرّب على شرحها", "Review the numbers and rehearse the explanation"), pair("تحديد رأي الإدارة بعد العرض", "Determine leadership’s opinion after the presentation"), pair("منع كل مفاجأة أثناء العرض", "Prevent every surprise in the presentation")], 0, pair("المراجعة والتحضير أفعال يقدر أن ينفذها بنفسه.", "Review and preparation are actions the manager can take.")),
-      question(pair("ما الترتيب الذي يمثّل STOP في هذا الموقف؟", "Which sequence represents STOP in this case?"), [pair("أُجّل العرض، ثم أبحث عن دليل يبرّر التأجيل", "Postpone the presentation, then find evidence to justify it"), pair("أبدأ التحضير فورًا وأحاول تجاهل التوتر", "Start preparing immediately and try to ignore the tension"), pair("آخذ مسافة، أراجع التوقّع، أرتّب الحقائق والخيارات، ثم أختار خطوة", "Step back, challenge the prediction, organize the facts and options, then choose an action")], 2, pair("الخطوات تخلق مساحة بين ظهور الخوف والتصرّف.", "The steps create space between feeling fear and acting."))
-    ]
-  },
-  {
-    story: pair("اكتشف المدير أنه ارتكب خطأ غير مقصود في العمل. انشغل بما قد يظنه الآخرون، وانتابته رغبة في الصمت والانسحاب بدل معالجة الخطأ.", "A manager discovers they made an unintentional mistake at work. They worry what others may think and feel like staying quiet and withdrawing from the issue."),
-    qs: [
-      question(pair("ما رد الفعل التلقائي الظاهر في القصة؟", "What automatic reaction is visible in this case?"), [pair("طلب ملاحظات حول الإصلاح", "Asking for input on a repair"), pair("الصمت والانسحاب", "Staying quiet and withdrawing"), pair("مراجعة أثر الخطأ مع المعنيين", "Checking the impact with those affected")], 1, pair("الرغبة في الانسحاب هي الإشارة التي تحتاج ملاحظتها هنا.", "The urge to withdraw is the cue to notice here.")),
-      question(pair("ما السؤال الذي ينقل التركيز إلى الإصلاح؟", "Which question shifts attention towards repair?"), [pair("مين ممكن يعرف بالخطأ؟", "Who might find out about the mistake?"), pair("كيف أضمن أن رأي الجميع عني يظل ممتازًا؟", "How can I guarantee everyone still thinks highly of me?"), pair("مين تأثر، وما الذي أقدر أصحّحه الآن؟", "Who was affected, and what can I correct now?")], 2, pair("تحديد الأثر والإصلاح يعيد التركيز إلى عمل يمكن تنفيذه.", "Identifying the impact and repair returns attention to an actionable step.")),
-      question(pair("ما الخيار الأقرب للتصحيح الذاتي؟", "Which option best shows self-correction?"), [pair("أحدّد الخطأ وأصحّح أثره وأراجع كيف حدث", "Identify the mistake, repair the impact, and review how it happened"), pair("أصف نفسي بأني مدير سيّئ", "Describe myself as a bad manager"), pair("أعتذر مرارًا من دون تحديد المطلوب", "Apologize repeatedly without identifying what needs to change")], 0, pair("التصحيح الذاتي يجمع بين معالجة الأثر والتعلّم.", "Self-correction combines repair with learning.")),
-      question(pair("أي افتتاح يحافظ على حضور المدير في الحوار؟", "Which opening keeps the manager present in the conversation?"), [pair("«الموضوع طول، خلّينا نكمّل بلا نقاش»", "“This has gone on long enough. Let’s move on.”"), pair("«اكتشفت خطأ من جهتي. خلّينا نراجع أثره وخطوة التصحيح»", "“I found an error on my side. Let’s review the impact and the corrective step.”"), pair("«بعتذر، هو دليل إني ما بنفع لهالمسؤولية»", "“Sorry, this shows I’m not suited to this responsibility.”")], 1, pair("تسمية الخطأ وتحديد الخطوة التالية يدعمان تحمّل المسؤولية.", "Naming the mistake and the next step supports ownership.")),
-      question(pair("ما المتابعة التي تبني اتزانًا بعد الإصلاح؟", "Which follow-up supports steadiness after the repair?"), [pair("الابتعاد عن المهمات المشابهة", "Avoid similar assignments"), pair("إعادة التفكير في نظرة الآخرين", "Keep revisiting what others might think"), pair("تأكيد إتمام التصحيح واختيار خطوة عملية تمنع التكرار", "Confirm the correction and choose a practical step to reduce recurrence")], 2, pair("المتابعة تحول الخطأ إلى تعلّم قابل للتطبيق.", "Follow-through turns the mistake into practical learning."))
-    ]
-  }
-];
-
 const examples = [
   [
     pair("مثال من المادة: يفوت موعد التسليم (الموقف). أفكّر «هو ما بهتم» (الفكرة)، وأنزعج (الشعور)، فأرسل رسالة حادّة (التصرّف). قد يصبح الزميل دفاعيًا، وهذا يخلق موقفًا جديدًا (النتيجة).", "Course example: A deadline passes (event). I think “They don’t care” (thought), feel frustrated (emotion), and send a sharp message (action). My colleague may become defensive, creating a new event (consequence)."),
@@ -557,151 +518,6 @@ const reviews = [
   ]
 ];
 
-const sixthQuestions = [
-  check("لو أرسلت الرسالة الحادّة ورد زميلك بدفاع، شو موقع ردّه في الدورة؟", "If you send the sharp message and your colleague gets defensive, where does their reply sit in the cycle?", [["هو أول شعور عندك","It is your initial emotion"],["نتيجة لتصرفك وموقف جديد ممكن يبدأ دورة ثانية","It is a consequence and a new event that can start another cycle"],["هو نقطة التدخّل الأولى","It is the first intervention point"]], 1, "نتيجة التصرف قد تتحول إلى موقف جديد يعيد تشغيل الدورة.", "A consequence can turn into a new event that starts the cycle again."),
-  check("بعد الجولة الثانية، شو أفضل طريقة تعرف فيها أثر الإصغاء الكامل؟", "After round two, how can you find out what full attention changed?", [["اسأل المتحدث شو تغيّر بالنسبة له وأي تصرف لاحظه","Ask the speaker what changed for them and which behavior they noticed"],["احسب بس عدد الإشعارات اللي ظهرت","Only count the notifications that appeared"],["افترض أنه ارتاح لأن الحوار خلص أسرع","Assume it felt better because the conversation ended sooner"]], 0, "سؤال المتحدث يكشف أثر السلوك عليه ويساعد في نقاش الثقة.", "Asking the speaker reveals how the behavior landed and opens a discussion about trust."),
-  check("إذا لاحظ المدير أنه خاف يخسر ثقة الفريق، فهذا أي عنصر من عناصر الذكاء العاطفي؟", "If the manager notices their own fear of losing the team’s trust, which EI element is this?", [["التصرّف المقصود","Intentional action"],["الوعي الاجتماعي","Social awareness"],["الوعي بالذات","Self-awareness"]], 2, "هنا المدير لاحظ شعوره هو وبدأ يحدد سببه.", "The manager noticed their own emotion and started to identify its cause."),
-  check("أثناء تنظيم الأفكار قبل العرض، أي عبارة تُكتب في خانة «التوقّع»؟", "While organizing thoughts before the presentation, which statement belongs under 'prediction'?", [["«موعد العرض اليوم»","“The presentation is today.”"],["«العرض بالتأكيد رح يمشي بشكل سيّئ»","“The presentation will definitely go badly.”"],["«بقدر أراجع الأرقام قبل العرض»","“I can review the numbers before presenting.”"]], 1, "العبارة تتوقع نتيجة لم تحدث بعد.", "The statement predicts a result that has not happened."),
-  check("بعد ما توقف لحظة وتراجع أثر الخطأ وتختار الإصلاح، أي تصرف يطابق Proceed؟", "After pausing, reviewing the impact, and choosing a repair, what matches Proceed?", [["أتواصل مع المعنيّ وأباشر خطوة التصحيح","Contact the person affected and begin the corrective step"],["أجمّد الموضوع وأضل أفكّر شو الناس بتحكي","Put the issue on hold and keep worrying what people will say"],["أعيد التفكير بنفس الخيارات دون موعد متابعة","Keep revisiting the same choices without a follow-up"]], 0, "Proceed يعني الانتقال للفعل المناسب ومتابعته.", "Proceed means taking the constructive action and following through.")
-];
-cases.forEach((game, index) => game.qs.push(sixthQuestions[index]));
-
-const baselinePrompts = [
-  pair("لما تتغيّر الأولويات فجأة، أي مهارة حاب تتدرّب عليها أكثر؟", "When priorities change suddenly, which skill would you most like to practise?"),
-  pair("لما حدا يعترض على فكرتك في اجتماع، شو بتحب تطوّر باستجابتك؟", "When someone challenges your idea in a meeting, what would you like to improve?"),
-  pair("بعد يوم مليان مقاطعات، وين بتفيدك ممارسة أكثر؟", "After a day full of interruptions, where would more practice help?"),
-  pair("لما يتأخر زميل في تسليم شغله، شو بدك تتمرّن عليه؟", "When a colleague misses a deadline, what would you like to practise?"),
-  pair("لما يكون ردّ زميلك مختصر على رسالة، شو بدك تستكشف؟", "When a colleague sends a brief reply, what would you like to explore?"),
-  pair("قبل ما تعرض النتائج على الإدارة، شو بدك تقوّي؟", "Before presenting results to leadership, what would you like to strengthen?"),
-  pair("لما تلاحظ إن موظف صار ساكت بعد ملاحظتك، شو بدك تتدرّب عليه؟", "When an employee goes quiet after your feedback, what would you like to practise?"),
-  pair("لما تغلط بشغلك، أي جانب بدك تركّز عليه؟", "When you make a mistake at work, what would you like to focus on?"),
-  pair("لما يقترح زميل طريقة مختلفة عن طريقتك، شو حاب تتدرّب عليه؟", "When a colleague proposes a different approach, what would you like to practise?"),
-  pair("لما ينحكى عن إنجاز زميل في الاجتماع، شو بدك تنتبه له أكثر؟", "When a colleague’s success is recognised in a meeting, what would you like to notice?"),
-  pair("بمحادثة صعبة ونبرتها تغيّرت، وين بتفيدك ممارسة أكثر؟", "In a difficult conversation where the tone shifts, where would more practice help?"),
-  pair("بأول أسبوع بعد التدريب، شو المهارة اللي حاب تجرّبها أولًا؟", "In the first week after training, which skill would you like to try first?"),
-  pair("لما حدا يقاطعك وأنت بتحكي، شو بدك تطوّر بردّك؟", "When someone interrupts you, what would you like to improve in your response?"),
-  pair("إذا تكرّر خطأ في مهمة شرحتها، شو بتفضّل تتمرّن عليه؟", "If an error recurs in a task you explained, what would you prefer to practise?"),
-  pair("لما يتغيّر اتجاه مشروع اشتغلت عليه، شو المهارة اللي بدك تجرّبها؟", "When a project you worked on changes direction, which skill would you like to try?")
-];
-
-const baselineChoices = [
-  [["أنتبه لأول ردّ فعل قبل ما أتصرف","Notice my first reaction before acting"],["أفصل بين اللي تغيّر وتفسيري إله","Separate what changed from my interpretation"],["أحدّد شو ضمن سيطرتي وأبلّش فيه","Identify what I can control and start there"]],
-  [["آخذ وقفة قبل ما أردّ في الاجتماع","Pause briefly before replying in the meeting"],["أستوضح وجهة نظر الزميل بسؤال مفتوح","Explore my colleague’s view with an open question"],["أتعامل مع الانزعاج وأختار نبرة هادئة","Handle frustration and choose a calm tone"]],
-  [["أعيد تركيزي على المهمة الموجودة قدّامي","Bring my attention back to the task at hand"],["ألاحظ كيف أثّر الانشغال على فهمي للحوار","Notice how being busy affected my understanding"],["أختار خطوة عملية تخفّف أثر الضغط","Choose a practical way to reduce the pressure"]],
-  [["أنتبه للرغبة بالرد السريع وآخذ وقفة","Notice the urge to reply and take a pause"],["أتحقّق من سبب التأخير قبل ما أفترضه","Check what caused the delay before assuming"],["أراجع توقّعي وأضبط نبرتي قبل المتابعة","Review my expectation and steady my tone"]],
-  [["ألاحظ ردّي الأول وأنا بقرأ الرسالة","Notice my first reaction as I read the message"],["أميّز بين نص الرسالة والمعنى اللي أضفته","Separate the message from the meaning I added"],["أتعامل مع التوتر وأختار خطوة متابعة","Work with the tension and choose a follow-up"]],
-  [["أنتبه كيف بيتشتّت تركيزي وأرجعه للعرض","Notice distraction and bring my focus back"],["أراجع الافتراضات اللي عندي عن رأي الحضور","Check my assumptions about the audience’s views"],["أتعامل مع الخوف وأرتّب التحضير المتاح","Manage my fear and organise the preparation I can do"]],
-  [["أرجّع كامل انتباهي للحوار وأنتظر رده","Give the conversation my full attention and wait"],["أسأل كيف وصلت الملاحظة وأصغي لإجابته","Ask how the feedback landed and listen"],["أهدّي توتري وأختار كيف أكمّل الحوار","Steady my tension and choose how to continue"]],
-  [["ألاحظ التصرف اللي بسويه تلقائيًا بعد الخطأ","Notice what I do automatically after a mistake"],["أفصل بين الخطأ وحكمي على قدراتي","Separate the mistake from a judgment of my ability"],["أتعامل مع الشعور وأحدّد خطوة إصلاح","Work with the feeling and select a repair step"]],
-  [["أوقف الردّ السريع وأسمع الفكرة للآخر","Pause my reply and hear the idea through"],["أفهم وجهة نظر الزميل قبل ما أقارن","Understand my colleague’s view before comparing"],["أتعامل مع الانزعاج وأختار ردّي التالي","Handle frustration and choose my next response"]],
-  [["ألتقط أول ردّ فعل تلقائي بيطلع عندي","Catch the first automatic reaction I notice"],["أميّز بين الإنجاز وتفسيري لسبب تقديره","Separate the achievement from why I think it was praised"],["أحوّل المقارنة لمهارة حاب أتعلمها","Turn comparison into a skill I want to learn"]],
-  [["أرجّع انتباهي لكلام الشخص في اللحظة","Return my attention to what is being said"],["أفهم الإشارة من الطرف الآخر بسؤال واضح","Check the other person’s cue with a clear question"],["أهدّي نبرتي وأختار الخطوة ضمن سيطرتي","Steady my tone and choose a step I control"]],
-  [["ألتقط دورة ردّ الفعل قبل ما تكمل","Catch my reaction cycle before it plays out"],["أفرّق بين الحقائق والقصص في موقف واحد","Separate facts from stories in one situation"],["أستخدم خطوات STOP مع شعور صعب","Use the STOP steps with a difficult emotion"]],
-  [["آخذ وقفة قصيرة قبل ما أكمّل كلامي","Take a brief pause before continuing to speak"],["أستوضح شو فهم الطرف الثاني من كلامي","Check what the other person understood"],["أنتبه لانزعاجي وأختار نبرة مناسبة","Notice my frustration and choose an appropriate tone"]],
-  [["ألاحظ أول ردّ تلقائي قبل ما أعلّق","Notice my automatic reaction before commenting"],["أسأل وين صار الالتباس في تنفيذ المهمة","Ask where the confusion happened in the task"],["أراجع توقّعي وأختار خطوة تصحيح","Review my expectation and choose a corrective step"]],
-  [["أستعيد تركيزي وأحدد شو أعمل هلأ","Refocus and decide what to work on now"],["أفصل بين قرار التغيير وتفسيري إله","Separate the change decision from my interpretation"],["أحدّد شو بقدر أتحكّم فيه بعد التغيير","Identify what I can still control after the change"]]
-];
-
-const shortItem = (ar, en, options) => ({prompt:pair(ar,en), options:options.map(([a,e])=>pair(a,e))});
-const shortContexts = [
-  pair("زميل فوّت الموعد بلا تنبيه. فكّرت: «ما بهتم»، وانزعجت.", "A colleague missed the deadline without warning. You thought, “They don’t care,” and felt frustrated."),
-  pair("المدير قرأ إشعارات أثناء الشرح. بالجولة الثانية ركّز مع الموظف.", "The manager checked alerts while listening. In round two, they gave the employee full attention."),
-  pair("بعد ملاحظة عن تقرير متأخر، سكتت الموظفة. المدير فكّر: «شايفتني سيّئ، والفريق رح يفقد ثقته فيّ».", "After feedback on a late report, the employee went quiet. The manager thought, “She thinks I’m bad, and the team will lose trust.”"),
-  pair("قبل العرض توقّع المدير الفشل وتوتّر بشدّة.", "Before presenting, the manager expected failure and felt very anxious."),
-  pair("المدير اكتشف غلطًا بشغله وفكّر ينسحب من النقاش.", "The manager found a mistake in their work and wanted to withdraw.")
-];
-
-const shortRounds = [
-  {
-    left: [
-      shortItem("شو بدأ دورة ردّ الفعل؟","What started the reaction?", [["فوات الموعد","Missed deadline"],["الانزعاج","Frustration"],["الرغبة بردّ حاد","Urge to reply sharply"]]),
-      shortItem("قبل ما تفسّر التأخير، شو تسأل؟","Before judging the delay, what do you ask?", [["شو العقوبة؟","What’s the penalty?"],["متى أردّ؟","When do I reply?"],["شو سبب التأخير؟","What caused the delay?"]]),
-      shortItem("أي اتفاق بيمنع المفاجأة؟","Which agreement prevents surprises?", [["ننتظر الموعد","Wait for the deadline"],["نبلّغ مبكرًا عن العائق","Flag blockers early"],["نطلب تقارير يومية","Require daily reports"]]),
-      shortItem("شو شتّت المدير؟","What distracted the manager?", [["سؤال الموظف","The employee’s question"],["قراءة الإشعارات","Checking alerts"],["تكرار الحديث","Repeating the talk"]]),
-      shortItem("أي تصرّف فيه يقظة؟","Which action shows mindfulness?", [["أقرأ تنبيهًا أخيرًا","Check one last alert"],["أقترح حل بسرعة","Offer a quick fix"],["أترك الهاتف وأسمع","Put the phone away and listen"]]),
-      shortItem("وصلك تنبيه عاجل. شو تعمل؟","An urgent alert arrives. What do you do?", [["أردّ وأنا بسمع","Reply while listening"],["أطلب وقفة وأرجع للحوار","Ask to pause, then resume"],["أنهي الحديث","End the conversation"]])
-    ],
-    right: [
-      shortItem("أي جملة كانت تفسيرك؟","Which was your interpretation?", [["«الموعد كان اليوم»","“It was due today”"],["«هو ما بهتم»","“They don’t care”"],["«أنا انزعجت»","“I felt upset”"]]),
-      shortItem("قبل الردّ الحاد، شو تعمل؟","What do you do before replying sharply?", [["أهدأ وأسأل عن العائق","Pause and ask what got in the way"],["أعيد إرسال الموعد","Resend the deadline"],["أعمّم الخطأ على الفريق","Raise the mistake with everyone"]]),
-      shortItem("ردّ بدفاع على رسالتك. شو موقع ردّه بالدورة؟","They reply defensively. Where does that fit?", [["الشعور الأول","First emotion"],["نتيجة وموقف جديد","An outcome and a new event"],["أول نقطة تدخّل","First intervention"]]),
-      shortItem("شو اسم التنقّل بين الحديث والهاتف؟","What is switching between the talk and phone?", [["تبديل مهام","Task-switching"],["إصغاء كامل","Full listening"],["ترتيب أولويات","Prioritizing"]]),
-      shortItem("كيف تعرف شو فاتك؟","How do you check what you missed?", [["«وين كانت الصعوبة؟»","“Where did you get stuck?”"],["«واضح، جرّب مرة ثانية»","“Got it. Try again.”"],["«بعرف المشكلة»","“I know the problem.”"]]),
-      shortItem("كيف تعرف أثر الإصغاء؟","How do you check the impact of listening?", [["أسأل شو تغيّر عنده","Ask what changed for them"],["أعدّ الإشعارات","Count the alerts"],["أقيس سرعة الحوار","Time the conversation"]])
-    ]
-  },
-  {
-    left: [
-      shortItem("شو اللي صار فعلًا؟","What actually happened?", [["رفضت الملاحظة","She rejected the feedback"],["الفريق فقد الثقة","The team lost trust"],["سكتت بعد الملاحظة","She went quiet"]]),
-      shortItem("«شايفتني مدير سيّئ». شو هاد؟","“She thinks I’m a bad manager.” What is that?", [["قراءة الأفكار","Mind reading"],["التعميم","Overgeneralizing"],["«يجب» القاسية","A harsh “should”"]]),
-      shortItem("أي ردّ فيه وعي اجتماعي؟","Which reply shows social awareness?", [["«واضح إنك رافضة»","“You’re clearly against it.”"],["«بنترك الموضوع»","“Let’s drop it.”"],["«كيف وصلك كلامي؟»","“How did that land?”"]]),
-      shortItem("كيف تبيّن وعيك بذاتك؟","How do you show self-awareness?", [["أحدد موعدًا","Set a date"],["أسمّي شعوري وأعرف سببه","Name my feeling and its cause"],["أسأل عن رأي زميلي","Ask for my colleague’s view"]]),
-      shortItem("زميل اعترض. أي ردّ فيه فضول؟","A colleague objects. Which reply shows curiosity?", [["«شو المخاطرة اللي شايفها؟»","“What risk do you see?”"],["«بتحاول تضعف موقفي»","“You’re undermining me.”"],["«نغيّر الموضوع»","“Let’s change the subject.”"]]),
-      shortItem("وين فكرة «يجب» القاسية؟","Which is a harsh “should”?", [["«الاجتماع رح يفشل»","“The meeting will fail.”"],["«كان لازم أشرح بشكل مثالي»","“I should have explained it perfectly.”"],["«هي شايفتني غلطان»","“She thinks I’m wrong.”"]])
-    ],
-    right: [
-      shortItem("«الفريق كله رح يفقد ثقته». أي انحياز؟","“The whole team will lose trust.” Which distortion?", [["إطلاق الأحكام","Labeling"],["التهويل","Catastrophizing"],["«يجب» القاسية","A harsh “should”"]]),
-      shortItem("بعد ما تسمعها، شو تعمل؟","After hearing her out, what do you do?", [["نتفق على المطلوب والمتابعة","Agree on expectations and follow-up"],["أكرّر الملاحظة وأغادر","Repeat the feedback and leave"],["أستنى التقرير الجاي","Wait for the next report"]]),
-      shortItem("لاحظ المدير خوفه. شو سمّينا هاد؟","The manager notices their fear. Which skill?", [["التصرّف المقصود","Intentional action"],["الوعي الاجتماعي","Social awareness"],["الوعي بالذات","Self-awareness"]]),
-      shortItem("زميل اعترض. شو ردّ الذات الطبيعية؟","A colleague objects. What reflects the Natural Self?", [["«شو اللي مقلقك؟»","“What concerns you?”"],["«بدك تضعف موقفي»","“You’re undermining me.”"],["«نروح لاقتراح ثاني»","“Let’s move on.”"]]),
-      shortItem("«دايمًا بيسببوا مشاكل». أي انحياز؟","“They always cause trouble.” Which distortion?", [["التنبّؤ","Fortune telling"],["قراءة الأفكار","Mind reading"],["التعميم","Overgeneralizing"]]),
-      shortItem("الموظف سكت. كيف تتحقّق؟","The employee went quiet. How do you check?", [["أسأله كيف وصلته الملاحظة","Ask how the feedback landed"],["أفترض إنه موافق","Assume they agree"],["أغيّر الموضوع","Change the topic"]])
-    ],
-    midpoint: pair("حوّلوا «أنت بتحاول تضعف موقفي» لسؤال فضولي. احكوه بست كلمات أو أقل.", "Turn “You’re undermining me” into a curious question. Say it in six words or fewer.")
-  },
-  {
-    left: [
-      shortItem("كيف توصف هالخوف الشديد؟","How would you describe this intense fear?", [["غير مريح وطاقة عالية","Unpleasant, high energy"],["مريح وطاقة قليلة","Pleasant, low energy"],["مريح وطاقة عالية","Pleasant, high energy"]]),
-      shortItem("شو السؤال اللي يراجع توقّع الفشل؟","What question tests the fear of failure?", [["شو رأي كل شخص؟","What does everyone think?"],["شو الدليل؟ شو الأرجح؟","What’s the evidence? What’s likely?"],["كيف أضمن ما يسألوا؟","How do I prevent questions?"]]),
-      shortItem("أي سؤال يساعدك تصلّح الغلط؟","Which question helps repair the error?", [["مين رح يعرف؟","Who will find out?"],["كيف أضمن صورتي؟","How do I protect my image?"],["مين تأثّر وشو أصلّح؟","Who was affected and what can I fix?"]]),
-      shortItem("بعد التصحيح، شو تتابع؟","After the fix, what do you follow up on?", [["أبتعد عن المهمة","Avoid the task"],["أفكّر بنظرة الناس","Dwell on others’ opinions"],["أتأكّد من الإصلاح وأمنع التكرار","Confirm the fix and prevent a repeat"]]),
-      shortItem("أنت غضبان لأن التوقّع ما تحقق. شو تراجع؟","You’re angry about an unmet expectation. What do you check?", [["هل التوقّع واضح والصورة كاملة؟","Was it clear, and do I know the full story?"],["كيف أثبت إنهم غلطوا؟","How do I prove they were wrong?"],["ليش ما فهموا لحالهم؟","Why didn’t they work it out?"]]),
-      shortItem("نجح زميلك. شو سؤال التعلّم؟","A colleague succeeds. What could you learn?", [["ليش اختاروه؟","Why choose them?"],["كيف أمنع المقارنة؟","How do I stop comparisons?"],["شو مهارة أتعلمها منه؟","What skill can I learn from them?"]])
-    ],
-    right: [
-      shortItem("«العرض أكيد رح يفشل». شو هاد؟","“The presentation will fail.” What is that?", [["إطلاق الأحكام","Labeling"],["قراءة الأفكار","Mind reading"],["التنبّؤ دون دليل","Fortune telling"]]),
-      shortItem("أي ترتيب بيطبّق STOP؟","Which sequence follows STOP?", [["أؤجّل وبعدين أبرّر","Postpone, then justify"],["أحضّر وأتجاهل التوتر","Prepare and ignore the tension"],["أوقف، أراجع، أرتّب، أتصرف","Pause, rethink, organize, act"]]),
-      shortItem("غلطت. شو التصحيح الذاتي؟","You made a mistake. What is self-correction?", [["أصلّح وأراجع السبب","Fix it and review the cause"],["أحكم على نفسي","Judge myself"],["أكرّر الاعتذار","Keep apologizing"]]),
-      shortItem("بأي جملة تفتح حوار الإصلاح؟","Which line opens a repair conversation?", [["«خلّينا ننسى الموضوع»","“Let’s forget about it.”"],["«غلطت. خلّينا نصلّح الأثر»","“I made a mistake. Let’s fix the impact.”"],["«ما بنفع لهالمسؤولية»","“I’m not fit for this role.”"]]),
-      shortItem("توقّعك ما تحقق. قبل الرد، شو تسأل؟","Your expectation wasn’t met. What do you ask before replying?", [["هل كان واضح؟ شو اللي فاتني؟","Was it clear? What might I be missing?"],["مين ألوم؟","Who should I blame?"],["ليش ما عرفوا لحالهم؟","Why didn’t they figure it out?"]]),
-      shortItem("قارنت حالك بزميل. كيف بتحوّلها لتعلّم؟","You compare yourself with a colleague. How do you learn from it?", [["أسأل ليش اختاروه","Ask why they were chosen"],["أحاول أوقف المقارنة","Try to stop the comparison"],["أحدّد مهارة أتدرّب عليها","Pick a skill to practise"]])
-    ],
-    midpoint: pair("اعملوا «وقفة STOP»: واحد يمثّل إشارة توقّف، والثاني يحكي خطوة ضمن سيطرته قبل العرض.", "Do a STOP pause: one person mimes a stop sign, the other says one action they control before presenting.")
-  }
-];
-
-const getCaseQuestions = (index, indexes) =>
-  indexes.map(n => ({...cases[index].qs[n], context: shortContexts[index]}));
-const getReviewQuestions = (index, indexes) => indexes.map(n => reviews[index][n]);
-const unitActivities = [
-  {
-    left: [...getCaseQuestions(0,[0,2,4]), ...getCaseQuestions(1,[0,2,4])],
-    right: [...getCaseQuestions(0,[1,3,5]), ...getCaseQuestions(1,[1,3,5])],
-    write: pair("ارسم دورة السلوك لزميل فات عليه موعد التسليم. حطّ علامة عند نقطة تدخّل، أو اكتب كيف رح توقف الردّ التلقائي.", "Sketch the behavior cycle for a missed deadline and mark an intervention point, or write how you would interrupt the automatic response."),
-    debrief: pair("كيف خلت الوقفة أو الإصغاء الكامل ردّكم أنسب للموقف؟", "How did a pause or full attention help you respond to the situation?")
-  },
-  {
-    left: [...getCaseQuestions(2,[0,1,3]), ...getReviewQuestions(1,[0,1,3])],
-    right: [...getCaseQuestions(2,[2,4,5]), ...getReviewQuestions(1,[1,2,4])],
-    write: pair("ارسم خانتين: شو اللي لاحظته وشو اللي افترضته بعد الملاحظة؟ أو اكتب سؤالًا مفتوحًا يساعدك تتحقّق.", "Draw two boxes for what you observed and what you assumed after the feedback, or write one open question to check your interpretation."),
-    debrief: pair("شو الفرق بين اللي لاحظتوه واللي افترضتوه؟ كيف انعكس هالفرق على السؤال اللي اخترتوه؟", "What did you observe and what did you assume? How did that distinction affect the question you chose?")
-  },
-  {
-    left: [...getCaseQuestions(3,[0,2]), ...getCaseQuestions(4,[1,4]), ...getReviewQuestions(2,[1,3])],
-    right: [...getCaseQuestions(3,[1,4]), ...getCaseQuestions(4,[2,3]), ...getReviewQuestions(2,[1,3])],
-    write: pair("اختار موقف الخوف قبل عرض النتائج أو خطأ يحتاج إصلاح. ارسم خطوات STOP أو اكتب تصرّفًا واحدًا ضمن سيطرتك.", "Choose fear before presenting or a mistake that needs repair. Sketch the STOP steps or write one action within your control."),
-    debrief: pair("شو بتقدر تتحكّم فيه في الموقف؟ وكيف راح تتأكد إنك نفّذت الخطوة اللي اخترتها؟", "What can you control in this situation? How will you check that you followed through?")
-  }
-];
-
-unitActivities.forEach((unit, index) => {
-  const shortened = shortRounds[index];
-  for (const side of ["left", "right"]) {
-    unit[side] = unit[side].map((question, position) => ({...question, ...shortened[side][position]}));
-  }
-  unit.midpoint = shortened.midpoint;
-});
-
 const practicalReflections = [
   {
     cases: [
@@ -749,9 +565,6 @@ const practicalReflections = [
     idea: pair("مثال لخطة عمل: إذا تكرّر الخطأ، رح أوقف قبل الردّ وأسأل وين تعطّلت المراجعة. خلال أسبوع، رح أراجع إذا خطوة التصحيح ساعدت.", "Example action plan: If the error recurs, I’ll pause before replying and ask where the review broke down. Within a week, I’ll check whether the fix helped.")
   }
 ];
-
-</script>
-<script>
 const ui = {
   midpointTitle: pair("تحدّي سريع", "Quick challenge"),
   midpointHint: pair("جاوبوا بصوتكم أو اكتبوا فكرة قصيرة. التحدّي بدون علامات.", "Say your answer or type a short idea. This challenge is unscored."),
@@ -855,39 +668,12 @@ const t = key => tr(ui[key]);
 const numeral = number => Number(number).toLocaleString(preferences.language === "ar" ? "ar-JO" : "en");
 const direction = () => preferences.language === "ar" ? "rtl" : "ltr";
 let currentModule = -1;
-let baselineIndex = 0;
-const baselineAnswers = [];
-const focusTips = [
-  [
-    pair("دورة السلوك: في موقف تأخّر التسليم، اكتب الموقف والفكرة والشعور والتصرّف والنتيجة. حدّد نقطة التدخّل الأولى قبل اعتماد التفسير، والثانية قبل التصرّف.", "Behavior cycle: For a missed deadline, map the event, thought, emotion, action, and consequence. Mark the first intervention before accepting the interpretation and the second before acting."),
-    pair("اليقظة والانتباه: في تمرين المدير الذي يصغي بنصف انتباه، جرّب وضع الهاتف جانبًا وتلخيص ما سمعت قبل الرد.", "Mindfulness and attention: In the Half-Listening Manager exercise, put the phone aside and summarize what you heard before responding.")
-  ],
-  [
-    pair("حقيقة أم قصة؟ في موقف الموظف الصامت بعد الملاحظة، اكتب ما لاحظته وحدّد إذا تفسيرك فيه قراءة أفكار أو تهويل.", "Fact or story? In the quiet employee scenario, write down what you observed and check your interpretation for mind reading or catastrophizing."),
-    pair("الوعي الاجتماعي والتصرّف المقصود: جهّز سؤالًا مفتوحًا مثل «كيف وصلك كلامي؟» وبناء على الرد اتفقوا على خطوة متابعة واضحة.", "Social awareness and intentional action: Prepare an open question such as “How did that land?” and use the answer to agree on a clear follow-up.")
-  ],
-  [
-    pair("خريطة المشاعر: في موقف العرض أو الخطأ، سمّي الشعور وحدّد مدى ارتياحك إله ومستوى طاقته قبل ما تختار الاستجابة.", "Emotional map: In the presentation or mistake scenario, name the emotion and identify its pleasantness and activation before choosing a response."),
-    pair("STOP ودائرة السيطرة: خذ وقفة، راجع أول تفسير، رتّب الحقائق والخيارات، واختر فعلًا ضمن سيطرتك مثل التحضير أو إصلاح الخطأ.", "STOP and locus of control: Pause, check your first interpretation, organize facts and options, and choose an action you control, such as preparation or repair.")
-  ]
-];
 const makeReview = () => ({ index: 0, answers: [] });
 const reviewStates = modules.map(makeReview);
 const reflectionDrafts = modules.map(() => ({ situation: "", plan: "" }));
 const activity = el("activity");
-let timerDeadline = 0;
-let timerInterval = null;
-let activeCase = null;
-let round = null;
-const makeTeam = () => ({ index: 0, selected: null, answers: [], midpointDone: false, midpointNote: "", note: "", strokes: [], finished: false });
-const sides = () => ["left", "right"];
-const makeRound = () => Object.fromEntries(sides().map(side => [side, makeTeam()]));
 const correctCount = (questions, answers) =>
   answers.filter((option, index) => option === questions[index].correct).length;
-const unitQuestions = side => unitActivities[activeCase][side];
-const score = side => Math.round(100 * correctCount(unitQuestions(side), round[side].answers) / unitQuestions(side).length);
-const isComplete = () => round && sides().every(side => round[side].finished);
-const roundKey = index => "unit-" + index;
 const escape = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
 
 function header() {
@@ -897,13 +683,10 @@ function header() {
   el("subtitle").textContent = t("subtitle");
   el("lang").textContent = preferences.language === "ar" ? "English" : "العربية";
   el("lang").lang = preferences.language === "ar" ? "en" : "ar";
-  el("jumpActivity").textContent = t("activityLink");
-  el("jumpActivity").hidden = currentModule < 0;
   el("full").textContent = document.fullscreenElement ? t("exit") : t("full");
   const screenFull = el("screenFull");
   if (screenFull) screenFull.textContent = el("full").textContent;
   updateProgress();
-  updateTimer();
 }
 
 function updateProgress() {
@@ -917,7 +700,7 @@ function updateProgress() {
 function showModuleNav() {
   el("moduleNav").setAttribute("aria-label", t("modules"));
   el("modules").innerHTML = `<button type="button" class="tab-btn${currentModule < 0 ? " active" : ""}" data-module="-1" aria-pressed="${currentModule < 0}">
-    <span class="tab-top-row"><span class="tab-num">${t("before")}</span></span><span class="tab-title">${t("baseline")}</span>
+    <span class="tab-top-row"><span class="tab-num">${t("before")}</span></span><span class="tab-title">${w("pre")}</span>
   </button>` + modules.map((module, index) => {
     const complete = Object.hasOwn(preferences.reviewScores, index);
     return `<button class="tab-btn${currentModule === index ? " active" : ""}${complete ? " is-completed" : ""}" type="button" data-module="${index}" aria-pressed="${currentModule === index}">
@@ -925,401 +708,356 @@ function showModuleNav() {
       <span class="tab-title">${tr(module.title)}</span>
     </button>`;
   }).join("");
-}
 
+}
+const personalPaths = modules.map(() => "");
+const wording = {
+  pre: pair("التقييم القبلي","Pre-training assessment"),
+  intro: pair("اختار الرد الأقرب لفكرة الدرس في كل موقف. النتيجة بتبيّن أي دروس تستاهل وقتًا أكثر بالنقاش. هذا للتوجيه، مش علامة نجاح أو رسوب.","Choose the response that best applies each lesson. Your results show which lessons to spend more time on. This is for guidance, not a pass/fail score."),
+  reflect: pair("تأمّل بموقفك","Reflect on your experience"),
+  situations: pair("طبّق على مواقف","Apply it to situations"),
+  choosePath: pair("اختار كيف بدك تطبّق اللي ناقشناه بالتدريب.","Choose how to apply what we discussed in training."),
+  gameHint: pair("فرد واحد على الشاشة بكل دور. بدّلوا بين الفريقين بعد كل جولة.","One person at the screen per turn. Switch teams after each round."),
+  gap: pair("بين الموقف والفكرة: تحقّق من تفسيرك","Between event and thought: check your interpretation"),
+  pause: pair("بين الشعور والتصرّف: اختَر ردّك","Between feeling and action: choose your response")
+};
+const w = key => tr(wording[key]);
+const cycleSteps = [
+  pair("الموقف","Event"),pair("الفكرة","Thought"),pair("الشعور","Feeling"),
+  pair("التصرّف","Action"),pair("النتيجة","Consequence")
+];
+function unitVisual(i) {
+  const arrows = preferences.language === "ar" ? "←" : "→";
+  if (i === 0) return '<figure class="learn-figure"><div class="cycle" role="img" aria-label="'+ cycleSteps.map(tr).join(" "+arrows+" ") +'">'+
+    cycleSteps.map((x,n)=> (n? '<span aria-hidden="true">'+arrows+'</span>':'')+'<b>'+tr(x)+'</b>').join("")+
+    '</div><figcaption>↻ '+ tr(pair("النتيجة ممكن تصير موقف جديد، وتبدأ دورة ثانية.","The consequence can become a new event and start another cycle."))+'</figcaption></figure>';
+  if (i === 1) return '<figure class="learn-figure"><div class="visual-fork"><b>⏸ '+numeral(1)+' · '+w("gap")+'</b><b>⏸ '+numeral(2)+' · '+w("pause")+'</b></div><figcaption>'+tr(pair("جرّب التدخّل الأول بأفكارك، والثاني قبل ما تبعت الرسالة.","Try the first intervention in your thinking and the second before sending the message."))+'</figcaption></figure>';
+  if (i === 2) return '<figure class="learn-figure"><div class="visual-fork"><b>🔔 '+tr(pair("مهمّة ⇄ إشعار ⇄ مهمّة","Task ⇄ Notification ⇄ Task"))+'</b><b>◎ '+tr(pair("مهمّة ← تركيز متواصل","Task → Sustained focus"))+'</b></div><figcaption>'+tr(pair("قارن الوقت والأخطاء بين التنقّل والتركيز.","Compare time and errors when switching versus focusing."))+'</figcaption></figure>';
+  return '<figure class="learn-figure"><div class="visual-fork"><b>👂 '+tr(pair("اسمع","Listen"))+'</b><b>◎ '+tr(pair("خذ لقطة ذهنية","Take a mental snapshot"))+'</b><b>↶ '+tr(pair("ارجع للحديث","Return to the conversation"))+'</b></div><figcaption>'+tr(pair("باللقطة الذهنية اسأل حالك: شو عم بصير؟ شو حاسس؟ وفكري وين؟ وبعدين ارجع للحظة.","Take a mental snapshot: What’s happening? What am I feeling? Where is my mind? Then return to the present."))+'</figcaption></figure>';
+}
 function showModules() {
   showModuleNav();
-  const showBaseline = currentModule < 0;
-  el("jumpActivity").hidden = showBaseline;
-  el("knowledge").hidden = showBaseline;
-  el("practice").hidden = showBaseline;
-  el("unitReflection").hidden = showBaseline;
-  if (showBaseline) {
-    renderBaseline();
-    return;
-  }
+  const before = currentModule < 0;
+  el("knowledge").hidden = before;
+  el("unitReflection").hidden = before || !personalPaths[currentModule];
+  if (before) return renderBaseline();
   showUnit();
   showKnowledge();
-  showUnitReflection();
-  showCases();
+  if (personalPaths[currentModule]) showUnitReflection();
 }
-
 function showUnit() {
   const unit = modules[currentModule];
-  el("manual").innerHTML = `
-    <div class="module-banner">
-      <div class="banner-top"><span class="pill">${t("module")} ${numeral(currentModule + 1)}</span></div>
-      <h2>${tr(unit.title)}</h2><p class="lede">${tr(unit.summary)}</p>
-      <p class="references">${t("page")} <bdi>${unit.pages}</bdi></p>
-    </div>
-    <div class="section-card unit-content">
-      <div class="section-header"><h3>${t("explanation")}</h3></div>
-      ${unit.topics.map(([name, explanation], index) => `
-        <div class="unit-topic">
-          <p><strong>${tr(name)}</strong> · ${tr(explanation)}</p>
-          <p>${tr(examples[currentModule][index])}</p>
-        </div>`).join("")}
-      <div class="participant-tip"><strong>${t("commitment")}</strong> · ${tr(unit.commitment)}</div>
-    </div>`;
+  el("manual").innerHTML = htmlUnit(unit);
 }
-
+function htmlUnit(unit) {
+  return '<div class="module-banner"><div class="banner-top"><span class="pill">'+t("module")+' '+numeral(currentModule+1)+'</span></div>'+
+  '<h2>'+tr(unit.title)+'</h2><div class="activity-entry"><button class="btn primary" type="button" data-case="'+currentModule+'" aria-haspopup="dialog">▶ '+t("launchTeams")+'</button><small>'+w("gameHint")+'</small></div>'+
+  '<p class="lede">'+tr(unit.summary)+'</p><p class="references">'+t("page")+' <bdi>'+unit.pages+'</bdi></p></div>'+
+  '<div class="section-card unit-content"><div class="section-header"><h3>'+t("explanation")+'</h3></div>'+
+  unit.topics.map(([name,body],i)=>'<div class="unit-topic"><p><strong>'+tr(name)+'</strong> · '+tr(body)+'</p><p>'+tr(examples[currentModule][i])+'</p>'+(currentModule===0?unitVisual(i):"")+'</div>').join("")+
+  '<div class="participant-tip"><strong>'+t("commitment")+'</strong> · '+tr(unit.commitment)+'</div></div>';
+}
 function showKnowledge(focus = false) {
-  const state = reviewStates[currentModule];
-  const questions = reviews[currentModule];
-  const q = questions[state.index];
-  const recorded = preferences.reviewScores[currentModule];
-  el("knowledge").innerHTML = `
-    <div class="section-header"><h3>${t("knowledge")}</h3>
-      <span class="pill">${Number.isInteger(recorded) ? `${t("completed")} <bdi>${numeral(recorded)} / ${numeral(questions.length)}</bdi>` : `${numeral(questions.length)} ${t("questions")}`}</span></div>
-    <p class="lede">${t("knowledgeHint")}</p>
-    <div id="knowledgeBody" style="margin-top:.7rem"></div>`;
+  const state = reviewStates[currentModule], questions = reviews[currentModule], q = questions[state.index];
+  const record = preferences.reviewScores[currentModule];
+  el("knowledge").innerHTML =
+    '<div class="section-header"><h3>'+t("knowledge")+'</h3><span class="pill">'+(Number.isInteger(record)? numeral(record)+" / "+numeral(questions.length) : numeral(questions.length)+" "+t("questions"))+'</span></div>'+
+    '<div id="knowledgeBody"></div>';
   const body = el("knowledgeBody");
-  if (!q) {
-    const total = correctCount(questions, state.answers);
-    body.innerHTML = `<div class="quiz-summary"><h4 tabindex="-1">${t("reviewResult")} · <bdi>${numeral(total)} / ${numeral(questions.length)}</bdi></h4>
-      <button type="button" class="btn" data-review-retry>${t("retry")}</button></div>`;
+  if (q) {
+    body.innerHTML = '<div class="q-card"><span class="q-scenario">'+t("question")+' '+numeral(state.index+1)+' '+t("of")+' '+numeral(questions.length)+'</span><p class="q-text" tabindex="-1">'+tr(q.prompt)+'</p><div class="options-list">'+
+      q.options.map((option,i)=>'<button type="button" class="opt-btn" data-review-choice="'+i+'">'+tr(option)+'</button>').join("")+'</div></div>';
   } else {
-    const picked = state.answers[state.index];
-    const answered = picked !== undefined;
-    const right = picked === q.correct;
-    body.innerHTML = `
-      <div class="quiz-dots" aria-hidden="true">${questions.map((item, index) => {
-        const answer = state.answers[index];
-        const status = answer !== undefined ? (answer === item.correct ? "ok" : "no") : index === state.index ? "current" : "";
-        return `<i class="q-dot ${status}"></i>`;
-      }).join("")}</div>
-      <div class="q-card">
-        <span class="q-scenario">${t("question")} ${numeral(state.index+1)} ${t("of")} ${numeral(questions.length)}</span>
-        <p class="q-text" tabindex="-1">${tr(q.prompt)}</p>
-        <div class="options-list">${q.options.map((option,index) => `
-          <button type="button" class="opt-btn ${answered && index === q.correct ? "correct" : answered && index === picked ? "wrong" : ""}" data-review-choice="${index}" ${answered ? "disabled" : ""}>${tr(option)}</button>`).join("")}</div>
-        ${answered ? `<p class="q-feedback ${right ? "ok" : "no"}" tabindex="-1"><strong>${t(right ? "correct" : "review")}</strong> · ${tr(q.feedback)}</p>
-          <div class="quiz-nav-row"><button type="button" class="btn-next" data-review-next>${t(state.index + 1 === questions.length ? "showScore" : "next")}</button></div>` : ""}
-      </div>`;
+    body.innerHTML = '<div class="quiz-summary"><h4 tabindex="-1">'+t("reviewResult")+' · <bdi>'+numeral(record)+' / '+numeral(questions.length)+'</bdi></h4><p>'+w("choosePath")+'</p><div class="path-options">'+
+      ["reflect","situations"].map(p=>'<button type="button" class="btn '+(personalPaths[currentModule]===p?"primary":"")+'" data-path="'+p+'" aria-pressed="'+(personalPaths[currentModule]===p)+'">'+w(p)+'</button>').join("")+
+      '</div><details class="review-explain"><summary>'+t("details")+'</summary>'+questions.map((item,i)=>'<p><strong>'+numeral(i+1)+'. '+tr(item.prompt)+'</strong><br>'+tr(item.options[item.correct])+' · '+tr(item.feedback)+'</p>').join("")+'</details><button type="button" class="btn" data-review-retry>'+t("retry")+'</button></div>';
   }
-  if (focus) body.querySelector(".q-feedback, .quiz-summary h4")?.focus({preventScroll:true});
-  if (focus && q && state.answers[state.index] === undefined) body.querySelector(".q-text").focus({preventScroll:true});
+  if (focus) body.querySelector("[tabindex]")?.focus({preventScroll:true});
+}
+function showUnitReflection(move = false) {
+  const path = personalPaths[currentModule], panel = el("unitReflection");
+  panel.hidden = !path;
+  if (!path) return;
+  const exercise = practicalReflections[currentModule], draft = reflectionDrafts[currentModule];
+  const title = '<div class="section-header"><h3 id="reflectionTitle" tabindex="-1">'+w(path)+'</h3></div>';
+  panel.innerHTML = title + (path === "situations" ?
+    '<p class="lede">'+tr(pair("اقرأ الموقف، طبّق أداة من نقاش التدريب بصوتك، وبعدين افتح مثال التطبيق.","Read the situation, apply a tool from the training aloud, then reveal an example."))+'</p><div class="case-reflection-grid">'+
+    exercise.cases.map((o,i)=>'<article class="case-reflection"><h4>'+tr(o.title)+'</h4><p>'+tr(o.story)+'</p><p><strong>'+tr(o.prompt)+'</strong></p><details><summary>'+tr(pair("شوف مثال تطبيق","Reveal an application example"))+'</summary><p>'+tr(situationActions[currentModule][i])+'</p></details></article>').join("")+'</div>'
+    : '<div class="reflection-box"><p class="lede">'+t("reflectionPrivacy")+'</p><label for="reflectionSituation">'+t("personalSituation")+'</label><textarea id="reflectionSituation" data-reflection-field="situation" maxlength="2000" placeholder="'+t("personalSituationHint")+'">'+escape(draft.situation)+'</textarea><label for="reflectionPlan">'+t("personalPlan")+'</label><textarea id="reflectionPlan" data-reflection-field="plan" maxlength="2000" placeholder="'+t("personalPlanHint")+'">'+escape(draft.plan)+'</textarea><p class="participant-tip">'+tr(exercise.idea)+'</p></div>');
+  if(move){panel.querySelector("h3").focus({preventScroll:true});panel.scrollIntoView({block:"start"});}
+}
+const situationActions = [
+ [pair("أوقف الرسالة وأسأل: «شو الأولوية الجديدة، وأي جزء من العرض بنقدر نحتفظ فيه؟»","Hold the message and ask: “What’s the new priority, and what can we keep from the presentation?”"),pair("أسكّت التنبيهات وأعيد المطلوب بصوتي: «قبل الإرسال مين بيراجع الملف؟»","Mute notifications and recap aloud: “Who reviews the file before it goes out?”")],
+ [pair("الحقيقة إنه طلب نحكي بعدين. أسأله: «متى مناسب نحكي، وفي نقطة تحب أجهّزها؟»","The fact is that they asked to speak later. Ask: “When would suit you, and what should I prepare?”"),pair("ألاحظ إني قاطعته وأرجع له الدور: «كمّل، وين بتتوقع يصير ضغط على فريقك؟»","Notice the interruption, and hand back the floor: “Go on. Where do you expect pressure on your team?”")],
+ [pair("أوقف قبل الإرسال، أتأكد كيف صارت المراجعة، وأراجع الملف مع الشخص المعني قبل أي تعليق للمجموعة.","Pause before sending, check how the review happened, and review the file with the person involved before posting to the group."),pair("أسمّي المهارة: تبسيط الأرقام. أطلب أشوف مثال وأتدرّب عليه في تقريري الجاي.","Name the skill: simplifying figures. Ask for an example and practise it in my next report.")]
+];
+
+
+const lesson = (a,e,ar,en)=>[pair(a,e),pair(ar,en)];
+const focusLessons = [
+ lesson("كسر السلوك التلقائي","Breaking automatic behavior","أميّز الموقف عن تفسيري وشعوري قبل ما أردّ.","Separate what happened from my interpretation and feelings before reacting."),
+ lesson("نقطتا التدخّل","Two intervention points","أختبر تفسيري أول، وبعدين أراجع أثر ردّي قبل ما أتصرّف.","Check my interpretation first, then consider the impact before acting."),
+ lesson("التركيز بدل تبديل المهام","Attention over task-switching","أخفّف التنقّل بين المهام لما تكون الدقّة مهمّة.","Reduce task-switching when accuracy matters."),
+ lesson("اللقطة الذهنية","Mental snapshot","ألاحظ شو عم بصير وشو عم بفكّر وأحسّ بهاللحظة.","Notice what’s happening, what I’m thinking, and what I’m feeling in the moment."),
+ lesson("الذات الطبيعية والأنا","The Natural Self and the Ego Self","أتعامل بفضول مع الاعتراض قبل ما أدافع عن رأيي.","Get curious about an objection before defending my view."),
+ lesson("الوعي الاجتماعي","Social awareness","ألاحظ إشارة الطرف الثاني وأتحقّق من معناها بسؤال مفتوح.","Notice the other person’s cues and check their meaning with an open question."),
+ lesson("التشوّهات المعرفية","Cognitive distortions","أنتبه لقراءة الأفكار أو التعميم قبل ما أتعامل معهم كحقائق.","Catch mind reading and overgeneralizing before I treat them as facts."),
+ lesson("حقيقة أم قصة؟","Fact or story?","أفرّق بين اللي صار والنيّة اللي افترضتها.","Separate what happened from the intention I assumed."),
+ lesson("خريطة المشاعر","Emotional map","أسمّي شعوري وألاحظ مستوى طاقته قبل الردّ.","Name my feeling and notice its activation before I respond."),
+ lesson("إدارة شعور الغضب","Managing anger","أتحقّق إذا اتفقنا أصلًا على المطلوب قبل ما أردّ.","Check whether we agreed on the expectation before I respond."),
+ lesson("إدارة الخوف","Managing fear","أراجع الدليل وأحضّر للي بقدر أتحكّم فيه.","Check the evidence and prepare for what I can control."),
+ lesson("الذنب والإصلاح","Guilt and repair","أصلّح أثر الخطأ بدل ما أوقف عند لوم حالي.","Repair the impact of a mistake instead of stopping at self-blame."),
+ lesson("STOP ودائرة السيطرة","STOP and locus of control","أرتّب الحقائق والمشاعر والخيارات وبعدين أختار خطوة ضمن سيطرتي.","Organize facts, feelings and options, then choose an action I control.")
+];
+const diagnostic = [
+ [0,1,["ما وصلك ردّ. فكّرت إن زميلك مش مهتم وانزعجت. أي جزء هو التفسير؟","You got no reply, thought your colleague didn’t care, and felt annoyed. Which part is the interpretation?"],[["الرسالة ظلّت بلا ردّ","The message went unanswered"],["زميلي مش مهتم","My colleague doesn’t care"],["انزعجت من السكوت","I felt annoyed by the silence"]]],
+ [1,2,["زميلك ما سلّم بالوقت. قبل ما تعتمد أول تفسير، شو بتسأل حالك؟","A colleague missed a deadline. Before settling on your first interpretation, what do you ask?"],[["كيف أوضّح أثر التأخير؟","How can I explain the impact?"],["متى أنسب وقت أحكي معه؟","When is a good time to talk?"],["شو بعرف، وشو تفسير ثاني ممكن؟","What do I know, and what else could explain it?"]]],
+ [1,0,["تضايقت من رسالة وجهّزت ردّك. عند نقطة التدخّل الثانية، شو بتراجع؟","A message upset you and you’ve drafted a reply. At the second intervention point, what do you check?"],[["شو أثر ردّي، وفي رد أنسب؟","What will my reply do, and is there a better one?"],["شو التفسير اللي خطر ببالي أول؟","What interpretation first came to mind?"],["شو المعلومة اللي ناقصة بالقصة؟","What information am I missing?"]]],
+ [2,1,["بتراجع الأرقام وبتجاوب على رسائل بنفس الوقت. شو أثر التبديل بين المهمّتين؟","You’re checking figures and replying to messages. What’s the effect of switching between the two?"],[["بخفّ الوقت اللي بحتاجه لأرجع للمهمة","It takes me less time to resume the task"],["بضطر أرجّع انتباهي كل مرة للمهمة","I have to refocus on the task each time"],["بصير التحقق من الأرقام أسهل","It gets easier to verify the figures"]]],
+ [3,2,["بتاخد لقطة ذهنية بنص حوار متوتّر. شو بتلاحظ أول؟","You take a mental snapshot in a tense conversation. What do you notice first?"],[["شو بدي أوصّل بالنهاية","What I want to get across in the end"],["شو كنت متوقّع من الطرف الثاني","What I expected from the other person"],["شو عم بصير وشو حاسس وفكري وين","What’s happening, what I feel, and where my mind is"]]],
+ [4,0,["زميلك اعترض على اقتراحك. أي ردّ أقرب للذات الطبيعية (Natural Self)؟","A colleague challenges your proposal. What response best reflects the Natural Self?"],[["أسأله شو المخاطرة اللي شايفها قبل ما أدافع","Ask what risk they see before I defend my view"],["أشرح أسباب اختياري وبعدين أفتح النقاش","Explain my reasoning and then open the discussion"],["أعرض دليل بيدعم رأيي وأطلب تعليقه","Present supporting evidence and ask what they think"]]],
+ [5,1,["الموظف سكت بعد ملاحظتك. كيف بتطبّق الوعي الاجتماعي؟","An employee goes quiet after your feedback. How do you practise social awareness?"],[["أعيد شرح الملاحظة بأمثلة أوضح","Explain my feedback again with clearer examples"],["ألاحظ السكوت وأسأل كيف وصلته الملاحظة","Notice the silence and ask how the feedback landed"],["أعطيه وقت وأتفق معه على متابعة","Give them time and arrange a follow-up"]]],
+ [6,2,["بعد اجتماع ساكت، فكّرت: «أكيد الفريق مش مقتنع فيي». شو النمط؟","After a quiet meeting, you think, ‘The team clearly has no confidence in me.’ Which pattern is this?"],[["التنبّؤ بنتيجة","Predicting an outcome"],["التعميم من موقف واحد","Generalizing from one event"],["قراءة أفكار الآخرين","Reading other people’s minds"]]],
+ [6,0,["زميل أخطأ بتقرير واحد، فقلت: «تقاريره دايمًا فيها أخطاء». شو النمط؟","A colleague makes a mistake in one report, and you think, ‘Their reports always have errors.’ Which pattern is this?"],[["التعميم من موقف واحد","Generalizing from one event"],["التهويل وتوقّع الأسوأ","Magnifying the worst case"],["فرض توقّع جامد","Imposing a rigid expectation"]]],
+ [7,1,["أي عبارة بتقدر تتحقّق منها من دون تفسير النوايا؟","Which detail could you verify without interpreting intentions?"],[["زميلي كان بده يحرجني","My colleague meant to embarrass me"],["زميلي قال إن الموعد مش واضح","My colleague said the deadline was unclear"],["زميلي ما كان واثق بالخطة","My colleague had no confidence in the plan"]]],
+ [8,2,["قبل العرض، قلبك سريع ومش مرتاح. وين بتحط الشعور على الخريطة؟","Before presenting, your heart is racing and you feel uneasy. Where does that feeling sit on the map?"],[["غير مريح وطاقة منخفضة","Unpleasant, low activation"],["مريح وطاقة عالية","Pleasant, high activation"],["غير مريح وطاقة عالية","Unpleasant, high activation"]]],
+ [9,0,["غضبت لأن الشخص ما سلّم بالطريقة اللي توقعتها. شو الأنسب تتحقّق منه أول؟","You’re angry because someone didn’t deliver the way you expected. What’s most useful to check first?"],[["هل اتفقنا أصلًا على المطلوب؟","Did we actually agree on what was required?"],["كيف أرجع أوزّع الشغل بعد التأخير؟","How can I redistribute the work after the delay?"],["كيف أوضّح أهمية الالتزام للفريق؟","How can I explain why commitments matter?"]]],
+ [10,1,["خايف قبل العرض وبتتوقّع سؤال صعب. شو أول خطوة مفيدة؟","You’re anxious before presenting and expect a tough question. What’s a useful first step?"],[["أعيد تأكيد مدة العرض مع المنظّم","Confirm the presentation length with the organizer"],["أراجع الدليل وأحضّر لسؤال محتمل","Check the evidence and prepare for one likely question"],["أطلب من زميل رأيه بعد العرض","Ask a colleague for feedback after the talk"]]],
+ [11,2,["بعثت ملف فيه خطأ وندمت. شو بيساعدك تتعامل مع الذنب؟","You sent a file with an error and regret it. What helps you respond to guilt?"],[["آخذ لحظة وأكتب شو تعلّمت","Take a moment and note what I learned"],["أراجع شو خلّى الخطأ يمرّ","Review how the error got through unchecked"],["أسمّي أثر الخطأ وأصحّح الملف","Name the impact and correct the file"]]],
+ [12,0,["وقفت وراجعت أول تفسير ضمن STOP. شو بتعمل بخطوة الترتيب؟","In STOP, you’ve paused and reconsidered your first interpretation. What does Organize involve?"],[["أفرّق بين الحقائق والافتراضات والمشاعر والخيارات","Separate facts, assumptions, feelings and options"],["أختار ردّ يدعم هدفي وعلاقتي بالفريق","Choose a response that supports my goal and my team"],["أحدّد شو لازم أحضّر قبل النقاش القادم","Identify what I need to prepare for the next discussion"]]]
+];
+const loc = a => a[preferences.language === "ar" ? 0 : 1];
+let baselineIndex = 0;
+const baselineAnswers = [];
+const diagnosticHeading = pair("أنا حاب أطور حالي أكثر بمهارات الذكاء الاجتماعي، وبالأخص:","I’d like to develop my social intelligence skills, especially:");
+function missedLessons() {
+ const ranked=new Map();
+ diagnostic.forEach(([lessonId,correct],i)=>{
+  const tally=ranked.get(lessonId)??{id:lessonId,total:0,misses:0};
+  tally.total++; if(baselineAnswers[i]!==correct)tally.misses++;ranked.set(lessonId,tally);
+ });
+ return [...ranked.values()].filter(x=>x.misses).sort((a,b)=>b.misses/b.total-a.misses/a.total||b.misses-a.misses||a.id-b.id);
+}
+function renderBaseline(focus=false) {
+ const finished=baselineIndex===diagnostic.length;
+ const panel=el("manual");
+ panel.innerHTML='<div class="module-banner"><div class="banner-top"><span class="pill">'+t("before")+'</span></div><h2>'+w("pre")+'</h2><p class="lede">'+w("intro")+'</p></div><div class="section-card" id="baselineCard"></div>';
+ const card=el("baselineCard");
+ if(finished) {
+   const gaps=missedLessons();
+   const preferred=gaps.slice(0,4);
+   const resultsHtml=items=>items.map(({id})=>'<article><h4>'+tr(focusLessons[id][0])+'</h4><p>'+tr(focusLessons[id][1])+'</p></article>').join("");
+   card.innerHTML='<h3 tabindex="-1">'+(preferred.length?tr(diagnosticHeading):tr(pair("جاهز للتطبيق","Ready to practise")))+'</h3>'+
+     (preferred.length?'<div class="focus-list">'+resultsHtml(preferred)+'</div>':'<p class="lede">'+tr(pair("إجاباتك بهالتقييم ما بيّنت درس معيّن بحاجة لتركيز. اختار مهارة تحب تجرّبها بالتدريب.","Your answers did not point to a specific lesson needing more attention. Pick a skill you’d like to practise."))+'</p>')+
+     (gaps.length>4?'<details><summary>'+tr(pair("دروس إضافية للمراجعة","More lessons to revisit"))+'</summary><div class="focus-list">'+resultsHtml(gaps.slice(4))+'</div></details>':'')+
+     '<p class="lede">'+tr(pair("في بداية العرض، شارك المدرّب بأسماء الدروس اللي ظهرت عندك لتحديد وقت النقاش. النتيجة ما بتنرسل تلقائيًّا.","At the start, share the lesson names with your trainer to guide discussion. Results are not sent automatically."))+'</p>'+
+     '<div class="buttons turn-controls"><button class="btn primary" data-baseline-start type="button">'+t("startTraining")+'</button>'+
+     (preferred.length?'<button class="btn" data-copy-focus type="button">'+tr(pair("انسخ الدروس للمشاركة","Copy topics to share"))+'</button>':'')+
+     '<button class="btn" data-baseline-reset type="button">'+tr(pair("أعد التقييم القبلي","Retake assessment"))+'</button></div><p role="status" id="copyStatus"></p>';
+ } else {
+   const [, , prompt,choices] = diagnostic[baselineIndex];
+   const order=[[2,1,0],[1,0,2],[0,2,1]][baselineIndex%3];
+   card.innerHTML='<div class="quiz-dots" aria-hidden="true">'+diagnostic.map((_,i)=>'<i class="q-dot '+(i===baselineIndex?"current":i<baselineIndex?"ok":"")+'"></i>').join("")+'</div>'+
+    '<div class="q-card"><span class="q-scenario">'+t("question")+' '+numeral(baselineIndex+1)+' '+t("of")+' '+numeral(diagnostic.length)+'</span><p class="q-text" tabindex="-1">'+loc(prompt)+'</p><div class="options-list">'+
+    order.map(i=>'<button class="opt-btn" data-baseline-choice="'+i+'" type="button" aria-pressed="'+(baselineAnswers[baselineIndex]===i)+'">'+loc(choices[i])+'</button>').join("")+'</div>'+
+    (baselineIndex?'<div class="buttons turn-controls"><button class="btn" data-baseline-prev type="button">'+t("previous")+'</button></div>':'')+'</div>';
+ }
+ if(focus){const heading=card.querySelector("[tabindex]");heading?.focus({preventScroll:true});heading?.scrollIntoView({block:"nearest"});}
 }
 
-function renderBaseline(focus = false) {
-  const finished = baselineIndex === baselinePrompts.length;
-  const panel = el("manual");
-  panel.innerHTML = `<div class="module-banner">
-    <div class="banner-top"><span class="pill">${t("before")}</span></div>
-    <h2>${t("baseline")}</h2><p class="lede">${t("baselineIntro")}</p>
-  </div><div class="section-card" id="baselineCard"></div>`;
-  const card = el("baselineCard");
-  if (finished) {
-    const totals = modules.map((_, index) => baselineAnswers.filter(answer => answer === index).length);
-    const ordered = modules.map((_, i) => i).sort((a, b) => totals[b] - totals[a]);
-    const recommended = ordered.filter(index => totals[index] === totals[ordered[0]]);
-    const strengthQuestions = [baselineAnswers.indexOf(ordered[0])];
-    const secondArea = ordered.find(index => index !== ordered[0] && totals[index] > 0);
-    strengthQuestions.push(secondArea === undefined
-      ? baselineAnswers.lastIndexOf(ordered[0])
-      : baselineAnswers.indexOf(secondArea));
-    card.innerHTML = `<div class="section-header"><h3 tabindex="-1">${t(recommended.length > 1 ? "baselineResults" : "baselineResult")}</h3></div>
-      ${recommended.map(index => `<div class="unit-topic">
-        <p><strong>${t("module")} ${numeral(index + 1)} · ${tr(modules[index].title)}</strong></p>
-        <ul style="padding-inline-start:1.3rem">${focusTips[index].map(tip => `<li>${tr(tip)}</li>`).join("")}</ul>
-      </div>`).join("")}
-      <div class="unit-topic"><h4>${t("baselineStrengths")}</h4>
-        <p>${t("baselineStrengthsHint")}</p>
-        <ul style="padding-inline-start:1.3rem">${strengthQuestions.map(i => `<li>${baselineChoices[i][baselineAnswers[i]][preferences.language === "ar" ? 0 : 1]}</li>`).join("")}</ul>
-      </div>
-      <div class="unit-topic"><h4>${t("baselineScore")}</h4>
-        <p class="lede">${t("baselineScoreHint")}</p>
-        <ul style="padding-inline-start:1.3rem">${ordered.map(index => `<li>${t("module")} ${numeral(index + 1)} · ${tr(modules[index].title)} <strong><bdi>${numeral(Math.round(totals[index] * 100 / baselinePrompts.length))} / ${numeral(100)}</bdi></strong></li>`).join("")}</ul>
-      </div>
-      <div class="buttons" style="margin-top:1rem"><button class="btn primary" type="button" data-baseline-start>${t("startTraining")}</button>
-        <button class="btn" type="button" data-baseline-reset>${t("baselineAgain")}</button></div>`;
-  } else {
-    const choices = baselineChoices[baselineIndex];
-    const picked = baselineAnswers[baselineIndex];
-    card.innerHTML = `
-      <div class="quiz-dots" aria-hidden="true">${baselinePrompts.map((_, i) => `<i class="q-dot ${i === baselineIndex ? "current" : baselineAnswers[i] !== undefined ? "ok" : ""}"></i>`).join("")}</div>
-      <div class="q-card">
-        <span class="q-scenario">${t("question")} ${numeral(baselineIndex+1)} ${t("of")} ${numeral(baselinePrompts.length)}</span>
-        <p class="q-text" tabindex="-1">${tr(baselinePrompts[baselineIndex])}</p>
-        <div class="options-list">${[0,1,2].map(position => {
-          const index = (position + baselineIndex) % choices.length;
-          return `<button class="opt-btn baseline-option" aria-pressed="${picked === index}" data-baseline-choice="${index}" type="button">${choices[index][preferences.language === "ar" ? 0 : 1]}</button>`;
-        }).join("")}</div>
-        <div class="buttons" style="margin-top:.8rem">
-          ${baselineIndex ? `<button class="btn" type="button" data-baseline-prev>${t("previous")}</button>` : ""}
-          <button class="btn primary" type="button" data-baseline-next ${picked === undefined ? "disabled" : ""}>${t(baselineIndex + 1 === baselinePrompts.length ? "showScore" : "next")}</button>
-        </div>
-      </div>`;
-  }
-  if (focus) {
-    const heading = card.querySelector("[tabindex]");
-    heading.focus({preventScroll:true});
-    heading.scrollIntoView({block:"nearest"});
-  }
-}
 
-function showUnitReflection() {
-  const exercise = practicalReflections[currentModule];
-  const draft = reflectionDrafts[currentModule];
-  el("unitReflection").innerHTML = `
-    <div class="section-header"><h3 id="reflectionTitle">${t("practicalCases")}</h3></div>
-    <p class="lede">${t("reflectIntro")}</p>
-    <div class="case-reflection-grid">${exercise.cases.map(item => `
-      <article class="case-reflection">
-        <h4>${tr(item.title)}</h4>
-        <p>${tr(item.story)}</p>
-        <p><strong>${tr(item.prompt)}</strong></p>
-      </article>`).join("")}</div>
-    <div class="reflection-box">
-      <h4>${t("reflectionTitle")}</h4>
-      <p class="lede">${t("reflectionPrivacy")}</p>
-      <label for="reflectionSituation">${t("personalSituation")}</label>
-      <textarea id="reflectionSituation" data-reflection-field="situation" maxlength="2000" placeholder="${t("personalSituationHint")}">${escape(draft.situation)}</textarea>
-      <label for="reflectionPlan">${t("personalPlan")}</label>
-      <textarea id="reflectionPlan" data-reflection-field="plan" maxlength="2000" placeholder="${t("personalPlanHint")}">${escape(draft.plan)}</textarea>
-      <p class="participant-tip">${tr(exercise.idea)}</p>
-    </div>`;
+const sequence = (name,story,items,slots) => ({name,story,items,slots,key:items.map((_,i)=>i),kind:"sequence"});
+const board = (name,story,items,slots,key,kind) => ({name,story,items,slots,key,kind});
+const gameSets = [
+  [
+    [
+      sequence(pair("ركّب دورة السلوك","Build the behavior cycle"),pair("زميلك تأخّر على تسليم ملف مشترك.","A colleague missed the shared file deadline."),[
+        pair("فات موعد التسليم","The deadline passed"),pair("قلت: مش مهتم","I assumed they didn’t care"),pair("انزعجت","I felt annoyed"),pair("بعثت رسالة حادّة","I sent a sharp message"),pair("الزميل صار دفاعي","They got defensive")],cycleSteps),
+      sequence(pair("ركّب دورة السلوك","Build the behavior cycle"),pair("مديرك طلب تغيير جزء من العرض بآخر لحظة.","Your manager requested a last-minute change."),[
+        pair("المدير طلب تعديل","The manager requested a change"),pair("قلت: شغلنا راح","I assumed our work was wasted"),pair("حسّيت بالإحباط","I felt discouraged"),pair("ردّيت بنبرة حادّة","I answered sharply"),pair("النقاش صار أصعب","The discussion got harder")],cycleSteps)
+    ],
+    [
+      sequence(pair("ثبّت نقطتي التدخّل","Place the intervention markers"),pair("حطّ كل وقفة بالمكان اللي بتكسر فيه الدورة.","Place each pause where it breaks the cycle."),[
+        pair("أتحقّق من تفسيري","Check my interpretation"),pair("أختار نبرة أهدى","Choose a calmer tone")],[pair("بين الموقف والفكرة","Between event and thought"),pair("بين الشعور والتصرّف","Between feeling and action")]),
+      sequence(pair("ثبّت نقطتي التدخّل","Place the intervention markers"),pair("حطّ كل وقفة بالمكان اللي بتكسر فيه الدورة.","Place each pause where it breaks the cycle."),[
+        pair("أفكّر بتفسير بديل","Consider another explanation"),pair("أختار ردّ يساعد الحوار","Choose a reply that helps the discussion")],[pair("بين الموقف والفكرة","Between event and thought"),pair("بين الشعور والتصرّف","Between feeling and action")])
+    ]
+  ],
+  [
+    [
+      board(pair("وصّل الفكرة باسمها","Connect the thinking patterns"),pair("اسحب خط من العبارة للتشوّه المعرفي المناسب.","Draw a line from each phrase to its distortion."),[
+        pair("أكيد شايفني مدير سيئ","They must think I’m a bad manager"),pair("كل تقاريره فيها مشاكل","Every report of theirs has problems"),pair("هاي الغلطة رح تضيّع كل الشغل","This error will ruin all our work")],
+        [pair("التهويل","Catastrophizing"),pair("قراءة الأفكار","Mind reading"),pair("التعميم","Overgeneralizing")],[1,2,0],"match"),
+      board(pair("وصّل الفكرة باسمها","Connect the thinking patterns"),pair("اسحب خط من العبارة للتشوّه المعرفي المناسب.","Draw a line from each phrase to its distortion."),[
+        pair("أكيد فكّر إني مو جاهز","They must think I’m unprepared"),pair("دائمًا بعترضوا علي","They always object to my ideas"),pair("إذا اتأخّرنا شوي رح نخسر كل إشي","If we’re late, we’ll lose everything")],
+        [pair("التعميم","Overgeneralizing"),pair("التهويل","Catastrophizing"),pair("قراءة الأفكار","Mind reading")],[2,0,1],"match")
+    ],
+    [
+      board(pair("لوّن الحقيقة والقصة","Color the facts and stories"),pair("حط كل بطاقة بالساحة المناسبة عشان تاخد لونها.","Place each tile in its zone to give it a color."),[
+        pair("الزميل قال: الموعد ضيّق","A colleague said: the deadline is tight"),pair("قَصده يحرجني","They meant to embarrass me"),pair("موظفة سكتت بعد الملاحظة","An employee went quiet after feedback"),pair("هي رافضة النصيحة","She rejects the advice")],
+        [pair("حقيقة تُلاحظ","Observable fact"),pair("قصة افترضتها","Assumed story")],[0,1,0,1],"sort"),
+      board(pair("لوّن الحقيقة والقصة","Color the facts and stories"),pair("حط كل بطاقة بالساحة المناسبة عشان تاخد لونها.","Place each tile in its zone to give it a color."),[
+        pair("وصلني ردّ: منحكي بعدين","The reply said: let’s talk later"),pair("هو مش مهتم بالفكرة","They don’t care about the idea"),pair("انتهى العرض بدون أسئلة","The presentation ended without questions"),pair("ولا حدا اقتنع","Nobody was convinced")],
+        [pair("حقيقة تُلاحظ","Observable fact"),pair("قصة افترضتها","Assumed story")],[0,1,0,1],"sort")
+    ]
+  ],
+  [
+    [
+      board(pair("حطّ البطاقة بدائرة السيطرة","Sort into circles of control"),pair("جهّز حالك قبل العرض. وزّع البطاقات بين الدائرتين.","Prepare for a presentation. Sort the tiles into the two circles."),[
+        pair("أتمرّن على شرح الأرقام","Rehearse explaining the figures"),pair("رأي الناس بطرحي","What people think of my delivery"),pair("أرتّب نبرتي قبل الرد","Steady my tone before replying"),pair("أي أسئلة رح يسألوا","Which questions people ask")],
+        [pair("ضمن سيطرتي","In my control"),pair("خارج سيطرتي","Outside my control")],[0,1,0,1],"circles"),
+      board(pair("حطّ البطاقة بدائرة السيطرة","Sort into circles of control"),pair("بعد خطأ بالشغل، وزّع البطاقات بين الدائرتين.","After a mistake at work, sort the tiles into the two circles."),[
+        pair("أصلّح النسخة وأتابع","Correct the file and follow up"),pair("كيف رح يحكموا علي","How others will judge me"),pair("أسأل كيف صارت المراجعة","Ask how the review was done"),pair("ردّة فعل الطرف الثاني","How the other person reacts")],
+        [pair("ضمن سيطرتي","In my control"),pair("خارج سيطرتي","Outside my control")],[0,1,0,1],"circles")
+    ],
+    [
+      sequence(pair("شغّل إشارة STOP","Build the STOP signal"),pair("تكرّر خطأ وكنت ناوي تبعت تعليق غاضب.","A mistake recurred and you were about to send an angry message."),[
+        pair("أبعد إيدي عن الإرسال","Take my hand off Send"),pair("أراجع أول تفسير","Recheck my first interpretation"),pair("أفصل الحقائق عن الافتراضات","Separate facts from assumptions"),pair("أراجع الملف مع المعني","Review the file with the person involved")],
+        [pair("S · توقّف","S · Step Back"),pair("T · فكّر مجدّدًا","T · Think Again"),pair("O · رتّب","O · Organize"),pair("P · تصرّف","P · Proceed")]),
+      sequence(pair("شغّل إشارة STOP","Build the STOP signal"),pair("قبل العرض، فكرت إن أي سؤال صعب رح يخربه.","Before presenting, you thought one tough question would ruin it."),[
+        pair("آخذ نفس وأوقف لحظة","Pause and take a breath"),pair("أراجع توقّعي عن الفشل","Reconsider my prediction of failure"),pair("أفرّق بين الدليل والخوف","Separate evidence from fear"),pair("أتدرّب على جواب محتمل","Rehearse an answer to a likely question")],
+        [pair("S · توقّف","S · Step Back"),pair("T · فكّر مجدّدًا","T · Think Again"),pair("O · رتّب","O · Organize"),pair("P · تصرّف","P · Proceed")])
+    ]
+  ]
+];
+const gameDebrief = [
+ pair("وين كان التدخّل الأسهل: قبل اعتماد التفسير ولا قبل التصرّف؟","Where was it easier to intervene: before interpreting or before acting?"),
+ pair("أي عبارة حسبناها حقيقة وطلعت تفسير؟ كيف ممكن نتحقّق منها؟","What did we mistake for a fact? How could we check it?"),
+ pair("شو تغيّر لما ركّزنا على خطوة ضمن سيطرتنا؟","What changes when we focus on an action we control?")
+];
+let game = null, activeCase = null, gesture = null;
+const teams = ["right","left"];
+const teamLabel = i => t(teams[i]);
+const activeBoard = () => gameSets[activeCase][game.stage][game.turn];
+const activeAnswers = () => game.placements[game.stage][game.turn];
+const teamScore = i => {
+ let right=0,total=0;
+ game.placements.forEach((stage,n)=>{const key=gameSets[activeCase][n][i].key; total+=key.length; right+=key.filter((target,j)=>stage[i][j]===target).length;});
+ return Math.round(100*right/total);
+};
+function openCase(index, launcher=null) {
+ if (!gameSets[index]) return;
+ const prior = game?.launcher;
+ activeCase=index; gesture=null;
+ game={stage:0,turn:0,selected:null,done:false,ready:false,launcher:launcher??prior??null,
+ placements:gameSets[index].map(stage=>stage.map(b=>b.items.map(()=>null)))};
+ drawGame();
+ if(!activity.open){activity.showModal();document.body.classList.add("activity-open");}
+ activity.scrollTop=0;
+ el("caseTitle").focus({preventScroll:true});
 }
-
-function showCases() {
-  const previous = preferences.scores[roundKey(currentModule)];
-  const saved = Array.isArray(previous) && previous.length
-    ? `<small>${t("completed")} <bdi>${previous.map(numeral).join(" / ")}</bdi></small>` : "";
-  el("practice").innerHTML = `
-    <div class="section-header"><h3>${t("activityLink")}</h3></div>
-    <div class="case-card">
-      <p>${t("activityIntro")}</p>
-      <div class="buttons"><button class="btn primary" type="button" data-case="${currentModule}" aria-haspopup="dialog">${t("launchTeams")}</button>${saved}</div>
-    </div>`;
+function drawGame() {
+ if (!game) return;
+ const b=game.done?null:activeBoard();
+ el("caseHeader").innerHTML='<div><span class="pill">'+t("module")+' '+numeral(activeCase+1)+'</span><h2 tabindex="-1" id="caseTitle">'+t("activity")+'</h2></div><div class="buttons"><button class="btn" type="button" id="screenFull">'+el("full").textContent+'</button><button class="btn" type="button" data-reset>'+t("reset")+'</button><button class="btn" type="button" data-close>'+t("back")+'</button></div><span role="status" id="screenStatus"></span>';
+ el("caseStory").textContent=b?tr(b.story):tr(pair("انتهت أدوار الفريقين.","Both teams finished their turns."));
+ el("roundHelp").textContent=w("gameHint");
+ el("arena").innerHTML=teams.map((side,i)=>'<section class="game-team '+side+' '+(!game.done&&game.turn===i?"on":"")+'"><h3>'+teamLabel(i)+'</h3><p>'+ (game.done? numeral(teamScore(i))+" / "+numeral(100):game.turn===i?tr(pair("دوركم على الشاشة","Your turn at the screen")):tr(pair("استنّوا دوركم","Wait for your turn")))+'</p></section>').join("");
+ const out=el("results");
+ if(game.done){
+   const right=teamScore(0),left=teamScore(1);
+   out.innerHTML='<div class="game-board"><h3 id="gameTitle" tabindex="-1">'+t("results")+'</h3><p>'+ (right===left?t("join"):"🏆 "+t("winner")+" · "+teamLabel(right>left?0:1))+'</p><p>'+tr(gameDebrief[activeCase])+'</p><details><summary>'+tr(pair("شوف التركيب الصحيح بعد النقاش","Reveal solutions after discussion"))+'</summary><div class="focus-list">'+gameSets[activeCase].map(stage=>stage.map((board,i)=>'<article><h4>'+teamLabel(i)+' · '+tr(board.name)+'</h4>'+board.items.map((item,k)=>'<p>'+tr(item)+' · <strong>'+tr(board.slots[board.key[k]])+'</strong></p>').join("")+'</article>').join("")).join("")+'</div></details></div>';
+   return;
+ }
+ if(!game.ready) {
+   out.innerHTML='<div class="game-board game-ready"><h3 id="gameTitle" tabindex="-1">'+teamLabel(game.turn)+' · '+tr(b.name)+'</h3><p>'+tr(pair("يطلع لاعب واحد من هالفريق. لما يجهز، يلمس زر ابدأ.","One player from this team steps up. Tap Start when ready."))+'</p><button type="button" class="btn primary" data-game-start>'+tr(pair("ابدأ الدور","Start turn"))+'</button></div>';
+   return;
+ }
+ const answers=activeAnswers(), taken=i=>answers.some(a=>a===i);
+ const h = b.kind==="match" ? pair("اسحب من البطاقة للهدف عشان توصلهم بخط. بتقدر كمان تلمس البطاقة وبعدين الهدف.","Drag from a tile to its target to draw a line. You can also tap the tile, then the target.") : pair("اسحب البطاقة لمكانها، أو المسها وبعدين المس المكان.","Drag the tile to its place, or tap the tile and then its destination.");
+ const orders={2:[1,0],3:[1,2,0],4:[2,0,3,1],5:[3,0,4,1,2]};
+ const cards=orders[b.items.length].map(i=>({x:b.items[i],i}));
+ out.innerHTML='<div class="game-board"><div class="board-heading"><div><p class="lede">'+teamLabel(game.turn)+' · <bdi dir="ltr">'+numeral(game.stage+1)+' / '+numeral(gameSets[activeCase].length)+'</bdi></p><h3 id="gameTitle" tabindex="-1">'+tr(b.name)+'</h3></div><strong>'+numeral(answers.filter(a=>a!==null).length)+' / '+numeral(answers.length)+'</strong></div><p>'+tr(h)+'</p>'+
+ '<div class="board-layout '+b.kind+'"><svg class="game-links" aria-hidden="true"></svg><div class="tile-bank">'+cards.map(({x,i})=>
+ '<button type="button" class="game-tile" data-tile="'+i+'" aria-pressed="'+(game.selected===i)+'">'+tr(x)+(b.kind!=="match"&&answers[i]!==null?'<small>↳ '+tr(b.slots[answers[i]])+'</small>':'')+'</button>').join("")+
+ '</div><div class="tile-targets">'+b.slots.map((slot,i)=>'<button type="button" class="game-target tone-'+(i%4)+'" data-target="'+i+'"><b>'+tr(slot)+'</b>'+
+ ((b.kind!=="match"&&taken(i))?answers.map((target,n)=>target===i?'<span class="placed">'+tr(b.items[n])+'</span>':"").join(""):'')+'</button>').join("")+
+ '</div></div><p class="game-status" role="status">'+(game.selected===null?"":tr(pair("البطاقة المختارة: ","Selected tile: "))+tr(b.items[game.selected]))+'</p><button type="button" class="btn primary" data-game-submit '+(answers.includes(null)?"disabled":"")+'>'+tr(game.turn===1&&game.stage+1===gameSets[activeCase].length?pair("سلّم واعرض النتيجة","Submit and show results"):pair("سلّم وبدّل الدور","Submit and switch turns"))+'</button></div>';
+ requestAnimationFrame(drawLinks);
 }
-
-function showRound() {
-  if (activeCase === null) return;
-  el("caseHeader").innerHTML = `
-    <div class="case-head">
-      <div class="case-bar"><span class="round-note">${t("module")} ${numeral(activeCase + 1)} · ${t("activity")}</span>
-        <div class="buttons"><button class="btn" id="screenFull" type="button">${t(document.fullscreenElement ? "exit" : "full")}</button>
-        <button class="btn" type="button" data-reset>${t("reset")}</button><button class="btn" type="button" data-close>${t("back")}</button></div>
-      </div>
-      <h2 id="caseTitle" tabindex="-1">${tr(modules[activeCase].title)}</h2><p class="status" id="screenStatus" role="status"></p>
-    </div>`;
-  el("caseStory").textContent = t("activityIntro");
-  el("roundHelp").textContent = t("privacy");
-  el("arena").innerHTML = sides().map(side => `<section id="team-${side}" class="team ${side}" dir="${direction()}" aria-label="${t(side)}"></section>`).join("");
-  sides().forEach(side => showTeam(side));
-  showResults();
-  updateTimer();
+function drawLinks() {
+ const layout=activity.querySelector(".board-layout.match"),svg=layout?.querySelector("svg");
+ if(!layout || !svg || !game?.ready || game.done) return;
+ const box=layout.getBoundingClientRect();
+ if(!box.width || !box.height) return;
+ svg.setAttribute("viewBox","0 0 "+box.width+" "+box.height);
+ svg.replaceChildren();
+ function point(node,otherX) {const r=node.getBoundingClientRect(),mid=r.x+r.width/2;return [(otherX>mid?r.right:r.left)-box.x,r.y+r.height/2-box.y];}
+ function line(from,to,stroke,dash=false){const p=document.createElementNS("http://www.w3.org/2000/svg","line");for(const [k,v] of Object.entries({x1:from[0],y1:from[1],x2:to[0],y2:to[1],stroke,"stroke-width":4,"stroke-linecap":"round"}))p.setAttribute(k,v);if(dash)p.setAttribute("stroke-dasharray","8 5");svg.append(p);}
+ const colors=["#057c99","#925600","#6a44b4","#15724d"];
+ activeAnswers().forEach((target,i)=>{if(target!==null) {
+   const a=layout.querySelector('[data-tile="'+i+'"]'), b=layout.querySelector('[data-target="'+target+'"]');
+   line(point(a,b.getBoundingClientRect().x),point(b,a.getBoundingClientRect().x),colors[target%4]);
+ }});
+ if(gesture?.moved) line(point(layout.querySelector('[data-tile="'+gesture.i+'"]'),gesture.x),[gesture.x-box.x,gesture.y-box.y],"#334d6e",true);
 }
-
-function updateTimer() {
-  const ready = round && !isComplete() && sides().every(side => round[side].index >= unitQuestions(side).length);
-  el("timer").hidden = !ready;
-  const remaining = timerDeadline ? Math.max(0, Math.ceil((timerDeadline - Date.now()) / 1000)) : null;
-  el("startTimer").textContent = t(remaining === null ? "timerStart" : "timerAgain");
-  el("timerValue").textContent = remaining === null ? "" : numeral(remaining) + " s";
-  el("timerEnd").textContent = remaining === 0 ? t("timerOver") : "";
-  if (!ready || remaining === 0) {
-    clearInterval(timerInterval);
-    timerInterval = null;
-  }
+function placeTile(i,j) {
+ const a=activeAnswers(),b=activeBoard();
+ if(!b.items[i]||!b.slots[j])return;
+ if(b.kind==="sequence"||b.kind==="match") a.forEach((target,k)=>{if(target===j)a[k]=null;});
+ a[i]=j;game.selected=null;drawGame();
+ const to=el("results").querySelector('[data-target="'+j+'"]');
+ to?.focus({preventScroll:true});
 }
-
-function resetTimer() {
-  clearInterval(timerInterval);
-  timerInterval = null;
-  timerDeadline = 0;
-}
-
-function showTeam(side) {
-  const game = unitActivities[activeCase];
-  const team = round[side];
-  const questions = unitQuestions(side);
-  const count = questions.length;
-  const stage = team.index;
-  const element = el("team-" + side);
-  const midpoint = stage === 3 && game.midpoint && !team.midpointDone;
-  const position = midpoint ? t("midpointTitle") : team.finished ? t("results") : stage === count ? t("write") : `${t("question")} ${numeral(stage + 1)} ${t("of")} ${numeral(count)}`;
-  element.innerHTML = `
-    <div class="team-head"><h3>${t(side)}</h3><span class="chip">${position}</span></div>
-    <div class="track" aria-hidden="true">${Array.from({length: count}, (_, i) => `<i class="${team.finished || i < stage ? "done" : i === stage ? "now" : ""}"></i>`).join("")}</div>
-    <div id="team-body-${side}"></div>`;
-  const body = el("team-body-" + side);
-  if (midpoint) {
-    body.innerHTML = `
-      <h3 class="question creative-title" tabindex="-1">${t("midpointTitle")}</h3>
-      <p class="creative-prompt">${tr(game.midpoint)}</p>
-      <p class="round-note">${t("midpointHint")}</p>
-      <textarea class="reflection" rows="1" maxlength="160" data-midpoint-note="${side}" aria-label="${t("writing")}" placeholder="${t("writing")}">${escape(team.midpointNote)}</textarea>
-      <div class="buttons"><button type="button" class="btn primary" data-midpoint-next="${side}">${t("midpointNext")}</button></div>`;
-    return;
-  }
-  if (stage === count) {
-    body.innerHTML = `
-      <h3 class="question creative-title" tabindex="-1">${t("write")}</h3>
-      <p class="creative-prompt">${tr(game.write)}</p>
-      <p class="round-note">${t("drawing")}</p>
-      <canvas class="draw" data-drawing="${side}" aria-label="${t("drawing")}"></canvas>
-      ${team.finished ? `
-        ${team.note.trim() ? `<p class="result-copy">${escape(team.note)}</p>` : ""}
-        <p class="feedback" role="status">${t("waitingTeam")}</p>` : `
-        <textarea class="reflection" rows="2" maxlength="360" data-note="${side}" aria-label="${t("writing")}" placeholder="${t("writing")}">${escape(team.note)}</textarea>
-        <div class="buttons creative-controls"><button type="button" class="btn" data-undo="${side}">${t("undo")}</button>
-        <button type="button" class="btn" data-clear="${side}">${t("clear")}</button>
-        <button type="button" class="btn primary" data-finish="${side}">${t("finish")}</button></div>`}`;
-    setupCanvas(side, !team.finished);
-    if (!team.finished) updateCreativeControls(side);
-    return;
-  }
-  const q = questions[stage];
-  const answered = team.answers.length > stage;
-  
-  const offset = (stage + (side === "right" ? 1 : 0)) % 3;
-  const options = [0, 1, 2].map(n => (n + offset) % 3);
-  body.innerHTML = `
-    ${q.context ? `<p class="case-story question-context">${tr(q.context)}</p>` : ""}
-    <h3 class="question" tabindex="-1">${tr(q.prompt)}</h3>
-    <div class="options">${options.map((index, position) => {
-      const picked = team.selected === index;
-      
-      return `<button class="option${picked ? " selected" : ""}" aria-pressed="${picked}" type="button" data-option="${index}" data-side="${side}" ${answered ? "disabled" : ""}>
-        <b aria-hidden="true">${numeral(position + 1)}</b><span>${tr(q.options[index])}</span></button>`;
-    }).join("")}</div>
-    ${answered ? `<p class="feedback" tabindex="-1"><strong>${t("locked")}</strong></p>` : ""}
-    <div class="buttons">${answered
-      ? `<button type="button" class="btn primary" data-next="${side}">${t(stage + 1 === count ? "write" : "next")}</button>`
-      : `<button type="button" class="btn primary" data-lock="${side}" ${team.selected === null ? "disabled" : ""}>${t(team.selected === null ? "waitingAnswer" : stage + 1 === count ? "lastQuestionLock" : "confirm")}</button>`}</div>`;
-}
-
-function showResults() {
-  el("results").replaceChildren();
-  if (!isComplete()) return;
-  const game = unitActivities[activeCase];
-  const totals = sides().map(score);
-  const tied = totals[0] === totals[1];
-  const winner = !tied ? sides()[totals[0] > totals[1] ? 0 : 1] : null;
-  sides().forEach((side, index) => {
-    const team = round[side];
-    const card = el("team-" + side);
-    card.classList.toggle("winner", side === winner);
-    const body = el("team-body-" + side);
-    body.innerHTML = `
-      <p class="score"><bdi>${numeral(totals[index])} / ${numeral(100)}</bdi></p>
-      ${winner ? `<p>${t(side === winner ? "winnerTeam" : "notWinner")}</p>` : ""}
-      ${team.midpointNote.trim() ? `<p class="result-copy"><strong>${t("midpointTitle")}</strong> · ${escape(team.midpointNote)}</p>` : ""}
-      ${team.note.trim() ? `<p class="result-copy">${escape(team.note).replace(/\n/g, "<br>")}</p>` : ""}
-      ${team.strokes.length ? `<canvas class="draw" data-drawing="${side}" aria-label="${t("drawing")}"></canvas>` : ""}
-      <details class="review"><summary>${t("details")}</summary><ol>${unitQuestions(side).map((q, i) => `
-        <li><strong>${team.answers[i] === q.correct ? "✓" : "×"} ${tr(q.prompt)}</strong><br>
-        ${t("answers")} · ${tr(q.options[q.correct])}<br>${tr(q.feedback)}</li>`).join("")}</ol></details>`;
-    if (team.strokes.length) setupCanvas(side, false);
-  });
-  el("results").innerHTML = `
-    <div class="result">
-      ${winner ? '<div class="celebrate" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>' : ""}
-      <h2 id="resultTitle" tabindex="-1">${tied ? t("join") : `${t("winner")} · ${t(winner)}`}</h2>
-      <div class="debrief"><strong>${t("debrief")}</strong><p>${tr(game.debrief)}</p></div>
-    </div>`;
-}
-
-function hasReflection(team) {
-  return Boolean(team.note.trim() || team.strokes.length);
-}
-
-function setupCanvas(side, enabled = true) {
-  const canvas = el("team-" + side).querySelector("canvas");
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-  const team = round[side];
-  canvas.width = 800;
-  canvas.height = 230;
-  const redraw = () => {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.strokeStyle = ctx.fillStyle = "#007980";
-    ctx.lineWidth = 5;
-    ctx.lineCap = ctx.lineJoin = "round";
-    for (const stroke of team.strokes) {
-      ctx.beginPath();
-      const [x, y] = stroke[0];
-      if (stroke.length === 1) {
-        ctx.arc(x * canvas.width, y * canvas.height, 2.5, 0, Math.PI * 2);
-        ctx.fill();
-        continue;
-      }
-      ctx.moveTo(x * canvas.width, y * canvas.height);
-      for (const [x, y] of stroke.slice(1)) ctx.lineTo(x * canvas.width, y * canvas.height);
-      ctx.stroke();
-    }
-  };
-  redraw();
-  if (!enabled) return;
-  let pointer = null;
-  let stroke;
-  function point(event) {
-    const box = canvas.getBoundingClientRect();
-    return [
-      Math.min(1, Math.max(0, (event.clientX - box.left) / box.width)),
-      Math.min(1, Math.max(0, (event.clientY - box.top) / box.height))
-    ];
-  }
-  canvas.addEventListener("pointerdown", event => {
-    if (pointer !== null || event.button !== 0) return;
-    pointer = event.pointerId;
-    canvas.setPointerCapture?.(pointer);
-    stroke = [point(event)];
-    team.strokes.push(stroke);
-    redraw();
-    updateCreativeControls(side);
-  });
-  canvas.addEventListener("pointermove", event => {
-    if (event.pointerId !== pointer) return;
-    stroke.push(point(event));
-    redraw();
-  });
-  const end = event => { if (event.pointerId === pointer) pointer = null; };
-  canvas.addEventListener("pointerup", end);
-  canvas.addEventListener("pointercancel", end);
-  canvas.addEventListener("lostpointercapture", end);
-}
-
-function updateCreativeControls(side) {
-  const panel = el("team-" + side);
-  const team = round[side];
-  const finish = panel.querySelector("[data-finish]");
-  const answered = hasReflection(team);
-  finish.disabled = !answered;
-  panel.querySelector("[data-undo]").disabled = !team.strokes.length;
-  panel.querySelector("[data-clear]").disabled = !team.strokes.length;
-}
-
-function openCase(index) {
-  activeCase = index;
-  round = makeRound();
-  resetTimer();
-  showRound();
-  if (!activity.open) {
-    if (typeof activity.showModal === "function") {
-      activity.showModal();
-    } else {
-      activity.setAttribute("data-fallback", "");
-      activity.setAttribute("open", "");
-    }
-    document.body.classList.add("activity-open");
-  }
-  activity.scrollTop = 0;
-  el("caseTitle").focus({preventScroll: true});
-}
-
-function render() {
-  header();
-  showModules();
-  showRound();
-}
-
-el("lang").addEventListener("click", () => {
-  preferences.language = preferences.language === "ar" ? "en" : "ar";
-  keep();
-  render();
+activity.addEventListener("click", e=>{
+ const btn=e.target.closest("button");
+ if(!btn||!game||btn.disabled)return;
+ if(btn.matches("[data-close]"))return activity.close();
+ if(btn.matches("#screenFull"))return toggleFullscreen();
+ if(btn.matches("[data-reset]")){if(confirm(t("resetConfirm")))openCase(activeCase);return;}
+ if(btn.matches("[data-game-start]")){game.ready=true;drawGame();el("gameTitle").focus({preventScroll:true});return;}
+ if(!game.ready||game.done)return;
+ if(btn.matches("[data-tile]")){
+   const i=Number(btn.dataset.tile);game.selected=game.selected===i?null:i;drawGame();
+   el("results").querySelector('[data-tile="'+i+'"]')?.focus({preventScroll:true});
+ }else if(btn.matches("[data-target]")&&game.selected!==null)placeTile(game.selected,Number(btn.dataset.target));
+ else if(btn.matches("[data-game-submit]")&&!activeAnswers().includes(null)){
+   if(game.turn===0)game.turn=1;
+   else if(game.stage+1<gameSets[activeCase].length){game.stage++;game.turn=0;}
+   else game.done=true;
+   game.ready=false;game.selected=null;
+   if(game.done){preferences.scores["touch-unit-"+activeCase]=[teamScore(0),teamScore(1)];keep();}
+   drawGame();el("gameTitle").focus({preventScroll:true});el("results").scrollIntoView({block:"nearest"});
+ }
 });
+activity.addEventListener("pointerdown",e=>{
+ const tile=e.target.closest("[data-tile]");
+ if(!tile||!e.isPrimary||e.button!==0)return;
+ gesture={i:Number(tile.dataset.tile),id:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,moved:false};
+ tile.setPointerCapture(e.pointerId);
+});
+activity.addEventListener("pointermove",e=>{
+ if(gesture?.id!==e.pointerId)return;
+ Object.assign(gesture,{x:e.clientX,y:e.clientY});
+ if(Math.hypot(gesture.x-gesture.x0,gesture.y-gesture.y0)>8)gesture.moved=true;
+ if(gesture.moved){
+   if(activeBoard().kind!=="match"){
+      let ghost=activity.querySelector(".drag-token");
+      if(!ghost){ghost=document.createElement("span");ghost.className="drag-token";ghost.setAttribute("aria-hidden","true");ghost.textContent=tr(activeBoard().items[gesture.i]);el("results").append(ghost);}
+      ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px";
+   }
+   activity.querySelectorAll(".game-target.hover").forEach(x=>x.classList.remove("hover"));
+   document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-target]")?.classList.add("hover");
+   drawLinks();
+ }
+});
+activity.addEventListener("pointerup",e=>{
+ if(gesture?.id!==e.pointerId)return;
+ const snap=gesture;gesture=null;
+ if(!snap.moved)return;
+ const target=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-target]");
+ if(target)placeTile(snap.i,Number(target.dataset.target));else drawGame();
+});
+activity.addEventListener("pointercancel",()=>{if(gesture){gesture=null;drawGame();}});
+window.addEventListener("resize",drawLinks);
+activity.addEventListener("scroll",drawLinks,{passive:true});
+activity.addEventListener("close",()=>{
+ const launcher=game?.launcher, index=activeCase;
+ document.body.classList.remove("activity-open");
+ game=null;gesture=null;activeCase=null;
+ (launcher?.isConnected?launcher:el("manual").querySelector('[data-case="'+index+'"]'))?.focus({preventScroll:true});
+});
+
 async function toggleFullscreen() {
   const status = el("screenStatus") ?? el("status");
   try {
@@ -1330,177 +1068,59 @@ async function toggleFullscreen() {
 }
 el("full").addEventListener("click", toggleFullscreen);
 document.addEventListener("fullscreenchange", header);
-el("modules").addEventListener("click", event => {
-  const target = event.target.closest("[data-module]");
-  if (!target) return;
-  const index = Number(target.dataset.module);
-  if (index === currentModule) return;
-  currentModule = index;
-  showModules();
-  el("modules").querySelector("[aria-pressed=true]").focus({preventScroll:true});
-  window.scrollTo(0,0);
+
+el("lang").addEventListener("click",()=>{
+ preferences.language=preferences.language==="ar"?"en":"ar";keep();header();showModules();drawGame();
 });
-el("knowledge").addEventListener("click", event => {
-  const choice = event.target.closest("[data-review-choice]");
-  const state = reviewStates[currentModule];
-  if (choice && state.answers.length === state.index) {
-    state.answers.push(Number(choice.dataset.reviewChoice));
-  } else if (event.target.closest("[data-review-next]") && state.answers.length > state.index) {
-    state.index++;
-    const questions = reviews[currentModule];
-    if (state.index === questions.length) {
-      preferences.reviewScores[currentModule] = correctCount(questions, state.answers);
-      keep();
-      updateProgress();
-      showModuleNav();
-    }
-  } else if (event.target.closest("[data-review-retry]")) {
-    reviewStates[currentModule] = makeReview();
-  } else return;
-  showKnowledge(true);
+el("modules").addEventListener("click",e=>{
+ const target=e.target.closest("[data-module]"); if(!target)return;
+ const i=Number(target.dataset.module); if(i===currentModule)return;
+ currentModule=i;showModules();el("modules").querySelector("[aria-pressed=true]").focus({preventScroll:true});window.scrollTo(0,0);
 });
-el("unitReflection").addEventListener("input", event => {
-  const field = event.target.dataset.reflectionField;
-  if (field && currentModule >= 0) reflectionDrafts[currentModule][field] = event.target.value;
+el("knowledge").addEventListener("click",e=>{
+ if(currentModule<0)return;
+ const state=reviewStates[currentModule], questions=reviews[currentModule], btn=e.target.closest("button");
+ if(!btn)return;
+ if(btn.matches("[data-review-choice]")&&state.index<questions.length){
+   state.answers.push(Number(btn.dataset.reviewChoice));state.index++;
+   if(state.index===questions.length){preferences.reviewScores[currentModule]=correctCount(questions,state.answers);keep();updateProgress();showModuleNav();}
+   showKnowledge(true);
+ }else if(btn.matches("[data-review-retry]")){
+   reviewStates[currentModule]=makeReview();personalPaths[currentModule]="";el("unitReflection").hidden=true;showKnowledge(true);
+ }else if(btn.matches("[data-path]")&&state.index===questions.length){
+   personalPaths[currentModule]=btn.dataset.path;el("knowledge").querySelectorAll("[data-path]").forEach(b=>{const selected=b===btn;b.setAttribute("aria-pressed",selected);b.classList.toggle("primary",selected);});showUnitReflection(true);
+ }
 });
-el("practice").addEventListener("click", event => {
-  const target = event.target.closest("[data-case]");
-  if (!target || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  openCase(Number(target.dataset.case));
+el("unitReflection").addEventListener("input",e=>{
+ const key=e.target.dataset.reflectionField;if(key&&currentModule>=0)reflectionDrafts[currentModule][key]=e.target.value;
 });
-el("caseHeader").addEventListener("click", event => {
-  if (event.target.closest("[data-reset]") && confirm(t("resetConfirm"))) openCase(activeCase);
-  else if (event.target.closest("[data-close]")) {
-    if (activity.hasAttribute("data-fallback")) {
-      activity.removeAttribute("open");
-      activity.removeAttribute("data-fallback");
-      closeActivity();
-    } else {
-      activity.close();
-    }
-  }
-  else if (event.target.closest("#screenFull")) toggleFullscreen();
+el("manual").addEventListener("click",async e=>{
+ const button=e.target.closest("button");if(!button)return;
+ if(currentModule>=0){
+   if(button.matches("[data-case]"))openCase(Number(button.dataset.case),button);
+   return;
+ }
+ if(button.matches("[data-baseline-choice]")&&baselineIndex<diagnostic.length){
+   baselineAnswers[baselineIndex]=Number(button.dataset.baselineChoice);baselineIndex++;
+ }else if(button.matches("[data-baseline-prev]")&&baselineIndex>0)baselineIndex--;
+ else if(button.matches("[data-baseline-reset]")){baselineAnswers.length=0;baselineIndex=0;}
+ else if(button.matches("[data-baseline-start]")){el("modules").querySelector('[data-module="0"]').click();return;}
+ else if(button.matches("[data-copy-focus]")){
+   const result=[tr(diagnosticHeading),...missedLessons().map(({id})=>"• "+tr(focusLessons[id][0]))].join("\n");
+   const status=el("copyStatus");
+   try {await navigator.clipboard.writeText(result);if(status)status.textContent=tr(pair("تم النسخ.","Copied."));}
+   catch {if(status)status.textContent=result;}
+   return;
+ }else return;
+ renderBaseline(true);
 });
-function closeActivity() {
-  const previous = activeCase;
-  document.body.classList.remove("activity-open");
-  resetTimer();
-  activeCase = null;
-  round = null;
-  el("caseHeader").replaceChildren();
-  el("arena").replaceChildren();
-  el("results").replaceChildren();
-  updateTimer();
-  el("practice").querySelector(`[data-case="${previous}"]`)?.focus({preventScroll:true});
-}
-activity.addEventListener("close", closeActivity);
-el("startTimer").addEventListener("click", () => {
-  clearInterval(timerInterval);
-  timerDeadline = Date.now() + 60000;
-  timerInterval = setInterval(updateTimer, 250);
-  updateTimer();
-});
-el("arena").addEventListener("input", event => {
-  const midpoint = event.target.dataset.midpointNote;
-  if (midpoint) {
-    round[midpoint].midpointNote = event.target.value;
-    return;
-  }
-  const side = event.target.dataset.note;
-  if (!side) return;
-  round[side].note = event.target.value;
-  updateCreativeControls(side);
-});
-el("arena").addEventListener("click", event => {
-  const button = event.target.closest("button");
-  if (!button || button.disabled) return;
-  const {option, side, lock, next, clear, undo, finish, midpointNext} = button.dataset;
-  if (midpointNext) {
-    round[midpointNext].midpointDone = true;
-    focusTeamQuestion(midpointNext);
-  }
-  if (side) {
-    const team = round[side];
-    team.selected = Number(option);
-    showTeam(side);
-    el("team-" + side).querySelector('[aria-pressed="true"]').focus({preventScroll: true});
-  }
-  if (lock) {
-    const team = round[lock];
-    if (team.selected === null || team.answers.length !== team.index) return;
-    team.answers.push(team.selected);
-    if (team.answers.length === unitQuestions(lock).length) {
-      advanceTeam(lock);
-    } else {
-      showTeam(lock);
-      el("team-" + lock).querySelector(".feedback").focus({preventScroll: true});
-    }
-  }
-  if (next) advanceTeam(next);
-  if (clear || undo) {
-    const team = round[clear || undo];
-    if (clear) team.strokes.length = 0;
-    else team.strokes.pop();
-    showTeam(clear || undo);
-    el("team-" + (clear || undo)).querySelector("[data-finish]:enabled, .question").focus({preventScroll: true});
-  }
-  if (finish && hasReflection(round[finish])) {
-    round[finish].finished = true;
-    showTeam(finish);
-    updateTimer();
-    if (isComplete()) {
-      preferences.scores[roundKey(activeCase)] = sides().map(score);
-      keep();
-      showCases();
-      showResults();
-      el("resultTitle").focus({preventScroll: true});
-      el("results").scrollIntoView({block: "nearest"});
-    } else {
-      el("team-" + finish).querySelector(".question").focus({preventScroll: true});
-    }
-  }
-});
-function advanceTeam(side) {
-  const team = round[side];
-  team.index++;
-  team.selected = null;
-  focusTeamQuestion(side);
-  updateTimer();
+header();
+showModules();
+const linked=new URLSearchParams(location.search).get("activity");
+if(linked!==null&&/^[1-3]$/.test(linked)){
+ currentModule=Number(linked)-1;showModules();openCase(currentModule);
 }
 
-function focusTeamQuestion(side) {
-  showTeam(side);
-  const title = el("team-" + side).querySelector(".question");
-  title.focus({preventScroll: true});
-  if (title.classList.contains("creative-title")) title.scrollIntoView({block:"nearest"});
-}
-
-el("manual").addEventListener("click", event => {
-  if (currentModule >= 0) return;
-  const button = event.target.closest("button");
-  if (!button) return;
-  if (button.hasAttribute("data-baseline-choice")) {
-    baselineAnswers[baselineIndex] = Number(button.dataset.baselineChoice);
-    renderBaseline();
-    el("baselineCard").querySelector('[aria-pressed="true"]').focus({preventScroll:true});
-    return;
-  }
-  if (button.hasAttribute("data-baseline-next") && baselineAnswers[baselineIndex] !== undefined) {
-    baselineIndex++;
-  } else if (button.hasAttribute("data-baseline-prev") && baselineIndex > 0) {
-    baselineIndex--;
-  } else if (button.hasAttribute("data-baseline-reset")) {
-    baselineAnswers.length = 0;
-    baselineIndex = 0;
-  } else if (button.hasAttribute("data-baseline-start")) {
-    el("modules").querySelector('[data-module="0"]').click();
-    window.scrollTo(0,0);
-    return;
-  } else return;
-  renderBaseline(true);
-});
-render();
 </script>
 </body>
 </html>
