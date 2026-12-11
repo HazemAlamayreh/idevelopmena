@@ -393,6 +393,22 @@ html[dir=ltr] .game-team{direction:ltr}.game-team.on{background:#e3f5fb;border-c
 @media(max-width:540px){.game-tile,.game-target{flex-basis:42%;min-height:48px}.board-layout.circles .game-target{flex-basis:46%;min-height:100px;padding:.65rem}.board-layout.match{column-gap:2.35rem}.game-board{padding:.7rem}.game-board .btn{min-height:44px}.activity-entry small{flex-basis:100%}}
 .focus-list{display:grid;gap:.65rem;margin:1rem 0}.focus-list article{border-inline-start:4px solid #379fc0;background:#f4f8fb;padding:.65rem .85rem;border-radius:.55rem}.focus-list p{margin-top:.2rem}.turn-controls{margin-top:.8rem}
 
+
+.activity-entry.activity-below{justify-content:flex-start;margin:.45rem 0 .9rem;padding-inline:.3rem}
+.activity-below .btn{background:#e8f4f8;border:1px solid #abd0dc;color:#174858;font-size:.95rem;min-height:42px;padding:.38rem .8rem}
+.activity-below .btn:hover{background:#174858;color:white}
+.case-reflection .scenario-answer{display:block;width:100%;min-height:170px;resize:vertical;padding:.7rem .85rem;border:1px solid #8baebf;border-radius:.65rem;line-height:1.65;font:inherit;background:#fff;color:#132b3e;margin:.35rem 0}
+.scenario-label{display:block;margin-top:.65rem;font-weight:800}
+.screen .arena{gap:clamp(.4rem,2.5vw,2rem);align-items:start}.screen .arena .simultaneous-panel{min-width:0;padding:clamp(.45rem,1.2vw,1.05rem);border-color:#9fc6d5;background:#f7fcfd;font-size:clamp(.86rem,1.5vw,1.18rem);min-height:84px}
+.screen .arena .simultaneous-panel.left{background:#f7fafc;border-color:#b7c2d8}.game-team .board-heading{margin:.4rem 0;gap:.3rem;text-align:start}.game-team h4{line-height:1.25}.team-story{margin:.45rem 0;min-height:2.3em;text-align:start}.game-team .team-wait{padding:.75rem}
+.simultaneous-panel .board-layout{margin:.5rem 0;gap:.45rem}.simultaneous-panel .tile-bank,.simultaneous-panel .tile-targets{gap:.4rem}.simultaneous-panel .game-tile,.simultaneous-panel .game-target{min-height:48px;flex:1 1 115px;padding:.4rem .32rem;font-size:clamp(.78rem,1.47vw,1.1rem)}
+.simultaneous-panel .game-target{min-height:61px}.simultaneous-panel .board-layout.match{gap:clamp(1.15rem,4vw,3.5rem);grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:155px}
+.simultaneous-panel .board-layout.circles .tile-targets{gap:.55rem}.simultaneous-panel .board-layout.circles .game-target{flex:1 1 43%;min-height:85px;padding:.75rem}.simultaneous-panel .btn{min-height:44px;touch-action:manipulation}.simultaneous-panel .game-target{touch-action:none}
+.simultaneous-panel .team-sketch{display:block;width:100%;height:clamp(150px,30vh,310px);background-color:#fff;background-image:radial-gradient(#b9cfdb 1px,transparent 1px);background-size:16px 16px;border:1px solid #9fbcc9;border-radius:.7rem;overscroll-behavior:contain;touch-action:none;user-select:none;margin:.45rem 0 .6rem}
+.team-sketch[data-sketch]{cursor:crosshair}.ink-palette{display:flex;align-items:center;justify-content:center;gap:.3rem;flex-wrap:wrap;margin-top:.45rem}.ink{width:39px;height:39px;border:3px solid #fff;border-radius:50%;background:var(--ink);box-shadow:0 0 0 1px #475b70;cursor:pointer}.ink[aria-pressed=true]{outline:2px solid #142238;outline-offset:1px}
+.final-score{font-size:clamp(1.2rem,3vw,2.2rem)}.final-board{text-align:center}.final-board details{text-align:start}.sketch-showcase{margin-top:.5rem}
+@media(max-width:610px){.screen .screen-main{width:calc(100% - 10px)}.screen .arena{gap:.25rem}.simultaneous-panel .game-tile,.simultaneous-panel .game-target{flex-basis:100%;font-size:.73rem;line-height:1.25}.simultaneous-panel .board-layout.match{gap:.62rem}.simultaneous-panel .board-layout.match .game-target,.simultaneous-panel .board-layout.match .game-tile{min-height:58px}.screen .arena .simultaneous-panel{padding:.34rem}.simultaneous-panel .game-target .placed{font-size:.7em}.ink{width:29px;height:29px}.simultaneous-panel .board-heading{flex-wrap:wrap}.simultaneous-panel .team-sketch{height:150px}}
+
 </style>
 </head>
 <body>
@@ -711,6 +727,7 @@ function showModuleNav() {
 
 }
 const personalPaths = modules.map(() => "");
+const scenarioDrafts = modules.map(() => ["",""]);
 const wording = {
   pre: pair("التقييم القبلي","Pre-training assessment"),
   intro: pair("اختار الرد الأقرب لفكرة الدرس في كل موقف. النتيجة بتبيّن أي دروس تستاهل وقتًا أكثر بالنقاش. هذا للتوجيه، مش علامة نجاح أو رسوب.","Choose the response that best applies each lesson. Your results show which lessons to spend more time on. This is for guidance, not a pass/fail score."),
@@ -749,12 +766,32 @@ function showUnit() {
   const unit = modules[currentModule];
   el("manual").innerHTML = htmlUnit(unit);
 }
+
+const emotionLessons=[
+ [pair("الغضب","Anger"),
+  pair("الغضب ممكن يدلّ إن توقّع مهم ما تحقق أو إنك حسّيت إن حدّ تجاوز حدودك. قبل ما تردّ، خذ وقفة واسأل: هل وضّحنا المطلوب؟ وهل عندي الصورة كاملة؟","Anger can signal an unmet expectation or a crossed boundary. Pause before responding and check whether the expectation was clear and whether you have the full picture."),
+  pair("مثال: وصل التقرير ناقص. بدل رسالة لوم، اسأل: «هل اتفقنا إن الملخّص لازم ينرفق؟ شو صار؟»","Example: A report arrived incomplete. Rather than sending blame, ask: “Did we agree to include the summary? What happened?”")],
+ [pair("الخوف","Fear"),
+  pair("الخوف بينبّهك لاحتمال وجود خطر أو نتيجة صعبة. فرّق بين الشي اللي ممكن يصير والشي اللي عندك دليل عليه، وحدّد خطوة ضمن سيطرتك.","Fear alerts you to a possible threat or difficult outcome. Separate what could happen from what the evidence supports, and choose one action you can control."),
+  pair("مثال: خايف من سؤال صعب بالعرض. حضّر جوابًا لسؤال محتمل بدل ما تفترض إن العرض رح يفشل.","Example: You fear a tough question during a presentation. Prepare an answer to a likely question instead of assuming the presentation will fail.")],
+ [pair("الخجل","Shame"),
+  pair("الخجل ممكن يحوّل «عملت خطأ» إلى «أنا المشكلة». انتبه إذا عم تحكم على حالك كلها من موقف واحد. سمّي السلوك المحدد ورجّع تركيزك للخطوة الجاية.","Shame can turn “I made a mistake” into “I am the problem.” Notice when you judge your whole self from one incident. Name the specific behavior and return to the next step."),
+  pair("مثال: لخبطت برقم بالاجتماع. بدل ما تنسحب، قل: «الرقم اللي ذكرته بحاجة لتصحيح. رح أراجعه وأرجع لكم».","Example: You misspoke about a figure in a meeting. Instead of withdrawing, say: “I need to correct that figure. I’ll check it and get back to you.”")],
+ [pair("الذنب","Guilt"),
+  pair("الذنب ممكن ينبّهك إن تصرّفك أثّر على حدا أو خالف قيمة مهمّة إلك. حدّد الأثر، أصلح اللي بتقدر عليه، واتفق على خطوة تمنع تكراره.","Guilt can flag that your action affected someone or went against a value you hold. Identify the impact, repair what you can, and agree on a way to prevent a repeat."),
+  pair("مثال: بعثت نسخة غلط. بلّغ المعنيّين، ابعث النسخة المصحّحة، وحط خطوة مراجعة قبل الإرسال المرة الجاية.","Example: You sent the wrong version. Tell those affected, send the corrected file, and add a review step before sending next time.")]
+];
+function unitTopics(unit){
+ const items=unit.topics.map(([name,body],i)=>[name,body,examples[currentModule][i],i]);
+ return currentModule===2?[items[0],...emotionLessons,items[3]]:items;
+}
+
 function htmlUnit(unit) {
   return '<div class="module-banner"><div class="banner-top"><span class="pill">'+t("module")+' '+numeral(currentModule+1)+'</span></div>'+
-  '<h2>'+tr(unit.title)+'</h2><div class="activity-entry"><button class="btn primary" type="button" data-case="'+currentModule+'" aria-haspopup="dialog">▶ '+t("launchTeams")+'</button><small>'+w("gameHint")+'</small></div>'+
-  '<p class="lede">'+tr(unit.summary)+'</p><p class="references">'+t("page")+' <bdi>'+unit.pages+'</bdi></p></div>'+
+  '<h2>'+tr(unit.title)+'</h2><p class="lede">'+tr(unit.summary)+'</p><p class="references">'+t("page")+' <bdi>'+unit.pages+'</bdi></p></div>'+
+  '<div class="activity-entry activity-below"><button class="btn" type="button" data-case="'+currentModule+'" aria-haspopup="dialog">'+t("launchTeams")+'</button><small>'+tr(pair("للفريقين على شاشة التدريب","For both teams on the training screen"))+'</small></div>'+
   '<div class="section-card unit-content"><div class="section-header"><h3>'+t("explanation")+'</h3></div>'+
-  unit.topics.map(([name,body],i)=>'<div class="unit-topic"><p><strong>'+tr(name)+'</strong> · '+tr(body)+'</p><p>'+tr(examples[currentModule][i])+'</p>'+(currentModule===0?unitVisual(i):"")+'</div>').join("")+
+  unitTopics(unit).map(([name,body,example,i])=>'<article class="unit-topic"><h4>'+tr(name)+'</h4><p>'+tr(body)+'</p><p>'+tr(example)+'</p>'+(currentModule===0?unitVisual(i):"")+'</article>').join("")+
   '<div class="participant-tip"><strong>'+t("commitment")+'</strong> · '+tr(unit.commitment)+'</div></div>';
 }
 function showKnowledge(focus = false) {
@@ -781,8 +818,8 @@ function showUnitReflection(move = false) {
   const exercise = practicalReflections[currentModule], draft = reflectionDrafts[currentModule];
   const title = '<div class="section-header"><h3 id="reflectionTitle" tabindex="-1">'+w(path)+'</h3></div>';
   panel.innerHTML = title + (path === "situations" ?
-    '<p class="lede">'+tr(pair("اقرأ الموقف، طبّق أداة من نقاش التدريب بصوتك، وبعدين افتح مثال التطبيق.","Read the situation, apply a tool from the training aloud, then reveal an example."))+'</p><div class="case-reflection-grid">'+
-    exercise.cases.map((o,i)=>'<article class="case-reflection"><h4>'+tr(o.title)+'</h4><p>'+tr(o.story)+'</p><p><strong>'+tr(o.prompt)+'</strong></p><details><summary>'+tr(pair("شوف مثال تطبيق","Reveal an application example"))+'</summary><p>'+tr(situationActions[currentModule][i])+'</p></details></article>').join("")+'</div>'
+    '<p class="lede">'+tr(pair("اقرأ الموقف وطبّق أداة من نقاش التدريب. اكتب شو رح تعمل أو الجملة اللي رح تحكيها، وبعدها شوف مثال التطبيق.","Read the situation and apply a tool from the training. Write what you would do or say, then reveal an example."))+'</p><div class="case-reflection-grid">'+
+    exercise.cases.map((o,i)=>'<article class="case-reflection"><h4>'+tr(o.title)+'</h4><p>'+tr(o.story)+'</p><p><strong>'+tr(o.prompt)+'</strong></p><label class="scenario-label" for="case-answer-'+i+'">'+tr(pair("شو رح تعمل أو تحكي بهالموقف؟","What would you do or say in this situation?"))+'</label><textarea class="scenario-answer" rows="6" id="case-answer-'+i+'" data-scenario-answer="'+i+'" maxlength="3000" placeholder="'+tr(pair("اكتب ردّك أو خطواتك هون…","Write your response or steps here…"))+'">'+escape(scenarioDrafts[currentModule][i])+'</textarea><details><summary>'+tr(pair("شوف مثال تطبيق","Reveal an application example"))+'</summary><p>'+tr(situationActions[currentModule][i])+'</p></details></article>').join("")+'</div>'
     : '<div class="reflection-box"><p class="lede">'+t("reflectionPrivacy")+'</p><label for="reflectionSituation">'+t("personalSituation")+'</label><textarea id="reflectionSituation" data-reflection-field="situation" maxlength="2000" placeholder="'+t("personalSituationHint")+'">'+escape(draft.situation)+'</textarea><label for="reflectionPlan">'+t("personalPlan")+'</label><textarea id="reflectionPlan" data-reflection-field="plan" maxlength="2000" placeholder="'+t("personalPlanHint")+'">'+escape(draft.plan)+'</textarea><p class="participant-tip">'+tr(exercise.idea)+'</p></div>');
   if(move){panel.querySelector("h3").focus({preventScroll:true});panel.scrollIntoView({block:"start"});}
 }
@@ -920,144 +957,278 @@ const gameSets = [
     ]
   ]
 ];
+
+const gamePair = (a,e)=>pair(a,e);
+const extraBoards = (title,slots,right,left,key,kind="sort") => [right,left].map(cards=>board(pair(...title),pair("اسحب كل بطاقة لمكانها المناسب.","Drag each tile to its destination."),cards.map(x=>pair(...x)),slots.map(x=>pair(...x)),key,kind));
+gameSets[0].push(
+ extraBoards(["انتباه بدون تشتيت","Attention without distraction"],[["تركيز على مهمة","Single-task focus"],["تنقّل بين المهام","Task switching"]],
+  [["يسكّر الإشعارات ويراجع الأرقام","Mutes alerts and reviews figures"],["يردّ على المحادثة بين كل رقمين","Checks chat between entries"],["يسمع الشرح للآخر","Listens to the full explanation"],["يتفقّد البريد بين جمل الحوار","Checks email between sentences"]],
+  [["ينهي المسودة قبل فتح البريد","Finishes a draft before opening email"],["يراجع ملفّين بالتناوب","Alternates between two files"],["يسكّر الرسائل وقت المكالمة","Closes messaging during the call"],["يردّ على التنبيهات وهو يقرأ التعليمات","Answers alerts while reading instructions"]],[0,1,0,1]),
+ extraBoards(["ركّب اللقطة الذهنية","Build the mental snapshot"],[["ما حدث","Event"],["ما فكّرت فيه","Thought"],["ما شعرت به","Feeling"]],
+  [["الملف ما وصل بالموعد","The file didn’t arrive on time"],["يمكن نسي طلبنا","Maybe they forgot our request"],["شعرت بانزعاج","I felt frustrated"]],
+  [["زميلتي قاطعتني مرّتين","My colleague interrupted twice"],["يمكن بدها توضّح نقطة","Maybe she wants to clarify"],["شعرت بتوتّر","I felt tense"]],[0,1,2],"sequence")
+);
+gameSets[1].push(
+ extraBoards(["الذات الطبيعية والأنا","Natural Self and Ego Self"],[["فضول وفهم","Curiosity and understanding"],["حماية الصورة","Protecting my image"]],
+  [["شو المخاطرة اللي شايفها؟","What risk do you see?"],["أذكّرهم بمنصبي لأحسم النقاش","Bring up my title to settle the debate"],["أطلب مثال قبل ما أفسّر الاعتراض","Ask for an example before interpreting"],["أغيّر الموضوع حتى ما يبين إني غلطت","Change the subject so I don’t look wrong"]],
+  [["أي جزء مش واضح من الخطة؟","Which part of the plan isn’t clear?"],["أصرّ إن فكرتي الأفضل حتى ما أبان متردّد","Insist my idea is best to look decisive"],["أفهم اقتراحها قبل الردّ","Understand her suggestion before replying"],["أتجاهل ملاحظته حتى ما يطلع رأيه أقوى","Ignore his feedback so his view doesn’t win"]],[0,1,0,1]),
+ extraBoards(["لاحظ · تحقّق · استجب","Notice · Check · Respond"],[["لاحظ الإشارة","Notice the cue"],["تحقّق بسؤال","Check with a question"],["اختَر استجابة","Choose a response"]],
+  [["سكت بعد الملاحظة","Went quiet after the feedback"],["كيف وصلتك الملاحظة؟","How did the feedback land?"],["نتّفق على موعد لمراجعة التعديل","Agree on a time to review the revision"]],
+  [["وقفت عن تدوين الملاحظات","Stopped taking notes"],["أي خطوة بتحبّي نرجع إلها؟","Which step should we revisit?"],["نعيد الخطوة الصعبة مع مثال","Revisit the difficult step with an example"]],[0,1,2],"sequence")
+);
+gameSets[2].push(
+ extraBoards(["فكّك الغضب","Unpack anger"],[["واقع يمكن التحقّق منه","Verifiable fact"],["توقّع أو افتراض","Expectation or assumption"],["خطوة للتحقّق","Clarifying action"]],
+  [["التقرير وصل بدون الملخّص","The report arrived without a summary"],["المفروض يعرف إني بحتاجه","They should know I need it"],["أتحقّق إذا طلبنا الملخّص بوضوح","Check if we clearly requested it"]],
+  [["الاجتماع بدأ متأخّر عشر دقايق","The meeting started ten minutes late"],["الكل لازم يعرف إن البداية بالضبط","Everyone should know we start on the dot"],["أسأل إذا الوقت اتأكّد للجميع","Ask if the time was confirmed for everyone"]],[0,1,2],"sequence"),
+ extraBoards(["خريطة المشاعر","Map emotional activation"],[["غير مريح · طاقة عالية","Unpleasant · high energy"],["غير مريح · طاقة منخفضة","Unpleasant · low energy"],["مريح · طاقة عالية","Pleasant · high energy"],["مريح · طاقة منخفضة","Pleasant · low energy"]],
+  [["قلقان قبل العرض وقلبي سريع","Anxious, heart racing before presenting"],["محبَط وطاقتي نازلة","Discouraged and low in energy"],["متحمّس أبدأ مشروع جديد","Excited to start a new project"],["هادي بعد انتهاء الاجتماع","Calm after the meeting"]],
+  [["خايف من سؤال صعب ونفَسي سريع","Afraid of a tough question, breathing fast"],["محبط بعد رفض الفكرة","Disappointed and drained after rejection"],["فرحان وعندي طاقة أشارك النتيجة","Delighted and eager to share the result"],["مرتاح وبنفَس هادي بعد التسليم","Relaxed and breathing steadily after delivery"]],[0,1,2,3],"sequence")
+);
+const creativePrompts = [
+ pair("ارسم سايكل لردّ فعل تلقائي. حطّ علامة عند اللحظة اللي بدّك توقف فيها وتغيّر ردّك.","Draw an automatic reaction cycle. Mark the moment you would stop and change your response."),
+ pair("ارسم شخصين: واحد يدافع عن رأيه والثاني يقنع بفضول. ارسم رمزًا أو كلمة بتعبّر عن الفرق.","Draw two people: one defending their view and one persuading through curiosity. Add a symbol or a word that captures the difference."),
+ pair("ارسم شعار للفترة الجاية يذكّرك كيف بدّك تتصرّف وقت الغضب أو الخوف. كلمة أو رمز واحد بكفّي.","Draw a personal logo to remind you how you want to act when angry or afraid. One word or symbol is enough.")
+];
 const gameDebrief = [
  pair("وين كان التدخّل الأسهل: قبل اعتماد التفسير ولا قبل التصرّف؟","Where was it easier to intervene: before interpreting or before acting?"),
  pair("أي عبارة حسبناها حقيقة وطلعت تفسير؟ كيف ممكن نتحقّق منها؟","What did we mistake for a fact? How could we check it?"),
  pair("شو تغيّر لما ركّزنا على خطوة ضمن سيطرتنا؟","What changes when we focus on an action we control?")
 ];
-let game = null, activeCase = null, gesture = null;
-const teams = ["right","left"];
-const teamLabel = i => t(teams[i]);
-const activeBoard = () => gameSets[activeCase][game.stage][game.turn];
-const activeAnswers = () => game.placements[game.stage][game.turn];
-const teamScore = i => {
- let right=0,total=0;
- game.placements.forEach((stage,n)=>{const key=gameSets[activeCase][n][i].key; total+=key.length; right+=key.filter((target,j)=>stage[i][j]===target).length;});
- return Math.round(100*right/total);
+
+let game=null, activeCase=null;
+const gestures=new Map(), teams=["right","left"], colors=["#08738f","#99600c","#6642a5","#11724d"];
+const gp=(a,e)=>tr(pair(a,e)), teamLabel=i=>t(teams[i]);
+const currentBoards=()=>gameSets[activeCase][game.stage];
+const isCreative=()=>game.stage===gameSets[activeCase].length;
+const teamScore=i=>{
+ let total=0,correct=0;
+ game.placements.forEach((stage,n)=>{const k=gameSets[activeCase][n][i].key;total+=k.length;correct+=k.filter((target,j)=>stage[i][j]===target).length;});
+ return Math.round(100*correct/total);
 };
-function openCase(index, launcher=null) {
- if (!gameSets[index]) return;
- const prior = game?.launcher;
- activeCase=index; gesture=null;
- game={stage:0,turn:0,selected:null,done:false,ready:false,launcher:launcher??prior??null,
- placements:gameSets[index].map(stage=>stage.map(b=>b.items.map(()=>null)))};
+const sectionFor=i=>el("arena").querySelector('[data-panel="'+i+'"]');
+function cancelGestures(i=null){
+ for(const [p,g] of gestures)if(i===null||g.team===i){g.ghost?.remove();gestures.delete(p);}
+}
+function openCase(index,launcher=null){
+ if(!gameSets[index])return;
+ const prior=game?.launcher;
+ cancelGestures();activeCase=index;
+ game={stage:0,selected:[null,null],submitted:[false,false],ready:false,done:false,launcher:launcher??prior??null,
+  placements:gameSets[index].map(stage=>stage.map(b=>b.items.map(()=>null))),
+  strokes:[[],[]],ink:[0,0]};
  drawGame();
  if(!activity.open){activity.showModal();document.body.classList.add("activity-open");}
  activity.scrollTop=0;
- el("caseTitle").focus({preventScroll:true});
+ if(launcher)el("caseTitle").focus({preventScroll:true});
 }
-function drawGame() {
- if (!game) return;
- const b=game.done?null:activeBoard();
- el("caseHeader").innerHTML='<div><span class="pill">'+t("module")+' '+numeral(activeCase+1)+'</span><h2 tabindex="-1" id="caseTitle">'+t("activity")+'</h2></div><div class="buttons"><button class="btn" type="button" id="screenFull">'+el("full").textContent+'</button><button class="btn" type="button" data-reset>'+t("reset")+'</button><button class="btn" type="button" data-close>'+t("back")+'</button></div><span role="status" id="screenStatus"></span>';
- el("caseStory").textContent=b?tr(b.story):tr(pair("انتهت أدوار الفريقين.","Both teams finished their turns."));
- el("roundHelp").textContent=w("gameHint");
- el("arena").innerHTML=teams.map((side,i)=>'<section class="game-team '+side+' '+(!game.done&&game.turn===i?"on":"")+'"><h3>'+teamLabel(i)+'</h3><p>'+ (game.done? numeral(teamScore(i))+" / "+numeral(100):game.turn===i?tr(pair("دوركم على الشاشة","Your turn at the screen")):tr(pair("استنّوا دوركم","Wait for your turn")))+'</p></section>').join("");
- const out=el("results");
+function drawGame(){
+ if(!game)return;
+ const number=game.done?null:game.stage+1;
+ el("caseHeader").innerHTML='<div><span class="pill">'+t("module")+' '+numeral(activeCase+1)+'</span><h2 tabindex="-1" id="caseTitle">'+t("activity")+'</h2></div>'+
+  '<div class="buttons"><button class="btn" type="button" id="screenFull">'+el("full").textContent+'</button><button class="btn" type="button" data-reset>'+t("reset")+'</button><button class="btn" type="button" data-close>'+t("back")+'</button></div><span role="status" id="screenStatus"></span>';
+ el("caseStory").textContent=game.done?gp("خلّص الفريقان الألعاب الأربع وتحدّي الرسم.","Both teams finished the four games and the drawing challenge."):
+  isCreative()?tr(creativePrompts[activeCase]):gp("لاعب رقم "+numeral(number)+" من كل فريق يطلع على جهته. بتبدأوا مع بعض.","Player "+numeral(number)+" from each team takes their side. Both start together.");
+ el("roundHelp").textContent=game.done?"":gp("ما في نتيجة أثناء اللعب. لما الفريقين يسلّموا، بتفتح المرحلة التالية.","No scores during play. The next stage unlocks after both teams submit.");
+ el("arena").innerHTML=teams.map((side,i)=>'<section class="game-team simultaneous-panel '+side+'" data-panel="'+i+'"></section>').join("");
+ [0,1].forEach(drawTeam);
+ const result=el("results");
  if(game.done){
    const right=teamScore(0),left=teamScore(1);
-   out.innerHTML='<div class="game-board"><h3 id="gameTitle" tabindex="-1">'+t("results")+'</h3><p>'+ (right===left?t("join"):"🏆 "+t("winner")+" · "+teamLabel(right>left?0:1))+'</p><p>'+tr(gameDebrief[activeCase])+'</p><details><summary>'+tr(pair("شوف التركيب الصحيح بعد النقاش","Reveal solutions after discussion"))+'</summary><div class="focus-list">'+gameSets[activeCase].map(stage=>stage.map((board,i)=>'<article><h4>'+teamLabel(i)+' · '+tr(board.name)+'</h4>'+board.items.map((item,k)=>'<p>'+tr(item)+' · <strong>'+tr(board.slots[board.key[k]])+'</strong></p>').join("")+'</article>').join("")).join("")+'</div></details></div>';
-   return;
+   result.innerHTML='<section class="game-board final-board"><h3 id="gameTitle" tabindex="-1">'+t("results")+'</h3><p>'+ (right===left?t("join"):"🏆 "+t("winner")+" · "+teamLabel(right>left?0:1))+'</p><p>'+tr(gameDebrief[activeCase])+'</p>'+
+    '<details><summary>'+gp("شوف الحلول بعد النقاش","Reveal solutions after discussion")+'</summary><div class="focus-list">'+gameSets[activeCase].map((stage,n)=>stage.map((b,i)=>'<article><h4>'+numeral(n+1)+' · '+teamLabel(i)+' · '+tr(b.name)+'</h4>'+b.items.map((x,j)=>'<p>'+tr(x)+' · <strong>'+tr(b.slots[b.key[j]])+'</strong></p>').join("")+'</article>').join("")).join("")+'</div></details></section>';
+ }else if(!game.ready){
+   result.innerHTML='<section class="game-board game-ready"><h3 id="gameTitle" tabindex="-1">'+(isCreative()?gp("تحدّي الرسم والإبداع","Creative drawing challenge"):gp("اللعبة "+numeral(number)+" من "+numeral(gameSets[activeCase].length),"Game "+numeral(number)+" of "+numeral(gameSets[activeCase].length)))+'</h3>'+
+    '<button type="button" class="btn primary" data-both-start>'+gp("ابدأ للفريقين","Start both teams")+'</button></section>';
+ }else result.replaceChildren();
+}
+function drawTeam(i){
+ const panel=sectionFor(i);
+ if(!panel)return;
+ const heading='<h3>'+teamLabel(i)+'</h3>';
+ if(game.done){
+  panel.innerHTML=heading+'<strong class="final-score"><bdi>'+numeral(teamScore(i))+' / '+numeral(100)+'</bdi></strong>'+
+   '<div class="sketch-showcase"><p>'+gp("رسم الفريق · خارج العلامة","Team drawing · unscored")+'</p>'+sketchMarkup(i,false)+'</div>';
+  redrawSketch(i);return;
  }
- if(!game.ready) {
-   out.innerHTML='<div class="game-board game-ready"><h3 id="gameTitle" tabindex="-1">'+teamLabel(game.turn)+' · '+tr(b.name)+'</h3><p>'+tr(pair("يطلع لاعب واحد من هالفريق. لما يجهز، يلمس زر ابدأ.","One player from this team steps up. Tap Start when ready."))+'</p><button type="button" class="btn primary" data-game-start>'+tr(pair("ابدأ الدور","Start turn"))+'</button></div>';
-   return;
+ if(!game.ready){
+  panel.innerHTML=heading+'<p>'+ (isCreative()?gp("جهّزوا رسّام من الفريق","Choose a player to draw"):gp("لاعب رقم "+numeral(game.stage+1),"Player "+numeral(game.stage+1)))+'</p>';return;
  }
- const answers=activeAnswers(), taken=i=>answers.some(a=>a===i);
- const h = b.kind==="match" ? pair("اسحب من البطاقة للهدف عشان توصلهم بخط. بتقدر كمان تلمس البطاقة وبعدين الهدف.","Drag from a tile to its target to draw a line. You can also tap the tile, then the target.") : pair("اسحب البطاقة لمكانها، أو المسها وبعدين المس المكان.","Drag the tile to its place, or tap the tile and then its destination.");
+ if(game.submitted[i]){
+  panel.innerHTML=heading+'<p class="team-wait" role="status">'+gp("تم التسليم. استنّوا الفريق الثاني.","Submitted. Wait for the other team.")+'</p>';return;
+ }
+ if(isCreative()){
+  panel.innerHTML=heading+'<p>'+gp("ارسم بإصبعك أو بالقلم. مش مطلوب كتابة.","Draw with a finger or pen. No typing required.")+'</p>'+
+   '<div class="ink-palette" aria-label="'+gp("ألوان الرسم","Drawing colors")+'">'+ colors.map((color,n)=>'<button type="button" class="ink" style="--ink:'+color+'" data-ink="'+n+'" aria-pressed="'+(game.ink[i]===n)+'" aria-label="'+[gp("أزرق","Blue"),gp("بني","Brown"),gp("بنفسجي","Purple"),gp("أخضر","Green")][n]+'"></button>').join("")+
+   '<button class="btn" type="button" data-undo-stroke>'+t("undo")+'</button></div>'+sketchMarkup(i,true)+
+   '<button class="btn primary" type="button" data-submit-team '+(game.strokes[i].length?"":"disabled")+'>'+gp("سلّم الرسم","Submit drawing")+'</button>';
+  redrawSketch(i);return;
+ }
+ const b=currentBoards()[i],a=game.placements[game.stage][i], picked=game.selected[i];
  const orders={2:[1,0],3:[1,2,0],4:[2,0,3,1],5:[3,0,4,1,2]};
- const cards=orders[b.items.length].map(i=>({x:b.items[i],i}));
- out.innerHTML='<div class="game-board"><div class="board-heading"><div><p class="lede">'+teamLabel(game.turn)+' · <bdi dir="ltr">'+numeral(game.stage+1)+' / '+numeral(gameSets[activeCase].length)+'</bdi></p><h3 id="gameTitle" tabindex="-1">'+tr(b.name)+'</h3></div><strong>'+numeral(answers.filter(a=>a!==null).length)+' / '+numeral(answers.length)+'</strong></div><p>'+tr(h)+'</p>'+
- '<div class="board-layout '+b.kind+'"><svg class="game-links" aria-hidden="true"></svg><div class="tile-bank">'+cards.map(({x,i})=>
- '<button type="button" class="game-tile" data-tile="'+i+'" aria-pressed="'+(game.selected===i)+'">'+tr(x)+(b.kind!=="match"&&answers[i]!==null?'<small>↳ '+tr(b.slots[answers[i]])+'</small>':'')+'</button>').join("")+
- '</div><div class="tile-targets">'+b.slots.map((slot,i)=>'<button type="button" class="game-target tone-'+(i%4)+'" data-target="'+i+'"><b>'+tr(slot)+'</b>'+
- ((b.kind!=="match"&&taken(i))?answers.map((target,n)=>target===i?'<span class="placed">'+tr(b.items[n])+'</span>':"").join(""):'')+'</button>').join("")+
- '</div></div><p class="game-status" role="status">'+(game.selected===null?"":tr(pair("البطاقة المختارة: ","Selected tile: "))+tr(b.items[game.selected]))+'</p><button type="button" class="btn primary" data-game-submit '+(answers.includes(null)?"disabled":"")+'>'+tr(game.turn===1&&game.stage+1===gameSets[activeCase].length?pair("سلّم واعرض النتيجة","Submit and show results"):pair("سلّم وبدّل الدور","Submit and switch turns"))+'</button></div>';
- requestAnimationFrame(drawLinks);
+ const order=orders[b.items.length];
+ panel.innerHTML=heading+'<div class="board-heading"><h4>'+tr(b.name)+'</h4><span class="pill"><bdi>'+numeral(game.stage+1)+' / '+numeral(gameSets[activeCase].length)+'</bdi></span></div><p class="team-story">'+tr(b.story)+'</p>'+
+  '<div class="board-layout '+b.kind+'"><svg class="game-links" aria-hidden="true"></svg><div class="tile-bank">'+order.map(j=>'<button type="button" class="game-tile" data-tile="'+j+'" aria-pressed="'+(picked===j)+'">'+tr(b.items[j])+
+  (b.kind!=="match"&&a[j]!==null?'<small>↳ '+tr(b.slots[a[j]])+'</small>':'')+'</button>').join("")+'</div><div class="tile-targets">'+b.slots.map((slot,j)=>'<button type="button" class="game-target tone-'+j+'" data-target="'+j+'"><b>'+tr(slot)+'</b>'+
+  (b.kind==="match"?"":a.map((target,n)=>target===j?'<span class="placed">'+tr(b.items[n])+'</span>':"").join(""))+'</button>').join("")+'</div></div>'+
+  '<button class="btn primary" type="button" data-submit-team '+(a.includes(null)?"disabled":"")+'>'+gp("سلّم اللعبة","Submit game")+'</button>';
+ requestAnimationFrame(()=>drawLinks(i));
 }
-function drawLinks() {
- const layout=activity.querySelector(".board-layout.match"),svg=layout?.querySelector("svg");
- if(!layout || !svg || !game?.ready || game.done) return;
- const box=layout.getBoundingClientRect();
- if(!box.width || !box.height) return;
- svg.setAttribute("viewBox","0 0 "+box.width+" "+box.height);
- svg.replaceChildren();
- function point(node,otherX) {const r=node.getBoundingClientRect(),mid=r.x+r.width/2;return [(otherX>mid?r.right:r.left)-box.x,r.y+r.height/2-box.y];}
- function line(from,to,stroke,dash=false){const p=document.createElementNS("http://www.w3.org/2000/svg","line");for(const [k,v] of Object.entries({x1:from[0],y1:from[1],x2:to[0],y2:to[1],stroke,"stroke-width":4,"stroke-linecap":"round"}))p.setAttribute(k,v);if(dash)p.setAttribute("stroke-dasharray","8 5");svg.append(p);}
- const colors=["#057c99","#925600","#6a44b4","#15724d"];
- activeAnswers().forEach((target,i)=>{if(target!==null) {
-   const a=layout.querySelector('[data-tile="'+i+'"]'), b=layout.querySelector('[data-target="'+target+'"]');
-   line(point(a,b.getBoundingClientRect().x),point(b,a.getBoundingClientRect().x),colors[target%4]);
- }});
- if(gesture?.moved) line(point(layout.querySelector('[data-tile="'+gesture.i+'"]'),gesture.x),[gesture.x-box.x,gesture.y-box.y],"#334d6e",true);
+function sketchMarkup(i,interactive){
+ return '<svg viewBox="0 0 600 330" preserveAspectRatio="none" class="team-sketch" '+(interactive?'data-sketch':'role="img" aria-label="'+gp("رسم الفريق","Team drawing")+'"')+'></svg>';
 }
-function placeTile(i,j) {
- const a=activeAnswers(),b=activeBoard();
- if(!b.items[i]||!b.slots[j])return;
- if(b.kind==="sequence"||b.kind==="match") a.forEach((target,k)=>{if(target===j)a[k]=null;});
- a[i]=j;game.selected=null;drawGame();
- const to=el("results").querySelector('[data-target="'+j+'"]');
- to?.focus({preventScroll:true});
+function svgNode(type,attributes){
+ const node=document.createElementNS("http://www.w3.org/2000/svg",type);
+ for(const [k,v] of Object.entries(attributes))node.setAttribute(k,v);
+ return node;
 }
-activity.addEventListener("click", e=>{
+function redrawSketch(i){
+ const svg=sectionFor(i)?.querySelector(".team-sketch");
+ if(!svg)return;
+ svg.replaceChildren(...game.strokes[i].map(s=>{
+  const points=s.points.length===1?[s.points[0],[s.points[0][0]+.1,s.points[0][1]+.1]]:s.points;
+  return svgNode("polyline",{points:points.map(p=>p.join(",")).join(" "),fill:"none",stroke:colors[s.ink],"stroke-width":4,"stroke-linecap":"round","stroke-linejoin":"round","vector-effect":"non-scaling-stroke"});
+ }));
+}
+function drawLinks(i){
+ const layout=sectionFor(i)?.querySelector(".board-layout.match");
+ if(!layout||!game?.ready||game.done)return;
+ const svg=layout.querySelector("svg"),box=layout.getBoundingClientRect();
+ if(!box.width||!box.height)return;
+ svg.setAttribute("viewBox","0 0 "+box.width+" "+box.height);svg.replaceChildren();
+ const point=(node,otherX)=>{const r=node.getBoundingClientRect();return [(otherX>r.x+r.width/2?r.right:r.left)-box.x,r.y+r.height/2-box.y];};
+ const add=(from,to,color,dashed=false)=>{
+  const line=svgNode("line",{x1:from[0],y1:from[1],x2:to[0],y2:to[1],stroke:color,"stroke-width":3,"stroke-linecap":"round"});
+  if(dashed)line.setAttribute("stroke-dasharray","6 4");svg.append(line);
+ };
+ game.placements[game.stage][i].forEach((target,j)=>{
+  if(target===null)return;
+  const a=layout.querySelector('[data-tile="'+j+'"]'),b=layout.querySelector('[data-target="'+target+'"]');
+  add(point(a,b.getBoundingClientRect().x),point(b,a.getBoundingClientRect().x),colors[target%4]);
+ });
+ for(const g of gestures.values())if(g.team===i&&g.type==="tile"&&g.moved){
+  add(point(layout.querySelector('[data-tile="'+g.tile+'"]'),g.x),[g.x-box.x,g.y-box.y],"#34536d",true);
+ }
+}
+function placeTile(i,j,k){
+ const b=currentBoards()[i],a=game.placements[game.stage][i];
+ if(!b.items[j]||!b.slots[k])return;
+ cancelGestures(i);
+ if(b.kind==="sequence"||b.kind==="match")a.forEach((target,n)=>{if(target===k)a[n]=null;});
+ a[j]=k;game.selected[i]=null;drawTeam(i);
+ sectionFor(i).querySelector('[data-target="'+k+'"]')?.focus({preventScroll:true});
+}
+function selectTile(i,j){
+ cancelGestures(i);game.selected[i]=game.selected[i]===j?null:j;drawTeam(i);
+ sectionFor(i).querySelector('[data-tile="'+j+'"]')?.focus({preventScroll:true});
+}
+const touchActionButtons="[data-submit-team],[data-ink],[data-undo-stroke]";
+activity.addEventListener("click",e=>{
  const btn=e.target.closest("button");
- if(!btn||!game||btn.disabled)return;
+ if(!btn)return;
+ if(btn.matches("[data-tile],[data-target]")&&(e.detail>0||e.pointerType))return;
+ if(btn.matches(touchActionButtons)&&e.pointerType==="touch")return;
+ handleGameButton(btn);
+});
+function handleGameButton(btn){
+ if(!game||btn.disabled)return;
  if(btn.matches("[data-close]"))return activity.close();
  if(btn.matches("#screenFull"))return toggleFullscreen();
  if(btn.matches("[data-reset]")){if(confirm(t("resetConfirm")))openCase(activeCase);return;}
- if(btn.matches("[data-game-start]")){game.ready=true;drawGame();el("gameTitle").focus({preventScroll:true});return;}
- if(!game.ready||game.done)return;
- if(btn.matches("[data-tile]")){
-   const i=Number(btn.dataset.tile);game.selected=game.selected===i?null:i;drawGame();
-   el("results").querySelector('[data-tile="'+i+'"]')?.focus({preventScroll:true});
- }else if(btn.matches("[data-target]")&&game.selected!==null)placeTile(game.selected,Number(btn.dataset.target));
- else if(btn.matches("[data-game-submit]")&&!activeAnswers().includes(null)){
-   if(game.turn===0)game.turn=1;
-   else if(game.stage+1<gameSets[activeCase].length){game.stage++;game.turn=0;}
-   else game.done=true;
-   game.ready=false;game.selected=null;
-   if(game.done){preferences.scores["touch-unit-"+activeCase]=[teamScore(0),teamScore(1)];keep();}
-   drawGame();el("gameTitle").focus({preventScroll:true});el("results").scrollIntoView({block:"nearest"});
+ if(btn.matches("[data-both-start]")){
+   game.ready=true;drawGame();activity.scrollTop=0;el("caseTitle").focus({preventScroll:true});return;
  }
-});
+ if(!game.ready||game.done)return;
+ const panel=btn.closest("[data-panel]");
+ if(!panel)return;
+ const i=Number(panel.dataset.panel);
+ if(game.submitted[i])return;
+ if(btn.matches("[data-ink]")){
+  game.ink[i]=Number(btn.dataset.ink);
+  panel.querySelectorAll("[data-ink]").forEach(b=>b.setAttribute("aria-pressed",b===btn));
+  return;
+ }
+ if(btn.matches("[data-undo-stroke]")){
+  cancelGestures(i);game.strokes[i].pop();redrawSketch(i);
+  panel.querySelector("[data-submit-team]").disabled=!game.strokes[i].length;return;
+ }
+ if(btn.matches("[data-tile]")){selectTile(i,Number(btn.dataset.tile));}
+ else if(btn.matches("[data-target]")&&game.selected[i]!==null){placeTile(i,game.selected[i],Number(btn.dataset.target));}
+ else if(btn.matches("[data-submit-team]")){
+   if(isCreative()?!game.strokes[i].length:game.placements[game.stage][i].includes(null))return;
+   game.submitted[i]=true;cancelGestures(i);
+   if(!game.submitted.every(Boolean)){drawTeam(i);return;}
+   if(isCreative()){game.done=true;preferences.scores["simultaneous-unit-"+activeCase]=[teamScore(0),teamScore(1)];keep();}
+   else {game.stage++;game.ready=false;game.selected=[null,null];game.submitted=[false,false];}
+   drawGame();activity.scrollTop=0;el("gameTitle")?.focus({preventScroll:true});
+ }
+}
+const sketchPoint=(node,e)=>{
+ const box=node.getBoundingClientRect(),clip=(n,min,max)=>Math.max(min,Math.min(max,n));
+ return [Math.round(clip(600*(e.clientX-box.x)/box.width,0,600)*10)/10,Math.round(clip(330*(e.clientY-box.y)/box.height,0,330)*10)/10];
+};
 activity.addEventListener("pointerdown",e=>{
- const tile=e.target.closest("[data-tile]");
- if(!tile||!e.isPrimary||e.button!==0)return;
- gesture={i:Number(tile.dataset.tile),id:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,moved:false};
- tile.setPointerCapture(e.pointerId);
+ const basic="[data-tile],[data-target],[data-sketch]";
+ const node=e.target.closest(basic+(e.pointerType==="touch"?","+touchActionButtons:"")),panel=node?.closest("[data-panel]");
+ if(!panel||!game?.ready||game.done||e.button!==0)return;
+ const i=Number(panel.dataset.panel);
+ if(game.submitted[i]||[...gestures.values()].some(g=>g.team===i))return;
+ if(node.matches(touchActionButtons)){
+   if(node.disabled)return;
+   gestures.set(e.pointerId,{type:"control",team:i,node});
+ }else if(node.matches("[data-sketch]")){
+  const stroke={ink:game.ink[i],points:[sketchPoint(node,e)]};game.strokes[i].push(stroke);
+  gestures.set(e.pointerId,{type:"ink",team:i,node,stroke});
+  redrawSketch(i);panel.querySelector("[data-submit-team]").disabled=false;
+ }else if(node.matches("[data-target]")) gestures.set(e.pointerId,{type:"target",team:i,node,target:Number(node.dataset.target)});
+ else gestures.set(e.pointerId,{type:"tile",team:i,tile:Number(node.dataset.tile),x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,moved:false});
+ node.setPointerCapture(e.pointerId);
 });
 activity.addEventListener("pointermove",e=>{
- if(gesture?.id!==e.pointerId)return;
- Object.assign(gesture,{x:e.clientX,y:e.clientY});
- if(Math.hypot(gesture.x-gesture.x0,gesture.y-gesture.y0)>8)gesture.moved=true;
- if(gesture.moved){
-   if(activeBoard().kind!=="match"){
-      let ghost=activity.querySelector(".drag-token");
-      if(!ghost){ghost=document.createElement("span");ghost.className="drag-token";ghost.setAttribute("aria-hidden","true");ghost.textContent=tr(activeBoard().items[gesture.i]);el("results").append(ghost);}
-      ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px";
-   }
-   activity.querySelectorAll(".game-target.hover").forEach(x=>x.classList.remove("hover"));
-   document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-target]")?.classList.add("hover");
-   drawLinks();
+ const g=gestures.get(e.pointerId);if(!g)return;
+ if(g.type==="target"||g.type==="control")return;
+ if(g.type==="ink"){
+   g.stroke.points.push(sketchPoint(g.node,e));redrawSketch(g.team);return;
  }
+ Object.assign(g,{x:e.clientX,y:e.clientY});
+ if(Math.hypot(g.x-g.x0,g.y-g.y0)>8)g.moved=true;
+ if(!g.moved)return;
+ const panel=sectionFor(g.team);
+ panel.querySelectorAll(".game-target.hover").forEach(x=>x.classList.remove("hover"));
+ const target=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-target]");
+ if(target&&panel.contains(target))target.classList.add("hover");
+ if(currentBoards()[g.team].kind==="match"){drawLinks(g.team);return;}
+ if(!g.ghost){
+   const ghost=document.createElement("span");ghost.className="drag-token";ghost.setAttribute("aria-hidden","true");
+   ghost.textContent=tr(currentBoards()[g.team].items[g.tile]);panel.append(ghost);g.ghost=ghost;
+ }
+ g.ghost.style.left=e.clientX+"px";g.ghost.style.top=e.clientY+"px";
 });
 activity.addEventListener("pointerup",e=>{
- if(gesture?.id!==e.pointerId)return;
- const snap=gesture;gesture=null;
- if(!snap.moved)return;
- const target=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-target]");
- if(target)placeTile(snap.i,Number(target.dataset.target));else drawGame();
+ const g=gestures.get(e.pointerId);if(!g)return;
+ gestures.delete(e.pointerId);g.ghost?.remove();
+ if(g.type==="ink")return;
+ const hit=document.elementFromPoint(e.clientX,e.clientY),target=hit?.closest("[data-target]"),panel=sectionFor(g.team);
+ if(g.type==="control"){if(hit&&g.node.contains(hit))handleGameButton(g.node);return;}
+ if(g.type==="target"){
+   if(target===g.node&&game.selected[g.team]!==null)placeTile(g.team,game.selected[g.team],g.target);
+   return;
+ }
+ if(!g.moved){const tile=hit?.closest("[data-tile]");if(tile&&panel.contains(tile)&&Number(tile.dataset.tile)===g.tile)selectTile(g.team,g.tile);return;}
+ if(target&&panel.contains(target))placeTile(g.team,g.tile,Number(target.dataset.target));else drawTeam(g.team);
 });
-activity.addEventListener("pointercancel",()=>{if(gesture){gesture=null;drawGame();}});
-window.addEventListener("resize",drawLinks);
-activity.addEventListener("scroll",drawLinks,{passive:true});
+activity.addEventListener("pointercancel",e=>{
+ const g=gestures.get(e.pointerId);if(!g)return;
+ gestures.delete(e.pointerId);g.ghost?.remove();
+ if(g.type==="tile")drawTeam(g.team);
+});
+window.addEventListener("resize",()=>[0,1].forEach(drawLinks));
+activity.addEventListener("scroll",()=>[0,1].forEach(drawLinks),{passive:true});
 activity.addEventListener("close",()=>{
- const launcher=game?.launcher, index=activeCase;
+ const launcher=game?.launcher,index=activeCase;
  document.body.classList.remove("activity-open");
- game=null;gesture=null;activeCase=null;
+ cancelGestures();game=null;activeCase=null;
  (launcher?.isConnected?launcher:el("manual").querySelector('[data-case="'+index+'"]'))?.focus({preventScroll:true});
 });
-
 async function toggleFullscreen() {
   const status = el("screenStatus") ?? el("status");
   try {
@@ -1092,7 +1263,10 @@ el("knowledge").addEventListener("click",e=>{
  }
 });
 el("unitReflection").addEventListener("input",e=>{
- const key=e.target.dataset.reflectionField;if(key&&currentModule>=0)reflectionDrafts[currentModule][key]=e.target.value;
+ if(currentModule<0)return;
+ const key=e.target.dataset.reflectionField,scenario=e.target.dataset.scenarioAnswer;
+ if(key)reflectionDrafts[currentModule][key]=e.target.value;
+ if(scenario!==undefined)scenarioDrafts[currentModule][Number(scenario)]=e.target.value;
 });
 el("manual").addEventListener("click",async e=>{
  const button=e.target.closest("button");if(!button)return;
