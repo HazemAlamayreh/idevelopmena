@@ -1,0 +1,2791 @@
+{
+  "meta": {
+    "slug": "lead-yourself-example",
+    "title": {
+      "ar": "دليل المتدرّب التفاعلي | Lead Yourself",
+      "en": "Interactive Participant Manual | Lead Yourself"
+    },
+    "browserTitle": "Lead Yourself – Emotional Intelligence | DAD Academy",
+    "diagnosticHeading": {
+      "ar": "أنا حاب أطور حالي أكثر بمهارات الذكاء الاجتماعي، وبالأخص:",
+      "en": "I’d like to develop my social intelligence skills, especially:"
+    }
+  },
+  "units": [
+    {
+      "title": {
+        "ar": "اليقظة الذهنية وكسر السلوك التلقائي",
+        "en": "Mindfulness & Breaking Automatic Behavior"
+      },
+      "summary": {
+        "ar": "لاحظ لحظة الانتقال من الموقف إلى ردّ الفعل، واختر أين تتدخّل.",
+        "en": "Notice how an event becomes a reaction and choose where to intervene."
+      },
+      "pages": "7–27",
+      "commitment": {
+        "ar": "أي نقطة تدخّل ستستخدم في اجتماعك القادم؟",
+        "en": "Which intervention point will you use in your next meeting?"
+      },
+      "lessons": [
+        {
+          "title": {
+            "ar": "التلقائية ودورة السلوك",
+            "en": "Automaticity & the Behavior Cycle"
+          },
+          "body": {
+            "ar": "التلقائية هي الاستجابة للموقف دون تفكير واعٍ. في الدورة، يؤدي الموقف إلى أفكار ومشاعر، ثم إلى تصرف قد يخلق موقفًا جديدًا. عند تحليل مثال، اكتب الموقف ثم الفكرة ثم الشعور ثم التصرف ثم النتيجة.",
+            "en": "Automaticity is responding without conscious thought. An event leads to thoughts and feelings, which can drive an action that creates a new event. To map an example, write the event, thought, emotion, action, and consequence."
+          },
+          "example": {
+            "ar": "مثال من المادة: يفوت موعد التسليم (الموقف). أفكّر «هو ما بهتم» (الفكرة)، وأنزعج (الشعور)، فأرسل رسالة حادّة (التصرّف). قد يصبح الزميل دفاعيًا، وهذا يخلق موقفًا جديدًا (النتيجة).",
+            "en": "Course example: A deadline passes (event). I think “They don’t care” (thought), feel frustrated (emotion), and send a sharp message (action). My colleague may become defensive, creating a new event (consequence)."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "بعد ما فات الموعد، فكّرت «هو مش مهتم». هاي شو بالدورة؟",
+              "en": "After a missed deadline, “They don’t care” is what part of the cycle?"
+            },
+            "options": [
+              {
+                "ar": "الفكرة",
+                "en": "Thought"
+              },
+              {
+                "ar": "الشعور",
+                "en": "Feeling"
+              }
+            ],
+            "correct": 0
+          },
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              {
+                "ar": "الموقف",
+                "en": "Event"
+              },
+              {
+                "ar": "الفكرة",
+                "en": "Thought"
+              },
+              {
+                "ar": "الشعور",
+                "en": "Feeling"
+              },
+              {
+                "ar": "التصرّف",
+                "en": "Action"
+              },
+              {
+                "ar": "النتيجة",
+                "en": "Consequence"
+              }
+            ],
+            "note": {
+              "ar": "النتيجة ممكن تبدأ دورة ثانية.",
+              "en": "The consequence can start a new cycle."
+            }
+          }
+        },
+        {
+          "title": {
+            "ar": "نقطتا التدخّل",
+            "en": "Two Intervention Points"
+          },
+          "body": {
+            "ar": "١. قبل اعتماد التفسير الأول، اسأل: ما الحقيقة؟ وما تفسير آخر ممكن؟ ٢. قبل التصرف من الشعور، اسأل: ما نتيجة هذا الرد؟ وما التصرف الأنسب للموقف؟",
+            "en": "1. Before accepting your first interpretation, ask what you know and what else the event could mean. 2. Before acting on the emotion, ask what your response would cause and what action would better serve the situation."
+          },
+          "example": {
+            "ar": "إذا اعترض زميل على اقتراحك في اجتماع، يبدأ التدخّل الأول داخليًا: «اعترض على الاقتراح، وهذا لا يكشف سبب الاعتراض». في التدخّل الثاني تختار ردّك: «ممكن توضّح كيف وصلت لهاي النتيجة؟».",
+            "en": "If a colleague challenges your proposal in a meeting, the first intervention is internal: “They challenged the proposal. I still need to understand why.” The second is choosing what to say: “Could you explain how you arrived at that conclusion?”"
+          },
+          "poll": {
+            "prompt": {
+              "ar": "قبل ما تعتمد أول تفسير، شو بتعمل؟",
+              "en": "Before accepting your first interpretation, what do you do?"
+            },
+            "options": [
+              {
+                "ar": "بخطّط شو رح أحكي",
+                "en": "Plan what to say"
+              },
+              {
+                "ar": "بتحقّق من اللي بعرفه وبفكّر بتفسير ثاني",
+                "en": "Check what I know and consider another explanation"
+              }
+            ],
+            "correct": 1
+          },
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              {
+                "ar": "تحقّق من تفسيرك",
+                "en": "Check your interpretation"
+              },
+              {
+                "ar": "اختَر ردّك",
+                "en": "Choose your response"
+              }
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "وهم تعدّد المهام",
+            "en": "The Myth of Multitasking"
+          },
+          "body": {
+            "ar": "عند التنقّل السريع بين مهمّتين معقّدتين، قد تفوتك معلومات وتزيد الأخطاء. جرّب كتابة أحرف عبارة Multitasking is a crime والأرقام 1–20. اكتب كل مجموعة على حدة، ثم جرّب التناوب بين حرف ورقم وقارن الوقت والأخطاء.",
+            "en": "Rapid switching between demanding tasks can increase errors and cause you to miss information. Try writing the letters of “Multitasking is a crime” and the numbers 1–20. Complete each series separately, then alternate a letter and a number. Compare time and errors."
+          },
+          "example": {
+            "ar": "في التجربة، احسب كم أخذت كل جولة وكم خطأ ظهر. اربط النتيجة بمثال من المانيوال: قد يحسّ المدير أنه وفّر وقتًا عندما تفقّد هاتفه أثناء الحديث، بينما يفوته جزء من الشرح ويشعر الموظف أن كلامه لم يُسمع.",
+            "en": "Time each run and count the errors. Connect the result to the manual’s coaching example: checking a phone may feel efficient to the manager while they miss part of the explanation and the employee feels unheard."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "بتراجع أرقام وبتفتح رسائل بين كل رقمين. شو عم تعمل؟",
+              "en": "You review figures and check messages between entries. What are you doing?"
+            },
+            "options": [
+              {
+                "ar": "بتتنقّل بين المهام",
+                "en": "Switching between tasks"
+              },
+              {
+                "ar": "بتركّز على مهمّة وحدة",
+                "en": "Focusing on one task"
+              }
+            ],
+            "correct": 0
+          }
+        },
+        {
+          "title": {
+            "ar": "اليقظة الذهنية",
+            "en": "Mindfulness"
+          },
+          "body": {
+            "ar": "وجّه انتباهك عمدًا للمهمة أو الحديث الحالي. في حوار توجيهي، ضع الهاتف جانبًا، استمع، ثم تحقّق ممّا فهمته. لاحظ متى تسحبك الإشعارات أو الأفكار عن الماضي أو المستقبل بعيدًا عن الحوار.",
+            "en": "Give your current task or conversation your full attention. In a coaching conversation, put the phone aside, listen, and check your understanding. Notice when notifications or thoughts about the past or future pull your attention away."
+          },
+          "example": {
+            "ar": "جرّب تمرين المدير الذي يصغي بنصف انتباه: أعِد نفس الحديث مرتين. في الأولى قسّم انتباهك، وفي الثانية أصغِ حتى النهاية. اسأل المتحدث: «شو تغيّر بإحساسك بين الجولتين؟ وأي تصرّف لاحظته؟».",
+            "en": "Try the Half-Listening Manager exercise: repeat the same conversation twice. Divide your attention in the first round and listen to the end in the second. Ask the speaker what changed for them and which behavior they noticed."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "باللقطة الذهنية، شو بتلاحظ؟",
+              "en": "In a mental snapshot, what do you notice?"
+            },
+            "options": [
+              {
+                "ar": "شو لازم أحضّر للاجتماع الجاي",
+                "en": "What I need for the next meeting"
+              },
+              {
+                "ar": "شو عم بصير وشو حاسس هاللحظة",
+                "en": "What’s happening and how I feel right now"
+              }
+            ],
+            "correct": 1
+          }
+        }
+      ],
+      "review": [
+        {
+          "prompt": {
+            "ar": "شو المقصود بـ Automaticity؟",
+            "en": "What does automaticity mean?"
+          },
+          "options": [
+            {
+              "ar": "الرد دون تفكير واعٍ",
+              "en": "Responding without conscious thought"
+            },
+            {
+              "ar": "إعطاء المهمة كامل الانتباه",
+              "en": "Giving a task your full attention"
+            },
+            {
+              "ar": "مراجعة نتائج ردودك السابقة",
+              "en": "Reviewing the consequences of past responses"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "ar": "هذا هو السلوك الذي يحدث على نحو تلقائي.",
+            "en": "Automaticity is what happens when a response runs on autopilot."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "ما تسلسل دورة السلوك في تمرين المادة؟",
+            "en": "What is the behavior cycle sequence in the exercise?"
+          },
+          "options": [
+            {
+              "ar": "شعور ← موقف ← فكرة ← نتيجة ← تصرّف",
+              "en": "Emotion → event → thought → outcome → action"
+            },
+            {
+              "ar": "موقف ← فكرة ← شعور ← تصرّف ← نتيجة",
+              "en": "Event → thought → emotion → action → outcome"
+            },
+            {
+              "ar": "موقف ← نتيجة ← تصرّف ← شعور ← فكرة",
+              "en": "Event → outcome → action → emotion → thought"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "ar": "التصرّف قد يؤدي إلى نتيجة تبدأ منها دورة جديدة.",
+            "en": "An action can produce an outcome that starts another cycle."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "وين بتيجي نقطة التدخّل الأولى؟",
+            "en": "When does the first intervention point occur?"
+          },
+          "options": [
+            {
+              "ar": "بعد إرسال الرد",
+              "en": "After sending the response"
+            },
+            {
+              "ar": "قبل إبلاغ الآخرين بالنتيجة",
+              "en": "Before sharing the outcome"
+            },
+            {
+              "ar": "قبل قبول أول تفسير على أنه حقيقة",
+              "en": "Before accepting the first interpretation as fact"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "ar": "تستعملها حتى تراجع القصة التي شكّلها ذهنك حول الموقف.",
+            "en": "Use it to question the story you formed about the event."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "أي سؤال يطابق نقطة التدخّل الثانية؟",
+            "en": "Which question fits the second intervention point?"
+          },
+          "options": [
+            {
+              "ar": "شو الأثر إذا تصرّفت الآن بهذه الطريقة؟",
+              "en": "What will happen if I act this way now?"
+            },
+            {
+              "ar": "مين كان موجود وقت الموقف؟",
+              "en": "Who was present when it happened?"
+            },
+            {
+              "ar": "شو تاريخ حدوث الموقف؟",
+              "en": "When did it happen?"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "ar": "هذه النقطة تعطيك فرصة لاختيار التصرف بعد ملاحظة الشعور.",
+            "en": "The second point lets you choose an action after noticing the emotion."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "ليش جرّبنا التناوب بين كتابة حرف ورقم؟",
+            "en": "Why did we alternate between writing a letter and a number?"
+          },
+          "options": [
+            {
+              "ar": "عشان نختبر أي حروف أسهل",
+              "en": "To find which letters are easier"
+            },
+            {
+              "ar": "عشان نقارن أثر تبديل المهام على الوقت والأخطاء",
+              "en": "To compare the effect of switching tasks on time and errors"
+            },
+            {
+              "ar": "عشان نحفظ الأرقام من ١ إلى ٢٠",
+              "en": "To memorize the numbers from 1 to 20"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "ar": "الفارق بين الجولتين يوضح كلفة الانتقال المتكرر بين مهمتين.",
+            "en": "Comparing the two rounds illustrates the cost of switching between tasks."
+          }
+        }
+      ],
+      "practice": {
+        "cases": [
+          {
+            "title": {
+              "ar": "تغيّرت الأولويات قبل التسليم",
+              "en": "Priorities changed before delivery"
+            },
+            "story": {
+              "ar": "جهّزت عرضًا مع فريقك، وقبل التسليم طلب المدير تعديل الأولويات. أول ردّ خطر ببالك: «هيك كل شغلنا راح»، وكنت على وشك تبعت رسالة حادّة.",
+              "en": "Your team prepared a presentation. Just before delivery, your manager asked you to change the priorities. Your first thought was, “All our work was wasted,” and you were about to send a sharp message."
+            },
+            "prompt": {
+              "ar": "وين كان بإمكانك توقف دورة ردّ الفعل؟ شو السؤال اللي ممكن تسأله قبل ما تبعت الرسالة؟",
+              "en": "Where could you interrupt the reaction cycle? What could you ask before sending the message?"
+            }
+          },
+          {
+            "title": {
+              "ar": "تفصيل مهم فاتك أثناء التسليم",
+              "en": "You missed a key handover detail"
+            },
+            "story": {
+              "ar": "زميلك عم يسلّمك مهمة قبل ما يطلع. وأنت بتسمعه، عم تردّ على رسائل الشغل. بعد ما راح، اكتشفت إنك ما سمعت مين لازم يراجع الملف قبل الإرسال.",
+              "en": "A colleague briefs you before leaving. You reply to work messages while they speak. Afterward, you realize you missed who needed to review the file before it went out."
+            },
+            "prompt": {
+              "ar": "شو تغيير واحد بيساعدك تعطي التسليم كامل انتباهك؟ وكيف تتأكد إنك فهمت المطلوب؟",
+              "en": "What one change would give the handover your full attention? How would you check that you understood it?"
+            }
+          }
+        ],
+        "idea": {
+          "ar": "مثال لخطة عمل: في التسليم القادم، رح أسكّر الإشعارات وألخّص المطلوب قبل ما ننهي الحديث. رح أتأكد إن اسم المراجع والموعد واضحين.",
+          "en": "Example action plan: At the next handover, I’ll silence notifications and recap the task before we finish. I’ll check that the reviewer and deadline are clear."
+        },
+        "examples": [
+          {
+            "ar": "أوقف الرسالة وأسأل: «شو الأولوية الجديدة، وأي جزء من العرض بنقدر نحتفظ فيه؟»",
+            "en": "Hold the message and ask: “What’s the new priority, and what can we keep from the presentation?”"
+          },
+          {
+            "ar": "أسكّت التنبيهات وأعيد المطلوب بصوتي: «قبل الإرسال مين بيراجع الملف؟»",
+            "en": "Mute notifications and recap aloud: “Who reviews the file before it goes out?”"
+          }
+        ]
+      },
+      "games": [
+        [
+          {
+            "name": {
+              "ar": "ركّب دورة السلوك",
+              "en": "Build the behavior cycle"
+            },
+            "story": {
+              "ar": "زميلك تأخّر على تسليم ملف مشترك.",
+              "en": "A colleague missed the shared file deadline."
+            },
+            "items": [
+              {
+                "ar": "فات موعد التسليم",
+                "en": "The deadline passed"
+              },
+              {
+                "ar": "قلت: مش مهتم",
+                "en": "I assumed they didn’t care"
+              },
+              {
+                "ar": "انزعجت",
+                "en": "I felt annoyed"
+              },
+              {
+                "ar": "بعثت رسالة حادّة",
+                "en": "I sent a sharp message"
+              },
+              {
+                "ar": "الزميل صار دفاعي",
+                "en": "They got defensive"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "الموقف",
+                "en": "Event"
+              },
+              {
+                "ar": "الفكرة",
+                "en": "Thought"
+              },
+              {
+                "ar": "الشعور",
+                "en": "Feeling"
+              },
+              {
+                "ar": "التصرّف",
+                "en": "Action"
+              },
+              {
+                "ar": "النتيجة",
+                "en": "Consequence"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "kind": "sequence"
+          },
+          {
+            "name": {
+              "ar": "ركّب دورة السلوك",
+              "en": "Build the behavior cycle"
+            },
+            "story": {
+              "ar": "مديرك طلب تغيير جزء من العرض بآخر لحظة.",
+              "en": "Your manager requested a last-minute change."
+            },
+            "items": [
+              {
+                "ar": "المدير طلب تعديل",
+                "en": "The manager requested a change"
+              },
+              {
+                "ar": "قلت: شغلنا راح",
+                "en": "I assumed our work was wasted"
+              },
+              {
+                "ar": "حسّيت بالإحباط",
+                "en": "I felt discouraged"
+              },
+              {
+                "ar": "ردّيت بنبرة حادّة",
+                "en": "I answered sharply"
+              },
+              {
+                "ar": "النقاش صار أصعب",
+                "en": "The discussion got harder"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "الموقف",
+                "en": "Event"
+              },
+              {
+                "ar": "الفكرة",
+                "en": "Thought"
+              },
+              {
+                "ar": "الشعور",
+                "en": "Feeling"
+              },
+              {
+                "ar": "التصرّف",
+                "en": "Action"
+              },
+              {
+                "ar": "النتيجة",
+                "en": "Consequence"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "kind": "sequence"
+          }
+        ],
+        [
+          {
+            "name": {
+              "ar": "ثبّت نقطتي التدخّل",
+              "en": "Place the intervention markers"
+            },
+            "story": {
+              "ar": "حطّ كل وقفة بالمكان اللي بتكسر فيه الدورة.",
+              "en": "Place each pause where it breaks the cycle."
+            },
+            "items": [
+              {
+                "ar": "أتحقّق من تفسيري",
+                "en": "Check my interpretation"
+              },
+              {
+                "ar": "أختار نبرة أهدى",
+                "en": "Choose a calmer tone"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "بين الموقف والفكرة",
+                "en": "Between event and thought"
+              },
+              {
+                "ar": "بين الشعور والتصرّف",
+                "en": "Between feeling and action"
+              }
+            ],
+            "key": [
+              0,
+              1
+            ],
+            "kind": "sequence"
+          },
+          {
+            "name": {
+              "ar": "ثبّت نقطتي التدخّل",
+              "en": "Place the intervention markers"
+            },
+            "story": {
+              "ar": "حطّ كل وقفة بالمكان اللي بتكسر فيه الدورة.",
+              "en": "Place each pause where it breaks the cycle."
+            },
+            "items": [
+              {
+                "ar": "أفكّر بتفسير بديل",
+                "en": "Consider another explanation"
+              },
+              {
+                "ar": "أختار ردّ يساعد الحوار",
+                "en": "Choose a reply that helps the discussion"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "بين الموقف والفكرة",
+                "en": "Between event and thought"
+              },
+              {
+                "ar": "بين الشعور والتصرّف",
+                "en": "Between feeling and action"
+              }
+            ],
+            "key": [
+              0,
+              1
+            ],
+            "kind": "sequence"
+          }
+        ],
+        [
+          {
+            "name": {
+              "ar": "انتباه بدون تشتيت",
+              "en": "Attention without distraction"
+            },
+            "story": {
+              "ar": "اسحب كل بطاقة لمكانها المناسب.",
+              "en": "Drag each tile to its destination."
+            },
+            "items": [
+              {
+                "ar": "يسكّر الإشعارات ويراجع الأرقام",
+                "en": "Mutes alerts and reviews figures"
+              },
+              {
+                "ar": "يردّ على المحادثة بين كل رقمين",
+                "en": "Checks chat between entries"
+              },
+              {
+                "ar": "يسمع الشرح للآخر",
+                "en": "Listens to the full explanation"
+              },
+              {
+                "ar": "يتفقّد البريد بين جمل الحوار",
+                "en": "Checks email between sentences"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "تركيز على مهمة",
+                "en": "Single-task focus"
+              },
+              {
+                "ar": "تنقّل بين المهام",
+                "en": "Task switching"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "kind": "sort"
+          },
+          {
+            "name": {
+              "ar": "انتباه بدون تشتيت",
+              "en": "Attention without distraction"
+            },
+            "story": {
+              "ar": "اسحب كل بطاقة لمكانها المناسب.",
+              "en": "Drag each tile to its destination."
+            },
+            "items": [
+              {
+                "ar": "ينهي المسودة قبل فتح البريد",
+                "en": "Finishes a draft before opening email"
+              },
+              {
+                "ar": "يراجع ملفّين بالتناوب",
+                "en": "Alternates between two files"
+              },
+              {
+                "ar": "يسكّر الرسائل وقت المكالمة",
+                "en": "Closes messaging during the call"
+              },
+              {
+                "ar": "يردّ على التنبيهات وهو يقرأ التعليمات",
+                "en": "Answers alerts while reading instructions"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "تركيز على مهمة",
+                "en": "Single-task focus"
+              },
+              {
+                "ar": "تنقّل بين المهام",
+                "en": "Task switching"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "kind": "sort"
+          }
+        ],
+        [
+          {
+            "name": {
+              "ar": "ركّب اللقطة الذهنية",
+              "en": "Build the mental snapshot"
+            },
+            "story": {
+              "ar": "اسحب كل بطاقة لمكانها المناسب.",
+              "en": "Drag each tile to its destination."
+            },
+            "items": [
+              {
+                "ar": "الملف ما وصل بالموعد",
+                "en": "The file didn’t arrive on time"
+              },
+              {
+                "ar": "يمكن نسي طلبنا",
+                "en": "Maybe they forgot our request"
+              },
+              {
+                "ar": "شعرت بانزعاج",
+                "en": "I felt frustrated"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "ما حدث",
+                "en": "Event"
+              },
+              {
+                "ar": "ما فكّرت فيه",
+                "en": "Thought"
+              },
+              {
+                "ar": "ما شعرت به",
+                "en": "Feeling"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2
+            ],
+            "kind": "sequence"
+          },
+          {
+            "name": {
+              "ar": "ركّب اللقطة الذهنية",
+              "en": "Build the mental snapshot"
+            },
+            "story": {
+              "ar": "اسحب كل بطاقة لمكانها المناسب.",
+              "en": "Drag each tile to its destination."
+            },
+            "items": [
+              {
+                "ar": "زميلتي قاطعتني مرّتين",
+                "en": "My colleague interrupted twice"
+              },
+              {
+                "ar": "يمكن بدها توضّح نقطة",
+                "en": "Maybe she wants to clarify"
+              },
+              {
+                "ar": "شعرت بتوتّر",
+                "en": "I felt tense"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "ما حدث",
+                "en": "Event"
+              },
+              {
+                "ar": "ما فكّرت فيه",
+                "en": "Thought"
+              },
+              {
+                "ar": "ما شعرت به",
+                "en": "Feeling"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2
+            ],
+            "kind": "sequence"
+          }
+        ]
+      ],
+      "drawing": {
+        "ar": "ارسم سايكل لردّ فعل تلقائي. حطّ علامة عند اللحظة اللي بدّك توقف فيها وتغيّر ردّك.",
+        "en": "Draw an automatic reaction cycle. Mark the moment you would stop and change your response."
+      },
+      "debrief": {
+        "ar": "وين كان التدخّل الأسهل: قبل اعتماد التفسير ولا قبل التصرّف؟",
+        "en": "Where was it easier to intervene: before interpreting or before acting?"
+      }
+    },
+    {
+      "title": {
+        "ar": "الذكاء العاطفي والأنا",
+        "en": "Emotional Intelligence & the Ego Self"
+      },
+      "summary": {
+        "ar": "ميّز بين ما حدث وما افترضته، ثم اختر ردًا يخدم الحوار.",
+        "en": "Separate what happened from what you assumed, then choose a response that serves the conversation."
+      },
+      "pages": "28–49",
+      "commitment": {
+        "ar": "ما السؤال الذي سيساعدك على التحقّق من تفسيرك قبل الرد؟",
+        "en": "Which question will help you check your interpretation before responding?"
+      },
+      "lessons": [
+        {
+          "title": {
+            "ar": "الذات الطبيعية والأنا",
+            "en": "The Natural Self & the Ego Self"
+          },
+          "body": {
+            "ar": "عند الاعتراض على توصيتك، قد تدفعك الأنا للدفاع عن مكانتك. جرّب منظور الذات الطبيعية في المانيوال: تعامل مع الاعتراض بفضول، واطلب فهم ما يراه الطرف الآخر.",
+            "en": "When someone challenges your recommendation, the Ego Self can push you to defend your standing. Try the Natural Self lens from the course: get curious about what the other person sees and ask them to explain."
+          },
+          "example": {
+            "ar": "في مثال مناقشة خطة التعاقب، عبارة «يحاول يضعف موقفي» تدفعني للدفاع. إذا قلت «ممكن شايف زاوية ما انتبهت إلها»، بقدر أطلب منه يشرح الخطر اللي شايفه ونفحص التوصية معًا.",
+            "en": "In the succession-planning example, “They’re trying to undermine me” pushes me towards defensiveness. “They may have noticed something I missed” lets me ask about the risk they see and examine the recommendation together."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "زميل اعترض على اقتراحك. أي رد أقرب للذات الطبيعية؟",
+              "en": "A colleague challenges your idea. Which response reflects the Natural Self?"
+            },
+            "options": [
+              {
+                "ar": "«شو اللي مقلقك بالاقتراح؟»",
+                "en": "“What concerns you about the proposal?”"
+              },
+              {
+                "ar": "«خلّيني أدافع عن اختياري قبل ما نسمع الاعتراض»",
+                "en": "“Let me defend my choice before we hear the concern.”"
+              }
+            ],
+            "correct": 0
+          }
+        },
+        {
+          "title": {
+            "ar": "الوعي بالذات، الوعي الاجتماعي، والتصرّف المقصود",
+            "en": "Self-Awareness, Social Awareness & Intentional Action"
+          },
+          "body": {
+            "ar": "سمِّ شعورك وافهم سببه. لاحظ إشارات الطرف الآخر وتحقّق من معناها بسؤال مفتوح. استخدم هذه المعلومات لاختيار ردّ يدعم الهدف والعلاقة.",
+            "en": "Name your emotion and understand why it arose. Notice the other person's cues and check their meaning with an open question. Use this information to choose a response that supports your goal and the relationship."
+          },
+          "example": {
+            "ar": "بعد ملاحظة لموظف عن تقرير متأخر، تلاحظ أنك متوتر: هذا وعي بالذات. تلاحظ صمت الموظف وتسأله كيف وصله كلامك: هذا وعي اجتماعي. تسمع إجابته وتتفقان على متابعة واضحة: هذا تصرّف مقصود.",
+            "en": "After giving feedback on a late report, you notice your own tension: that is self-awareness. You notice the employee is quiet and ask how the feedback landed: that is social awareness. You hear the answer and agree on a follow-up: that is intentional action."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "زميلك سكت بعد ملاحظتك. كيف بتتحقّق من معنى السكوت؟",
+              "en": "Your colleague goes quiet after your feedback. How could you check what the silence means?"
+            },
+            "options": [
+              {
+                "ar": "بفترض إنه موافق",
+                "en": "Assume they agree"
+              },
+              {
+                "ar": "بسأل كيف وصلته الملاحظة",
+                "en": "Ask how the feedback landed"
+              }
+            ],
+            "correct": 1
+          }
+        },
+        {
+          "title": {
+            "ar": "ستة انحيازات في التفكير",
+            "en": "Six Cognitive Distortions"
+          },
+          "body": null,
+          "example": null,
+          "poll": {
+            "prompt": {
+              "ar": "«أكيد هي شايفتني ضعيف». شو التشوّه؟",
+              "en": "“She must think I’m weak.” What’s the distortion?"
+            },
+            "options": [
+              {
+                "ar": "قراءة الأفكار",
+                "en": "Mind reading"
+              },
+              {
+                "ar": "التعميم",
+                "en": "Overgeneralizing"
+              }
+            ],
+            "correct": 0
+          },
+          "visual": {
+            "kind": "cards",
+            "hint": {
+              "ar": "افتح البطاقة لتشوف شرح الانحياز ومثالًا.",
+              "en": "Open a card to see the explanation and an example."
+            },
+            "cards": [
+              {
+                "title": {
+                  "ar": "قراءة الأفكار",
+                  "en": "Mind reading"
+                },
+                "body": {
+                  "ar": "أتعامل مع تخمين عن رأي غيري كأنه حقيقة.",
+                  "en": "I treat a guess about someone’s thoughts as fact."
+                },
+                "example": {
+                  "ar": "زميلك ما ردّ: «أكيد مش مقتنع بفكرتي». اسأله إذا شافها بدل ما تفترض رأيه.",
+                  "en": "A colleague hasn’t replied: “They must hate my idea.” Ask if they saw it rather than assuming their reaction."
+                },
+                "icon": "people"
+              },
+              {
+                "title": {
+                  "ar": "التهويل",
+                  "en": "Catastrophizing"
+                },
+                "body": {
+                  "ar": "أكبّر النتيجة المحتملة وأقفز لأسوأ احتمال.",
+                  "en": "I magnify the possible outcome and jump to the worst case."
+                },
+                "example": {
+                  "ar": "غلطت برقم بالعرض: «هيك رح نخسر ثقة الفريق كلها». صحّح الرقم قبل ما تحكم على نتيجة العرض.",
+                  "en": "You give a wrong figure: “Now the whole team will lose trust.” Correct the figure before judging the outcome."
+                },
+                "icon": "burst"
+              },
+              {
+                "title": {
+                  "ar": "التنبّؤ",
+                  "en": "Fortune telling"
+                },
+                "body": {
+                  "ar": "بجزم شو رح يصير بالمستقبل من غير دليل كافي.",
+                  "en": "I decide what will happen without enough evidence."
+                },
+                "example": {
+                  "ar": "قبل مقابلة: «أكيد رح يرفضوني». شو الدليل؟ وشو بقدر أحضّر بدل ما أجزم؟",
+                  "en": "Before an interview: “They’ll reject me for sure.” What evidence do I have, and what can I prepare?"
+                },
+                "icon": "path"
+              },
+              {
+                "title": {
+                  "ar": "التعميم",
+                  "en": "Overgeneralizing"
+                },
+                "body": {
+                  "ar": "بحوّل موقف واحد لنمط دائم: «دايمًا» أو «ولا مرة».",
+                  "en": "I turn one event into a permanent pattern: “always” or “never.”"
+                },
+                "example": {
+                  "ar": "تأخّر تقرير مرة: «كل تقاريره متأخرة». ارجع للتقرير المحدد والموعد المتفق عليه.",
+                  "en": "One report was late: “All their reports are late.” Return to the specific report and agreed deadline."
+                },
+                "icon": "stack"
+              },
+              {
+                "title": {
+                  "ar": "إطلاق الأحكام",
+                  "en": "Labeling"
+                },
+                "body": {
+                  "ar": "بختصر شخص كامل بصفة بدل ما أوصف تصرّف واحد.",
+                  "en": "I reduce a person to a label instead of describing a behavior."
+                },
+                "example": {
+                  "ar": "غلطت زميلة بملف: «هي مهملة». الأدق: «في خانة ناقصة بالملف».",
+                  "en": "A colleague makes a mistake: “She’s careless.” More accurately: “A field is missing from the file.”"
+                },
+                "icon": "tag"
+              },
+              {
+                "title": {
+                  "ar": "«يجب» القاسية",
+                  "en": "Harsh shoulds"
+                },
+                "body": {
+                  "ar": "بفرض على نفسي أو غيري توقّع جامد من دون ما أسأل إذا واقعي أو متفق عليه.",
+                  "en": "I impose a rigid expectation without checking whether it is realistic or agreed."
+                },
+                "example": {
+                  "ar": "«لازم يفهموا المطلوب من أول مرة». جرّب: «خلّيني أتأكد إن المطلوب واضح».",
+                  "en": "“They should understand it the first time.” Try: “Let me check whether the instruction is clear.”"
+                },
+                "icon": "rules"
+              }
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "حقيقة أم قصة؟",
+            "en": "Fact or Story?"
+          },
+          "body": {
+            "ar": "الحقيقة: زميل اعترض على فكرة في الاجتماع. القصة: زميلي يريد إضعاف موقفي. افصل بينهما واسأل: «ما النقطة التي تقلقك في الاقتراح؟» يبدأ التطبيق على خريطة المشاعر في الوحدة الثالثة.",
+            "en": "Fact: a colleague challenged an idea in the meeting. Story: the colleague wants to undermine me. Separate the two and ask, “Which aspect of the proposal concerns you?” The next unit applies the emotional map."
+          },
+          "example": {
+            "ar": "استخدم سؤالين من تمرين الوحدة: «شو اللي حدث ويمكن التحقق منه؟» ثم «شو أضاف ذهني على اللي حدث؟». إذا احتجت معلومة ناقصة، جهّز سؤالًا يطلبها من الشخص المعني.",
+            "en": "Use the unit’s two questions: “What happened that I can verify?” and “What did my mind add to what happened?” If information is missing, prepare a question for the person who can clarify it."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "أي عبارة حقيقة ممكن نتحقّق منها؟",
+              "en": "Which is a fact we could verify?"
+            },
+            "options": [
+              {
+                "ar": "قَصده يحرجني",
+                "en": "They meant to embarrass me"
+              },
+              {
+                "ar": "قال إن الموعد مش واضح",
+                "en": "They said the deadline was unclear"
+              }
+            ],
+            "correct": 1
+          }
+        }
+      ],
+      "review": [
+        {
+          "prompt": {
+            "ar": "أي عبارة تصف الوعي بالذات؟",
+            "en": "Which describes self-awareness?"
+          },
+          "options": [
+            {
+              "ar": "أحدد موعد المتابعة",
+              "en": "I schedule the follow-up"
+            },
+            {
+              "ar": "ألاحظ شعوري وأفهم شو أثاره",
+              "en": "I notice my emotion and understand what triggered it"
+            },
+            {
+              "ar": "أسأل زميلي عن وجهة نظره",
+              "en": "I ask a colleague for their perspective"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "ar": "الوعي بالذات يبدأ بتسمية شعورك وفهم سببه.",
+            "en": "Self-awareness starts by naming your emotion and understanding why it arose."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "باجتماع، زميل يعترض على اقتراحك. أي رد أقرب لمنظور الذات الطبيعية؟",
+            "en": "A colleague challenges your proposal in a meeting. Which response reflects the Natural Self lens?"
+          },
+          "options": [
+            {
+              "ar": "«شو المخاطرة اللي شايفها بالاقتراح؟»",
+              "en": "“What risk do you see in the proposal?”"
+            },
+            {
+              "ar": "«أنت بتحاول تضعف موقفي»",
+              "en": "“You’re trying to undermine me.”"
+            },
+            {
+              "ar": "«خلص، نناقش اقتراحًا غيره»",
+              "en": "“Fine, let’s discuss a different proposal.”"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "ar": "الفضول يسمح بفهم الاعتراض وتقييمه قبل اتخاذ موقف دفاعي.",
+            "en": "Curiosity helps you understand and assess the concern before responding defensively."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "في عبارة «هم دائمًا بيسببوا مشاكل» بعد حادثة واحدة، شو الانحياز؟",
+            "en": "What distortion is in “They always cause problems” after one incident?"
+          },
+          "options": [
+            {
+              "ar": "التنبّؤ",
+              "en": "Fortune telling"
+            },
+            {
+              "ar": "قراءة الأفكار",
+              "en": "Mind reading"
+            },
+            {
+              "ar": "التعميم",
+              "en": "Overgeneralizing"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "ar": "الذهن حوّل حادثة واحدة إلى نمط دائم.",
+            "en": "One incident has been turned into a permanent pattern."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "أي مثال يمثّل «يجب» القاسية؟",
+            "en": "Which example is a harsh “should”?"
+          },
+          "options": [
+            {
+              "ar": "«أكيد الاجتماع رح يفشل»",
+              "en": "“The meeting is bound to fail.”"
+            },
+            {
+              "ar": "«كان لازم أشرح المهمة بشكل مثالي من أول مرة»",
+              "en": "“I should have explained it perfectly the first time.”"
+            },
+            {
+              "ar": "«هي أكيد بتفكر إني أخطأت»",
+              "en": "“She must think I made a mistake.”"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "ar": "فرض الكمال على نفسك مثال على التوقّع الجامد.",
+            "en": "Demanding perfection from yourself is a rigid expectation."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "بعد ما تلاحظ صمت الموظف، أي تصرّف يطبّق الوعي الاجتماعي؟",
+            "en": "After noticing an employee’s silence, what applies social awareness?"
+          },
+          "options": [
+            {
+              "ar": "أسأله كيف وصله الكلام وأصغي لإجابته",
+              "en": "Ask how the feedback landed and listen to the answer"
+            },
+            {
+              "ar": "أسجّل أنه اتفق معي",
+              "en": "Record that they agreed with me"
+            },
+            {
+              "ar": "أبدّل الموضوع لأنني فسّرت الصمت كرفض",
+              "en": "Change the topic because I read silence as rejection"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "ar": "السؤال يساعدك على فهم تجربته كما يصفها.",
+            "en": "The question lets you understand their experience in their own words."
+          }
+        }
+      ],
+      "practice": {
+        "cases": [
+          {
+            "title": {
+              "ar": "رسالة مختصرة من زميل",
+              "en": "A brief message from a colleague"
+            },
+            "story": {
+              "ar": "أرسلت اقتراحًا لزميل، وردّ «منحكي فيها بعدين». فسّرت الجملة إنه رافض فكرتك، مع إنك ما سألت عن السبب.",
+              "en": "You sent a colleague a proposal. They replied, “Let’s discuss it later.” You read this as rejection and had yet to ask why."
+            },
+            "prompt": {
+              "ar": "شو الحقيقة، وشو القصة اللي أضفتها؟ اكتب سؤالًا واحدًا يساعدك تتحقّق.",
+              "en": "What is the fact, and what story did you add? Write one question that would help you check."
+            }
+          },
+          {
+            "title": {
+              "ar": "اعتراض قدّام الفريق",
+              "en": "A challenge in front of the team"
+            },
+            "story": {
+              "ar": "باجتماع تخطيط، زميل قال إن اقتراحك ممكن يعمل ضغط على فريقه. لاحظت إنك بدأت تدافع عن خطتك وتقاطعه وهو بيوضّح.",
+              "en": "In a planning meeting, a colleague says your proposal could put pressure on their team. You notice yourself defending the plan and interrupting while they explain."
+            },
+            "prompt": {
+              "ar": "شو الإشارة اللي لاحظتها عندك؟ كيف بتستكشف قلق زميلك وبنفس الوقت تضلّوا تشتغلوا على القرار؟",
+              "en": "What did you notice in yourself? How could you explore your colleague’s concern and keep working toward a decision?"
+            }
+          }
+        ],
+        "idea": {
+          "ar": "مثال لخطة عمل: في اجتماع التخطيط القادم، رح أسأل عن سبب أول اعتراض قبل ما أدافع عن فكرتي. بعدها رح ألخّص السبب وأتأكد إني فهمته.",
+          "en": "Example action plan: At the next planning meeting, I’ll ask about the first concern before defending my idea. I’ll summarize the concern and check my understanding."
+        },
+        "examples": [
+          {
+            "ar": "الحقيقة إنه طلب نحكي بعدين. أسأله: «متى مناسب نحكي، وفي نقطة تحب أجهّزها؟»",
+            "en": "The fact is that they asked to speak later. Ask: “When would suit you, and what should I prepare?”"
+          },
+          {
+            "ar": "ألاحظ إني قاطعته وأرجع له الدور: «كمّل، وين بتتوقع يصير ضغط على فريقك؟»",
+            "en": "Notice the interruption, and hand back the floor: “Go on. Where do you expect pressure on your team?”"
+          }
+        ]
+      },
+      "games": [
+        [
+          {
+            "name": {
+              "ar": "وصّل الفكرة باسمها",
+              "en": "Connect the thinking patterns"
+            },
+            "story": {
+              "ar": "اسحب خط من العبارة للتشوّه المعرفي المناسب.",
+              "en": "Draw a line from each phrase to its distortion."
+            },
+            "items": [
+              {
+                "ar": "أكيد شايفني مدير سيئ",
+                "en": "They must think I’m a bad manager"
+              },
+              {
+                "ar": "كل تقاريره فيها مشاكل",
+                "en": "Every report of theirs has problems"
+              },
+              {
+                "ar": "هاي الغلطة رح تضيّع كل الشغل",
+                "en": "This error will ruin all our work"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "التهويل",
+                "en": "Catastrophizing"
+              },
+              {
+                "ar": "قراءة الأفكار",
+                "en": "Mind reading"
+              },
+              {
+                "ar": "التعميم",
+                "en": "Overgeneralizing"
+              }
+            ],
+            "key": [
+              1,
+              2,
+              0
+            ],
+            "kind": "match"
+          },
+          {
+            "name": {
+              "ar": "وصّل الفكرة باسمها",
+              "en": "Connect the thinking patterns"
+            },
+            "story": {
+              "ar": "اسحب خط من العبارة للتشوّه المعرفي المناسب.",
+              "en": "Draw a line from each phrase to its distortion."
+            },
+            "items": [
+              {
+                "ar": "أكيد فكّر إني مو جاهز",
+                "en": "They must think I’m unprepared"
+              },
+              {
+                "ar": "دائمًا بعترضوا علي",
+                "en": "They always object to my ideas"
+              },
+              {
+                "ar": "إذا اتأخّرنا شوي رح نخسر كل إشي",
+                "en": "If we’re late, we’ll lose everything"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "التعميم",
+                "en": "Overgeneralizing"
+              },
+              {
+                "ar": "التهويل",
+                "en": "Catastrophizing"
+              },
+              {
+                "ar": "قراءة الأفكار",
+                "en": "Mind reading"
+              }
+            ],
+            "key": [
+              2,
+              0,
+              1
+            ],
+            "kind": "match"
+          }
+        ],
+        [
+          {
+            "name": {
+              "ar": "لوّن الحقيقة والقصة",
+              "en": "Color the facts and stories"
+            },
+            "story": {
+              "ar": "حط كل بطاقة بالساحة المناسبة عشان تاخد لونها.",
+              "en": "Place each tile in its zone to give it a color."
+            },
+            "items": [
+              {
+                "ar": "الزميل قال: الموعد ضيّق",
+                "en": "A colleague said: the deadline is tight"
+              },
+              {
+                "ar": "قَصده يحرجني",
+                "en": "They meant to embarrass me"
+              },
+              {
+                "ar": "موظفة سكتت بعد الملاحظة",
+                "en": "An employee went quiet after feedback"
+              },
+              {
+                "ar": "هي رافضة النصيحة",
+                "en": "She rejects the advice"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "حقيقة تُلاحظ",
+                "en": "Observable fact"
+              },
+              {
+                "ar": "قصة افترضتها",
+                "en": "Assumed story"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "kind": "sort"
+          },
+          {
+            "name": {
+              "ar": "لوّن الحقيقة والقصة",
+              "en": "Color the facts and stories"
+            },
+            "story": {
+              "ar": "حط كل بطاقة بالساحة المناسبة عشان تاخد لونها.",
+              "en": "Place each tile in its zone to give it a color."
+            },
+            "items": [
+              {
+                "ar": "وصلني ردّ: منحكي بعدين",
+                "en": "The reply said: let’s talk later"
+              },
+              {
+                "ar": "هو مش مهتم بالفكرة",
+                "en": "They don’t care about the idea"
+              },
+              {
+                "ar": "انتهى العرض بدون أسئلة",
+                "en": "The presentation ended without questions"
+              },
+              {
+                "ar": "ولا حدا اقتنع",
+                "en": "Nobody was convinced"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "حقيقة تُلاحظ",
+                "en": "Observable fact"
+              },
+              {
+                "ar": "قصة افترضتها",
+                "en": "Assumed story"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "kind": "sort"
+          }
+        ],
+        [
+          {
+            "name": {
+              "ar": "الذات الطبيعية والأنا",
+              "en": "Natural Self and Ego Self"
+            },
+            "story": {
+              "ar": "اسحب كل بطاقة لمكانها المناسب.",
+              "en": "Drag each tile to its destination."
+            },
+            "items": [
+              {
+                "ar": "شو المخاطرة اللي شايفها؟",
+                "en": "What risk do you see?"
+              },
+              {
+                "ar": "أذكّرهم بمنصبي لأحسم النقاش",
+                "en": "Bring up my title to settle the debate"
+              },
+              {
+                "ar": "أطلب مثال قبل ما أفسّر الاعتراض",
+                "en": "Ask for an example before interpreting"
+              },
+              {
+                "ar": "أغيّر الموضوع حتى ما يبين إني غلطت",
+                "en": "Change the subject so I don’t look wrong"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "فضول وفهم",
+                "en": "Curiosity and understanding"
+              },
+              {
+                "ar": "حماية الصورة",
+                "en": "Protecting my image"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "kind": "sort"
+          },
+          {
+            "name": {
+              "ar": "الذات الطبيعية والأنا",
+              "en": "Natural Self and Ego Self"
+            },
+            "story": {
+              "ar": "اسحب كل بطاقة لمكانها المناسب.",
+              "en": "Drag each tile to its destination."
+            },
+            "items": [
+              {
+                "ar": "أي جزء مش واضح من الخطة؟",
+                "en": "Which part of the plan isn’t clear?"
+              },
+              {
+                "ar": "أصرّ إن فكرتي الأفضل حتى ما أبان متردّد",
+                "en": "Insist my idea is best to look decisive"
+              },
+              {
+                "ar": "أفهم اقتراحها قبل الردّ",
+                "en": "Understand her suggestion before replying"
+              },
+              {
+                "ar": "أتجاهل ملاحظته حتى ما يطلع رأيه أقوى",
+                "en": "Ignore his feedback so his view doesn’t win"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "فضول وفهم",
+                "en": "Curiosity and understanding"
+              },
+              {
+                "ar": "حماية الصورة",
+                "en": "Protecting my image"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "kind": "sort"
+          }
+        ],
+        [
+          {
+            "name": {
+              "ar": "لاحظ · تحقّق · استجب",
+              "en": "Notice · Check · Respond"
+            },
+            "story": {
+              "ar": "اسحب كل بطاقة لمكانها المناسب.",
+              "en": "Drag each tile to its destination."
+            },
+            "items": [
+              {
+                "ar": "سكت بعد الملاحظة",
+                "en": "Went quiet after the feedback"
+              },
+              {
+                "ar": "كيف وصلتك الملاحظة؟",
+                "en": "How did the feedback land?"
+              },
+              {
+                "ar": "نتّفق على موعد لمراجعة التعديل",
+                "en": "Agree on a time to review the revision"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "لاحظ الإشارة",
+                "en": "Notice the cue"
+              },
+              {
+                "ar": "تحقّق بسؤال",
+                "en": "Check with a question"
+              },
+              {
+                "ar": "اختَر استجابة",
+                "en": "Choose a response"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2
+            ],
+            "kind": "sequence"
+          },
+          {
+            "name": {
+              "ar": "لاحظ · تحقّق · استجب",
+              "en": "Notice · Check · Respond"
+            },
+            "story": {
+              "ar": "اسحب كل بطاقة لمكانها المناسب.",
+              "en": "Drag each tile to its destination."
+            },
+            "items": [
+              {
+                "ar": "وقفت عن تدوين الملاحظات",
+                "en": "Stopped taking notes"
+              },
+              {
+                "ar": "أي خطوة بتحبّي نرجع إلها؟",
+                "en": "Which step should we revisit?"
+              },
+              {
+                "ar": "نعيد الخطوة الصعبة مع مثال",
+                "en": "Revisit the difficult step with an example"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "لاحظ الإشارة",
+                "en": "Notice the cue"
+              },
+              {
+                "ar": "تحقّق بسؤال",
+                "en": "Check with a question"
+              },
+              {
+                "ar": "اختَر استجابة",
+                "en": "Choose a response"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2
+            ],
+            "kind": "sequence"
+          }
+        ]
+      ],
+      "drawing": {
+        "ar": "ارسم شخصين: واحد يدافع عن رأيه والثاني يقنع بفضول. ارسم رمزًا أو كلمة بتعبّر عن الفرق.",
+        "en": "Draw two people: one defending their view and one persuading through curiosity. Add a symbol or a word that captures the difference."
+      },
+      "debrief": {
+        "ar": "أي عبارة حسبناها حقيقة وطلعت تفسير؟ كيف ممكن نتحقّق منها؟",
+        "en": "What did we mistake for a fact? How could we check it?"
+      }
+    },
+    {
+      "title": {
+        "ar": "إدارة المشاعر الصعبة وبناء الاتزان",
+        "en": "Managing Difficult Emotions & Building Inner Strength"
+      },
+      "summary": {
+        "ar": "حدّد الشعور ومستوى طاقته، واختر تصرّفًا ضمن سيطرتك.",
+        "en": "Identify the emotion and its energy level, then choose an action within your control."
+      },
+      "pages": "50–71",
+      "commitment": {
+        "ar": "ما التصرف الذي يقع ضمن سيطرتك في أول موقف صعب هذا الأسبوع؟",
+        "en": "What action will be within your control in the first difficult situation you face this week?"
+      },
+      "lessons": [
+        {
+          "title": {
+            "ar": "خريطة المشاعر",
+            "en": "Mapping the Emotional Landscape"
+          },
+          "body": {
+            "ar": "حدّد مدى ارتياحك للشعور ومستوى تنشيطه. قد يظهر الغضب أو الخوف بطاقة عالية تدفع لرد سريع، بينما قد يدفع الخجل أو الذنب إلى الانسحاب. استخدم الخريطة لتقدير ما تحتاجه قبل التصرف.",
+            "en": "Notice how pleasant or unpleasant the emotion feels and how activated you are. Anger or fear can bring high energy and a fast response. Shame or guilt may prompt withdrawal. Use the map to judge what you need before acting."
+          },
+          "example": {
+            "ar": "على الخريطة محوران: مدى الارتياح للشعور، ومستوى الطاقة. قد يكون الغضب غير مريح وعالي الطاقة، والهدوء مريحًا ومنخفض الطاقة. اسأل نفسك كيف يؤثر موقعك على أول ردّ يخطر ببالك.",
+            "en": "The map has two axes: how pleasant the emotion feels and how activated you are. Anger can be unpleasant with high activation, while calm can be pleasant with low activation. Ask how your position affects the first response that comes to mind."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "قبل العرض، قلبك سريع ومش مرتاح. وين بتحط الشعور؟",
+              "en": "Before presenting, your heart races and you feel uneasy. Where does that feeling go?"
+            },
+            "options": [
+              {
+                "ar": "غير مريح، طاقته عالية",
+                "en": "Unpleasant, high energy"
+              },
+              {
+                "ar": "غير مريح، طاقته منخفضة",
+                "en": "Unpleasant, low energy"
+              }
+            ],
+            "correct": 0
+          }
+        },
+        {
+          "title": {
+            "ar": "الغضب",
+            "en": "Anger"
+          },
+          "body": {
+            "ar": "الغضب ممكن يدلّ إن توقّع مهم ما تحقق أو إنك حسّيت إن حدّ تجاوز حدودك. قبل ما تردّ، خذ وقفة واسأل: هل وضّحنا المطلوب؟ وهل عندي الصورة كاملة؟",
+            "en": "Anger can signal an unmet expectation or a crossed boundary. Pause before responding and check whether the expectation was clear and whether you have the full picture."
+          },
+          "example": {
+            "ar": "مثال: وصل التقرير ناقص. بدل رسالة لوم، اسأل: «هل اتفقنا إن الملخّص لازم ينرفق؟ شو صار؟»",
+            "en": "Example: A report arrived incomplete. Rather than sending blame, ask: “Did we agree to include the summary? What happened?”"
+          },
+          "poll": {
+            "prompt": {
+              "ar": "غضبت لأن التقرير ناقص. شو بتتحقّق منه أول؟",
+              "en": "You’re angry because a report is incomplete. What do you check first?"
+            },
+            "options": [
+              {
+                "ar": "مين لازم يعتذر؟",
+                "en": "Who should apologize?"
+              },
+              {
+                "ar": "هل اتفقنا على محتوى التقرير؟",
+                "en": "Did we agree on what the report needed?"
+              }
+            ],
+            "correct": 1
+          }
+        },
+        {
+          "title": {
+            "ar": "الخوف",
+            "en": "Fear"
+          },
+          "body": {
+            "ar": "الخوف بينبّهك لاحتمال وجود خطر أو نتيجة صعبة. فرّق بين الشي اللي ممكن يصير والشي اللي عندك دليل عليه، وحدّد خطوة ضمن سيطرتك.",
+            "en": "Fear alerts you to a possible threat or difficult outcome. Separate what could happen from what the evidence supports, and choose one action you can control."
+          },
+          "example": {
+            "ar": "مثال: خايف من سؤال صعب بالعرض. حضّر جوابًا لسؤال محتمل بدل ما تفترض إن العرض رح يفشل.",
+            "en": "Example: You fear a tough question during a presentation. Prepare an answer to a likely question instead of assuming the presentation will fail."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "خايف قبل العرض. شو خطوة ضمن سيطرتك؟",
+              "en": "You’re afraid before a talk. What is in your control?"
+            },
+            "options": [
+              {
+                "ar": "أحضّر جواب لسؤال محتمل",
+                "en": "Prepare an answer to a likely question"
+              },
+              {
+                "ar": "أحدّد شو رح يفكّر الجمهور",
+                "en": "Decide what the audience will think"
+              }
+            ],
+            "correct": 0
+          }
+        },
+        {
+          "title": {
+            "ar": "الخجل",
+            "en": "Shame"
+          },
+          "body": {
+            "ar": "الخجل ممكن يحوّل «عملت خطأ» إلى «أنا المشكلة». انتبه إذا عم تحكم على حالك كلها من موقف واحد. سمّي السلوك المحدد ورجّع تركيزك للخطوة الجاية.",
+            "en": "Shame can turn “I made a mistake” into “I am the problem.” Notice when you judge your whole self from one incident. Name the specific behavior and return to the next step."
+          },
+          "example": {
+            "ar": "مثال: لخبطت برقم بالاجتماع. بدل ما تنسحب، قل: «الرقم اللي ذكرته بحاجة لتصحيح. رح أراجعه وأرجع لكم».",
+            "en": "Example: You misspoke about a figure in a meeting. Instead of withdrawing, say: “I need to correct that figure. I’ll check it and get back to you.”"
+          },
+          "poll": {
+            "prompt": {
+              "ar": "لما الخجل يخلّيك تقول «أنا المشكلة»، شو بتعمل؟",
+              "en": "When shame makes you think “I’m the problem,” what can you do?"
+            },
+            "options": [
+              {
+                "ar": "أحكم على كل أدائي من الموقف",
+                "en": "Judge all my work based on the incident"
+              },
+              {
+                "ar": "أسمّي الخطأ المحدد وأختار الخطوة الجاية",
+                "en": "Name the specific mistake and pick the next step"
+              }
+            ],
+            "correct": 1
+          }
+        },
+        {
+          "title": {
+            "ar": "الذنب",
+            "en": "Guilt"
+          },
+          "body": {
+            "ar": "الذنب ممكن ينبّهك إن تصرّفك أثّر على حدا أو خالف قيمة مهمّة إلك. حدّد الأثر، أصلح اللي بتقدر عليه، واتفق على خطوة تمنع تكراره.",
+            "en": "Guilt can flag that your action affected someone or went against a value you hold. Identify the impact, repair what you can, and agree on a way to prevent a repeat."
+          },
+          "example": {
+            "ar": "مثال: بعثت نسخة غلط. بلّغ المعنيّين، ابعث النسخة المصحّحة، وحط خطوة مراجعة قبل الإرسال المرة الجاية.",
+            "en": "Example: You sent the wrong version. Tell those affected, send the corrected file, and add a review step before sending next time."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "حسّيت بالذنب بعد ما بعثت ملف غلط. شو خطوة بتصلح الأثر؟",
+              "en": "You feel guilty after sending the wrong file. What could repair the impact?"
+            },
+            "options": [
+              {
+                "ar": "أبلّغ المعنيّين وأبعث النسخة الصح",
+                "en": "Tell the people affected and send the correct file"
+              },
+              {
+                "ar": "ألوم حالي وأترك الملف زي ما هو",
+                "en": "Blame myself and leave the file as is"
+              }
+            ],
+            "correct": 0
+          }
+        },
+        {
+          "title": {
+            "ar": "دائرة السيطرة وخطوات STOP",
+            "en": "Locus of Control & STOP"
+          },
+          "body": {
+            "ar": "ضمن سيطرتك: انتباهك، نبرتك، تحضيرك وأسئلتك ومتابعتك. طبّق STOP: خذ خطوة للخلف، فكّر مجددًا في أول تفسير، رتّب الحقائق والافتراضات والمشاعر والخيارات، ثم اختر تصرفًا يخدم الموقف والفريق وقيمك.",
+            "en": "You control your attention, tone, preparation, questions, and follow-through. Use STOP: Step Back to create space, Think Again about your first interpretation, Organize facts, assumptions, emotions, and options, then Proceed with a response that serves the situation, team, and values."
+          },
+          "example": {
+            "ar": "قبل عرض النتائج: توقّف لحظة، اسأل «شو الدليل على توقّعي؟»، فرّق بين الحقائق والمخاوف ورتّب الخيارات، ثم راجع الأرقام وتدرّب على شرحها. رأي الجمهور لا تستطيع تحديده، لكن طريقة تحضيرك ضمن سيطرتك.",
+            "en": "Before presenting results, pause, ask “What evidence supports my prediction?”, separate facts from fears and organize your options, then review the figures and rehearse. Your preparation is within your control. The audience’s opinion is theirs."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "شو معنى خطوة O في STOP؟",
+              "en": "What does O mean in STOP?"
+            },
+            "options": [
+              {
+                "ar": "أتصرّف فورًا بناءً على أول فكرة",
+                "en": "Act immediately on my first thought"
+              },
+              {
+                "ar": "أرتّب الحقائق والافتراضات والمشاعر والخيارات",
+                "en": "Organize facts, assumptions, feelings and options"
+              }
+            ],
+            "correct": 1
+          }
+        }
+      ],
+      "review": [
+        {
+          "prompt": {
+            "ar": "شو المحوران في خريطة المشاعر؟",
+            "en": "What are the two axes of the emotional map?"
+          },
+          "options": [
+            {
+              "ar": "العمر والخبرة",
+              "en": "Age and experience"
+            },
+            {
+              "ar": "الوقت والجهد",
+              "en": "Time and effort"
+            },
+            {
+              "ar": "مدى الارتياح للشعور ومستوى التنشيط",
+              "en": "Pleasantness and activation"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "ar": "المحوران يساعدانك على وصف كيف تشعر ومقدار الطاقة المصاحبة.",
+            "en": "The axes help you describe how the emotion feels and how energized it leaves you."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "عند الغضب بعد ما حدا ما حقق توقّعك، شو تسأل أولًا؟",
+            "en": "When you feel angry about an unmet expectation, what should you check first?"
+          },
+          "options": [
+            {
+              "ar": "هل كان التوقّع واضحًا وهل عندي الصورة كاملة؟",
+              "en": "Was the expectation clear and do I have the full picture?"
+            },
+            {
+              "ar": "كيف أوضح للجميع إن الطرف الثاني أخطأ؟",
+              "en": "How do I make sure everyone knows the other person was wrong?"
+            },
+            {
+              "ar": "هل يقدر الفريق يعرف توقّعي وحده؟",
+              "en": "Can the team work out what I expected on its own?"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "ar": "تحقّق من وضوح التوقّع ومن المعلومات قبل اختيار الرد.",
+            "en": "Check what was communicated and what you know before choosing your response."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "شو خطوة ضمن سيطرتك لما تخاف من عرض النتائج؟",
+            "en": "What is within your control when you’re afraid to present results?"
+          },
+          "options": [
+            {
+              "ar": "أحدّد رأي الجمهور مسبقًا",
+              "en": "Decide the audience’s opinion in advance"
+            },
+            {
+              "ar": "أراجع المعلومات وأتدرّب على شرحها",
+              "en": "Review the material and rehearse the explanation"
+            },
+            {
+              "ar": "أمنع أي سؤال ممكن يطلع",
+              "en": "Prevent any question from coming up"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "ar": "طريقة التحضير إلك، أما رأي الجمهور والأسئلة فقد تتغيّر.",
+            "en": "You can choose how you prepare. The audience and their questions may vary."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "عند نجاح زميل، أي سؤال يحوّل المقارنة إلى فرصة تعلّم؟",
+            "en": "Which question turns comparison with a successful colleague into learning?"
+          },
+          "options": [
+            {
+              "ar": "ليش اختاروه هو؟",
+              "en": "Why did they choose them?"
+            },
+            {
+              "ar": "كيف أمنع مقارنة شغلنا؟",
+              "en": "How can I stop our work from being compared?"
+            },
+            {
+              "ar": "شو مهارة بعجبتني عنده وبقدر أتعلمها؟",
+              "en": "Which of their strengths do I admire and could learn from?"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "ar": "تحديد مهارة قابلة للتعلّم يحوّل الانتباه إلى خطوة تحت سيطرتك.",
+            "en": "Identifying a skill you can learn redirects attention to something you can act on."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "في STOP، شو تسوي في Organize؟",
+            "en": "In STOP, what happens at Organize?"
+          },
+          "options": [
+            {
+              "ar": "أرتّب الحقائق والافتراضات والمشاعر والخيارات",
+              "en": "Sort facts, assumptions, emotions, and options"
+            },
+            {
+              "ar": "أبدأ تنفيذ الردّ قبل التفكير",
+              "en": "Carry out the response before thinking"
+            },
+            {
+              "ar": "أركّز على تبديل رأي الناس",
+              "en": "Focus on changing other people’s opinions"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "ar": "ترتيب المعلومات والخيارات يسبق اختيار الرد في Proceed.",
+            "en": "Organizing the information and options comes before acting at Proceed."
+          }
+        }
+      ],
+      "practice": {
+        "cases": [
+          {
+            "title": {
+              "ar": "خطأ تكرّر بعد الاتفاق",
+              "en": "An error recurred after you agreed a process"
+            },
+            "story": {
+              "ar": "اتّفقت مع الفريق على مراجعة ملف قبل إرساله. تكرّر نفس الخطأ، وحسّيت إنك بدك تبعت تعليقًا غاضبًا على مجموعة الفريق فورًا.",
+              "en": "Your team agreed to review a file before sending it. The same error occurs again, and you feel like posting an angry message in the team chat immediately."
+            },
+            "prompt": {
+              "ar": "كيف بتطبّق STOP؟ شو المعلومة اللي بدك تتحقّق منها، وشو أول خطوة ضمن سيطرتك؟",
+              "en": "How would you apply STOP? What information would you check, and what first step would be within your control?"
+            }
+          },
+          {
+            "title": {
+              "ar": "زميل أخذ تقدير على إنجاز",
+              "en": "A colleague received recognition"
+            },
+            "story": {
+              "ar": "في الاجتماع تم تقدير زميل على طريقة عرضه للنتائج. لقيت حالك عم تقارن أداءك بأدائه وعم تفكّر إنك أقل منه.",
+              "en": "A colleague is recognized in a meeting for how they presented results. You find yourself comparing your performance with theirs and feeling less capable."
+            },
+            "prompt": {
+              "ar": "شو المهارة المحددة اللي لفتت انتباهك عنده؟ كيف بتحوّل المقارنة لخطوة تتدرّب عليها؟",
+              "en": "Which specific skill stood out? How could you turn the comparison into something you can practise?"
+            }
+          }
+        ],
+        "idea": {
+          "ar": "مثال لخطة عمل: إذا تكرّر الخطأ، رح أوقف قبل الردّ وأسأل وين تعطّلت المراجعة. خلال أسبوع، رح أراجع إذا خطوة التصحيح ساعدت.",
+          "en": "Example action plan: If the error recurs, I’ll pause before replying and ask where the review broke down. Within a week, I’ll check whether the fix helped."
+        },
+        "examples": [
+          {
+            "ar": "أوقف قبل الإرسال، أتأكد كيف صارت المراجعة، وأراجع الملف مع الشخص المعني قبل أي تعليق للمجموعة.",
+            "en": "Pause before sending, check how the review happened, and review the file with the person involved before posting to the group."
+          },
+          {
+            "ar": "أسمّي المهارة: تبسيط الأرقام. أطلب أشوف مثال وأتدرّب عليه في تقريري الجاي.",
+            "en": "Name the skill: simplifying figures. Ask for an example and practise it in my next report."
+          }
+        ]
+      },
+      "games": [
+        [
+          {
+            "name": {
+              "ar": "حطّ البطاقة بدائرة السيطرة",
+              "en": "Sort into circles of control"
+            },
+            "story": {
+              "ar": "جهّز حالك قبل العرض. وزّع البطاقات بين الدائرتين.",
+              "en": "Prepare for a presentation. Sort the tiles into the two circles."
+            },
+            "items": [
+              {
+                "ar": "أتمرّن على شرح الأرقام",
+                "en": "Rehearse explaining the figures"
+              },
+              {
+                "ar": "رأي الناس بطرحي",
+                "en": "What people think of my delivery"
+              },
+              {
+                "ar": "أرتّب نبرتي قبل الرد",
+                "en": "Steady my tone before replying"
+              },
+              {
+                "ar": "أي أسئلة رح يسألوا",
+                "en": "Which questions people ask"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "ضمن سيطرتي",
+                "en": "In my control"
+              },
+              {
+                "ar": "خارج سيطرتي",
+                "en": "Outside my control"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "kind": "circles"
+          },
+          {
+            "name": {
+              "ar": "حطّ البطاقة بدائرة السيطرة",
+              "en": "Sort into circles of control"
+            },
+            "story": {
+              "ar": "بعد خطأ بالشغل، وزّع البطاقات بين الدائرتين.",
+              "en": "After a mistake at work, sort the tiles into the two circles."
+            },
+            "items": [
+              {
+                "ar": "أصلّح النسخة وأتابع",
+                "en": "Correct the file and follow up"
+              },
+              {
+                "ar": "كيف رح يحكموا علي",
+                "en": "How others will judge me"
+              },
+              {
+                "ar": "أسأل كيف صارت المراجعة",
+                "en": "Ask how the review was done"
+              },
+              {
+                "ar": "ردّة فعل الطرف الثاني",
+                "en": "How the other person reacts"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "ضمن سيطرتي",
+                "en": "In my control"
+              },
+              {
+                "ar": "خارج سيطرتي",
+                "en": "Outside my control"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "kind": "circles"
+          }
+        ],
+        [
+          {
+            "name": {
+              "ar": "شغّل إشارة STOP",
+              "en": "Build the STOP signal"
+            },
+            "story": {
+              "ar": "تكرّر خطأ وكنت ناوي تبعت تعليق غاضب.",
+              "en": "A mistake recurred and you were about to send an angry message."
+            },
+            "items": [
+              {
+                "ar": "أبعد إيدي عن الإرسال",
+                "en": "Take my hand off Send"
+              },
+              {
+                "ar": "أراجع أول تفسير",
+                "en": "Recheck my first interpretation"
+              },
+              {
+                "ar": "أفصل الحقائق عن الافتراضات",
+                "en": "Separate facts from assumptions"
+              },
+              {
+                "ar": "أراجع الملف مع المعني",
+                "en": "Review the file with the person involved"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "S · توقّف",
+                "en": "S · Step Back"
+              },
+              {
+                "ar": "T · فكّر مجدّدًا",
+                "en": "T · Think Again"
+              },
+              {
+                "ar": "O · رتّب",
+                "en": "O · Organize"
+              },
+              {
+                "ar": "P · تصرّف",
+                "en": "P · Proceed"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "kind": "sequence"
+          },
+          {
+            "name": {
+              "ar": "شغّل إشارة STOP",
+              "en": "Build the STOP signal"
+            },
+            "story": {
+              "ar": "قبل العرض، فكرت إن أي سؤال صعب رح يخربه.",
+              "en": "Before presenting, you thought one tough question would ruin it."
+            },
+            "items": [
+              {
+                "ar": "آخذ نفس وأوقف لحظة",
+                "en": "Pause and take a breath"
+              },
+              {
+                "ar": "أراجع توقّعي عن الفشل",
+                "en": "Reconsider my prediction of failure"
+              },
+              {
+                "ar": "أفرّق بين الدليل والخوف",
+                "en": "Separate evidence from fear"
+              },
+              {
+                "ar": "أتدرّب على جواب محتمل",
+                "en": "Rehearse an answer to a likely question"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "S · توقّف",
+                "en": "S · Step Back"
+              },
+              {
+                "ar": "T · فكّر مجدّدًا",
+                "en": "T · Think Again"
+              },
+              {
+                "ar": "O · رتّب",
+                "en": "O · Organize"
+              },
+              {
+                "ar": "P · تصرّف",
+                "en": "P · Proceed"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "kind": "sequence"
+          }
+        ],
+        [
+          {
+            "name": {
+              "ar": "فكّك الغضب",
+              "en": "Unpack anger"
+            },
+            "story": {
+              "ar": "اسحب كل بطاقة لمكانها المناسب.",
+              "en": "Drag each tile to its destination."
+            },
+            "items": [
+              {
+                "ar": "التقرير وصل بدون الملخّص",
+                "en": "The report arrived without a summary"
+              },
+              {
+                "ar": "المفروض يعرف إني بحتاجه",
+                "en": "They should know I need it"
+              },
+              {
+                "ar": "أتحقّق إذا طلبنا الملخّص بوضوح",
+                "en": "Check if we clearly requested it"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "واقع يمكن التحقّق منه",
+                "en": "Verifiable fact"
+              },
+              {
+                "ar": "توقّع أو افتراض",
+                "en": "Expectation or assumption"
+              },
+              {
+                "ar": "خطوة للتحقّق",
+                "en": "Clarifying action"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2
+            ],
+            "kind": "sequence"
+          },
+          {
+            "name": {
+              "ar": "فكّك الغضب",
+              "en": "Unpack anger"
+            },
+            "story": {
+              "ar": "اسحب كل بطاقة لمكانها المناسب.",
+              "en": "Drag each tile to its destination."
+            },
+            "items": [
+              {
+                "ar": "الاجتماع بدأ متأخّر عشر دقايق",
+                "en": "The meeting started ten minutes late"
+              },
+              {
+                "ar": "الكل لازم يعرف إن البداية بالضبط",
+                "en": "Everyone should know we start on the dot"
+              },
+              {
+                "ar": "أسأل إذا الوقت اتأكّد للجميع",
+                "en": "Ask if the time was confirmed for everyone"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "واقع يمكن التحقّق منه",
+                "en": "Verifiable fact"
+              },
+              {
+                "ar": "توقّع أو افتراض",
+                "en": "Expectation or assumption"
+              },
+              {
+                "ar": "خطوة للتحقّق",
+                "en": "Clarifying action"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2
+            ],
+            "kind": "sequence"
+          }
+        ],
+        [
+          {
+            "name": {
+              "ar": "خريطة المشاعر",
+              "en": "Map emotional activation"
+            },
+            "story": {
+              "ar": "اسحب كل بطاقة لمكانها المناسب.",
+              "en": "Drag each tile to its destination."
+            },
+            "items": [
+              {
+                "ar": "قلقان قبل العرض وقلبي سريع",
+                "en": "Anxious, heart racing before presenting"
+              },
+              {
+                "ar": "محبَط وطاقتي نازلة",
+                "en": "Discouraged and low in energy"
+              },
+              {
+                "ar": "متحمّس أبدأ مشروع جديد",
+                "en": "Excited to start a new project"
+              },
+              {
+                "ar": "هادي بعد انتهاء الاجتماع",
+                "en": "Calm after the meeting"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "غير مريح · طاقة عالية",
+                "en": "Unpleasant · high energy"
+              },
+              {
+                "ar": "غير مريح · طاقة منخفضة",
+                "en": "Unpleasant · low energy"
+              },
+              {
+                "ar": "مريح · طاقة عالية",
+                "en": "Pleasant · high energy"
+              },
+              {
+                "ar": "مريح · طاقة منخفضة",
+                "en": "Pleasant · low energy"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "kind": "map"
+          },
+          {
+            "name": {
+              "ar": "خريطة المشاعر",
+              "en": "Map emotional activation"
+            },
+            "story": {
+              "ar": "اسحب كل بطاقة لمكانها المناسب.",
+              "en": "Drag each tile to its destination."
+            },
+            "items": [
+              {
+                "ar": "خايف من سؤال صعب ونفَسي سريع",
+                "en": "Afraid of a tough question, breathing fast"
+              },
+              {
+                "ar": "محبط بعد رفض الفكرة",
+                "en": "Disappointed and drained after rejection"
+              },
+              {
+                "ar": "فرحان وعندي طاقة أشارك النتيجة",
+                "en": "Delighted and eager to share the result"
+              },
+              {
+                "ar": "مرتاح وبنفَس هادي بعد التسليم",
+                "en": "Relaxed and breathing steadily after delivery"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "غير مريح · طاقة عالية",
+                "en": "Unpleasant · high energy"
+              },
+              {
+                "ar": "غير مريح · طاقة منخفضة",
+                "en": "Unpleasant · low energy"
+              },
+              {
+                "ar": "مريح · طاقة عالية",
+                "en": "Pleasant · high energy"
+              },
+              {
+                "ar": "مريح · طاقة منخفضة",
+                "en": "Pleasant · low energy"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "kind": "map"
+          }
+        ]
+      ],
+      "drawing": {
+        "ar": "ارسم شعار للفترة الجاية يذكّرك كيف بدّك تتصرّف وقت الغضب أو الخوف. كلمة أو رمز واحد بكفّي.",
+        "en": "Draw a personal logo to remind you how you want to act when angry or afraid. One word or symbol is enough."
+      },
+      "debrief": {
+        "ar": "شو تغيّر لما ركّزنا على خطوة ضمن سيطرتنا؟",
+        "en": "What changes when we focus on an action we control?"
+      }
+    }
+  ],
+  "focusLessons": [
+    [
+      {
+        "ar": "كسر السلوك التلقائي",
+        "en": "Breaking automatic behavior"
+      },
+      {
+        "ar": "أميّز الموقف عن تفسيري وشعوري قبل ما أردّ.",
+        "en": "Separate what happened from my interpretation and feelings before reacting."
+      }
+    ],
+    [
+      {
+        "ar": "نقطتا التدخّل",
+        "en": "Two intervention points"
+      },
+      {
+        "ar": "أختبر تفسيري أول، وبعدين أراجع أثر ردّي قبل ما أتصرّف.",
+        "en": "Check my interpretation first, then consider the impact before acting."
+      }
+    ],
+    [
+      {
+        "ar": "التركيز بدل تبديل المهام",
+        "en": "Attention over task-switching"
+      },
+      {
+        "ar": "أخفّف التنقّل بين المهام لما تكون الدقّة مهمّة.",
+        "en": "Reduce task-switching when accuracy matters."
+      }
+    ],
+    [
+      {
+        "ar": "اللقطة الذهنية",
+        "en": "Mental snapshot"
+      },
+      {
+        "ar": "ألاحظ شو عم بصير وشو عم بفكّر وأحسّ بهاللحظة.",
+        "en": "Notice what’s happening, what I’m thinking, and what I’m feeling in the moment."
+      }
+    ],
+    [
+      {
+        "ar": "الذات الطبيعية والأنا",
+        "en": "The Natural Self and the Ego Self"
+      },
+      {
+        "ar": "أتعامل بفضول مع الاعتراض قبل ما أدافع عن رأيي.",
+        "en": "Get curious about an objection before defending my view."
+      }
+    ],
+    [
+      {
+        "ar": "الوعي الاجتماعي",
+        "en": "Social awareness"
+      },
+      {
+        "ar": "ألاحظ إشارة الطرف الثاني وأتحقّق من معناها بسؤال مفتوح.",
+        "en": "Notice the other person’s cues and check their meaning with an open question."
+      }
+    ],
+    [
+      {
+        "ar": "التشوّهات المعرفية",
+        "en": "Cognitive distortions"
+      },
+      {
+        "ar": "أنتبه لقراءة الأفكار أو التعميم قبل ما أتعامل معهم كحقائق.",
+        "en": "Catch mind reading and overgeneralizing before I treat them as facts."
+      }
+    ],
+    [
+      {
+        "ar": "حقيقة أم قصة؟",
+        "en": "Fact or story?"
+      },
+      {
+        "ar": "أفرّق بين اللي صار والنيّة اللي افترضتها.",
+        "en": "Separate what happened from the intention I assumed."
+      }
+    ],
+    [
+      {
+        "ar": "خريطة المشاعر",
+        "en": "Emotional map"
+      },
+      {
+        "ar": "أسمّي شعوري وألاحظ مستوى طاقته قبل الردّ.",
+        "en": "Name my feeling and notice its activation before I respond."
+      }
+    ],
+    [
+      {
+        "ar": "إدارة شعور الغضب",
+        "en": "Managing anger"
+      },
+      {
+        "ar": "أتحقّق إذا اتفقنا أصلًا على المطلوب قبل ما أردّ.",
+        "en": "Check whether we agreed on the expectation before I respond."
+      }
+    ],
+    [
+      {
+        "ar": "إدارة الخوف",
+        "en": "Managing fear"
+      },
+      {
+        "ar": "أراجع الدليل وأحضّر للي بقدر أتحكّم فيه.",
+        "en": "Check the evidence and prepare for what I can control."
+      }
+    ],
+    [
+      {
+        "ar": "الذنب والإصلاح",
+        "en": "Guilt and repair"
+      },
+      {
+        "ar": "أصلّح أثر الخطأ بدل ما أوقف عند لوم حالي.",
+        "en": "Repair the impact of a mistake instead of stopping at self-blame."
+      }
+    ],
+    [
+      {
+        "ar": "STOP ودائرة السيطرة",
+        "en": "STOP and locus of control"
+      },
+      {
+        "ar": "أرتّب الحقائق والمشاعر والخيارات وبعدين أختار خطوة ضمن سيطرتي.",
+        "en": "Organize facts, feelings and options, then choose an action I control."
+      }
+    ]
+  ],
+  "diagnostic": [
+    [
+      0,
+      1,
+      [
+        "ما وصلك ردّ. فكّرت إن زميلك مش مهتم وانزعجت. أي جزء هو التفسير؟",
+        "You got no reply, thought your colleague didn’t care, and felt annoyed. Which part is the interpretation?"
+      ],
+      [
+        [
+          "الرسالة ظلّت بلا ردّ",
+          "The message went unanswered"
+        ],
+        [
+          "زميلي مش مهتم",
+          "My colleague doesn’t care"
+        ],
+        [
+          "انزعجت من السكوت",
+          "I felt annoyed by the silence"
+        ]
+      ]
+    ],
+    [
+      1,
+      2,
+      [
+        "زميلك ما سلّم بالوقت. قبل ما تعتمد أول تفسير، شو بتسأل حالك؟",
+        "A colleague missed a deadline. Before settling on your first interpretation, what do you ask?"
+      ],
+      [
+        [
+          "كيف أوضّح أثر التأخير؟",
+          "How can I explain the impact?"
+        ],
+        [
+          "متى أنسب وقت أحكي معه؟",
+          "When is a good time to talk?"
+        ],
+        [
+          "شو بعرف، وشو تفسير ثاني ممكن؟",
+          "What do I know, and what else could explain it?"
+        ]
+      ]
+    ],
+    [
+      1,
+      0,
+      [
+        "تضايقت من رسالة وجهّزت ردّك. عند نقطة التدخّل الثانية، شو بتراجع؟",
+        "A message upset you and you’ve drafted a reply. At the second intervention point, what do you check?"
+      ],
+      [
+        [
+          "شو أثر ردّي، وفي رد أنسب؟",
+          "What will my reply do, and is there a better one?"
+        ],
+        [
+          "شو التفسير اللي خطر ببالي أول؟",
+          "What interpretation first came to mind?"
+        ],
+        [
+          "شو المعلومة اللي ناقصة بالقصة؟",
+          "What information am I missing?"
+        ]
+      ]
+    ],
+    [
+      2,
+      1,
+      [
+        "بتراجع الأرقام وبتجاوب على رسائل بنفس الوقت. شو أثر التبديل بين المهمّتين؟",
+        "You’re checking figures and replying to messages. What’s the effect of switching between the two?"
+      ],
+      [
+        [
+          "بخفّ الوقت اللي بحتاجه لأرجع للمهمة",
+          "It takes me less time to resume the task"
+        ],
+        [
+          "بضطر أرجّع انتباهي كل مرة للمهمة",
+          "I have to refocus on the task each time"
+        ],
+        [
+          "بصير التحقق من الأرقام أسهل",
+          "It gets easier to verify the figures"
+        ]
+      ]
+    ],
+    [
+      3,
+      2,
+      [
+        "بتاخد لقطة ذهنية بنص حوار متوتّر. شو بتلاحظ أول؟",
+        "You take a mental snapshot in a tense conversation. What do you notice first?"
+      ],
+      [
+        [
+          "شو بدي أوصّل بالنهاية",
+          "What I want to get across in the end"
+        ],
+        [
+          "شو كنت متوقّع من الطرف الثاني",
+          "What I expected from the other person"
+        ],
+        [
+          "شو عم بصير وشو حاسس وفكري وين",
+          "What’s happening, what I feel, and where my mind is"
+        ]
+      ]
+    ],
+    [
+      4,
+      0,
+      [
+        "زميلك اعترض على اقتراحك. أي ردّ أقرب للذات الطبيعية (Natural Self)؟",
+        "A colleague challenges your proposal. What response best reflects the Natural Self?"
+      ],
+      [
+        [
+          "أسأله شو المخاطرة اللي شايفها قبل ما أدافع",
+          "Ask what risk they see before I defend my view"
+        ],
+        [
+          "أشرح أسباب اختياري وبعدين أفتح النقاش",
+          "Explain my reasoning and then open the discussion"
+        ],
+        [
+          "أعرض دليل بيدعم رأيي وأطلب تعليقه",
+          "Present supporting evidence and ask what they think"
+        ]
+      ]
+    ],
+    [
+      5,
+      1,
+      [
+        "الموظف سكت بعد ملاحظتك. كيف بتطبّق الوعي الاجتماعي؟",
+        "An employee goes quiet after your feedback. How do you practise social awareness?"
+      ],
+      [
+        [
+          "أعيد شرح الملاحظة بأمثلة أوضح",
+          "Explain my feedback again with clearer examples"
+        ],
+        [
+          "ألاحظ السكوت وأسأل كيف وصلته الملاحظة",
+          "Notice the silence and ask how the feedback landed"
+        ],
+        [
+          "أعطيه وقت وأتفق معه على متابعة",
+          "Give them time and arrange a follow-up"
+        ]
+      ]
+    ],
+    [
+      6,
+      2,
+      [
+        "بعد اجتماع ساكت، فكّرت: «أكيد الفريق مش مقتنع فيي». شو النمط؟",
+        "After a quiet meeting, you think, ‘The team clearly has no confidence in me.’ Which pattern is this?"
+      ],
+      [
+        [
+          "التنبّؤ بنتيجة",
+          "Predicting an outcome"
+        ],
+        [
+          "التعميم من موقف واحد",
+          "Generalizing from one event"
+        ],
+        [
+          "قراءة أفكار الآخرين",
+          "Reading other people’s minds"
+        ]
+      ]
+    ],
+    [
+      6,
+      0,
+      [
+        "زميل أخطأ بتقرير واحد، فقلت: «تقاريره دايمًا فيها أخطاء». شو النمط؟",
+        "A colleague makes a mistake in one report, and you think, ‘Their reports always have errors.’ Which pattern is this?"
+      ],
+      [
+        [
+          "التعميم من موقف واحد",
+          "Generalizing from one event"
+        ],
+        [
+          "التهويل وتوقّع الأسوأ",
+          "Magnifying the worst case"
+        ],
+        [
+          "فرض توقّع جامد",
+          "Imposing a rigid expectation"
+        ]
+      ]
+    ],
+    [
+      7,
+      1,
+      [
+        "أي عبارة بتقدر تتحقّق منها من دون تفسير النوايا؟",
+        "Which detail could you verify without interpreting intentions?"
+      ],
+      [
+        [
+          "زميلي كان بده يحرجني",
+          "My colleague meant to embarrass me"
+        ],
+        [
+          "زميلي قال إن الموعد مش واضح",
+          "My colleague said the deadline was unclear"
+        ],
+        [
+          "زميلي ما كان واثق بالخطة",
+          "My colleague had no confidence in the plan"
+        ]
+      ]
+    ],
+    [
+      8,
+      2,
+      [
+        "قبل العرض، قلبك سريع ومش مرتاح. وين بتحط الشعور على الخريطة؟",
+        "Before presenting, your heart is racing and you feel uneasy. Where does that feeling sit on the map?"
+      ],
+      [
+        [
+          "غير مريح وطاقة منخفضة",
+          "Unpleasant, low activation"
+        ],
+        [
+          "مريح وطاقة عالية",
+          "Pleasant, high activation"
+        ],
+        [
+          "غير مريح وطاقة عالية",
+          "Unpleasant, high activation"
+        ]
+      ]
+    ],
+    [
+      9,
+      0,
+      [
+        "غضبت لأن الشخص ما سلّم بالطريقة اللي توقعتها. شو الأنسب تتحقّق منه أول؟",
+        "You’re angry because someone didn’t deliver the way you expected. What’s most useful to check first?"
+      ],
+      [
+        [
+          "هل اتفقنا أصلًا على المطلوب؟",
+          "Did we actually agree on what was required?"
+        ],
+        [
+          "كيف أرجع أوزّع الشغل بعد التأخير؟",
+          "How can I redistribute the work after the delay?"
+        ],
+        [
+          "كيف أوضّح أهمية الالتزام للفريق؟",
+          "How can I explain why commitments matter?"
+        ]
+      ]
+    ],
+    [
+      10,
+      1,
+      [
+        "خايف قبل العرض وبتتوقّع سؤال صعب. شو أول خطوة مفيدة؟",
+        "You’re anxious before presenting and expect a tough question. What’s a useful first step?"
+      ],
+      [
+        [
+          "أعيد تأكيد مدة العرض مع المنظّم",
+          "Confirm the presentation length with the organizer"
+        ],
+        [
+          "أراجع الدليل وأحضّر لسؤال محتمل",
+          "Check the evidence and prepare for one likely question"
+        ],
+        [
+          "أطلب من زميل رأيه بعد العرض",
+          "Ask a colleague for feedback after the talk"
+        ]
+      ]
+    ],
+    [
+      11,
+      2,
+      [
+        "بعثت ملف فيه خطأ وندمت. شو بيساعدك تتعامل مع الذنب؟",
+        "You sent a file with an error and regret it. What helps you respond to guilt?"
+      ],
+      [
+        [
+          "آخذ لحظة وأكتب شو تعلّمت",
+          "Take a moment and note what I learned"
+        ],
+        [
+          "أراجع شو خلّى الخطأ يمرّ",
+          "Review how the error got through unchecked"
+        ],
+        [
+          "أسمّي أثر الخطأ وأصحّح الملف",
+          "Name the impact and correct the file"
+        ]
+      ]
+    ],
+    [
+      12,
+      0,
+      [
+        "وقفت وراجعت أول تفسير ضمن STOP. شو بتعمل بخطوة الترتيب؟",
+        "In STOP, you’ve paused and reconsidered your first interpretation. What does Organize involve?"
+      ],
+      [
+        [
+          "أفرّق بين الحقائق والافتراضات والمشاعر والخيارات",
+          "Separate facts, assumptions, feelings and options"
+        ],
+        [
+          "أختار ردّ يدعم هدفي وعلاقتي بالفريق",
+          "Choose a response that supports my goal and my team"
+        ],
+        [
+          "أحدّد شو لازم أحضّر قبل النقاش القادم",
+          "Identify what I need to prepare for the next discussion"
+        ]
+      ]
+    ]
+  ]
+}

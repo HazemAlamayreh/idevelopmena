@@ -442,6 +442,19 @@ html{scroll-padding-top:calc(var(--course-sticky-height,170px) + 10px)}
  .course-top .menu-card .tab-btn{padding:.23rem .35rem}
  .course-top .menu-card .tab-num,.course-top .tab-unit-count{font-size:.65rem}
 }
+
+.screen .screen-main{width:min(100% - 20px,1800px);padding:8px 0 12px}
+.screen .screen-top{padding-block:.4rem}
+.screen .case-story{padding:7px 10px;margin-bottom:.34rem}.screen .round-help{margin-block:.25rem}
+.screen .arena{margin-block:.55rem;gap:clamp(.42rem,2vw,1.6rem)}
+.simultaneous-panel .team-sketch{height:clamp(175px,40vh,500px)}
+.simultaneous-panel .game-tile,.simultaneous-panel .game-target{font-size:clamp(.75rem,1.24vw,1.02rem)}
+.simultaneous-panel .board-layout.map .tile-targets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+.simultaneous-panel .board-layout.map .game-target{min-height:76px}
+.course-hub-link{color:#fff;text-decoration:none;font-size:.78rem;white-space:nowrap;border:1px solid #84abb6;padding:.28rem .53rem;border-radius:.56rem}
+.course-hub-link:hover{text-decoration:underline}
+@media(max-width:600px){.screen .screen-main{width:calc(100% - 10px)}.simultaneous-panel .team-sketch{height:190px}}
+
 </style>
 </head>
 <body>
@@ -453,6 +466,7 @@ html{scroll-padding-top:calc(var(--course-sticky-height,170px) + 10px)}
       <h1 id="heroTitle"></h1><p id="subtitle"></p>
     </div>
     <div class="hero-actions">
+      <a href="../course-manuals/" class="course-hub-link">Course Manuals</a>
       <button class="btn-lang" id="lang" type="button"></button>
       <button class="btn-outline" id="full" type="button"></button>
     </div>
