@@ -409,9 +409,43 @@ html[dir=ltr] .game-team{direction:ltr}.game-team.on{background:#e3f5fb;border-c
 .final-score{font-size:clamp(1.2rem,3vw,2.2rem)}.final-board{text-align:center}.final-board details{text-align:start}.sketch-showcase{margin-top:.5rem}
 @media(max-width:610px){.screen .screen-main{width:calc(100% - 10px)}.screen .arena{gap:.25rem}.simultaneous-panel .game-tile,.simultaneous-panel .game-target{flex-basis:100%;font-size:.73rem;line-height:1.25}.simultaneous-panel .board-layout.match{gap:.62rem}.simultaneous-panel .board-layout.match .game-target,.simultaneous-panel .board-layout.match .game-tile{min-height:58px}.screen .arena .simultaneous-panel{padding:.34rem}.simultaneous-panel .game-target .placed{font-size:.7em}.ink{width:29px;height:29px}.simultaneous-panel .board-heading{flex-wrap:wrap}.simultaneous-panel .team-sketch{height:150px}}
 
+
+body{overflow-x:clip}
+.course-top{position:sticky;top:0;z-index:55}
+.course-top .hero{padding:10px 16px 9px;border-bottom-width:3px}
+.course-top .hero-inner{align-items:center;gap:6px 14px}.course-top .hero-text{flex:1 1 310px}.course-top .brand-badge{display:none}
+.course-top .hero h1{font-size:clamp(1.04rem,2.12vw,1.44rem);margin-bottom:2px}.course-top .hero p{font-size:.79rem}
+.course-top .progress-strip{padding:4px 10px;gap:6px 10px;margin-top:7px}.course-top .progress-bar-track{flex:1 1 60px}
+.course-top .tabs-bar{position:static}.course-top .tabs-inner{align-items:stretch;padding-block:5px}
+.menu-card{min-width:0;display:grid;grid-template-rows:1fr auto;gap:3px}.menu-card .tab-btn{width:100%;padding:.34rem .56rem}.menu-card .tab-title{font-size:.81rem}
+.menu-card .menu-game{justify-self:start;font:inherit;font-size:.71rem;font-weight:800;border:1px solid #b6d5df;border-radius:999px;padding:.15rem .53rem;color:#134d64;background:#edf8fc;cursor:pointer;min-height:29px}.menu-card .menu-game:hover{background:#d6edf6}.menu-card .tab-unit-count{font-size:.65rem;font-weight:800;white-space:nowrap}
+.course-top .status:empty{display:none}.course-top .status:not(:empty){margin:.2rem auto 0;max-width:1140px}
+html{scroll-padding-top:calc(var(--course-sticky-height,170px) + 10px)}
+.lesson-poll{background:#fff5df;border:1px solid #e2bd73;border-inline-start:5px solid #ad741f;padding:.78rem .9rem;border-radius:.8rem;margin-top:.85rem;color:#442b10}
+.lesson-poll>p{margin:.3rem 0}.poll-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.25rem .5rem}.poll-head h5{font-size:.92rem}
+.poll-options{display:flex;gap:.5rem;flex-wrap:wrap}.poll-choice{flex:1 1 170px;min-height:44px;text-align:start;background:#fff;border:1px solid #c68e43;color:#362a1d;border-radius:.65rem;font:inherit;font-weight:700;cursor:pointer;padding:.33rem .62rem}.poll-choice:hover{background:#fffbee;border-color:#684113}.poll-choice[aria-pressed=true]{background:#f8e0a8;border:2px solid #8b581a}.poll-feedback{font-size:.84rem;color:#593a15}
+.practice-confirm{padding:.7rem;border-radius:.75rem;background:#eaf7ef;border:1px solid #acd7b7;margin-top:.85rem;color:#154e35;font-weight:700}
+.visual-instruction{color:#245770;font-weight:700}.reveal-deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.65rem 0;align-items:start}.reveal-deck.reveal-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reveal-card{--deck:#1b596e;--tint:#eaf6f9;border:1px solid #b9d4df;background:var(--tint);border-radius:.8rem;overflow:hidden;color:#173344}.reveal-card.tone-1,.reveal-card.tone-4{--deck:#79521c;--tint:#fff3dc;border-color:#e4c995}.reveal-card.tone-2,.reveal-card.tone-5{--deck:#5c4183;--tint:#f0eafb;border-color:#d3c4eb}.reveal-card.tone-3{--deck:#1a6144;--tint:#e7f7ed;border-color:#aed7bc}.reveal-card summary{display:grid;grid-template-columns:2rem minmax(0,1fr) 1rem;gap:.4rem;align-items:center;list-style:none;padding:.65rem;min-height:54px;color:var(--deck)}.reveal-card summary::-webkit-details-marker{display:none}.reveal-card summary svg{width:1.65rem;height:1.65rem}.reveal-card summary:hover{background:#ffffff85}.reveal-plus:before{content:"+";font-weight:800}.reveal-card[open] .reveal-plus:before{content:"−"}.reveal-card > div{padding:0 .65rem .65rem}.reveal-card .reveal-example{background:#ffffffbc;padding:.4rem .5rem;border-radius:.45rem}
+@media(max-width:700px){.course-top .tabs-inner{grid-template-columns:repeat(4, minmax(110px,1fr));overflow-x:auto;scrollbar-width:thin;padding-inline:.45rem;gap:4px}.course-top .hero-text{flex:1 1 220px}.course-top .hero-actions{gap:4px}.course-top .hero-actions button{padding:2px 7px;min-height:33px;font-size:.75rem}.course-top .hero p{font-size:.72rem}.course-top .hero{padding:6px 8px}.reveal-deck{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.course-top .tabs-inner{grid-template-columns:repeat(4,minmax(96px,1fr))}.course-top .hero h1{font-size:1rem}.course-top .progress-label{font-size:.71rem}}
+
+
+.course-top .tab-unit-count,#progressPct{direction:ltr;unicode-bidi:isolate-override}
+.menu-card:first-child .tab-btn{align-self:start}
+@media(max-width:700px){
+ .course-top .hero-text{flex:1 1 140px}
+ .course-top .hero-inner{gap:2px 8px}
+ .course-top .hero p{line-height:1.25}
+ .course-top .progress-strip{margin-top:4px;padding-block:2px}
+ .course-top .menu-card .tab-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.2}
+ .course-top .menu-card .tab-btn{padding:.23rem .35rem}
+ .course-top .menu-card .tab-num,.course-top .tab-unit-count{font-size:.65rem}
+}
 </style>
 </head>
 <body>
+<div class="course-top" id="courseTop">
 <header class="hero">
   <div class="hero-inner">
     <div class="hero-text">
@@ -431,6 +465,7 @@ html[dir=ltr] .game-team{direction:ltr}.game-team.on{background:#e3f5fb;border-c
   <div id="status" class="status" role="status"></div>
 </header>
 <nav class="tabs-bar" id="moduleNav"><div class="tabs-inner" id="modules"></div></nav>
+</div>
 <main class="container">
   <section id="manual"></section>
   <section class="section-card review-section" id="knowledge"></section>
@@ -665,14 +700,16 @@ const ui = {
 };
 const el = id => document.getElementById(id);
 const storageKey = "dad-lead-yourself-v1";
-let preferences = { language: "ar", scores: {}, reviewScores: {} };
+let preferences = { language: "ar", scores: {}, reviewScores: {}, lessonAnswers: {}, practiceDone: {} };
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
   if (saved?.scores && typeof saved.scores === "object") {
     preferences = {
       language: saved.language === "en" ? "en" : "ar",
       scores: saved.scores,
-      reviewScores: saved.reviewScores && typeof saved.reviewScores === "object" ? saved.reviewScores : {}
+      reviewScores: saved.reviewScores && typeof saved.reviewScores === "object" ? saved.reviewScores : {},
+      lessonAnswers: saved.lessonAnswers && typeof saved.lessonAnswers === "object" ? saved.lessonAnswers : {},
+      practiceDone: saved.practiceDone && typeof saved.practiceDone === "object" ? saved.practiceDone : {}
     };
   }
 } catch {}
@@ -685,7 +722,7 @@ const numeral = number => Number(number).toLocaleString(preferences.language ===
 const direction = () => preferences.language === "ar" ? "rtl" : "ltr";
 let currentModule = -1;
 const makeReview = () => ({ index: 0, answers: [] });
-const reviewStates = modules.map(makeReview);
+const reviewStates = modules.map((_,i)=>Number.isInteger(preferences.reviewScores[i])?{index:reviews[i].length,answers:[]}:makeReview());
 const reflectionDrafts = modules.map(() => ({ situation: "", plan: "" }));
 const activity = el("activity");
 const correctCount = (questions, answers) =>
@@ -696,7 +733,7 @@ function header() {
   document.documentElement.lang = preferences.language;
   document.documentElement.dir = direction();
   el("heroTitle").textContent = t("title");
-  el("subtitle").textContent = t("subtitle");
+  el("subtitle").textContent = label("اقرأ شرح الوحدة وجاوب على سؤال قصير بعد كل درس.","Read the unit and answer a short poll after each lesson.");
   el("lang").textContent = preferences.language === "ar" ? "English" : "العربية";
   el("lang").lang = preferences.language === "ar" ? "en" : "ar";
   el("full").textContent = document.fullscreenElement ? t("exit") : t("full");
@@ -705,26 +742,35 @@ function header() {
   updateProgress();
 }
 
+
 function updateProgress() {
-  const completed = modules.filter((_, index) => Object.hasOwn(preferences.reviewScores, index)).length;
-  const percentage = Math.round(completed / modules.length * 100);
-  el("progressLabel").textContent = t("progress");
-  el("progressPct").textContent = `${numeral(completed)} / ${numeral(modules.length)}`;
-  el("progressFill").style.width = percentage + "%";
+ const total=lessonPolls.reduce((n,list)=>n+list.length,0);
+ const count=modules.reduce((n,_,i)=>n+completedLessons(i),0);
+ const pct=Math.round(100*count/total);
+ el("progressLabel").textContent=label("التقدّم الكلّي للدروس","Overall lesson progress");
+ el("progressPct").textContent=numeral(pct)+"% · "+numeral(count)+" / "+numeral(total);
+ el("progressFill").style.width=pct+"%";
+ const track=el("progressFill").parentElement;
+ track.removeAttribute("aria-hidden");track.setAttribute("role","progressbar");track.setAttribute("aria-labelledby","progressLabel");track.setAttribute("aria-valuenow",pct);track.setAttribute("aria-valuemax","100");
+ if(currentModule>=0&&el("unitLessonProgress")){
+  el("unitLessonProgress").textContent=unitProgressText(currentModule);
+  el("unitLessonProgress").classList.toggle("done",moduleFinished(currentModule));
+ }
 }
-
+const unitProgressText=m=>label("الدروس ","Lessons ")+numeral(completedLessons(m))+" / "+numeral(lessonPolls[m].length)
+ +" · "+numeral(Math.round(100*completedLessons(m)/lessonPolls[m].length))+"%";
 function showModuleNav() {
-  el("moduleNav").setAttribute("aria-label", t("modules"));
-  el("modules").innerHTML = `<button type="button" class="tab-btn${currentModule < 0 ? " active" : ""}" data-module="-1" aria-pressed="${currentModule < 0}">
-    <span class="tab-top-row"><span class="tab-num">${t("before")}</span></span><span class="tab-title">${w("pre")}</span>
-  </button>` + modules.map((module, index) => {
-    const complete = Object.hasOwn(preferences.reviewScores, index);
-    return `<button class="tab-btn${currentModule === index ? " active" : ""}${complete ? " is-completed" : ""}" type="button" data-module="${index}" aria-pressed="${currentModule === index}">
-      <span class="tab-top-row"><span class="tab-num">${t("module")} ${numeral(index + 1)}</span>${complete ? `<span class="comp-badge done">✓ ${t("completedModule")}</span>` : ""}</span>
-      <span class="tab-title">${tr(module.title)}</span>
-    </button>`;
-  }).join("");
-
+ el("moduleNav").setAttribute("aria-label",t("modules"));
+ const bar=el("modules"),offset=bar.scrollLeft;
+ bar.innerHTML='<div class="menu-card"><button type="button" class="tab-btn'+(currentModule<0?" active":"")+'" data-module="-1" aria-pressed="'+(currentModule<0)+'"><span class="tab-num">'+t("before")+'</span><span class="tab-title">'+w("pre")+'</span></button></div>'+
+ modules.map((m,i)=>{
+   const active=i===currentModule, done=moduleFinished(i);
+   return '<div class="menu-card"><button class="tab-btn'+(active?" active":"")+(done?" is-completed":"")+'" type="button" data-module="'+i+'" aria-label="'+tr(m.title)+' · '+unitProgressText(i)+(done?' · '+t("completedModule"):'')+'" aria-pressed="'+active+'">'+
+   '<span class="tab-top-row"><span class="tab-num">'+t("module")+' '+numeral(i+1)+'</span>'+
+   (done?'<span class="comp-badge done">✓ '+t("completedModule")+'</span>':'<bdi class="tab-unit-count" aria-label="'+unitProgressText(i)+'">'+numeral(completedLessons(i))+' / '+numeral(lessonPolls[i].length)+'</bdi>')+'</span><span class="tab-title">'+tr(m.title)+'</span></button>'+
+   '<button class="menu-game" type="button" data-case="'+i+'" aria-haspopup="dialog" aria-label="'+t("launchTeams")+' · '+t("module")+' '+numeral(i+1)+'">'+t("launchTeams")+'</button></div>';
+ }).join("");
+ bar.scrollLeft=offset;
 }
 const personalPaths = modules.map(() => "");
 const scenarioDrafts = modules.map(() => ["",""]);
@@ -759,6 +805,7 @@ function showModules() {
   el("unitReflection").hidden = before || !personalPaths[currentModule];
   if (before) return renderBaseline();
   showUnit();
+  updateProgress();
   showKnowledge();
   if (personalPaths[currentModule]) showUnitReflection();
 }
@@ -786,12 +833,103 @@ function unitTopics(unit){
  return currentModule===2?[items[0],...emotionLessons,items[3]]:items;
 }
 
+
+const poll = (p,a,b,k)=>({prompt:pair(...p),options:[pair(...a),pair(...b)],correct:k});
+const lessonPolls=[
+ [
+  poll(["بعد ما فات الموعد، فكّرت «هو مش مهتم». هاي شو بالدورة؟","After a missed deadline, “They don’t care” is what part of the cycle?"],["الفكرة","Thought"],["الشعور","Feeling"],0),
+  poll(["قبل ما تعتمد أول تفسير، شو بتعمل؟","Before accepting your first interpretation, what do you do?"],["بخطّط شو رح أحكي","Plan what to say"],["بتحقّق من اللي بعرفه وبفكّر بتفسير ثاني","Check what I know and consider another explanation"],1),
+  poll(["بتراجع أرقام وبتفتح رسائل بين كل رقمين. شو عم تعمل؟","You review figures and check messages between entries. What are you doing?"],["بتتنقّل بين المهام","Switching between tasks"],["بتركّز على مهمّة وحدة","Focusing on one task"],0),
+  poll(["باللقطة الذهنية، شو بتلاحظ؟","In a mental snapshot, what do you notice?"],["شو لازم أحضّر للاجتماع الجاي","What I need for the next meeting"],["شو عم بصير وشو حاسس هاللحظة","What’s happening and how I feel right now"],1)
+ ],
+ [
+  poll(["زميل اعترض على اقتراحك. أي رد أقرب للذات الطبيعية؟","A colleague challenges your idea. Which response reflects the Natural Self?"],["«شو اللي مقلقك بالاقتراح؟»","“What concerns you about the proposal?”"],["«خلّيني أدافع عن اختياري قبل ما نسمع الاعتراض»","“Let me defend my choice before we hear the concern.”"],0),
+  poll(["زميلك سكت بعد ملاحظتك. كيف بتتحقّق من معنى السكوت؟","Your colleague goes quiet after your feedback. How could you check what the silence means?"],["بفترض إنه موافق","Assume they agree"],["بسأل كيف وصلته الملاحظة","Ask how the feedback landed"],1),
+  poll(["«أكيد هي شايفتني ضعيف». شو التشوّه؟","“She must think I’m weak.” What’s the distortion?"],["قراءة الأفكار","Mind reading"],["التعميم","Overgeneralizing"],0),
+  poll(["أي عبارة حقيقة ممكن نتحقّق منها؟","Which is a fact we could verify?"],["قَصده يحرجني","They meant to embarrass me"],["قال إن الموعد مش واضح","They said the deadline was unclear"],1)
+ ],
+ [
+  poll(["قبل العرض، قلبك سريع ومش مرتاح. وين بتحط الشعور؟","Before presenting, your heart races and you feel uneasy. Where does that feeling go?"],["غير مريح، طاقته عالية","Unpleasant, high energy"],["غير مريح، طاقته منخفضة","Unpleasant, low energy"],0),
+  poll(["غضبت لأن التقرير ناقص. شو بتتحقّق منه أول؟","You’re angry because a report is incomplete. What do you check first?"],["مين لازم يعتذر؟","Who should apologize?"],["هل اتفقنا على محتوى التقرير؟","Did we agree on what the report needed?"],1),
+  poll(["خايف قبل العرض. شو خطوة ضمن سيطرتك؟","You’re afraid before a talk. What is in your control?"],["أحضّر جواب لسؤال محتمل","Prepare an answer to a likely question"],["أحدّد شو رح يفكّر الجمهور","Decide what the audience will think"],0),
+  poll(["لما الخجل يخلّيك تقول «أنا المشكلة»، شو بتعمل؟","When shame makes you think “I’m the problem,” what can you do?"],["أحكم على كل أدائي من الموقف","Judge all my work based on the incident"],["أسمّي الخطأ المحدد وأختار الخطوة الجاية","Name the specific mistake and pick the next step"],1),
+  poll(["حسّيت بالذنب بعد ما بعثت ملف غلط. شو خطوة بتصلح الأثر؟","You feel guilty after sending the wrong file. What could repair the impact?"],["أبلّغ المعنيّين وأبعث النسخة الصح","Tell the people affected and send the correct file"],["ألوم حالي وأترك الملف زي ما هو","Blame myself and leave the file as is"],0),
+  poll(["شو معنى خطوة O في STOP؟","What does O mean in STOP?"],["أتصرّف فورًا بناءً على أول فكرة","Act immediately on my first thought"],["أرتّب الحقائق والافتراضات والمشاعر والخيارات","Organize facts, assumptions, feelings and options"],1)
+ ]
+];
+const completedLessons=m=>lessonPolls[m].filter((_,i)=>Number.isInteger(preferences.lessonAnswers[m]?.[i])).length;
+const moduleFinished=m=>completedLessons(m)===lessonPolls[m].length&&Boolean(preferences.practiceDone[m]);
+const label=(a,e)=>tr(pair(a,e));
+function renderPoll(m,i){
+ const {prompt,options,correct}=lessonPolls[m][i], answer=preferences.lessonAnswers[m]?.[i], done=Number.isInteger(answer);
+ return '<div class="lesson-poll" data-poll="'+i+'"><div class="poll-head"><h5>'+label("سؤال سريع · الدرس "+numeral(i+1),"Quick poll · Lesson "+numeral(i+1))+'</h5>'+
+  '<span class="comp-badge'+(done?" done":"")+'" role="status">'+(done?label("✓ الدرس "+numeral(i+1)+" مكتمل","✓ Lesson "+numeral(i+1)+" completed"):label("سؤال واحد","One question"))+'</span></div>'+
+  '<p id="poll-title-'+i+'">'+tr(prompt)+'</p><div class="poll-options" role="group" aria-labelledby="poll-title-'+i+'">'+options.map((o,n)=>'<button class="poll-choice" type="button" data-poll-choice="'+n+'" aria-pressed="'+(answer===n)+'">'+tr(o)+'</button>').join("")+'</div>'+
+  (done?'<p class="poll-feedback" aria-live="polite">'+(answer===correct?label("صحيح.","Correct."):label("الإجابة الأقرب: ","Best answer: ")+tr(options[correct]))+'</p>':'')+'</div>';
+}
+function sufficientPractice(){
+ const path=personalPaths[currentModule], draft=reflectionDrafts[currentModule];
+ return path==="reflect"? Boolean(draft.situation.trim()&&draft.plan.trim()):
+  path==="situations"&&scenarioDrafts[currentModule].some(text=>Boolean(text.trim()));
+}
+function practiceControl(){
+ return preferences.practiceDone[currentModule]?
+  '<p role="status" class="practice-confirm">✓ '+label("النشاط مكتمل. مش مطلوب تكمل المسار الثاني.","Activity complete. You don’t need to do the other path.")+'</p>':
+  '<div class="practice-confirm"><button class="btn primary" type="button" data-complete-practice '+(sufficientPractice()?"":"disabled")+'>'+label("إنهاء النشاط","Complete activity")+'</button> <span>'+label("مسار واحد بكفّي. إذا اخترت المواقف، جاوب على موقف واحد على الأقل.","One path is enough. For the situations path, respond to at least one scenario.")+'</span></div>';
+}
+
+
+const mini = (a,e)=>pair(a,e);
+const biasDeck=[
+ [["قراءة الأفكار","Mind reading"],["أتعامل مع تخمين عن رأي غيري كأنه حقيقة.","I treat a guess about someone’s thoughts as fact."],["زميلك ما ردّ: «أكيد مش مقتنع بفكرتي». اسأله إذا شافها بدل ما تفترض رأيه.","A colleague hasn’t replied: “They must hate my idea.” Ask if they saw it rather than assuming their reaction."],"people"],
+ [["التهويل","Catastrophizing"],["أكبّر النتيجة المحتملة وأقفز لأسوأ احتمال.","I magnify the possible outcome and jump to the worst case."],["غلطت برقم بالعرض: «هيك رح نخسر ثقة الفريق كلها». صحّح الرقم قبل ما تحكم على نتيجة العرض.","You give a wrong figure: “Now the whole team will lose trust.” Correct the figure before judging the outcome."],"burst"],
+ [["التنبّؤ","Fortune telling"],["بجزم شو رح يصير بالمستقبل من غير دليل كافي.","I decide what will happen without enough evidence."],["قبل مقابلة: «أكيد رح يرفضوني». شو الدليل؟ وشو بقدر أحضّر بدل ما أجزم؟","Before an interview: “They’ll reject me for sure.” What evidence do I have, and what can I prepare?"],"path"],
+ [["التعميم","Overgeneralizing"],["بحوّل موقف واحد لنمط دائم: «دايمًا» أو «ولا مرة».","I turn one event into a permanent pattern: “always” or “never.”"],["تأخّر تقرير مرة: «كل تقاريره متأخرة». ارجع للتقرير المحدد والموعد المتفق عليه.","One report was late: “All their reports are late.” Return to the specific report and agreed deadline."],"stack"],
+ [["إطلاق الأحكام","Labeling"],["بختصر شخص كامل بصفة بدل ما أوصف تصرّف واحد.","I reduce a person to a label instead of describing a behavior."],["غلطت زميلة بملف: «هي مهملة». الأدق: «في خانة ناقصة بالملف».","A colleague makes a mistake: “She’s careless.” More accurately: “A field is missing from the file.”"],"tag"],
+ [["«يجب» القاسية","Harsh shoulds"],["بفرض على نفسي أو غيري توقّع جامد من دون ما أسأل إذا واقعي أو متفق عليه.","I impose a rigid expectation without checking whether it is realistic or agreed."],["«لازم يفهموا المطلوب من أول مرة». جرّب: «خلّيني أتأكد إن المطلوب واضح».","“They should understand it the first time.” Try: “Let me check whether the instruction is clear.”"],"rules"]
+];
+const iconPaths={
+ people:'<circle cx="8" cy="7" r="3"/><path d="M2.5 18c.5-5 10.5-5 11 0M15 4h6v7h-3l-2 3v-3h-1z"/>',
+ burst:'<path d="M12 2l2.4 6.6 6.8-2.8-2.8 6.8L22 15l-6.9.5L12 22l-2.8-6.5-7.2-.5 4.4-3.6-2.6-6.6 6.1 3.4z"/>',
+ path:'<path d="M3 19c5 0 4-12 11-12h6m-4-4 4 4-4 4"/><circle cx="4" cy="19" r="1.5"/>',
+ stack:'<path d="M4 5h16v4H4zm2 6h14v4H6zm2 6h12v4H8z"/>',
+ tag:'<path d="M3 4h8l10 10-7 7L3 11z"/><circle cx="7.5" cy="8.5" r="1.4"/>',
+ rules:'<path d="M5 3h14v18H5zM8 7h8m-8 5h8m-8 5h5"/>'
+};
+function revealCards(items,extra=""){
+ return '<div class="reveal-deck '+extra+'">'+items.map(([name,explain,example,icon],i)=>'<details class="reveal-card tone-'+(i%6)+'"><summary><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">'+iconPaths[icon]+'</svg><b>'+tr(name)+'</b><span class="reveal-plus" aria-hidden="true"></span></summary><div><p>'+tr(explain)+'</p><p class="reveal-example">'+tr(example)+'</p></div></details>').join("")+'</div>';
+}
+function interactiveLesson(m,i){
+ if(m===1&&i===2) return '<p class="visual-instruction">'+label("افتح أي بطاقة: شوف كيف بيشتغل الانحياز بموقف يومي.","Open any card to see how the distortion shows up in everyday life.")+'</p>'+revealCards(biasDeck.map(([a,b,c,d])=>[mini(...a),mini(...b),mini(...c),d]));
+ if(m===1&&i===0)return revealCards([
+  [mini("الذات الطبيعية","Natural Self"),mini("فضول قبل الدفاع: بحاول أفهم شو شايف الطرف الثاني.","Curiosity before defense: understand what the other person sees."),mini("«وين شايف أكبر مخاطرة بالخطة؟»","“Where do you see the biggest risk in the plan?”"),"people"],
+  [mini("الأنا","Ego Self"),mini("بحكي أو بتصرّف حتى أحمي صورتي بدل ما أستكشف الاعتراض.","I protect my image instead of exploring the objection."),mini("«مش بحاجة أسمع باقي الملاحظة؛ أنا صاحب القرار.»","“I don’t need the rest of the feedback; it’s my decision.”"),"tag"]],"reveal-pair");
+ if(m===1&&i===3)return revealCards([
+  [mini("الحقيقة","Fact"),mini("اللي تقدر توصفه من دون ما تفسّر النوايا.","Something you can describe without interpreting intentions."),mini("قال: «الموعد مش واضح».","They said: “The deadline isn’t clear.”"),"rules"],
+  [mini("القصة","Story"),mini("اللي ذهنك أضافه على اللي صار.","What your mind added to what happened."),mini("«قالها حتى يحرجني».","“They said that to embarrass me.”"),"path"]],"reveal-pair");
+ if(m===2&&i===0)return revealCards([
+  [mini("طاقة عالية · شعور مريح","High energy · pleasant"),mini("الجسم متنبّه والشعور مريح.","You feel alert and the emotion is pleasant."),mini("متحمّس قبل بداية مشروع.","Excited to start a project."),"burst"],
+  [mini("طاقة عالية · شعور غير مريح","High energy · unpleasant"),mini("الجسم متنبّه والشعور غير مريح.","You feel alert but uneasy."),mini("قلقان وقلبك سريع قبل العرض.","Anxious with a racing heart before presenting."),"path"],
+  [mini("طاقة منخفضة · شعور مريح","Low energy · pleasant"),mini("الجسم أهدأ والشعور مريح.","You feel settled and at ease."),mini("مرتاح بعد ما خلّصت التسليم.","Relieved after handing in your work."),"people"],
+  [mini("طاقة منخفضة · شعور غير مريح","Low energy · unpleasant"),mini("الطاقة منخفضة والشعور غير مريح.","You feel low in energy and uncomfortable."),mini("محبط بعد ما انرفض اقتراحك.","Discouraged after a suggestion was rejected."),"stack"]],"reveal-pair");
+ if(m===2&&i===5)return revealCards([
+  [mini("S · خذ خطوة للخلف","S · Step Back"),mini("اعمل مساحة قبل التصرف.","Create space before acting."),mini("خذ نفس وبعّد إيدك عن الإرسال.","Take a breath and pause before hitting Send."),"people"],
+  [mini("T · فكّر مجدّدًا","T · Think Again"),mini("راجع أول تفسير خطر ببالك.","Recheck your first interpretation."),mini("«هل ممكن صار التأخير لسبب ما بعرفه؟»","“Could there be a reason for the delay I don’t know?”"),"path"],
+  [mini("O · رتّب","O · Organize"),mini("افصل الواقع عن التخمين والشعور والخيارات.","Separate facts, assumptions, feelings, and options."),mini("حقيقة: النسخة ناقصة. افتراض: ما اهتمّ. شعور: غضب.","Fact: the file is incomplete. Assumption: they didn’t care. Feeling: anger."),"stack"],
+  [mini("P · تصرّف","P · Proceed"),mini("اختَر تصرف ضمن سيطرتك يخدم الهدف.","Choose an action within your control that serves the goal."),mini("اسأل كيف ممكن نصلّح النسخة قبل التسليم.","Ask how you can fix the file before delivery."),"tag"]],"reveal-pair");
+ return "";
+}
+
 function htmlUnit(unit) {
-  return '<div class="module-banner"><div class="banner-top"><span class="pill">'+t("module")+' '+numeral(currentModule+1)+'</span></div>'+
+  return '<div class="module-banner"><div class="banner-top"><span class="pill">'+t("module")+' '+numeral(currentModule+1)+'</span><span class="pill" role="status" id="unitLessonProgress">'+unitProgressText(currentModule)+'</span></div>'+
   '<h2>'+tr(unit.title)+'</h2><p class="lede">'+tr(unit.summary)+'</p><p class="references">'+t("page")+' <bdi>'+unit.pages+'</bdi></p></div>'+
-  '<div class="activity-entry activity-below"><button class="btn" type="button" data-case="'+currentModule+'" aria-haspopup="dialog">'+t("launchTeams")+'</button><small>'+tr(pair("للفريقين على شاشة التدريب","For both teams on the training screen"))+'</small></div>'+
   '<div class="section-card unit-content"><div class="section-header"><h3>'+t("explanation")+'</h3></div>'+
-  unitTopics(unit).map(([name,body,example,i])=>'<article class="unit-topic"><h4>'+tr(name)+'</h4><p>'+tr(body)+'</p><p>'+tr(example)+'</p>'+(currentModule===0?unitVisual(i):"")+'</article>').join("")+
+  unitTopics(unit).map(([name,body,example,visualIndex],i)=>{
+ const visual=interactiveLesson(currentModule,i),deckOnly=currentModule===1&&i===2;
+ return '<article class="unit-topic"><h4>'+tr(name)+'</h4>'+
+  (deckOnly?"":'<p>'+tr(body)+'</p><p>'+tr(example)+'</p>')+
+  (currentModule===0?unitVisual(visualIndex):visual)+renderPoll(currentModule,i)+'</article>';
+}).join("")+
   '<div class="participant-tip"><strong>'+t("commitment")+'</strong> · '+tr(unit.commitment)+'</div></div>';
 }
 function showKnowledge(focus = false) {
@@ -805,7 +943,7 @@ function showKnowledge(focus = false) {
     body.innerHTML = '<div class="q-card"><span class="q-scenario">'+t("question")+' '+numeral(state.index+1)+' '+t("of")+' '+numeral(questions.length)+'</span><p class="q-text" tabindex="-1">'+tr(q.prompt)+'</p><div class="options-list">'+
       q.options.map((option,i)=>'<button type="button" class="opt-btn" data-review-choice="'+i+'">'+tr(option)+'</button>').join("")+'</div></div>';
   } else {
-    body.innerHTML = '<div class="quiz-summary"><h4 tabindex="-1">'+t("reviewResult")+' · <bdi>'+numeral(record)+' / '+numeral(questions.length)+'</bdi></h4><p>'+w("choosePath")+'</p><div class="path-options">'+
+    body.innerHTML = '<div class="quiz-summary"><h4 tabindex="-1">'+t("reviewResult")+' · <bdi>'+numeral(record)+' / '+numeral(questions.length)+'</bdi></h4><p>'+w("choosePath")+' '+label("مسار واحد بكفّي.","One path is enough.")+'</p>'+(preferences.practiceDone[currentModule]?'<p class="practice-confirm">✓ '+label("نشاط التطبيق مكتمل","Practice activity complete")+'</p>':'')+'<div class="path-options">'+
       ["reflect","situations"].map(p=>'<button type="button" class="btn '+(personalPaths[currentModule]===p?"primary":"")+'" data-path="'+p+'" aria-pressed="'+(personalPaths[currentModule]===p)+'">'+w(p)+'</button>').join("")+
       '</div><details class="review-explain"><summary>'+t("details")+'</summary>'+questions.map((item,i)=>'<p><strong>'+numeral(i+1)+'. '+tr(item.prompt)+'</strong><br>'+tr(item.options[item.correct])+' · '+tr(item.feedback)+'</p>').join("")+'</details><button type="button" class="btn" data-review-retry>'+t("retry")+'</button></div>';
   }
@@ -820,7 +958,7 @@ function showUnitReflection(move = false) {
   panel.innerHTML = title + (path === "situations" ?
     '<p class="lede">'+tr(pair("اقرأ الموقف وطبّق أداة من نقاش التدريب. اكتب شو رح تعمل أو الجملة اللي رح تحكيها، وبعدها شوف مثال التطبيق.","Read the situation and apply a tool from the training. Write what you would do or say, then reveal an example."))+'</p><div class="case-reflection-grid">'+
     exercise.cases.map((o,i)=>'<article class="case-reflection"><h4>'+tr(o.title)+'</h4><p>'+tr(o.story)+'</p><p><strong>'+tr(o.prompt)+'</strong></p><label class="scenario-label" for="case-answer-'+i+'">'+tr(pair("شو رح تعمل أو تحكي بهالموقف؟","What would you do or say in this situation?"))+'</label><textarea class="scenario-answer" rows="6" id="case-answer-'+i+'" data-scenario-answer="'+i+'" maxlength="3000" placeholder="'+tr(pair("اكتب ردّك أو خطواتك هون…","Write your response or steps here…"))+'">'+escape(scenarioDrafts[currentModule][i])+'</textarea><details><summary>'+tr(pair("شوف مثال تطبيق","Reveal an application example"))+'</summary><p>'+tr(situationActions[currentModule][i])+'</p></details></article>').join("")+'</div>'
-    : '<div class="reflection-box"><p class="lede">'+t("reflectionPrivacy")+'</p><label for="reflectionSituation">'+t("personalSituation")+'</label><textarea id="reflectionSituation" data-reflection-field="situation" maxlength="2000" placeholder="'+t("personalSituationHint")+'">'+escape(draft.situation)+'</textarea><label for="reflectionPlan">'+t("personalPlan")+'</label><textarea id="reflectionPlan" data-reflection-field="plan" maxlength="2000" placeholder="'+t("personalPlanHint")+'">'+escape(draft.plan)+'</textarea><p class="participant-tip">'+tr(exercise.idea)+'</p></div>');
+    : '<div class="reflection-box"><p class="lede">'+t("reflectionPrivacy")+'</p><label for="reflectionSituation">'+t("personalSituation")+'</label><textarea id="reflectionSituation" data-reflection-field="situation" maxlength="2000" placeholder="'+t("personalSituationHint")+'">'+escape(draft.situation)+'</textarea><label for="reflectionPlan">'+t("personalPlan")+'</label><textarea id="reflectionPlan" data-reflection-field="plan" maxlength="2000" placeholder="'+t("personalPlanHint")+'">'+escape(draft.plan)+'</textarea><p class="participant-tip">'+tr(exercise.idea)+'</p></div>')+practiceControl();
   if(move){panel.querySelector("h3").focus({preventScroll:true});panel.scrollIntoView({block:"start"});}
 }
 const situationActions = [
@@ -1227,7 +1365,7 @@ activity.addEventListener("close",()=>{
  const launcher=game?.launcher,index=activeCase;
  document.body.classList.remove("activity-open");
  cancelGestures();game=null;activeCase=null;
- (launcher?.isConnected?launcher:el("manual").querySelector('[data-case="'+index+'"]'))?.focus({preventScroll:true});
+ (launcher?.isConnected?launcher:el("modules").querySelector('[data-case="'+index+'"]'))?.focus({preventScroll:true});
 });
 async function toggleFullscreen() {
   const status = el("screenStatus") ?? el("status");
@@ -1244,6 +1382,7 @@ el("lang").addEventListener("click",()=>{
  preferences.language=preferences.language==="ar"?"en":"ar";keep();header();showModules();drawGame();
 });
 el("modules").addEventListener("click",e=>{
+ const launch=e.target.closest("[data-case]");if(launch){openCase(Number(launch.dataset.case),launch);return;}
  const target=e.target.closest("[data-module]"); if(!target)return;
  const i=Number(target.dataset.module); if(i===currentModule)return;
  currentModule=i;showModules();el("modules").querySelector("[aria-pressed=true]").focus({preventScroll:true});window.scrollTo(0,0);
@@ -1267,11 +1406,27 @@ el("unitReflection").addEventListener("input",e=>{
  const key=e.target.dataset.reflectionField,scenario=e.target.dataset.scenarioAnswer;
  if(key)reflectionDrafts[currentModule][key]=e.target.value;
  if(scenario!==undefined)scenarioDrafts[currentModule][Number(scenario)]=e.target.value;
+ const complete=el("unitReflection").querySelector("[data-complete-practice]");
+ if(complete)complete.disabled=!sufficientPractice();
+});
+el("unitReflection").addEventListener("click",e=>{
+ const button=e.target.closest("[data-complete-practice]");
+ if(!button||button.disabled||currentModule<0||!sufficientPractice())return;
+ preferences.practiceDone[currentModule]=personalPaths[currentModule];keep();showModuleNav();updateProgress();showKnowledge();showUnitReflection();
+ el("unitReflection").querySelector(".practice-confirm")?.setAttribute("tabindex","-1");
+ el("unitReflection").querySelector(".practice-confirm")?.focus({preventScroll:true});
 });
 el("manual").addEventListener("click",async e=>{
  const button=e.target.closest("button");if(!button)return;
  if(currentModule>=0){
-   if(button.matches("[data-case]"))openCase(Number(button.dataset.case),button);
+   if(button.matches("[data-poll-choice]")){
+    const pollCard=button.closest("[data-poll]"),i=Number(pollCard.dataset.poll);
+    preferences.lessonAnswers[currentModule]??={};
+    preferences.lessonAnswers[currentModule][i]=Number(button.dataset.pollChoice);
+    const article=pollCard.parentElement;pollCard.outerHTML=renderPoll(currentModule,i);
+    article.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+    keep();showModuleNav();updateProgress();
+   }
    return;
  }
  if(button.matches("[data-baseline-choice]")&&baselineIndex<diagnostic.length){
@@ -1290,6 +1445,9 @@ el("manual").addEventListener("click",async e=>{
 });
 header();
 showModules();
+const measureCourseTop=()=>document.documentElement.style.setProperty("--course-sticky-height",el("courseTop").offsetHeight+"px");
+measureCourseTop();
+if(typeof ResizeObserver==="function")new ResizeObserver(measureCourseTop).observe(el("courseTop"));
 const linked=new URLSearchParams(location.search).get("activity");
 if(linked!==null&&/^[1-3]$/.test(linked)){
  currentModule=Number(linked)-1;showModules();openCase(currentModule);
