@@ -1,0 +1,158 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>DAD Academy · مختبر ألعاب الشاشة</title>
+<style>
+:root{color-scheme:dark;--ink:#ecf4ff;--muted:#b5c6d9;--base:#0b1628;--edge:#31445f;--nav:#101e34;--accent:#f9d575}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#1e3654,transparent 55%),var(--base);color:var(--ink);font:16px/1.55 system-ui,Tahoma,sans-serif}button,input{font:inherit}button{border:1px solid var(--edge);color:var(--ink);background:#1c3049;border-radius:14px;padding:.65rem 1rem;cursor:pointer;min-height:44px}button:hover:not(:disabled){filter:brightness(1.18)}button:disabled{cursor:not-allowed;opacity:.55}button:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:3px}button[aria-pressed=true]{border-color:var(--hi);background:#264659}.primary{background:var(--accent);color:#152339;border:0;font-weight:800}header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem clamp(.7rem,3vw,3rem);border-bottom:1px solid #34445e;background:#0b1629d9}.brand{font-size:.83rem;font-weight:800;color:var(--accent);letter-spacing:.06em;white-space:nowrap}header button{font-size:.9rem}main{max-width:1490px;margin:auto;padding:clamp(.7rem,3vw,2rem)}h1{font-size:clamp(1.6rem,4vw,3rem);margin:.2rem 0;line-height:1.15}h2,h3,p{margin:.3rem 0 .6rem}.hint{color:var(--muted);font-size:.95rem}.steps{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:1rem 0}.steps span{text-align:center;border:1px solid #31445f;padding:.4rem .1rem;border-radius:9px;color:var(--muted);font-size:.83rem}.steps .active{background:var(--accent);color:#152339;font-weight:800}.steps .past{background:#25435c;color:#fff}.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(.55rem,3vw,3rem)}.team{--hi:#68e2d5;min-width:0;background:#12223a;border:1px solid #435b77;border-top:4px solid var(--hi);border-radius:21px;overflow:hidden;padding:clamp(.65rem,1.7vw,1.2rem)}.left{--hi:#ffbb82}.tag{display:inline-block;color:var(--hi);font-weight:800;font-size:.83rem;margin-bottom:.45rem}.scene{position:relative;display:grid;place-items:center;min-height:clamp(145px,23vh,280px);overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#3a607b,#203753 67%);border:1px solid #47617d;border-radius:15px;margin:.6rem 0;padding:.65rem;text-align:center}.scene .art{font-size:clamp(2.2rem,7vw,6rem);letter-spacing:.16em;line-height:1.2;direction:ltr}.bubble{font-weight:750;background:#eef8ff;color:#14253d;border-radius:13px;padding:.35rem .65rem;max-width:98%;margin:.25rem auto .35rem}.scene.hot{background:radial-gradient(ellipse at 50% 70%,#7b3a48,#312b49 68%)}.range{width:100%;accent-color:var(--hi);height:33px;touch-action:none}.range-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem}.stack{display:grid;gap:.55rem}.stack button{text-align:start}.actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}.actions button{flex:1}.foot{margin-top:1rem;min-height:46px;display:flex;gap:1rem;align-items:center;justify-content:center}.hold{touch-action:none;user-select:none}.shake .art{animation:rattle .13s infinite alternate}.calm .art{transition:transform .5s;transform:scale(1.09)}@keyframes rattle{from{transform:rotate(-7deg) translateX(-6px)}to{transform:rotate(7deg) translateX(6px)}}@media(prefers-reduced-motion:reduce){.shake .art{animation:none}}.floor{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;width:100%}.room{display:grid;gap:.2rem;place-items:center;border:1px solid #7396b0;border-radius:12px;padding:.55rem;background:#193251}.room span:first-child{font-size:clamp(1.45rem,4vw,2.9rem)}.meters{display:grid;gap:.3rem;margin:.5rem 0}.meters span{padding:.3rem .55rem;border-radius:8px;background:#203450}.meters span.on{background:#285344}.pad{display:block;width:100%;height:clamp(180px,32vh,360px);border-radius:13px;background:#eef5ff;touch-action:none;cursor:crosshair}.sketch{display:block;width:100%;height:clamp(180px,32vh,360px);border-radius:13px;background:#eef5ff}.team strong.stat{display:block;color:var(--hi);font-size:2.3rem}.waiting{color:var(--hi);font-weight:700}.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}.stamp{font-size:.8rem;color:var(--muted)}@media(max-width:600px){.duo{gap:.45rem}.steps span{font-size:.65rem}button{padding:.45rem .5rem;font-size:.82rem}.team{font-size:.86rem}.scene{min-height:170px}.floor{gap:.25rem}.room{padding:.15rem}.pad,.sketch{height:190px}.actions{gap:.25rem}.brand{font-size:.74rem}}@media(max-width:350px){.duo{grid-template-columns:1fr}}
+</style><body>
+<header><span class="brand">DAD ACADEMY · <span id="badge">معاينة</span></span><div><button id="lang" type="button">English</button> <button id="full" type="button">ملء الشاشة</button></div></header>
+<main><div class="stamp" id="overline"></div><h1 id="heading"></h1><p class="hint" id="lead"></p><div class="steps" id="steps" aria-label="تسلسل الجولات"></div><div class="duo" id="duo"></div><div class="foot" id="foot"></div></main><script>
+const q=[
+[
+["الخلاف على مين يعتمد التقرير. شو نوعه؟|People disagree on who signs off. What type of conflict is it?",["المهمة|Task","العملية|Process","العلاقة|Relationship"],1],
+["زميلان اختلفا على الحل الأفضل، مع اتفاقهما على طريقة الشغل. شو نوع الخلاف؟|Two colleagues agree on the workflow but disagree about the best solution. What type of conflict is it?",["العلاقة|Relationship","العملية|Process","المهمة|Task"],2]],
+[
+["«غادر الاجتماع الساعة عشرة». شو هاي؟|“They left the meeting at ten.” What is that?",["حقيقة|Fact","تفسير|Story"],0],
+["«غادر لأنه مش مهتم». شو هاي؟|“They left because they do not care.” What is that?",["حقيقة|Fact","تفسير|Story"],1]],
+[
+["«بدنا القاعة من ٩ لـ١١». شو هاي؟|“We need the room from nine to eleven.” What is that?",["موقف معلن|Position","احتياج|Underlying interest"],0],
+["«لازم كل الحضور يقدروا يشوفوا العرض». شو هاي؟|“Everyone needs to be able to see the presentation.” What is that?",["موقف معلن|Position","احتياج|Underlying interest"],1]],
+[
+["أي اتفاق ممكن تتابعه؟|Which agreement can you follow up on?",["نحسّن التواصل الشهر الجاي.|Let’s improve communication next month.","مدير الفريق يرسل التحديث الأربعاء ونراجع الخميس.|The team lead sends an update Wednesday; we review Thursday."],1],
+["شو بخلي الاتفاق قابل للمتابعة؟|What makes an agreement trackable?",["مؤشر واضح وموعد للمراجعة.|A clear measure and a review date.","وعد إن الكل رح يحاول.|A promise that everyone will try."],0]]
+];
+const titles=["وين بلّش الخلاف؟|Where did it turn personal?","لا تكبّ القهوة|Don’t spill the coffee","غرفة واحدة، فريقين|One room, two teams","ارسم الاتفاق|Draw the agreement"];
+const how=["حرّك شريط المشهد ووقّفه عند أول لقطة صار فيها الهجوم على الشخص، مش على الفكرة.|Scrub through the scene and stop at the first moment someone attacks the person rather than the idea.","اضغط على المايك لما تستعجل ترد، وبعدين ارفع إصبعك وخلي الكوب يهدأ. افتح مايك زميلك لتسمع شو كان ناقصك.|Press the mic like you’re about to respond, then lift your finger and let the cup settle. Open your colleague’s mic to hear the missing detail.","جرّب تجهيزات الغرف. المطلوب تحقق احتياجات الفريقين بنفس الوقت، مش تختار مين يفوز بالغرفة.|Try the room controls. You need to meet both teams’ needs at once, not choose which team wins the room.","كمّل آخر لقطة بالرسم. ورّينا كيف رح يشتغل الاتفاق بكرا، مش بس كيف رح يتصافحوا اليوم.|Draw the final frame. Show how the agreement will work tomorrow, not just how they shake hands today."];
+const frames=[
+[["👩🏻‍💼 📋 👨🏽‍💼","«خلّينا نراجع موعد التسليم».|“Let’s review the handover date.”"],["👩🏻‍💼 📅 👨🏽‍💼","«برأيي الخميس مبكّر».|“I think Thursday is too early.”"],["🙍🏻‍♀️ 📋 👨🏽‍💼","«رجعنا لنفس النقطة للمرة الثالثة».|“We’re back at the same point for the third time.”"],["😠 ⚡ 😧","«أنت دايمًا بتخرّب الشغل».|“You always ruin the work.”"],["🚪 🗂️ 🙎🏽‍♂️","غادر زميلها وتوقّف النقاش.|Her colleague left and the discussion stopped."]],
+[["👨🏽‍💼 📊 👩🏻‍💼","«نحتاج نوزّع الوقت من جديد».|“We need to reallocate time.”"],["👨🏽‍💼 🗓️ 👩🏻‍💼","«توزيع الساعات الحالي ما بكفي».|“The current allocation isn’t enough.”"],["😠 ⚡ 😧","«أنت ما بتعرف تدير أي اجتماع».|“You don’t know how to run any meeting.”"],["🙍🏽‍♂️ 🗣️ 🙍🏻‍♀️","الزميل صار يدافع عن نفسه بدل مناقشة الجدول.|His colleague defended herself instead of discussing the schedule."],["🚪 📊 🙎🏻‍♀️","انتهى الاجتماع من دون اتفاق.|The meeting ended without an agreement."]]
+];
+const cupStory=[
+["«رجّعت تقريرك قبل الاجتماع».|“I sent your report back before the meeting.”","«كان في رقم ناقص، وما حبيت يطلع التقرير ناقص قدام الفريق».|“One figure was missing, and I didn’t want the team to see an incomplete report.”"],
+["«ما رديت على رسالتك عن الموعد».|“I didn’t reply to your message about the deadline.”","«كنت مستني تأكيد القسم الثاني حتى أعطيك موعد دقيق».|“I was waiting for the other team to confirm so I could give you an accurate date.”"]
+];
+const roomCfg=[
+["الفريق أ يحتاج الشاشة الساعة ١٠؛ الفريق ب يحتاج خصوصية بنفس الوقت.|Team A needs a screen at 10; Team B needs privacy at the same time.", "شغّل شاشة أ|Turn on screen A","سكّر باب ب|Close door B","احجز أ الساعة ١٠|Book A for 10","شاشة الفريق أ|Team A: screen","خصوصية الفريق ب|Team B: privacy",0],
+["الفريق ب يحتاج الشاشة الساعة ١١؛ الفريق أ يحتاج خصوصية بنفس الوقت.|Team B needs a screen at 11; Team A needs privacy at the same time.", "شغّل شاشة ب|Turn on screen B","سكّر باب أ|Close door A","احجز ب الساعة ١١|Book B for 11","شاشة الفريق ب|Team B: screen","خصوصية الفريق أ|Team A: privacy",1]
+];
+const drawStory=[
+["👥 📋 ⏳","فريقان تأخر بينهما تسليم تقرير.|Two teams fell behind on a handover.","ارسم طريقة يعرف فيها الطرفان مين بيسلّم ومتى.|Draw how both teams will know who hands off the report and when."],
+["👥 🪑 🕒","فريقان تنافسا على غرفة اجتماع.|Two teams competed for a meeting room.","ارسم طريقة يعرف فيها الطرفان كيف يتأكدوا من الحجز قبل الموعد.|Draw how both teams can confirm the booking ahead of time."]
+];
+</script><script>
+let lang=0,step=0,states=[],scores=[0,0],drawings=[[],[]];
+const loc=s=>s.split("|")[lang]??s, $=id=>document.getElementById(id);
+const teamName=i=>loc(i?"الفريق الشمال|Team Left":"الفريق اليمين|Team Right");
+const svgNS="http://www.w3.org/2000/svg";
+function init(){states=[0,1].map(()=>({choice:-1,frame:0,cup:0,flags:[false,false,false,false],lines:[],color:"#144e78",done:false}));}
+function btn(s,attrs=""){return '<button type="button" '+attrs+'>'+loc(s)+'</button>'}
+function drawSvg(svg,lines){
+ svg.replaceChildren();
+ for(const l of lines){
+  const el=document.createElementNS(svgNS,"polyline");
+  const pts=l.pts.length===1?[l.pts[0],[l.pts[0][0]+.1,l.pts[0][1]+.1]]:l.pts;
+  el.setAttribute("points",pts.map(pt=>pt.join(",")).join(" "));
+  el.setAttribute("stroke",l.color);el.setAttribute("stroke-width","5");el.setAttribute("stroke-linecap","round");el.setAttribute("stroke-linejoin","round");el.setAttribute("fill","none");svg.append(el);
+ }
+}
+function scene(art,caption,extra=""){return '<div class="scene '+extra+'"><div class="art" aria-hidden="true">'+art+'</div><div class="bubble">'+loc(caption)+'</div></div>'}
+function progress(){
+ const bg=step===8?loc("النتيجة النهائية|Final result"):step%2?loc("العبوا بنفس الوقت|Play simultaneously"):loc("سؤال قصير لكل فريق|One quick question per team");
+ $("badge").textContent=loc("معاينة مستقلة|Standalone preview");
+ $("overline").textContent=bg;
+ $("heading").textContent=step===8?loc("خلصت الجولة!|Round complete!"):step%2?loc(titles[step>>1]):loc("اختبر فهمك|Quick knowledge check");
+ $("lead").textContent=step===8?loc("النتيجة من ٧. الرسم للنقاش ومش محسوب بالنقاط.|Scores are out of 7. The drawing is for discussion and is not scored."):step%2?loc(how[step>>1]):loc("كل فريق إله سؤال. بعد ما الفريقين يسلّموا، بتفتح اللعبة. النتيجة بتطلع بالآخر.|Each team has its own question. Once both submit, move to the game. Scores are revealed at the end.");
+ $("steps").innerHTML=Array.from({length:8},(_,i)=>'<span class="'+(i===step?"active":i<step?"past":"")+'" '+(i===step?'aria-current="step"':'')+'>'+loc(i%2?"لعبة|Game":"سؤال|Quiz")+' '+(1+(i>>1))+'</span>').join("");
+}
+function panel(i){return $("duo").querySelector('[data-team="'+i+'"]')}
+function render(){
+ document.documentElement.lang=lang?"en":"ar";document.documentElement.dir=lang?"ltr":"rtl";
+ $("lang").textContent=lang?"العربية":"English";
+ $("full").textContent=document.fullscreenElement?loc("إنهاء ملء الشاشة|Exit full screen"):loc("ملء الشاشة|Full screen");
+ $("duo").dir="rtl";progress();
+ $("duo").innerHTML=[0,1].map(i=>'<section class="team '+(i?"left":"right")+'" dir="'+(lang?"ltr":"rtl")+'" data-team="'+i+'"></section>').join("");
+ [0,1].forEach(renderTeam);footer();
+}
+function renderTeam(i){
+ const root=panel(i),s=states[i],n=step>>1;
+ let body='';
+ if(step===8){body='<strong class="stat" data-score>'+scores[i]+' / 7</strong><p>'+loc("لوحة الاتفاق|Agreement sketch")+'</p><svg class="sketch" viewBox="0 0 640 320" preserveAspectRatio="none" aria-label="'+loc("رسم الفريق|Team sketch")+'"></svg>';}
+ else if(s.done){body='<p class="waiting" role="status">✓ '+loc("تم التسليم|Submitted")+'</p><p class="hint">'+loc("الفريقان ينتقلان سوا للجولة التالية.|Both teams move to the next round together.")+'</p>';}
+ else if(!(step%2)){
+  const [question,opts]=q[n][i];
+  body='<h2>'+loc(question)+'</h2><div class="stack">'+opts.map((x,j)=>btn(x,'data-choice="'+j+'" aria-pressed="'+(s.choice===j)+'"')).join("")+'</div><div class="actions">'+btn("سلّم الإجابة|Submit answer",'data-submit class="primary" '+(s.choice<0?"disabled":""))+'</div>';
+ }else if(n===0){
+  const [art,cap]=frames[i][s.frame];
+  body='<div data-movie>'+scene(art,cap,s.frame>=(i?2:3)?"hot":"")+'</div><label class="sr" for="frame'+i+'">'+loc("شريط المشهد|Scene scrubber")+'</label><input class="range" type="range" min="0" max="4" value="'+s.frame+'" id="frame'+i+'" data-frame><div class="range-ends"><span>'+loc("البداية|Start")+'</span><span>'+loc("النهاية|End")+'</span></div><div class="actions">'+btn("ثبّت اللقطة|Lock this frame",'data-submit class="primary"')+'</div>';
+ }else if(n===1){
+  body=scene(s.cup>=3?"☕ ✨ 🎙️":"☕ 🎙️",cupStory[i][s.cup>=3?1:0],s.cup===2||s.cup===3?"calm":"")+'<div data-cupstatus class="hint" role="status">'+loc(s.cup===1?"ثانية… خلي الكوب يهدأ.|Give the cup a second to settle.":s.cup===2?"صار في مجال تسمع.|You’re ready to listen.":"")+'</div><div class="actions">'+(s.cup===0?btn("اضغط ثم ارفع إصبعك|Press, then release",'data-hold class="hold primary"'):s.cup===1?btn("لحظة هدوء…|Pausing…","disabled"):s.cup===2?btn("🎙️ اسمع الزميل|🎙️ Hear your colleague",'data-listen class="primary"'):btn("سلّم المشهد|Submit scene",'data-submit class="primary"'))+'</div>';
+ }else if(n===2){
+  const [prompt,screen,door,book,needA,needB,screenRoom]=roomCfg[i],f=s.flags;
+  body='<p>'+loc(prompt)+'</p><div class="floor">'+[0,1].map(j=>'<div class="room"><span aria-hidden="true">'+(j===screenRoom?(f[0]?"📺":"🖥️"):(f[1]?"🚪":"🔓"))+'</span><span>'+loc(j?"غرفة ب|Room B":"غرفة أ|Room A")+'</span><span>'+(j===screenRoom&&f[2]?"🕒 "+(i?"11:00":"10:00"):"&nbsp;")+'</span></div>').join("")+'</div><div class="actions">'+[screen,door,book,loc("حطّ الفريقين بنفس الغرفة|Put both teams in one room")].map((v,j)=>btn(v,'data-room="'+j+'" aria-pressed="'+f[j]+'"')).join("")+'</div><div class="meters" aria-live="polite"><span class="'+(f[0]&&f[2]?"on":"")+'">'+(f[0]&&f[2]?"● ":"○ ")+loc(needA)+'</span><span class="'+(f[1]&&!f[3]?"on":"")+'">'+(f[1]&&!f[3]?"● ":"○ ")+loc(needB)+'</span></div><div class="actions">'+btn("سلّم ترتيبك|Submit layout",'data-submit class="primary"')+'</div>';
+ }else{
+  const [art,story,instr]=drawStory[i];
+  body='<p>'+art+' '+loc(story)+'</p><p class="hint">'+loc(instr)+'</p><svg class="pad" data-pad viewBox="0 0 640 320" preserveAspectRatio="none" role="img" aria-label="'+loc("مساحة للرسم|Drawing area")+'"></svg><div class="actions">'+btn("أزرق|Blue",'data-color="#144e78" aria-pressed="'+(s.color==="#144e78")+'"')+btn("أحمر|Red",'data-color="#ab2846" aria-pressed="'+(s.color==="#ab2846")+'"')+btn("تراجع|Undo",'data-undo')+btn("سلّم الرسم|Submit sketch",'data-submit class="primary" '+(s.lines.length?"":"disabled"))+'</div>';
+ }
+ root.innerHTML='<span class="tag">'+teamName(i)+'</span>'+body;
+ if(step===8)drawSvg(root.querySelector("svg"),drawings[i]);
+ if(step===7&&!s.done){const svg=root.querySelector("svg");drawSvg(svg,s.lines);attachDrawing(i,svg);}
+ if(step===3&&s.cup===0)attachCup(i,root.querySelector("[data-hold]"));
+}
+function footer(){
+ const foot=$("foot");
+ if(step===8){
+  const winner=scores[0]===scores[1]?loc("تعادل الفريقين|Both teams tied"):teamName(scores[0]>scores[1]?0:1)+loc(" فاز| wins");
+  foot.innerHTML='<strong>'+winner+'</strong>'+btn("أعيدوا الجولة|Play again",'id="restart"');return;
+ }
+ foot.innerHTML=states.every(s=>s.done)?btn(step===7?"شوفوا النتيجة|Reveal results":step%2?"السؤال التالي|Next question":"ابدؤوا اللعبة سوا|Start the game together",'id="next" class="primary"'):'<span class="hint" role="status">'+loc("زر الانتقال بيفتح بعد تسليم الفريقين.|Next opens when both teams submit.")+'</span>';
+}
+function attachCup(i,b){
+ const s=states[i];
+ function begin(){if(!s.done&&s.cup===0){s.pressed=true;panel(i).querySelector(".scene").classList.add("shake","hot");}}
+ function release(){
+  if(!s.pressed||s.done||s.cup!==0)return;s.pressed=false;s.cup=1;renderTeam(i);
+  setTimeout(()=>{if(step===3&&states[i]===s&&s.cup===1){s.cup=2;renderTeam(i);panel(i).querySelector("[data-listen]")?.focus({preventScroll:true});}},850);
+ }
+ b.addEventListener("pointerdown",e=>{if(e.button===0){b.setPointerCapture(e.pointerId);begin();}});
+ b.addEventListener("pointerup",release);b.addEventListener("pointercancel",release);
+ b.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();begin();}});
+ b.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();release();}});
+ b.addEventListener("click",e=>{if(e.detail===0&&s.cup===0){begin();release();}});
+}
+function attachDrawing(i,svg){
+ const s=states[i];let active=null,stroke=null;
+ const pt=e=>{const r=svg.getBoundingClientRect();return [Math.max(0,Math.min(640,(e.clientX-r.x)/r.width*640)),Math.max(0,Math.min(320,(e.clientY-r.y)/r.height*320))];};
+ svg.addEventListener("pointerdown",e=>{if(active!==null||s.done||e.button!==0)return;svg.setPointerCapture(e.pointerId);active=e.pointerId;stroke={color:s.color,pts:[pt(e)]};s.lines.push(stroke);drawSvg(svg,s.lines);panel(i).querySelector("[data-submit]").disabled=false;});
+ svg.addEventListener("pointermove",e=>{if(active!==e.pointerId||!stroke)return;stroke.pts.push(pt(e));drawSvg(svg,s.lines);});
+ function end(e){if(active===e.pointerId){active=null;stroke=null;}}
+ svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end);
+}
+$("duo").addEventListener("input",e=>{
+ if(!e.target.matches("[data-frame]"))return;const r=e.target.closest("[data-team]"),i=Number(r.dataset.team),n=Number(e.target.value);states[i].frame=n;
+ r.querySelector("[data-movie]").innerHTML=scene(...frames[i][n],n>=(i?2:3)?"hot":"");e.target.setAttribute("aria-valuetext",loc(frames[i][n][1]));
+});
+$("duo").addEventListener("click",e=>{
+ const b=e.target.closest("button"),r=b?.closest("[data-team]");if(!r||b.disabled||step===8)return;
+ const i=Number(r.dataset.team),s=states[i],n=step>>1;if(s.done)return;
+ if(b.hasAttribute("data-choice")){
+  s.choice=Number(b.dataset.choice);r.querySelectorAll("[data-choice]").forEach(x=>x.setAttribute("aria-pressed",x===b));r.querySelector("[data-submit]").disabled=false;
+ }else if(b.hasAttribute("data-listen")&&s.cup===2){s.cup=3;renderTeam(i);panel(i).querySelector("[data-submit]")?.focus({preventScroll:true});}
+ else if(b.hasAttribute("data-room")){
+  const key=Number(b.dataset.room);s.flags[key]=!s.flags[key];renderTeam(i);panel(i).querySelector('[data-room="'+key+'"]').focus({preventScroll:true});
+ }else if(b.hasAttribute("data-color")){
+  s.color=b.dataset.color;r.querySelectorAll("[data-color]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ }else if(b.hasAttribute("data-undo")){
+  s.lines.pop();drawSvg(r.querySelector("svg"),s.lines);r.querySelector("[data-submit]").disabled=!s.lines.length;
+ }else if(b.hasAttribute("data-submit")){
+  if(!(step%2)&&s.choice<0||step===3&&s.cup!==3||step===7&&!s.lines.length)return;
+  const hit=!(step%2)?s.choice===q[n][i][2]:n===0?s.frame===(i?2:3):n===1?s.cup===3:n===2?s.flags.slice(0,3).every(Boolean)&&!s.flags[3]:false;
+  scores[i]+=Number(hit);if(step===7)drawings[i]=s.lines;s.done=true;renderTeam(i);footer();if(states.every(x=>x.done))$("next").focus({preventScroll:true});
+ }
+});
+$("foot").addEventListener("click",e=>{
+ if(e.target.id==="next"&&states.every(s=>s.done)&&step<8){step++;init();render();window.scrollTo(0,0);$("heading").tabIndex=-1;$("heading").focus({preventScroll:true});}
+ if(e.target.id==="restart"&&step===8){step=0;scores=[0,0];drawings=[[],[]];init();render();}
+});
+$("lang").addEventListener("click",()=>{lang=1-lang;render()});
+$("full").addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{$("full").textContent=loc("كبّر العرض من المتصفّح|Expand using your browser");}});
+document.addEventListener("fullscreenchange",()=>{$("full").textContent=document.fullscreenElement?loc("إنهاء ملء الشاشة|Exit full screen"):loc("ملء الشاشة|Full screen");});
+init();render();
+</script></body></html>
