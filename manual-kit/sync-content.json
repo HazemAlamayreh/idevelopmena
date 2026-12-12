@@ -1,0 +1,2591 @@
+{
+  "meta": {
+    "slug": "sync-conflict-management",
+    "title": {
+      "ar": "دليل المتدرّب التفاعلي · SYNC",
+      "en": "Interactive Participant Manual · SYNC"
+    },
+    "browserTitle": "SYNC – Conflict Management | DAD Academy",
+    "diagnosticHeading": {
+      "ar": "وين أركّز عشان أدير الخلاف بشكل أفضل؟",
+      "en": "What should I focus on to handle conflict more effectively?"
+    }
+  },
+  "units": [
+    {
+      "title": {
+        "ar": "افهم الخلاف قبل ما تتدخّل",
+        "en": "Diagnose the conflict before intervening"
+      },
+      "summary": {
+        "ar": "فرّق بين موضوع الخلاف، وسببه التنظيمي، ومستوى تصعيده.",
+        "en": "Separate the conflict type, the organizational cause, and its level of escalation."
+      },
+      "commitment": {
+        "ar": "اختَر خلافًا وتذكّر شو شفت فعلًا. شو نوعه، شو سببه المحتمل، وشو أول تدخّل مناسب؟",
+        "en": "Pick a disagreement. What did you actually see, what type was it, what might be causing it, and what first move fits?"
+      },
+      "drawing": {
+        "ar": "ارسم سلّم التصعيد وحط علامة عند اللحظة اللي كان ممكن يتغيّر فيها المسار.",
+        "en": "Draw the escalation ladder and mark a moment where the situation could have changed direction."
+      },
+      "debrief": {
+        "ar": "هل التسمية اللي اخترناها بتفسّر السلوك، ولا بس بتوصف النتيجة؟",
+        "en": "Does our label explain what is driving the behavior or only describe the outcome?"
+      },
+      "lessons": [
+        {
+          "title": {
+            "ar": "ثلاثة أنواع من الخلاف",
+            "en": "Three types of conflict"
+          },
+          "body": {
+            "ar": "الخلاف مش دايمًا مشكلة شخصية. اسأل: هل الاختلاف على شو نعمل، كيف نعمله، أو على الثقة بين الأشخاص؟ ممكن أكثر من نوع يظهر، فابدأ بالنوع اللي بتدعمه الأدلة.",
+            "en": "Disagreement is not always personal. Ask whether people disagree about what to do, how to do it, or whether they trust each other. Several types may coexist, so start with the one the evidence supports."
+          },
+          "example": {
+            "ar": "اتفق الفريقان على تسليم التقرير، لكن اختلفا على مين يعتمد الأرقام. هذا خلاف عملية.",
+            "en": "Both teams agree the report is needed but dispute who signs off on the numbers. That is process conflict."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "الخلاف على مين يعتمد التقرير: أي نوع؟",
+              "en": "What kind of conflict is a dispute over who approves a report?"
+            },
+            "options": [
+              {
+                "ar": "المهمة",
+                "en": "Task"
+              },
+              {
+                "ar": "العملية",
+                "en": "Process"
+              }
+            ],
+            "correct": 1
+          },
+          "visual": {
+            "kind": "cards",
+            "cards": [
+              {
+                "title": {
+                  "ar": "المهمة",
+                  "en": "Task"
+                },
+                "body": {
+                  "ar": "اختلاف حول الهدف أو الفكرة أو القرار.",
+                  "en": "Disagreement about a goal, idea, or decision."
+                },
+                "example": {
+                  "ar": "أي حل أفضل لتقليل التأخير؟",
+                  "en": "Which solution best reduces delays?"
+                },
+                "icon": "people"
+              },
+              {
+                "title": {
+                  "ar": "العملية",
+                  "en": "Process"
+                },
+                "body": {
+                  "ar": "اختلاف على الطريقة أو الأدوار أو التوقيت.",
+                  "en": "Disagreement about methods, responsibilities, or timing."
+                },
+                "example": {
+                  "ar": "مين يسلم الملف ومتى؟",
+                  "en": "Who hands off the file and when?"
+                },
+                "icon": "path"
+              },
+              {
+                "title": {
+                  "ar": "العلاقة",
+                  "en": "Relationship"
+                },
+                "body": {
+                  "ar": "يتعلق بالتوتر الشخصي أو تراجع الثقة.",
+                  "en": "Personal tension or damaged trust."
+                },
+                "example": {
+                  "ar": "شخصان يتفاديان العمل معًا رغم وضوح المطلوب.",
+                  "en": "Two people avoid each other although the work is clear."
+                },
+                "icon": "stack"
+              }
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "الأسباب التنظيمية الخمسة",
+            "en": "Five organizational causes"
+          },
+          "body": {
+            "ar": "نوع الخلاف بيحكي عن شو الناس مختلفين؛ السبب بيحكي ليش الخلاف تكرر. افحص الأدوار والموارد والأهداف وطريقة التواصل والضغط قبل ما تحكم على النوايا.",
+            "en": "Type tells you what people disagree about; cause tells you why it keeps happening. Check roles, resources, goals, work habits, and workload before judging motives."
+          },
+          "example": {
+            "ar": "فريقان بحاجة لنفس الخبير في نفس اليوم. تغيير نبرة الرسائل لحاله ما بحل نقص الوقت المتاح.",
+            "en": "Two teams need the same specialist on the same day. A nicer message alone will not create capacity."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "فريقان بحاجة لنفس الخبير في الموعد نفسه. شو السبب؟",
+              "en": "Two teams need one specialist at the same time. What is driving the conflict?"
+            },
+            "options": [
+              {
+                "ar": "ندرة الموارد",
+                "en": "Resource scarcity"
+              },
+              {
+                "ar": "غموض الأدوار",
+                "en": "Role ambiguity"
+              }
+            ],
+            "correct": 0
+          },
+          "visual": {
+            "kind": "cards",
+            "cards": [
+              {
+                "title": {
+                  "ar": "غموض الأدوار",
+                  "en": "Role ambiguity"
+                },
+                "body": {
+                  "ar": "ابحث عن دليل في توزيع العمل، مش في شخصية الزميل.",
+                  "en": "Look for evidence in the way the work is set up, not in someone’s personality."
+                },
+                "example": {
+                  "ar": "الجميع معتقد إن القسم الآخر مسؤول.",
+                  "en": "Everyone assumes the other team owns the task."
+                },
+                "icon": "people"
+              },
+              {
+                "title": {
+                  "ar": "ندرة الموارد",
+                  "en": "Resource scarcity"
+                },
+                "body": {
+                  "ar": "ابحث عن دليل في توزيع العمل، مش في شخصية الزميل.",
+                  "en": "Look for evidence in the way the work is set up, not in someone’s personality."
+                },
+                "example": {
+                  "ar": "وقت الخبير ما بكفي الفريقين.",
+                  "en": "The specialist cannot cover both teams."
+                },
+                "icon": "path"
+              },
+              {
+                "title": {
+                  "ar": "تعارض الأهداف",
+                  "en": "Conflicting goals"
+                },
+                "body": {
+                  "ar": "ابحث عن دليل في توزيع العمل، مش في شخصية الزميل.",
+                  "en": "Look for evidence in the way the work is set up, not in someone’s personality."
+                },
+                "example": {
+                  "ar": "كل فريق بنقاس على مؤشر مختلف.",
+                  "en": "The two teams are measured against different targets."
+                },
+                "icon": "stack"
+              },
+              {
+                "title": {
+                  "ar": "اختلاف أساليب العمل",
+                  "en": "Different work styles"
+                },
+                "body": {
+                  "ar": "ابحث عن دليل في توزيع العمل، مش في شخصية الزميل.",
+                  "en": "Look for evidence in the way the work is set up, not in someone’s personality."
+                },
+                "example": {
+                  "ar": "واحد بده قرار شفهي، والثاني بده تحليل مكتوب.",
+                  "en": "One wants a quick verbal decision; the other needs a written analysis."
+                },
+                "icon": "tag"
+              },
+              {
+                "title": {
+                  "ar": "الضغط والإرهاق",
+                  "en": "Stress and burnout"
+                },
+                "body": {
+                  "ar": "ابحث عن دليل في توزيع العمل، مش في شخصية الزميل.",
+                  "en": "Look for evidence in the way the work is set up, not in someone’s personality."
+                },
+                "example": {
+                  "ar": "العمل الإضافي المتكرر خلّى الطلبات العادية تستفز الفريق.",
+                  "en": "Repeated overtime makes ordinary requests feel irritating."
+                },
+                "icon": "burst"
+              }
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "سلّم التصعيد من ٠ إلى ٥",
+            "en": "Escalation ladder: 0–5"
+          },
+          "body": {
+            "ar": "استخدم السلّم لوصف سلوك واضح، مش للحكم على الأشخاص. الخلاف ممكن يضل بنّاء أو يزيد من احتكاك إلى جدال أو هجوم أو عرقلة أو تهديد. عند التهديد، أعطِ الأولوية للسلامة واتّبع قنوات الإبلاغ المعتمدة.",
+            "en": "Use the ladder to describe observable behavior, not people. A disagreement can stay constructive or move from friction to repeated argument, attacks, obstruction, or threats. When there is a threat, prioritize safety and follow established reporting channels."
+          },
+          "example": {
+            "ar": "الانتقال من «عندي اعتراض على الموعد» إلى «أنت دائمًا بتخرب الشغل» مؤشر هجوم شخصي.",
+            "en": "Moving from “I disagree with the deadline” to “You always ruin things” signals a personal attack."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "انتقل النقاش من الموعد إلى إهانة شخص. أي مستوى؟",
+              "en": "A discussion about timing shifts to a personal insult. Which level?"
+            },
+            "options": [
+              {
+                "ar": "٢ · جدال متكرر",
+                "en": "2 · Repeated argument"
+              },
+              {
+                "ar": "٣ · هجوم شخصي",
+                "en": "3 · Personal attack"
+              }
+            ],
+            "correct": 1
+          },
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              {
+                "ar": "٠ · تعاون",
+                "en": "0 · Cooperation"
+              },
+              {
+                "ar": "١ · احتكاك",
+                "en": "1 · Friction"
+              },
+              {
+                "ar": "٢ · جدال متكرر",
+                "en": "2 · Repeated argument"
+              },
+              {
+                "ar": "٣ · هجوم شخصي",
+                "en": "3 · Personal attack"
+              },
+              {
+                "ar": "٤ · تحزّب وعرقلة",
+                "en": "4 · Sides and obstruction"
+              },
+              {
+                "ar": "٥ · تهديد",
+                "en": "5 · Threat"
+              }
+            ]
+          }
+        }
+      ],
+      "review": [
+        {
+          "prompt": {
+            "ar": "الفريقان متفقان على الهدف، لكنهما يختلفان حول مَن يعتمد التقرير ومتى يجب تسليمه. ما نوع الخلاف؟",
+            "en": "Both teams agree on the goal, but disagree on who should approve the report and when the handover should happen. What type of conflict is it?"
+          },
+          "options": [
+            {
+              "ar": "المهمة",
+              "en": "Task"
+            },
+            {
+              "ar": "العملية",
+              "en": "Process"
+            },
+            {
+              "ar": "العلاقة",
+              "en": "Relationship"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "ar": "المؤشر هنا يدل على: العملية.",
+            "en": "The key signal points to: Process."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "المبيعات تريد الشحن فوراً لتحقيق الهدف، بينما تصر الجودة على إكمال فحوصات الإفراج قبل الشحن. ما السبب التنظيمي الأقرب؟",
+            "en": "Sales wants immediate shipment to meet the target; Quality requires completing release checks before shipping. What is the most likely organizational cause?"
+          },
+          "options": [
+            {
+              "ar": "ندرة الموارد",
+              "en": "Resource scarcity"
+            },
+            {
+              "ar": "تعارض الأهداف",
+              "en": "Conflicting goals"
+            },
+            {
+              "ar": "اختلاف أساليب العمل",
+              "en": "Different work styles"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "ar": "المؤشر هنا يدل على: تعارض الأهداف.",
+            "en": "The key signal points to: Conflicting goals."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "أثناء الخلاف، يقول موظف لزميله: «أنت غير كفؤ، ودائماً تفسد كل شيء» بدلاً من مناقشة العمل. ما مستوى التصعيد الأقرب؟",
+            "en": "During a dispute, one colleague says, 'You are incompetent. You always ruin everything,' instead of discussing the work. What is the most likely escalation level?"
+          },
+          "options": [
+            {
+              "ar": "٢ · جدال متكرر",
+              "en": "2 · Repeated argument"
+            },
+            {
+              "ar": "٣ · هجوم شخصي",
+              "en": "3 · Personal attack"
+            },
+            {
+              "ar": "٤ · تحزّب وعرقلة",
+              "en": "4 · Sides and obstruction"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "ar": "المؤشر هنا يدل على: ٣ · هجوم شخصي.",
+            "en": "The key signal points to: 3 · Personal attack."
+          }
+        }
+      ],
+      "practice": {
+        "idea": {
+          "ar": "اختَر خلافًا وتذكّر شو شفت فعلًا. شو نوعه، شو سببه المحتمل، وشو أول تدخّل مناسب؟",
+          "en": "Pick a disagreement. What did you actually see, what type was it, what might be causing it, and what first move fits?"
+        },
+        "cases": [
+          {
+            "title": {
+              "ar": "شكوى بين قسمين",
+              "en": "A complaint between two teams"
+            },
+            "story": {
+              "ar": "وصلت شكوى عاجلة. كل فريق افترض إن الثاني هو المسؤول، وما حدا ردّ على صاحب الطلب. صار في شدّ بالإيميل.",
+              "en": "An urgent complaint arrives. Each team assumes the other owns it, and no one responds. Email gets tense."
+            },
+            "prompt": {
+              "ar": "شخّص النوع والسبب. شو أول خطوة بتقلّل التصعيد؟",
+              "en": "Identify type and cause. What first step lowers escalation?"
+            }
+          },
+          {
+            "title": {
+              "ar": "صراع أولويات",
+              "en": "Clashing priorities"
+            },
+            "story": {
+              "ar": "المبيعات بدها موعد شحن مؤكد؛ الجودة لسه ما خلصت مراجعة لازمة. بدأ كل فريق يلوم الثاني.",
+              "en": "Sales needs a shipping estimate; Quality has not finished a required check. The teams start blaming each other."
+            },
+            "prompt": {
+              "ar": "شو الهدف المشترك؟ اقترح خطوة تحمي متطلبات الجودة وتوضح موعد التواصل.",
+              "en": "What is a shared goal? Propose a next step that protects quality requirements and sets an update time."
+            }
+          }
+        ],
+        "examples": [
+          {
+            "ar": "هذا خلاف عملية سببه غموض المسؤولية. سمّوا مالكًا مؤقتًا للرد وحدّدوا مسؤولية الشكاوى القادمة.",
+            "en": "This is process conflict driven by unclear ownership. Assign a temporary response owner and agree who will own future complaints."
+          },
+          {
+            "ar": "اتفقوا على تسليم آمن وموثوق. وضّحوا نقاط التحقق غير القابلة للتجاوز وحدّدوا وقت التحديث، من دون وعد بالشحن قبل الموافقة.",
+            "en": "Agree on a safe, reliable delivery. Identify mandatory checks and commit to an update time without promising release before approval."
+          }
+        ]
+      },
+      "games": [
+        [
+          {
+            "kind": "sort",
+            "name": {
+              "ar": "صنّف الخلاف",
+              "en": "Sort the conflict"
+            },
+            "story": {
+              "ar": "فرّق بين شو وكيف والعلاقة.",
+              "en": "Sort what, how, and relationship."
+            },
+            "items": [
+              {
+                "ar": "مين يعتمد الملف؟",
+                "en": "Who signs off?"
+              },
+              {
+                "ar": "توتر بسبب إهانة سابقة",
+                "en": "Tension over a past insult"
+              },
+              {
+                "ar": "أي حل نختار؟",
+                "en": "Which solution should we choose?"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "المهمة",
+                "en": "Task"
+              },
+              {
+                "ar": "العملية",
+                "en": "Process"
+              },
+              {
+                "ar": "العلاقة",
+                "en": "Relationship"
+              }
+            ],
+            "key": [
+              1,
+              2,
+              0
+            ]
+          },
+          {
+            "kind": "sort",
+            "name": {
+              "ar": "صنّف الخلاف",
+              "en": "Sort the conflict"
+            },
+            "story": {
+              "ar": "فرّق بين شو وكيف والعلاقة.",
+              "en": "Sort what, how, and relationship."
+            },
+            "items": [
+              {
+                "ar": "أي هدف نختار؟",
+                "en": "Which target should we choose?"
+              },
+              {
+                "ar": "مين يسلم النتائج؟",
+                "en": "Who hands off the results?"
+              },
+              {
+                "ar": "الثقة تضررت بين زميلين",
+                "en": "Trust has broken down"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "المهمة",
+                "en": "Task"
+              },
+              {
+                "ar": "العملية",
+                "en": "Process"
+              },
+              {
+                "ar": "العلاقة",
+                "en": "Relationship"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "match",
+            "name": {
+              "ar": "وصّل السبب",
+              "en": "Connect the cause"
+            },
+            "story": {
+              "ar": "وصّل المؤشر بالسبب الأقرب.",
+              "en": "Connect each clue to its likely cause."
+            },
+            "items": [
+              {
+                "ar": "مسؤولية الشكوى غير واضحة",
+                "en": "Nobody owns the complaint"
+              },
+              {
+                "ar": "خبير واحد للفريقين",
+                "en": "One specialist for both teams"
+              },
+              {
+                "ar": "طلب شفهي مقابل تقرير مكتوب",
+                "en": "Verbal request vs written report"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "غموض الأدوار",
+                "en": "Role ambiguity"
+              },
+              {
+                "ar": "ندرة الموارد",
+                "en": "Resource scarcity"
+              },
+              {
+                "ar": "تعارض الأهداف",
+                "en": "Conflicting goals"
+              },
+              {
+                "ar": "اختلاف أساليب العمل",
+                "en": "Different work styles"
+              },
+              {
+                "ar": "الضغط والإرهاق",
+                "en": "Stress and burnout"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              3
+            ]
+          },
+          {
+            "kind": "match",
+            "name": {
+              "ar": "وصّل السبب",
+              "en": "Connect the cause"
+            },
+            "story": {
+              "ar": "وصّل المؤشر بالسبب الأقرب.",
+              "en": "Connect each clue to its likely cause."
+            },
+            "items": [
+              {
+                "ar": "دوام إضافي مستمر",
+                "en": "Continual overtime"
+              },
+              {
+                "ar": "مؤشر سرعة ومؤشر جودة متعاكسان",
+                "en": "Conflicting speed and quality targets"
+              },
+              {
+                "ar": "الجميع ينتظر صاحب قرار مجهول",
+                "en": "Everyone waits for an unnamed decision owner"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "غموض الأدوار",
+                "en": "Role ambiguity"
+              },
+              {
+                "ar": "ندرة الموارد",
+                "en": "Resource scarcity"
+              },
+              {
+                "ar": "تعارض الأهداف",
+                "en": "Conflicting goals"
+              },
+              {
+                "ar": "اختلاف أساليب العمل",
+                "en": "Different work styles"
+              },
+              {
+                "ar": "الضغط والإرهاق",
+                "en": "Stress and burnout"
+              }
+            ],
+            "key": [
+              4,
+              2,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "sequence",
+            "name": {
+              "ar": "رتّب تصاعد الخلاف",
+              "en": "Order the escalation"
+            },
+            "story": {
+              "ar": "رتّب المشاهد من الأخف للأشد.",
+              "en": "Order the signals from mildest to most severe."
+            },
+            "items": [
+              {
+                "ar": "تجريح شخصي",
+                "en": "Personal insult"
+              },
+              {
+                "ar": "نقاش محترم",
+                "en": "Respectful discussion"
+              },
+              {
+                "ar": "استياء مع احترام",
+                "en": "Irritation with respect"
+              },
+              {
+                "ar": "عرقلة عمل الفريق الآخر",
+                "en": "Obstructing shared work"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "١",
+                "en": "1"
+              },
+              {
+                "ar": "٢",
+                "en": "2"
+              },
+              {
+                "ar": "٣",
+                "en": "3"
+              },
+              {
+                "ar": "٤",
+                "en": "4"
+              }
+            ],
+            "key": [
+              2,
+              0,
+              1,
+              3
+            ]
+          },
+          {
+            "kind": "sequence",
+            "name": {
+              "ar": "رتّب تصاعد الخلاف",
+              "en": "Order the escalation"
+            },
+            "story": {
+              "ar": "رتّب المشاهد من الأخف للأشد.",
+              "en": "Order the signals from mildest to most severe."
+            },
+            "items": [
+              {
+                "ar": "تهديد مباشر",
+                "en": "Direct threat"
+              },
+              {
+                "ar": "جدال يتكرر",
+                "en": "Repeated argument"
+              },
+              {
+                "ar": "تعاون رغم اختلاف الرأي",
+                "en": "Cooperation despite disagreement"
+              },
+              {
+                "ar": "إهانة الزميل",
+                "en": "Insulting a colleague"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "١",
+                "en": "1"
+              },
+              {
+                "ar": "٢",
+                "en": "2"
+              },
+              {
+                "ar": "٣",
+                "en": "3"
+              },
+              {
+                "ar": "٤",
+                "en": "4"
+              }
+            ],
+            "key": [
+              3,
+              1,
+              0,
+              2
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "map",
+            "name": {
+              "ar": "حطّ المؤشر على المستوى",
+              "en": "Place the signal on the ladder"
+            },
+            "story": {
+              "ar": "اسحب المشهد لمستواه.",
+              "en": "Move each signal to its level."
+            },
+            "items": [
+              {
+                "ar": "إهانة بدل مناقشة العمل",
+                "en": "An insult instead of discussing work"
+              },
+              {
+                "ar": "تكرار الجدال يوميًا",
+                "en": "Daily repetition of the same argument"
+              },
+              {
+                "ar": "عزل فريق من التحديثات عمدًا",
+                "en": "Deliberately excluding a team from updates"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "٠ · تعاون",
+                "en": "0 · Cooperation"
+              },
+              {
+                "ar": "١ · احتكاك",
+                "en": "1 · Friction"
+              },
+              {
+                "ar": "٢ · جدال متكرر",
+                "en": "2 · Repeated argument"
+              },
+              {
+                "ar": "٣ · هجوم شخصي",
+                "en": "3 · Personal attack"
+              },
+              {
+                "ar": "٤ · تحزّب وعرقلة",
+                "en": "4 · Sides and obstruction"
+              },
+              {
+                "ar": "٥ · تهديد",
+                "en": "5 · Threat"
+              }
+            ],
+            "key": [
+              3,
+              2,
+              4
+            ]
+          },
+          {
+            "kind": "map",
+            "name": {
+              "ar": "حطّ المؤشر على المستوى",
+              "en": "Place the signal on the ladder"
+            },
+            "story": {
+              "ar": "اسحب المشهد لمستواه.",
+              "en": "Move each signal to its level."
+            },
+            "items": [
+              {
+                "ar": "اتفاق على تجربة الطريقتين",
+                "en": "Agreement to test both approaches"
+              },
+              {
+                "ar": "تعبير محترم عن الاستياء",
+                "en": "A respectful expression of frustration"
+              },
+              {
+                "ar": "تهديد بعد الخلاف",
+                "en": "A threat after the dispute"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "٠ · تعاون",
+                "en": "0 · Cooperation"
+              },
+              {
+                "ar": "١ · احتكاك",
+                "en": "1 · Friction"
+              },
+              {
+                "ar": "٢ · جدال متكرر",
+                "en": "2 · Repeated argument"
+              },
+              {
+                "ar": "٣ · هجوم شخصي",
+                "en": "3 · Personal attack"
+              },
+              {
+                "ar": "٤ · تحزّب وعرقلة",
+                "en": "4 · Sides and obstruction"
+              },
+              {
+                "ar": "٥ · تهديد",
+                "en": "5 · Threat"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              5
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "title": {
+        "ar": "لاحظ ردّك واختَر أسلوبك",
+        "en": "Notice your reaction and choose a style"
+      },
+      "summary": {
+        "ar": "افصل الحقيقة عن التفسير، وبدّل ردّ الفعل التلقائي باستجابة واعية.",
+        "en": "Separate fact from story and turn an automatic reaction into a deliberate response."
+      },
+      "commitment": {
+        "ar": "تذكّر موقفًا حكمت فيه بسرعة. اكتب الحقيقة كما لو أن كاميرا سجّلتها، ثم اختَر ردّك القادم.",
+        "en": "Recall a moment you judged quickly. State what a camera could record, then choose your next response."
+      },
+      "drawing": {
+        "ar": "ارسم رمزًا للفرملة قبل الرد، واكتب تحته كلمة واحدة تذكّرك بخطوتك القادمة.",
+        "en": "Sketch a symbol for pausing before responding and add one word for your next move."
+      },
+      "debrief": {
+        "ar": "أي أسلوب خدم الموقف؟ ومتى ممكن ينقلب نفس الأسلوب ضدّنا؟",
+        "en": "Which style served the situation, and when might the same style backfire?"
+      },
+      "lessons": [
+        {
+          "title": {
+            "ar": "حقيقة أم تفسير؟",
+            "en": "Fact or story?"
+          },
+          "body": {
+            "ar": "الحقيقة شيء ممكن نلاحظه أو نتحقّق منه. التفسير هو المعنى اللي أضفناه. افصل بينهم، ثم اسأل سؤالًا محايدًا بدل ما تتعامل مع التفسير كأنه ثابت.",
+            "en": "A fact is observable or verifiable. A story is the meaning we add. Separate the two, then ask a neutral question before treating the story as established."
+          },
+          "example": {
+            "ar": "زميل غادر الاجتماع مبكرًا: حقيقة. «ما بهتم بالمشروع»: تفسير. السؤال: ممكن تحكي لي شو صار بعد ما طلعت؟",
+            "en": "A colleague left the meeting early: fact. “They do not care about the project”: story. Ask: Could you tell me what happened after you left?"
+          },
+          "poll": {
+            "prompt": {
+              "ar": "«غادر الاجتماع الساعة عشرة». شو هاي؟",
+              "en": "“They left the meeting at ten.” What is that?"
+            },
+            "options": [
+              {
+                "ar": "حقيقة",
+                "en": "Fact"
+              },
+              {
+                "ar": "تفسير",
+                "en": "Story"
+              }
+            ],
+            "correct": 0
+          }
+        },
+        {
+          "title": {
+            "ar": "توقّف، لاحظ، اختَر",
+            "en": "Pause, notice, choose"
+          },
+          "body": {
+            "ar": "تحت الضغط، ممكن نندفع للمواجهة أو ننسحب أو نتجمّد. توقّف قبل ما ترد، لاحظ الشعور والدافع، واختَر خطوة تخدم الهدف. ممكن تكون الخطوة سؤال توضيحي أو استراحة باتفاق واضح للرجوع.",
+            "en": "Under pressure, we may attack, withdraw, or freeze. Pause before replying, notice the feeling and impulse, then choose a step that serves the goal. Try a clarifying question or a short break with an agreed return time."
+          },
+          "example": {
+            "ar": "انزعجت من النقد وبدك تسكّر الحديث. خذ نفسًا وقل: «محتاج عشر دقائق، ومنرجع نحكي بالنقطة نفسها».",
+            "en": "You feel stung and want to shut down. Take a breath and say: “I need ten minutes, then let’s come back to this point.”"
+          },
+          "poll": {
+            "prompt": {
+              "ar": "بعد ما توقّفت، شو بتعمل قبل اختيار الرد؟",
+              "en": "After pausing, what comes before choosing a reply?"
+            },
+            "options": [
+              {
+                "ar": "تبرّر تصرّفك",
+                "en": "Justify your response"
+              },
+              {
+                "ar": "تلاحظ شعورك والدافع للتصرّف",
+                "en": "Notice the feeling and impulse"
+              }
+            ],
+            "correct": 1
+          },
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              {
+                "ar": "توقّف",
+                "en": "Pause"
+              },
+              {
+                "ar": "لاحظ",
+                "en": "Notice"
+              },
+              {
+                "ar": "اختَر",
+                "en": "Choose"
+              }
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "خمسة أساليب للاستجابة",
+            "en": "Five conflict response styles"
+          },
+          "body": {
+            "ar": "الأسلوب مش صفة ثابتة. اختاره حسب أهمية النتيجة للطرفين، الاستعجال، والوقت المتاح. التعاون مش مستحيل مع الاستعجال، بس أحيانًا القرار الملزم لازم يسبق النقاش.",
+            "en": "A style is not a fixed trait. Choose based on what matters to each side, urgency, and time. Collaboration can help under pressure, but a mandatory urgent decision may need to come before discussion."
+          },
+          "example": {
+            "ar": "إذا الموضوع مهم للطرفين وفي وقت، استكشف احتياجاتهم بدل تقسيم الموارد بالنص قبل فهم المشكلة.",
+            "en": "If the outcome matters to both sides and there is time, explore what each needs instead of splitting resources in half by default."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "الطرفان عندهم احتياجات مهمة وفي وقت للحوار. شو البداية الأنسب؟",
+              "en": "Both sides have important needs and time to talk. What is the better starting point?"
+            },
+            "options": [
+              {
+                "ar": "التعاون",
+                "en": "Collaborating"
+              },
+              {
+                "ar": "المسايرة",
+                "en": "Accommodating"
+              }
+            ],
+            "correct": 0
+          },
+          "visual": {
+            "kind": "cards",
+            "cards": [
+              {
+                "title": {
+                  "ar": "الحسم",
+                  "en": "Competing"
+                },
+                "body": {
+                  "ar": "تعطي الأولوية لمطلب أساسي أو قرار عاجل. وضّح السبب والحدود.",
+                  "en": "Prioritize a vital requirement or urgent decision. Explain the reason and limits."
+                },
+                "example": {
+                  "ar": "متطلب سلامة غير قابل للتفاوض.",
+                  "en": "A non-negotiable safety requirement."
+                },
+                "icon": "people"
+              },
+              {
+                "title": {
+                  "ar": "التعاون",
+                  "en": "Collaborating"
+                },
+                "body": {
+                  "ar": "تفهم احتياجات الطرفين وتبحث معهم عن حل يلبيها قدر الإمكان.",
+                  "en": "Explore both sides’ needs and look for a solution that serves them."
+                },
+                "example": {
+                  "ar": "إعادة توزيع السعة حسب حاجة كل فريق.",
+                  "en": "Redistributing capacity around each team’s needs."
+                },
+                "icon": "path"
+              },
+              {
+                "title": {
+                  "ar": "التسوية",
+                  "en": "Compromising"
+                },
+                "body": {
+                  "ar": "يتنازل كل طرف عن شيء ليلاقوا حلًا وسطًا قابلًا للتنفيذ.",
+                  "en": "Both sides give something up to reach workable middle ground."
+                },
+                "example": {
+                  "ar": "كل فريق يقلّل حجمه المطلوب حتى تكفي السعة.",
+                  "en": "Each team reduces its request to fit available capacity."
+                },
+                "icon": "stack"
+              },
+              {
+                "title": {
+                  "ar": "المسايرة",
+                  "en": "Accommodating"
+                },
+                "body": {
+                  "ar": "تعطي أولوية لحاجة الطرف الآخر لما الموضوع أهم إله ومرونتك ممكنة.",
+                  "en": "Give the other side priority when it matters more to them and you can yield."
+                },
+                "example": {
+                  "ar": "تقبل وقت الاجتماع الأنسب للطرف الثاني لأن عندك مرونة.",
+                  "en": "You accept their preferred meeting time because you are flexible."
+                },
+                "icon": "tag"
+              },
+              {
+                "title": {
+                  "ar": "التجنّب",
+                  "en": "Avoiding"
+                },
+                "body": {
+                  "ar": "تؤجّل أو تترك موضوعًا قليل الأثر. إن كان مهمًا، حدّد وقتًا للرجوع.",
+                  "en": "Delay or let go of a low-stakes issue. If it matters, set a time to return."
+                },
+                "example": {
+                  "ar": "توقف النقاش الحاد لعشر دقائق وتحدد وقتًا للرجوع.",
+                  "en": "Take ten minutes to cool down and agree when to return."
+                },
+                "icon": "burst"
+              }
+            ]
+          }
+        }
+      ],
+      "review": [
+        {
+          "prompt": {
+            "ar": "زميل سكت بعد الملاحظة. شو اللي بتعرفه؟",
+            "en": "A colleague went quiet after feedback. What do you know?"
+          },
+          "options": [
+            {
+              "ar": "إنه رافض الملاحظة",
+              "en": "They reject the feedback"
+            },
+            {
+              "ar": "إنه ما ردّ بهاللحظة",
+              "en": "They did not respond at that moment"
+            },
+            {
+              "ar": "إنه بده ينهي التعاون",
+              "en": "They want to stop collaborating"
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "ar": "الصمت ملاحظة؛ السبب بده سؤال.",
+            "en": "Silence is observable; ask to understand the reason."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "شخص ترك النقاش وتجنّب الرسائل بعد النقد. شو المؤشر؟",
+            "en": "Someone leaves and ignores messages after criticism. What is the signal?"
+          },
+          "options": [
+            {
+              "ar": "انسحاب",
+              "en": "Flight"
+            },
+            {
+              "ar": "تجمّد",
+              "en": "Freeze"
+            },
+            {
+              "ar": "مواجهة",
+              "en": "Fight"
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "ar": "السلوك هنا ابتعاد عن الموقف، مش هجوم أو تعطل لحظي عن الرد.",
+            "en": "The behavior is withdrawal, not attack or temporarily going blank."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "أي مثال تسوية؟",
+            "en": "Which example is compromise?"
+          },
+          "options": [
+            {
+              "ar": "فريق واحد يتنازل كليًا",
+              "en": "One side gives up everything"
+            },
+            {
+              "ar": "الفريقان يدرسان الاحتياجات لأول مرة",
+              "en": "Both sides explore needs for the first time"
+            },
+            {
+              "ar": "كل فريق يقلّل طلبه للوصول لاتفاق",
+              "en": "Each side reduces its request to reach agreement"
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "ar": "التسوية حل وسط بتنازل من الطرفين.",
+            "en": "Compromise is middle ground involving concessions from both sides."
+          }
+        }
+      ],
+      "practice": {
+        "idea": {
+          "ar": "تذكّر موقفًا حكمت فيه بسرعة. اكتب الحقيقة كما لو أن كاميرا سجّلتها، ثم اختَر ردّك القادم.",
+          "en": "Recall a moment you judged quickly. State what a camera could record, then choose your next response."
+        },
+        "cases": [
+          {
+            "title": {
+              "ar": "الرسالة القصيرة",
+              "en": "The short message"
+            },
+            "story": {
+              "ar": "طلب زميل مراجعة أرقام من جديد، وفكّرت فورًا إنه بشكّك في شغلك.",
+              "en": "A colleague asks for the figures to be checked again. You immediately assume they doubt your work."
+            },
+            "prompt": {
+              "ar": "اكتب الحقيقة والتفسير وردّ مختصر ما بصعّد الموقف.",
+              "en": "State the fact, the story, and a brief reply that does not escalate."
+            }
+          },
+          {
+            "title": {
+              "ar": "وقت مستقطع",
+              "en": "Time out"
+            },
+            "story": {
+              "ar": "نقاش المواعيد سخن. ملاحظ إنك رح تردّ بنبرة حادة، بس لازم يظل في قرار اليوم.",
+              "en": "A scheduling discussion heats up. You notice you are about to respond sharply, but a decision is still needed today."
+            },
+            "prompt": {
+              "ar": "كيف تأخذ وقت تهدأ بدون ما تهرب من القرار؟",
+              "en": "How can you pause without walking away from the decision?"
+            }
+          }
+        ],
+        "examples": [
+          {
+            "ar": "الحقيقة إنه طلب مراجعة الأرقام. التفسير إنه بشكّك في شغلي. الرد: «أي رقم لفت نظرك؟ خلينا نراجعه مع بعض».",
+            "en": "They asked to review the figures. I inferred distrust. Reply: “Which number stood out? Let’s check it together.”"
+          },
+          {
+            "ar": "اقترح ١٠ دقائق، واتفقوا ترجعوا في وقت محدّد وتبدأوا بتلخيص نقطة الخلاف.",
+            "en": "Suggest ten minutes, agree on a return time, and restart by summarizing the point of disagreement."
+          }
+        ]
+      },
+      "games": [
+        [
+          {
+            "kind": "sort",
+            "name": {
+              "ar": "حقيقة أو تفسير",
+              "en": "Fact or story"
+            },
+            "story": {
+              "ar": "حط كل جملة بمكانها.",
+              "en": "Sort each statement."
+            },
+            "items": [
+              {
+                "ar": "رجّع الملف الساعة ثلاثة",
+                "en": "They returned the file at three"
+              },
+              {
+                "ar": "رجّعه لأنه مش واثق فيّ",
+                "en": "They sent it back because they don’t trust me"
+              },
+              {
+                "ar": "طلب تعديلين",
+                "en": "They requested two edits"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "حقيقة",
+                "en": "Fact"
+              },
+              {
+                "ar": "تفسير",
+                "en": "Story"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "kind": "sort",
+            "name": {
+              "ar": "حقيقة أو تفسير",
+              "en": "Fact or story"
+            },
+            "story": {
+              "ar": "حط كل جملة بمكانها.",
+              "en": "Sort each statement."
+            },
+            "items": [
+              {
+                "ar": "ما ردّ على الرسالة الثانية",
+                "en": "They did not reply to the second message"
+              },
+              {
+                "ar": "عم يتعمّد يتجاهلني",
+                "en": "They are deliberately ignoring me"
+              },
+              {
+                "ar": "غادر قبل الختام",
+                "en": "They left before the end"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "حقيقة",
+                "en": "Fact"
+              },
+              {
+                "ar": "تفسير",
+                "en": "Story"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "match",
+            "name": {
+              "ar": "وصّل ردّ الفعل",
+              "en": "Connect the reaction"
+            },
+            "story": {
+              "ar": "وصّل السلوك بالردّ التلقائي الأقرب.",
+              "en": "Connect each behavior to the likely automatic reaction."
+            },
+            "items": [
+              {
+                "ar": "بدء الهجوم واللوم",
+                "en": "Starts attacking and blaming"
+              },
+              {
+                "ar": "إغلاق الحديث والانسحاب",
+                "en": "Shuts down the discussion and leaves"
+              },
+              {
+                "ar": "يفقد القدرة على الردّ للحظة",
+                "en": "Momentarily cannot respond"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "مواجهة",
+                "en": "Fight"
+              },
+              {
+                "ar": "انسحاب",
+                "en": "Flight"
+              },
+              {
+                "ar": "تجمّد",
+                "en": "Freeze"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "kind": "match",
+            "name": {
+              "ar": "وصّل ردّ الفعل",
+              "en": "Connect the reaction"
+            },
+            "story": {
+              "ar": "وصّل السلوك بالردّ التلقائي الأقرب.",
+              "en": "Connect each behavior to the likely automatic reaction."
+            },
+            "items": [
+              {
+                "ar": "صمت مفاجئ وعدم إيجاد الكلمات",
+                "en": "Sudden silence and no words"
+              },
+              {
+                "ar": "تجنّب كل الرسائل بعد النقد",
+                "en": "Avoids all messages after criticism"
+              },
+              {
+                "ar": "ردّ هجومي وفوري",
+                "en": "Immediate attacking reply"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "مواجهة",
+                "en": "Fight"
+              },
+              {
+                "ar": "انسحاب",
+                "en": "Flight"
+              },
+              {
+                "ar": "تجمّد",
+                "en": "Freeze"
+              }
+            ],
+            "key": [
+              2,
+              1,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "sequence",
+            "name": {
+              "ar": "من ردّ فعل لاختيار",
+              "en": "From reaction to response"
+            },
+            "story": {
+              "ar": "رتّب خطوات الردّ على اعتراض.",
+              "en": "Sequence the response to an objection."
+            },
+            "items": [
+              {
+                "ar": "اسأل شو السبب",
+                "en": "Ask what prompted the objection"
+              },
+              {
+                "ar": "يجيك اعتراض",
+                "en": "Hear the objection"
+              },
+              {
+                "ar": "لاحظ اندفاعك للدفاع",
+                "en": "Notice the urge to defend"
+              },
+              {
+                "ar": "خد لحظة قبل الرد",
+                "en": "Take a moment before replying"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "١",
+                "en": "1"
+              },
+              {
+                "ar": "٢",
+                "en": "2"
+              },
+              {
+                "ar": "٣",
+                "en": "3"
+              },
+              {
+                "ar": "٤",
+                "en": "4"
+              }
+            ],
+            "key": [
+              3,
+              0,
+              2,
+              1
+            ]
+          },
+          {
+            "kind": "sequence",
+            "name": {
+              "ar": "من ردّ فعل لاختيار",
+              "en": "From reaction to response"
+            },
+            "story": {
+              "ar": "رتّب خطوات الردّ على ملاحظة.",
+              "en": "Sequence the response to critical feedback."
+            },
+            "items": [
+              {
+                "ar": "لاحظ الإحراج",
+                "en": "Notice embarrassment"
+              },
+              {
+                "ar": "اسأل عن مثال",
+                "en": "Ask for an example"
+              },
+              {
+                "ar": "تسمع الملاحظة",
+                "en": "Hear the feedback"
+              },
+              {
+                "ar": "وقّف ردّك لحظة",
+                "en": "Pause your reply"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "١",
+                "en": "1"
+              },
+              {
+                "ar": "٢",
+                "en": "2"
+              },
+              {
+                "ar": "٣",
+                "en": "3"
+              },
+              {
+                "ar": "٤",
+                "en": "4"
+              }
+            ],
+            "key": [
+              2,
+              3,
+              0,
+              1
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "map",
+            "name": {
+              "ar": "اختَر الأسلوب",
+              "en": "Choose the style"
+            },
+            "story": {
+              "ar": "اسحب الموقف للأسلوب الأنسب.",
+              "en": "Place each situation under the best-fit style."
+            },
+            "items": [
+              {
+                "ar": "التزم بمتطلب سلامة عاجل",
+                "en": "Enforce an urgent safety requirement"
+              },
+              {
+                "ar": "افهم احتياجات فريقين قبل القرار",
+                "en": "Explore both teams’ needs before deciding"
+              },
+              {
+                "ar": "وقف النقاش عشر دقائق واتفق ترجع",
+                "en": "Take ten minutes; agree when to return"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "الحسم",
+                "en": "Competing"
+              },
+              {
+                "ar": "التعاون",
+                "en": "Collaborating"
+              },
+              {
+                "ar": "التسوية",
+                "en": "Compromising"
+              },
+              {
+                "ar": "المسايرة",
+                "en": "Accommodating"
+              },
+              {
+                "ar": "التجنّب",
+                "en": "Avoiding"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              4
+            ]
+          },
+          {
+            "kind": "map",
+            "name": {
+              "ar": "اختَر الأسلوب",
+              "en": "Choose the style"
+            },
+            "story": {
+              "ar": "اسحب الموقف للأسلوب الأنسب.",
+              "en": "Place each situation under the best-fit style."
+            },
+            "items": [
+              {
+                "ar": "حل وسط سريع على وقت قاعة",
+                "en": "Quick middle ground on room time"
+              },
+              {
+                "ar": "تنازل عن لون المذكرة لتركّز على الأولوية",
+                "en": "Yield on the memo color to protect a priority"
+              },
+              {
+                "ar": "استكشف حلول تخدم هدف الفريقين",
+                "en": "Explore solutions that serve both teams’ goals"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "الحسم",
+                "en": "Competing"
+              },
+              {
+                "ar": "التعاون",
+                "en": "Collaborating"
+              },
+              {
+                "ar": "التسوية",
+                "en": "Compromising"
+              },
+              {
+                "ar": "المسايرة",
+                "en": "Accommodating"
+              },
+              {
+                "ar": "التجنّب",
+                "en": "Avoiding"
+              }
+            ],
+            "key": [
+              2,
+              3,
+              1
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "title": {
+        "ar": "حوّل الخلاف لاتفاق عملي",
+        "en": "Turn conflict into a workable agreement"
+      },
+      "summary": {
+        "ar": "اسمع الاحتياجات وراء المواقف، واطلع بخطوة واضحة تحمي العلاقة والشغل.",
+        "en": "Hear the interests behind positions and agree on a clear step that protects the relationship and the work."
+      },
+      "commitment": {
+        "ar": "اختَر خلافًا حقيقيًا بدون أسماء. اكتب مطلبك، والاحتياج وراه، وسؤالًا رح تطرحه، وخطوة متابعة.",
+        "en": "Choose a real disagreement without names. Write your demand, the interest behind it, a question you will ask, and a follow-up step."
+      },
+      "drawing": {
+        "ar": "ارسم جسرًا بين طرفين. على كل ضفة رمز لاحتياج، وبالنص شعار للاتفاق اللي يحمي الاثنين.",
+        "en": "Draw a bridge between two sides. Show one need on each bank and a symbol for an agreement that protects both."
+      },
+      "debrief": {
+        "ar": "شو صار أوضح بالاتفاق؟ كيف رح نعرف الأسبوع الجاي إذا نجح؟",
+        "en": "What became clearer in the agreement? How will we know next week whether it worked?"
+      },
+      "lessons": [
+        {
+          "title": {
+            "ar": "المواقف والاحتياجات",
+            "en": "Positions and interests"
+          },
+          "body": {
+            "ar": "الموقف هو شو الطرف بطلبه؛ الاحتياج هو ليش هذا الطلب مهم. اسأل كل طرف شو النتيجة اللي لازم يحميها، وغير صياغة الخلاف من «مين يربح» إلى «كيف نغطي الاحتياجين».",
+            "en": "A position is what someone asks for; an interest is why it matters. Ask what outcome each side needs to protect and shift from “Who wins?” to “How can we address both needs?”"
+          },
+          "example": {
+            "ar": "فريقان بدهم نفس قاعة التدريب. واحد بحاجة لشاشة كبيرة، والثاني بحاجة لمكان هادئ. ممكن نحل الاحتياجين بغير توزيع القاعة بالنص.",
+            "en": "Two teams want the same room. One needs a large screen; the other needs quiet. Meeting both needs may not require splitting the room time."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "«بدنا القاعة من ٩ لـ١١». شو هاي؟",
+              "en": "“We need the room from nine to eleven.” What is that?"
+            },
+            "options": [
+              {
+                "ar": "موقف معلن",
+                "en": "Position"
+              },
+              {
+                "ar": "احتياج وراء الطلب",
+                "en": "Underlying interest"
+              }
+            ],
+            "correct": 0
+          },
+          "visual": {
+            "kind": "cards",
+            "cards": [
+              {
+                "title": {
+                  "ar": "الموقف",
+                  "en": "Position"
+                },
+                "body": {
+                  "ar": "الطلب المطروح على الطاولة.",
+                  "en": "The demand on the table."
+                },
+                "example": {
+                  "ar": "بدنا القاعة الصبح.",
+                  "en": "We want the morning room."
+                },
+                "icon": "people"
+              },
+              {
+                "title": {
+                  "ar": "الاحتياج",
+                  "en": "Interest"
+                },
+                "body": {
+                  "ar": "السبب اللي بخلي الطلب مهم.",
+                  "en": "The reason the request matters."
+                },
+                "example": {
+                  "ar": "بنحتاج شاشة كبيرة لعرض كل المجموعات.",
+                  "en": "We need a large screen for all groups to see."
+                },
+                "icon": "path"
+              }
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "ابدأ حوارًا يقلّل اللوم",
+            "en": "Start a conversation that reduces blame"
+          },
+          "body": {
+            "ar": "سمّي اللي لاحظته بدون تعميم، واسأل عن وجهة النظر، ولخّص اللي فهمته قبل طرح بديل. استخدم هدفًا مشتركًا ومعيارًا يتفق عليه الطرفان، ولا تعد بحل ما عندك صلاحية تنفيذه.",
+            "en": "Describe what you observed without generalizing, ask for their view, and summarize it before proposing a solution. Use a shared goal and criteria both can accept. Do not promise something beyond your authority."
+          },
+          "example": {
+            "ar": "«آخر تسليمين وصلوا بعد الموعد. شو كان العائق؟ بدي نتفق على طريقة تنبّهنا قبل التأخير».",
+            "en": "“The last two handovers arrived after the deadline. What got in the way? I’d like us to agree on a way to flag delays early.”"
+          },
+          "poll": {
+            "prompt": {
+              "ar": "شو أفضل بداية؟",
+              "en": "Which opening is better?"
+            },
+            "options": [
+              {
+                "ar": "دايمًا بتأخّر شغلنا.",
+                "en": "You always delay our work."
+              },
+              {
+                "ar": "التسليم وصل بعد الموعد. شو كان العائق؟",
+                "en": "The handover came in late. What got in the way?"
+              }
+            ],
+            "correct": 1
+          },
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              {
+                "ar": "صف الملاحظة",
+                "en": "Describe the observation"
+              },
+              {
+                "ar": "اسأل واستمع",
+                "en": "Ask and listen"
+              },
+              {
+                "ar": "لخّص الاحتياجات",
+                "en": "Summarize the needs"
+              },
+              {
+                "ar": "اتفقوا على خطوة",
+                "en": "Agree on a next step"
+              }
+            ]
+          }
+        },
+        {
+          "title": {
+            "ar": "اتفاق ينقاس ويتراجع",
+            "en": "An agreement you can review"
+          },
+          "body": {
+            "ar": "الاتفاق العملي بحدّد مين يعمل شو، متى، وبأي معيار بنعرف إنه نجح. اختبروا ترتيبًا صغيرًا إذا لسه في عدم يقين، واتفقوا متى تراجعوه ومتى تحتاجوا مساعدة من صاحب القرار.",
+            "en": "A useful agreement names who does what, by when, and what counts as success. Try a small test if uncertainty remains, agree when to review it, and know when to involve a decision owner."
+          },
+          "example": {
+            "ar": "مسؤولا الفريقين يجربان نموذج تسليم موحّد الأسبوع القادم. يوم الخميس بيقارنوا كم طلب رجع ناقص قبل التجربة وبعدها.",
+            "en": "The two team leads try a shared handover form next week. On Thursday they compare how many requests were returned incomplete before and during the trial."
+          },
+          "poll": {
+            "prompt": {
+              "ar": "أي اتفاق ممكن تتابعه؟",
+              "en": "Which agreement can you follow up on?"
+            },
+            "options": [
+              {
+                "ar": "مدير الفريق يرسل التحديث الأربعاء، ونراجع الخميس.",
+                "en": "The team lead sends the update Wednesday; we review Thursday."
+              },
+              {
+                "ar": "نحسّن التواصل الشهر الجاي.",
+                "en": "Improve communication next month."
+              }
+            ],
+            "correct": 0
+          },
+          "visual": {
+            "kind": "flow",
+            "steps": [
+              {
+                "ar": "مسؤول",
+                "en": "Owner"
+              },
+              {
+                "ar": "إجراء",
+                "en": "Action"
+              },
+              {
+                "ar": "موعد",
+                "en": "Due date"
+              },
+              {
+                "ar": "مؤشر ومراجعة",
+                "en": "Measure and review"
+              }
+            ]
+          }
+        }
+      ],
+      "review": [
+        {
+          "prompt": {
+            "ar": "أي جملة احتياج؟",
+            "en": "Which statement is an interest?"
+          },
+          "options": [
+            {
+              "ar": "بدي القاعة الكبيرة الثلاثاء.",
+              "en": "I want the large room Tuesday."
+            },
+            {
+              "ar": "لازم كل المشاركين يشوفوا العرض.",
+              "en": "Everyone needs to be able to see the presentation."
+            },
+            {
+              "ar": "لازم ننقل الفريق الثاني.",
+              "en": "The other team must move."
+            }
+          ],
+          "correct": 1,
+          "feedback": {
+            "ar": "الاحتياج هو وضوح الرؤية؛ القاعة مجرد حل ممكن.",
+            "en": "Visibility is the need; the room is one possible solution."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "شو الخطوة بعد سماع موقف الطرف الآخر؟",
+            "en": "What helps after hearing the other side’s position?"
+          },
+          "options": [
+            {
+              "ar": "لخّص اللي فهمته واسأل عن الاحتياج.",
+              "en": "Summarize what you heard and ask what they need."
+            },
+            {
+              "ar": "اقترح حلًا وسطًا قبل ما تسأل.",
+              "en": "Propose a compromise before asking."
+            },
+            {
+              "ar": "ثبّت الموعد وأجّل النقاش عن الاحتياجات.",
+              "en": "Set the date and defer discussing needs."
+            }
+          ],
+          "correct": 0,
+          "feedback": {
+            "ar": "التأكد من الفهم بكشف مجال للحلول.",
+            "en": "Checking understanding helps uncover room for options."
+          }
+        },
+        {
+          "prompt": {
+            "ar": "مين بيساعدنا نعرف إذا الاتفاق نجح؟",
+            "en": "What helps determine whether the agreement worked?"
+          },
+          "options": [
+            {
+              "ar": "وعد إن الكل رح يحاول.",
+              "en": "A promise that everyone will try."
+            },
+            {
+              "ar": "اختيار كلمة مناسبة للاتفاق.",
+              "en": "Choosing a good label for the agreement."
+            },
+            {
+              "ar": "مؤشر قابل للقياس وموعد مراجعة.",
+              "en": "A measurable indicator and review date."
+            }
+          ],
+          "correct": 2,
+          "feedback": {
+            "ar": "المؤشر والموعد يخلو المراجعة محددة.",
+            "en": "A measure and a date make the review concrete."
+          }
+        }
+      ],
+      "practice": {
+        "idea": {
+          "ar": "اختَر خلافًا حقيقيًا بدون أسماء. اكتب مطلبك، والاحتياج وراه، وسؤالًا رح تطرحه، وخطوة متابعة.",
+          "en": "Choose a real disagreement without names. Write your demand, the interest behind it, a question you will ask, and a follow-up step."
+        },
+        "cases": [
+          {
+            "title": {
+              "ar": "تعطّل إطلاق منتج",
+              "en": "The product launch deadlock"
+            },
+            "story": {
+              "ar": "فريق تجاري بحاجة لصورة واضحة عن موعد الإطلاق حتى يرتب التحضير، وفريق المراجعة بحاجة لوقت كافٍ لإغلاق ملاحظاته. الموعد المتداول مش موافقة نهائية.",
+              "en": "A commercial team needs a timeline to plan a launch, while reviewers need enough time to close open issues. The date being discussed is not final approval."
+            },
+            "prompt": {
+              "ar": "اكتب احتياج كل طرف وسؤالًا محايدًا واتفاقًا من ٣ نقاط: مسؤول، خطوة، وموعد مراجعة.",
+              "en": "Write each side’s interest, a neutral question, and a three-part agreement: owner, action, and review date."
+            }
+          },
+          {
+            "title": {
+              "ar": "القاعة الوحيدة",
+              "en": "The one room"
+            },
+            "story": {
+              "ar": "فريقان بدهم نفس القاعة في نفس التوقيت. واحد بده شاشة كبيرة لعرض ملفات، والثاني عنده نقاش حساس وبده خصوصية.",
+              "en": "Two teams want the same room at the same time. One needs a large screen; the other needs privacy for a sensitive discussion."
+            },
+            "prompt": {
+              "ar": "اقترح حلًا ما يعتمد على مين طلب أول، وحدّد مين يتأكد إنه قابل للتنفيذ.",
+              "en": "Propose a solution that does not depend on who asked first. Name who checks feasibility."
+            }
+          }
+        ],
+        "examples": [
+          {
+            "ar": "التجاري بده وضوح للتخطيط والمراجعة بدها حماية المعايير. اسأل: «أي تحضير ممكن يبدأ بدون موافقة نهائية؟» يتفق مالكا الفريقين على الأعمال الآمنة الآن، ويتراجعوا معًا عن التقدم يوم الخميس بدون تجاوز أي موافقة لازمة.",
+            "en": "Commercial needs planning certainty; reviewers need to protect standards. Ask which preparation can start without final approval. The team owners agree what can proceed now and review progress Thursday without bypassing required approvals."
+          },
+          {
+            "ar": "خصص القاعة المجهزة للشاشة وابحث عن غرفة خاصة بديلة للفريق الثاني. المنسّق يتأكد من الشاشتين وتوفر الغرف قبل تأكيد الحجز.",
+            "en": "Use the screen-equipped room for the first group and find a private alternative for the second. The coordinator confirms equipment and room availability before booking."
+          }
+        ]
+      },
+      "games": [
+        [
+          {
+            "kind": "sort",
+            "name": {
+              "ar": "افصل الطلب عن الاحتياج",
+              "en": "Sort position and interest"
+            },
+            "story": {
+              "ar": "صنّف الجمل.",
+              "en": "Sort the statements."
+            },
+            "items": [
+              {
+                "ar": "بدنا القاعة الكبيرة",
+                "en": "We want the large room"
+              },
+              {
+                "ar": "كل الحضور لازم يشوفوا الشاشة",
+                "en": "Everyone needs to see the screen"
+              },
+              {
+                "ar": "بدنا ننقل الجلسة للخميس",
+                "en": "Move the session to Thursday"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "موقف معلن",
+                "en": "Position"
+              },
+              {
+                "ar": "احتياج",
+                "en": "Interest"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "kind": "sort",
+            "name": {
+              "ar": "افصل الطلب عن الاحتياج",
+              "en": "Sort position and interest"
+            },
+            "story": {
+              "ar": "صنّف الجمل.",
+              "en": "Sort the statements."
+            },
+            "items": [
+              {
+                "ar": "بدنا الميزانية كاملة",
+                "en": "We want the entire budget"
+              },
+              {
+                "ar": "نحتاج تغطية كلفة الحد الأدنى",
+                "en": "We need to cover minimum costs"
+              },
+              {
+                "ar": "بدنا نخلّي نفس الجدول",
+                "en": "We want to keep the schedule"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "موقف معلن",
+                "en": "Position"
+              },
+              {
+                "ar": "احتياج",
+                "en": "Interest"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "sequence",
+            "name": {
+              "ar": "رتّب حوار الحل",
+              "en": "Sequence the conversation"
+            },
+            "story": {
+              "ar": "ابدأ بالملاحظة وانهِ بخطوة مشتركة.",
+              "en": "Start with an observation and end with a shared move."
+            },
+            "items": [
+              {
+                "ar": "اتفق على خطوة وموعد",
+                "en": "Agree on an action and date"
+              },
+              {
+                "ar": "صف تأخّر التسليم",
+                "en": "Describe the delayed handover"
+              },
+              {
+                "ar": "لخّص احتياج الفريقين",
+                "en": "Summarize both teams’ needs"
+              },
+              {
+                "ar": "اسأل عن العائق",
+                "en": "Ask about the obstacle"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "١",
+                "en": "1"
+              },
+              {
+                "ar": "٢",
+                "en": "2"
+              },
+              {
+                "ar": "٣",
+                "en": "3"
+              },
+              {
+                "ar": "٤",
+                "en": "4"
+              }
+            ],
+            "key": [
+              3,
+              0,
+              2,
+              1
+            ]
+          },
+          {
+            "kind": "sequence",
+            "name": {
+              "ar": "رتّب حوار الحل",
+              "en": "Sequence the conversation"
+            },
+            "story": {
+              "ar": "ابدأ بالملاحظة وانهِ بخطوة مشتركة.",
+              "en": "Start with an observation and end with a shared move."
+            },
+            "items": [
+              {
+                "ar": "اسأل عن سبب صعوبة الجدول",
+                "en": "Ask why the schedule is hard"
+              },
+              {
+                "ar": "اتفق على تجربة ومراجعة",
+                "en": "Agree on a test and a review"
+              },
+              {
+                "ar": "صف التعارض في المواعيد",
+                "en": "Describe the schedule clash"
+              },
+              {
+                "ar": "لخّص احتياجات الطرفين",
+                "en": "Summarize both sides’ needs"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "١",
+                "en": "1"
+              },
+              {
+                "ar": "٢",
+                "en": "2"
+              },
+              {
+                "ar": "٣",
+                "en": "3"
+              },
+              {
+                "ar": "٤",
+                "en": "4"
+              }
+            ],
+            "key": [
+              1,
+              3,
+              0,
+              2
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "match",
+            "name": {
+              "ar": "وصّل الاحتياج بالخيار",
+              "en": "Match the need to an option"
+            },
+            "story": {
+              "ar": "اختَر خيارًا عمليًا لكل احتياج.",
+              "en": "Find a practical option for each need."
+            },
+            "items": [
+              {
+                "ar": "عرض لكل الحضور",
+                "en": "Visibility for everyone"
+              },
+              {
+                "ar": "خصوصية للنقاش",
+                "en": "Privacy for discussion"
+              },
+              {
+                "ar": "معرفة المستجدات بسرعة",
+                "en": "Fast updates"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "غرفة خاصة",
+                "en": "Private room"
+              },
+              {
+                "ar": "شاشة مناسبة",
+                "en": "Suitable screen"
+              },
+              {
+                "ar": "تحديث قصير بوقت ثابت",
+                "en": "Short update at a set time"
+              }
+            ],
+            "key": [
+              1,
+              0,
+              2
+            ]
+          },
+          {
+            "kind": "match",
+            "name": {
+              "ar": "وصّل الاحتياج بالخيار",
+              "en": "Match the need to an option"
+            },
+            "story": {
+              "ar": "اختَر خيارًا عمليًا لكل احتياج.",
+              "en": "Find a practical option for each need."
+            },
+            "items": [
+              {
+                "ar": "تقليل الأخطاء عند التسليم",
+                "en": "Fewer handover errors"
+              },
+              {
+                "ar": "ترتيب جاهزية الفريقين",
+                "en": "Scheduling both teams’ readiness"
+              },
+              {
+                "ar": "قرار واضح عن التعارض",
+                "en": "A clear decision on the clash"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "معيار ومَن يحسم",
+                "en": "Criteria and decision owner"
+              },
+              {
+                "ar": "قائمة تحقق عند التسليم",
+                "en": "Handover checklist"
+              },
+              {
+                "ar": "تقويم مشترك",
+                "en": "Shared calendar"
+              }
+            ],
+            "key": [
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "map",
+            "name": {
+              "ar": "اتفاق قابل للمتابعة؟",
+              "en": "Is the agreement trackable?"
+            },
+            "story": {
+              "ar": "هل فيها خطوة ومسؤول وموعد واضحين؟",
+              "en": "Are the action, owner, and date clear?"
+            },
+            "items": [
+              {
+                "ar": "سنتواصل أحسن",
+                "en": "We’ll communicate better"
+              },
+              {
+                "ar": "المنسّق يرسل الجدول الأربعاء",
+                "en": "Coordinator sends the schedule Wednesday"
+              },
+              {
+                "ar": "خلينا نحاول نحلّها قريب",
+                "en": "Let’s try to solve it soon"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "واضح وقابل للمتابعة",
+                "en": "Trackable"
+              },
+              {
+                "ar": "بحاجة لتحديد",
+                "en": "Needs detail"
+              }
+            ],
+            "key": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "kind": "map",
+            "name": {
+              "ar": "اتفاق قابل للمتابعة؟",
+              "en": "Is the agreement trackable?"
+            },
+            "story": {
+              "ar": "هل فيها خطوة ومسؤول وموعد واضحين؟",
+              "en": "Are the action, owner, and date clear?"
+            },
+            "items": [
+              {
+                "ar": "قائد الفريق يجرّب النموذج غدًا",
+                "en": "Team lead pilots the form tomorrow"
+              },
+              {
+                "ar": "نرتب الأمور أسرع",
+                "en": "We will sort things out faster"
+              },
+              {
+                "ar": "مالك الحالة يراجع الطلب الخميس",
+                "en": "Case owner reviews the request Thursday"
+              }
+            ],
+            "slots": [
+              {
+                "ar": "واضح وقابل للمتابعة",
+                "en": "Trackable"
+              },
+              {
+                "ar": "بحاجة لتحديد",
+                "en": "Needs detail"
+              }
+            ],
+            "key": [
+              0,
+              1,
+              0
+            ]
+          }
+        ]
+      ]
+    }
+  ],
+  "focusLessons": [
+    [
+      {
+        "ar": "نوع الخلاف",
+        "en": "Conflict type"
+      },
+      {
+        "ar": "أميّز بين اختلاف على المهمة أو العملية أو العلاقة.",
+        "en": "Tell task, process, and relationship conflicts apart."
+      }
+    ],
+    [
+      {
+        "ar": "السبب التنظيمي",
+        "en": "Organizational cause"
+      },
+      {
+        "ar": "أبحث عن طريقة توزيع العمل قبل لوم الأشخاص.",
+        "en": "Look at how work is organized before blaming people."
+      }
+    ],
+    [
+      {
+        "ar": "مستوى التصعيد",
+        "en": "Escalation level"
+      },
+      {
+        "ar": "ألاحظ السلوك اللي بيغيّر مستوى التصعيد.",
+        "en": "Spot behavior that signals a change in escalation."
+      }
+    ],
+    [
+      {
+        "ar": "حقيقة أم تفسير",
+        "en": "Fact or story"
+      },
+      {
+        "ar": "أسأل عن الواقع قبل ما أحكم على النية.",
+        "en": "Check the facts before judging intentions."
+      }
+    ],
+    [
+      {
+        "ar": "ردّ الفعل وأسلوب التعامل",
+        "en": "Reaction and response style"
+      },
+      {
+        "ar": "أوقف ردّي التلقائي وأختار أسلوب يناسب الموقف.",
+        "en": "Pause the automatic reaction and choose a style that fits."
+      }
+    ],
+    [
+      {
+        "ar": "الاحتياجات والاتفاق",
+        "en": "Interests and agreement"
+      },
+      {
+        "ar": "أكشف الاحتياج وأتفق على خطوة واضحة قابلة للمتابعة.",
+        "en": "Surface the interest and agree on a trackable next step."
+      }
+    ]
+  ],
+  "diagnostic": [
+    [
+      0,
+      0,
+      [
+        "زميلان متفقان على طريقة العمل، لكنهما يختلفان حول الحل الأفضل لتحسين جودة المنتج. ما نوع الخلاف؟",
+        "Two colleagues agree on the workflow but disagree about which proposed solution would best improve product quality. What type of conflict is it?"
+      ],
+      [
+        [
+          "المهمة",
+          "Task"
+        ],
+        [
+          "العملية",
+          "Process"
+        ],
+        [
+          "العلاقة",
+          "Relationship"
+        ]
+      ]
+    ],
+    [
+      0,
+      1,
+      [
+        "الفريقان متفقان على الهدف، لكنهما يختلفان حول مَن يعتمد التقرير ومتى يجب تسليمه. ما نوع الخلاف؟",
+        "Both teams agree on the goal, but disagree on who should approve the report and when the handover should happen. What type of conflict is it?"
+      ],
+      [
+        [
+          "المهمة",
+          "Task"
+        ],
+        [
+          "العملية",
+          "Process"
+        ],
+        [
+          "العلاقة",
+          "Relationship"
+        ]
+      ]
+    ],
+    [
+      0,
+      2,
+      [
+        "زميلان يتجنبان العمل معاً بسبب إهانات سابقة وانعدام الثقة، رغم وضوح المهام. ما نوع الخلاف؟",
+        "Two coworkers avoid working together because of past insults and damaged trust, even when their tasks are clear. What type of conflict is it?"
+      ],
+      [
+        [
+          "المهمة",
+          "Task"
+        ],
+        [
+          "العملية",
+          "Process"
+        ],
+        [
+          "العلاقة",
+          "Relationship"
+        ]
+      ]
+    ],
+    [
+      1,
+      0,
+      [
+        "شكوى عاجلة بقيت دون حل لأن خدمة العملاء والجودة يعتقد كل منهما أن مسؤوليتها تقع على القسم الآخر. ما السبب التنظيمي الأقرب؟",
+        "An urgent complaint remains unresolved because both Customer Service and Quality believe the other department owns it. What is the most likely organizational cause?"
+      ],
+      [
+        [
+          "غموض الأدوار",
+          "Role ambiguity"
+        ],
+        [
+          "ندرة الموارد",
+          "Resource scarcity"
+        ],
+        [
+          "تعارض الأهداف",
+          "Conflicting goals"
+        ]
+      ]
+    ],
+    [
+      1,
+      1,
+      [
+        "قسمان يحتاجان إلى نفس المختص والمعدات هذا الأسبوع، لكن الموارد المتاحة تكفي قسماً واحداً فقط. ما السبب التنظيمي الأقرب؟",
+        "Two departments need the same specialist and equipment this week, but there is only enough capacity for one. What is the most likely organizational cause?"
+      ],
+      [
+        [
+          "غموض الأدوار",
+          "Role ambiguity"
+        ],
+        [
+          "ندرة الموارد",
+          "Resource scarcity"
+        ],
+        [
+          "تعارض الأهداف",
+          "Conflicting goals"
+        ]
+      ]
+    ],
+    [
+      1,
+      1,
+      [
+        "المبيعات تريد الشحن فوراً لتحقيق الهدف، بينما تصر الجودة على إكمال فحوصات الإفراج قبل الشحن. ما السبب التنظيمي الأقرب؟",
+        "Sales wants immediate shipment to meet the target; Quality requires completing release checks before shipping. What is the most likely organizational cause?"
+      ],
+      [
+        [
+          "ندرة الموارد",
+          "Resource scarcity"
+        ],
+        [
+          "تعارض الأهداف",
+          "Conflicting goals"
+        ],
+        [
+          "اختلاف أساليب العمل",
+          "Different work styles"
+        ]
+      ]
+    ],
+    [
+      2,
+      1,
+      [
+        "يشعر موظف بالانزعاج بعد اجتماع ويقول: «هذا الأمر بدأ يزعجني»، لكنه ما زال يتحدث باحترام. ما مستوى التصعيد الأقرب؟",
+        "A colleague feels irritated after a meeting and says, 'This is getting frustrating,' but still speaks respectfully. What is the most likely escalation level?"
+      ],
+      [
+        [
+          "٠ · تعاون",
+          "0 · Cooperation"
+        ],
+        [
+          "١ · احتكاك",
+          "1 · Friction"
+        ],
+        [
+          "٢ · جدال متكرر",
+          "2 · Repeated argument"
+        ]
+      ]
+    ],
+    [
+      2,
+      1,
+      [
+        "أثناء الخلاف، يقول موظف لزميله: «أنت غير كفؤ، ودائماً تفسد كل شيء» بدلاً من مناقشة العمل. ما مستوى التصعيد الأقرب؟",
+        "During a dispute, one colleague says, 'You are incompetent. You always ruin everything,' instead of discussing the work. What is the most likely escalation level?"
+      ],
+      [
+        [
+          "٢ · جدال متكرر",
+          "2 · Repeated argument"
+        ],
+        [
+          "٣ · هجوم شخصي",
+          "3 · Personal attack"
+        ],
+        [
+          "٤ · تحزّب وعرقلة",
+          "4 · Sides and obstruction"
+        ]
+      ]
+    ],
+    [
+      3,
+      1,
+      [
+        "زميل سكت بعد الملاحظة. شو اللي بتعرفه؟",
+        "A colleague went quiet after feedback. What do you know?"
+      ],
+      [
+        [
+          "إنه رافض الملاحظة",
+          "They reject the feedback"
+        ],
+        [
+          "إنه ما ردّ بهاللحظة",
+          "They did not respond at that moment"
+        ],
+        [
+          "إنه بده ينهي التعاون",
+          "They want to stop collaborating"
+        ]
+      ]
+    ],
+    [
+      4,
+      0,
+      [
+        "شخص ترك النقاش وتجنّب الرسائل بعد النقد. شو المؤشر؟",
+        "Someone leaves and ignores messages after criticism. What is the signal?"
+      ],
+      [
+        [
+          "انسحاب",
+          "Flight"
+        ],
+        [
+          "تجمّد",
+          "Freeze"
+        ],
+        [
+          "مواجهة",
+          "Fight"
+        ]
+      ]
+    ],
+    [
+      4,
+      2,
+      [
+        "أي مثال تسوية؟",
+        "Which example is compromise?"
+      ],
+      [
+        [
+          "فريق واحد يتنازل كليًا",
+          "One side gives up everything"
+        ],
+        [
+          "الفريقان يدرسان الاحتياجات لأول مرة",
+          "Both sides explore needs for the first time"
+        ],
+        [
+          "كل فريق يقلّل طلبه للوصول لاتفاق",
+          "Each side reduces its request to reach agreement"
+        ]
+      ]
+    ],
+    [
+      5,
+      1,
+      [
+        "أي جملة احتياج؟",
+        "Which statement is an interest?"
+      ],
+      [
+        [
+          "بدي القاعة الكبيرة الثلاثاء.",
+          "I want the large room Tuesday."
+        ],
+        [
+          "لازم كل المشاركين يشوفوا العرض.",
+          "Everyone needs to be able to see the presentation."
+        ],
+        [
+          "لازم ننقل الفريق الثاني.",
+          "The other team must move."
+        ]
+      ]
+    ],
+    [
+      5,
+      2,
+      [
+        "مين بيساعدنا نعرف إذا الاتفاق نجح؟",
+        "What helps determine whether the agreement worked?"
+      ],
+      [
+        [
+          "وعد إن الكل رح يحاول.",
+          "A promise that everyone will try."
+        ],
+        [
+          "اختيار كلمة مناسبة للاتفاق.",
+          "Choosing a good label for the agreement."
+        ],
+        [
+          "مؤشر قابل للقياس وموعد مراجعة.",
+          "A measurable indicator and review date."
+        ]
+      ]
+    ]
+  ]
+}
