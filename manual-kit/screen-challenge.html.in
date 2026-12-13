@@ -9,7 +9,9 @@ const challenge=/* SCREEN_CHALLENGE_DATA */null;
 const {q,titles,how,frames,cupStory,sketch:sharedSketch,turnPoint,settings}=challenge;
 document.title=challenge.pageTitle;
 </script><script>
-let lang=new URLSearchParams(location.search).get("lang")==="en"?1:0,step=0,states=[],scores=[],drawings=[],count=0,setup=0;
+const params=new URLSearchParams(location.search);
+const entryUnit=params.get("unit");
+let lang=params.get("lang")==="en"?1:0,step=0,states=[],scores=[],drawings=[],count=0,setup=params.get("play")==="1"?1:0;
 const players=()=>Array.from({length:count},(_,i)=>i);
 const met=(flags,conditions)=>conditions.every((value,i)=>value===null||Boolean(value)===flags[i]);
 const loc=s=>s.split("|")[lang]??s, $=id=>document.getElementById(id);
@@ -48,6 +50,10 @@ function render(){
  document.documentElement.lang=lang?"en":"ar";document.documentElement.dir=lang?"ltr":"rtl";
  $("lang").textContent=lang?"العربية":"English";
  $("back").textContent=loc(challenge.manual);
+ const back=new URL("./",location.href);
+ back.searchParams.set("lang",lang?"en":"ar");
+ if(entryUnit&&/^\d{1,2}$/.test(entryUnit))back.searchParams.set("unit",entryUnit);
+ $("back").href=back;
  $("full").textContent=document.fullscreenElement?loc("إنهاء ملء الشاشة|Exit full screen"):loc("ملء الشاشة|Full screen");
  $("change").hidden=!count;$("change").textContent=loc("تغيير عدد اللاعبين|Change player count");
  $("duo").dir="rtl";$("duo").dataset.count=count;progress();

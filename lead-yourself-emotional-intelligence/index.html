@@ -786,6 +786,12 @@ function updateProgress() {
 }
 const unitProgressText=m=>label("الدروس ","Lessons ")+numeral(completedLessons(m))+" / "+numeral(lessonPolls[m].length)
  +" · "+numeral(Math.round(100*completedLessons(m)/lessonPolls[m].length))+"%";
+const screenChallengePath="screen-challenge.html";
+function unitChallengeURL(i){
+ const to=new URL(screenChallengePath,location.href);
+ to.searchParams.set("lang",preferences.language);
+ to.searchParams.set("play","1");to.searchParams.set("unit",String(i+1));return to;
+}
 function showModuleNav() {
  el("moduleNav").setAttribute("aria-label",t("modules"));
  const bar=el("modules"),offset=bar.scrollLeft;
@@ -795,7 +801,7 @@ function showModuleNav() {
    return '<div class="menu-card"><button class="tab-btn'+(active?" active":"")+(done?" is-completed":"")+'" type="button" data-module="'+i+'" aria-label="'+tr(m.title)+' · '+unitProgressText(i)+(done?' · '+t("completedModule"):'')+'" aria-pressed="'+active+'">'+
    '<span class="tab-top-row"><span class="tab-num">'+t("module")+' '+numeral(i+1)+'</span>'+
    (done?'<span class="comp-badge done">✓ '+t("completedModule")+'</span>':'<bdi class="tab-unit-count" aria-label="'+unitProgressText(i)+'">'+numeral(completedLessons(i))+' / '+numeral(lessonPolls[i].length)+'</bdi>')+'</span><span class="tab-title">'+tr(m.title)+'</span></button>'+
-   '<button class="menu-game" type="button" data-case="'+i+'" aria-haspopup="dialog" aria-label="'+t("launchTeams")+' · '+t("module")+' '+numeral(i+1)+'">'+t("launchTeams")+'</button></div>';
+   '<button class="menu-game" type="button" data-case="'+i+'"'+(screenChallengePath?'':' aria-haspopup="dialog"')+' aria-label="'+t("launchTeams")+' · '+t("module")+' '+numeral(i+1)+'">'+t("launchTeams")+'</button></div>';
  }).join("");
  bar.scrollLeft=offset;
 }
@@ -1409,7 +1415,7 @@ el("lang").addEventListener("click",()=>{
  preferences.language=preferences.language==="ar"?"en":"ar";keep();header();showModules();drawGame();
 });
 el("modules").addEventListener("click",e=>{
- const launch=e.target.closest("[data-case]");if(launch){openCase(Number(launch.dataset.case),launch);return;}
+ const launch=e.target.closest("[data-case]");if(launch){const i=Number(launch.dataset.case);if(screenChallengePath)location.assign(unitChallengeURL(i));else openCase(i,launch);return;}
  const target=e.target.closest("[data-module]"); if(!target)return;
  const i=Number(target.dataset.module); if(i===currentModule)return;
  currentModule=i;showModules();el("modules").querySelector("[aria-pressed=true]").focus({preventScroll:true});window.scrollTo(0,0);
@@ -1470,15 +1476,26 @@ el("manual").addEventListener("click",async e=>{
  }else return;
  renderBaseline(true);
 });
+const requestedLanguage=new URLSearchParams(location.search).get("lang");
+if(["ar","en"].includes(requestedLanguage))preferences.language=requestedLanguage;
 header();
 showModules();
 const measureCourseTop=()=>document.documentElement.style.setProperty("--course-sticky-height",el("courseTop").offsetHeight+"px");
 measureCourseTop();
 if(typeof ResizeObserver==="function")new ResizeObserver(measureCourseTop).observe(el("courseTop"));
-const linked=new URLSearchParams(location.search).get("activity");
-if(linked!==null&&/^[1-3]$/.test(linked)){
- currentModule=Number(linked)-1;showModules();openCase(currentModule);
+const entryParams=new URLSearchParams(location.search);
+const validUnit=value=>value!==null&&/^\d+$/.test(value)&&Number(value)>=1&&Number(value)<=modules.length;
+const linked=entryParams.get("activity"), unitBack=entryParams.get("unit"), oldLinked=entryParams.get("legacyActivity");
+
+if(validUnit(oldLinked)){
+ currentModule=Number(oldLinked)-1;showModules();openCase(currentModule);
+}else if(validUnit(linked)){
+ if(screenChallengePath)location.replace(unitChallengeURL(Number(linked)-1));
+ else{currentModule=Number(linked)-1;showModules();openCase(currentModule);}
+}else if(validUnit(unitBack)){
+ currentModule=Number(unitBack)-1;showModules();
 }
+
 
 </script>
 </body>
