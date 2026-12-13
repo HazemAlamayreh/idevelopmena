@@ -1,0 +1,317 @@
+{
+  "name": "Innovation in Pharma",
+  "pageTitle": "Innovation in Pharma – Screen Challenge | DAD Academy",
+  "manual": "دليل Innovation in Pharma|Innovation in Pharma manual",
+  "q": [
+    [
+      [
+        "الموظفون بيعيدوا إدخال البيانات كل أسبوع. شو بداية عقلية النمو؟|Staff re-enter the data every week. What is a growth-minded starting point?",
+        [
+          "نحدّد وين التكرار ونجرب بديل صغير.|Identify where it repeats and try one small alternative.",
+          "نطلب إدخال أسرع بنفس الخطوات.|Ask staff to type faster using the same process."
+        ],
+        0
+      ],
+      [
+        "أول تجربة لقائمة تدقيق ما نجحت. شو ردّ أقرب لعقلية النمو؟|The first trial of a checklist didn’t work. What is a growth-minded response?",
+        [
+          "نوقف كل تجارب القوائم.|Stop testing checklists entirely.",
+          "نراجع وين علقت ونغيّر نقطة واحدة.|Review where it failed and change one thing."
+        ],
+        1
+      ],
+      [
+        "فريق بيقول «هاي طريقة الشغل من زمان». كيف تكسر الحاجز؟|A team says ‘We’ve always worked this way.’ How do you challenge that barrier?",
+        [
+          "نسأل شو الافتراض اللي بنقدر نفحصه.|Ask which assumption we can test.",
+          "نعمّم الطريقة نفسها على فريق ثاني.|Roll out the same method to another team."
+        ],
+        0
+      ]
+    ],
+    [
+      [
+        "أربع معاملات رجعت بسبب خانة ناقصة. أي سؤال HMW ما بيفرض حل؟|Four forms came back with a blank field. Which HMW question does not impose a solution?",
+        [
+          "كيف نركّب نظام جديد للمعاملات؟|How might we install a new forms system?",
+          "كيف نساعد الفريق يكمل البيانات قبل التسليم؟|How might we help staff complete the data before handover?"
+        ],
+        1
+      ],
+      [
+        "عم ترجع ملفات لمراجعات متكررة. شو أول خطوة بمنهج العملية؟|Files keep circulating for repeat reviews. What is the first step in a process-based approach?",
+        [
+          "نرسم مسار الملف الحالي ونحدّد وين بيرجع.|Map the current file path and spot where it loops.",
+          "نلغي آخر خطوة لأنّها الأقرب للنتيجة.|Remove the last step because it is closest to the outcome."
+        ],
+        0
+      ],
+      [
+        "عندك مقابلات مع المستخدمين ولسه بدك خيارات. شو الخطوة الأنسب؟|You have user interviews and still need options. Which step fits?",
+        [
+          "نختار أول اقتراح قابل للتنفيذ.|Choose the first feasible idea.",
+          "نولّد بدائل قبل المفاضلة بينها.|Generate alternatives before comparing them."
+        ],
+        1
+      ]
+    ],
+    [
+      [
+        "نموذجان بطلبوا نفس البيانات. شو مثال SCAMPER: Combine؟|Two forms ask for the same fields. What is an example of SCAMPER Combine?",
+        [
+          "خلي النموذجين يشاركوا جزء بيانات واحد.|Have both forms share one data section.",
+          "أزل خانة ما حدا بيستخدمها.|Remove a field nobody uses."
+        ],
+        0
+      ],
+      [
+        "النموذج بطلب توقيع قبل ما يكتمل الملف. شو مثال Rearrange؟|A form asks for sign-off before the file is complete. What is an example of Rearrange?",
+        [
+          "أضف توقيع ثاني.|Add a second sign-off.",
+          "خلّي التحقق من اكتمال الملف قبل التوقيع.|Check completeness before sign-off."
+        ],
+        1
+      ],
+      [
+        "في تقرير دوري فيه فقرة ما حدا بقرأها. شو مثال Eliminate؟|A routine report has a section nobody reads. What is an example of Eliminate?",
+        [
+          "شيل الفقرة بعد التأكد إنها مش مطلوبة.|Remove the section after checking it isn’t required.",
+          "ادمج التقرير مع تقرير ثاني.|Combine it with another report."
+        ],
+        0
+      ]
+    ],
+    [
+      [
+        "بدنا نختبر نموذج تسليم جديد. شو مؤشر يقيس أثره؟|We want to test a new handover form. Which measure captures its effect?",
+        [
+          "عدد الأشخاص اللي حضروا الشرح.|How many people attended the briefing.",
+          "نسبة النماذج الناقصة قبل وبعد التجربة.|The percentage of incomplete forms before and during the trial."
+        ],
+        1
+      ],
+      [
+        "بدنا نجرب قائمة مراجعة على فريق واحد ومش عارفين نقطة البداية. شو أول بيانات نجمع؟|You will pilot a checklist with one team and need a baseline. What do you collect first?",
+        [
+          "عدد الأخطاء بالطريقة الحالية.|The number of errors with the current process.",
+          "عدد نسخ القائمة اللي رح نطبعها.|The number of copies of the checklist to print."
+        ],
+        0
+      ],
+      [
+        "التجربة الأولى وفّرت وقت بس زادت الأخطاء. شو القرار المدعوم بالنتيجة؟|The first pilot saved time but increased errors. What decision fits the evidence?",
+        [
+          "نعمّم فورًا طالما وفرت وقت.|Roll it out as long as it saved time.",
+          "نعدّل سبب الأخطاء ونعيد تجربة صغيرة.|Address the source of errors and run another small trial."
+        ],
+        1
+      ]
+    ]
+  ],
+  "titles": [
+    "وين الدليل؟|Spot the evidence",
+    "تمهّل قبل الحل|Pause before proposing",
+    "ركّب تجربة صغيرة|Build a small pilot",
+    "ارسم اختبار فكرتك|Sketch your test"
+  ],
+  "how": [
+    "حرّك شريط المشهد وثبّت أول لقطة بتعطيك دليل ممكن تتحقّق منه.|Scrub to the first frame that contains verifiable evidence.",
+    "اضغط على الكوب وارفع إصبعك. لما يهدأ، افتح فقاعة الحوار حتى تكتشف معلومة بتغيّر الحل المقترح. ما في صوت.|Press and release the cup. When it settles, open the speech bubble to discover a fact that changes the proposed solution. No audio.",
+    "شغّل الخيارات اللي بتحقّق الهدفين بدون تعميم أو تغيير غير معتمد.|Switch on the choices that meet both goals without a rollout or an unapproved change.",
+    "أرسموا تجربة صغيرة: شو رح تغيّروا، وشو رح تقيسوا؟|Draw a small test: what will you change, and what will you measure?"
+  ],
+  "frames": [
+    [
+      [
+        "👥 🗂️",
+        "«المعاملات هون بتتأخر كثير».|‘Requests here take forever.’"
+      ],
+      [
+        "💭 🧑‍💻",
+        "«أكيد النظام بطيء».|‘The system must be slow.’"
+      ],
+      [
+        "🗒️ ✅",
+        "السجل بيبيّن ٤ معاملات رجعت لنقص رقم المرجع.|The log shows four requests returned because the reference field was blank."
+      ],
+      [
+        "💡 🖥️",
+        "«خلينا نطلب نظام جديد».|‘Let’s order a new system.’"
+      ],
+      [
+        "👀 📋",
+        "الفريق قرر يتابع حالة واحدة من البداية للنهاية.|The team decides to trace one request from start to finish."
+      ]
+    ],
+    [
+      [
+        "👥 📦",
+        "«حاسّين إن المشكلة بتبدأ عند الاستلام».|‘We feel the issue starts at intake.’"
+      ],
+      [
+        "📊 ✅",
+        "أوقات التسليم سجلت إن أطول انتظار كان قبل المراجعة.|Time records show the longest wait was before review."
+      ],
+      [
+        "💬 🪑",
+        "«يمكن السبب إنه الكل مشغول».|‘Maybe everyone is just too busy.’"
+      ],
+      [
+        "🗺️ ✍️",
+        "رسموا خطوات العملية على اللوح.|They map the process on the board."
+      ],
+      [
+        "💡 🧪",
+        "اتفقوا يختبروا تبديل خطوة واحدة.|They agree to test one sequence change."
+      ]
+    ],
+    [
+      [
+        "📋 👥",
+        "«المستخدمين مش مرتاحين للنموذج».|‘Users aren’t happy with the form.’"
+      ],
+      [
+        "💭 ⚡",
+        "«أكيد المشكلة عدد الأسئلة».|‘It must be the number of questions.’"
+      ],
+      [
+        "💡 📱",
+        "اقترح زميل تطبيقًا جديدًا.|A colleague proposes a new app."
+      ],
+      [
+        "🧾 ✅",
+        "مراقبة ٥ مستخدمين بيّنت إنهم توقّفوا عند نفس التعليمات.|Observing five users showed that they all paused at the same instruction."
+      ],
+      [
+        "🧪 📋",
+        "الفريق جهّز نسخة بتعليمات أوضح للاختبار.|The team prepares a version with clearer instructions to test."
+      ]
+    ]
+  ],
+  "turnPoint": [
+    2,
+    1,
+    3
+  ],
+  "cupStory": [
+    [
+      "«خلّونا نختصر كل الحقول بالنموذج».|‘Let’s remove most of the form fields.’",
+      "«الرجوع كان بسبب خانة وحدة مش واضحة، مش لأن النموذج طويل».|‘Returns were caused by one misunderstood field, not the form’s length.’"
+    ],
+    [
+      "«خلّونا نزيد عدد المراجعين».|‘Let’s add more reviewers.’",
+      "«السجل بيبيّن إن الملف استنى قبل ما يتعيّن له مراجع».|‘The log shows cases waited before a reviewer was assigned.’"
+    ],
+    [
+      "«خلّونا نغيّر نموذج التسجيل لكل الفرق».|‘Let’s replace the registration form for every team.’",
+      "«فريق واحد بس اشتكى، وباقي الفرق بيستخدموا إعدادات مختلفة».|‘Only one team reported the problem, and the other teams use different settings.’"
+    ]
+  ],
+  "settings": [
+    {
+      "intro": "جرّب تعليمات أوضح لنموذج داخلي. بدك تقيس النقص بدون تعميم مباشر.|Pilot clearer instructions for an internal form. Measure omissions without an immediate rollout.",
+      "icons": [
+        "🧪",
+        "📊"
+      ],
+      "labels": [
+        "استخدم مجموعة صغيرة|Use one small group",
+        "احسب النقص قبل التجربة|Count omissions before the trial",
+        "عمّم فورًا|Roll out immediately",
+        "قارن النقص خلال التجربة|Compare omissions during the trial"
+      ],
+      "goals": [
+        [
+          [
+            1,
+            null,
+            0,
+            null
+          ],
+          "تجربة محدودة|Limited pilot"
+        ],
+        [
+          [
+            null,
+            1,
+            null,
+            1
+          ],
+          "أثر قابل للمقارنة|Comparable results"
+        ]
+      ]
+    },
+    {
+      "intro": "بدك تختبر تذكيرًا عند تسليم الملف. لازم تعرف إذا وفّر وقت بدون زيادة أخطاء.|Test a file handover reminder. Find out if it saves time without increasing errors.",
+      "icons": [
+        "⏱️",
+        "🛡️"
+      ],
+      "labels": [
+        "راقب عدد الأخطاء|Track errors",
+        "قِس وقت التسليم قبل وبعد|Measure times before and during the test",
+        "جرّب على فريق واحد|Try it in one team",
+        "احذف تحقق المراجعة|Remove the review check"
+      ],
+      "goals": [
+        [
+          [
+            null,
+            1,
+            1,
+            null
+          ],
+          "قياس للوقت في تجربة صغيرة|Time measure in a small trial"
+        ],
+        [
+          [
+            1,
+            null,
+            null,
+            0
+          ],
+          "حماية الجودة|Quality guardrail"
+        ]
+      ]
+    },
+    {
+      "intro": "جرّب قائمة تدقيق للمراجعة. بدك مسؤول واضح وموعد تقرر فيه إذا تستمر.|Trial a review checklist. You need a clear owner and a date to decide whether to continue.",
+      "icons": [
+        "👤",
+        "🗓️"
+      ],
+      "labels": [
+        "حدّد موعد مراجعة|Set a review date",
+        "عيّن مسؤول للتجربة|Name the pilot owner",
+        "غيّر أشياء كثيرة بنفس الوقت|Change many things at once",
+        "اختَر مؤشرًا لقرار الاستمرار|Choose a measure for the decision"
+      ],
+      "goals": [
+        [
+          [
+            null,
+            1,
+            0,
+            null
+          ],
+          "مسؤولية واضحة وتغيير محدّد|Clear owner and one change"
+        ],
+        [
+          [
+            1,
+            null,
+            null,
+            1
+          ],
+          "قرار مبني على نتيجة|Evidence-based decision"
+        ]
+      ]
+    }
+  ],
+  "sketch": [
+    "🗂️ 🧪 📊",
+    "نماذج داخلية عم ترجع ناقصة.|Internal forms keep coming back incomplete.",
+    "ارسم خطوة اختبار واحدة مع فريق صغير، ورمز لمؤشر بتقيسه قبل وبعد.|Sketch one test with a small team and show one measure to compare before and during the test."
+  ],
+  "sketchLabel": "رسم التجربة|Pilot sketch"
+}

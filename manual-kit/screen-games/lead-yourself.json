@@ -1,0 +1,320 @@
+{
+  "name": "Lead Yourself",
+  "pageTitle": "Lead Yourself – Screen Challenge | DAD Academy",
+  "manual": "دليل Lead Yourself|Lead Yourself manual",
+  "q": [
+    [
+      [
+        "وصلت رسالة نقد. فكّرت «قصده يحرجني». وين تقع هاي الجملة بدورة السلوك؟|You receive critical feedback and think, ‘They mean to embarrass me.’ Where is that in the cycle?",
+        [
+          "الفكرة|Thought",
+          "الشعور|Feeling",
+          "التصرّف|Action"
+        ],
+        0
+      ],
+      [
+        "انزعجت بعد ما زميلك رفض اقتراحك. وين يقع الانزعاج بدورة السلوك؟|A colleague rejects your idea and you feel annoyed. Where is the annoyance in the cycle?",
+        [
+          "الموقف|Event",
+          "النتيجة|Consequence",
+          "الشعور|Feeling"
+        ],
+        2
+      ],
+      [
+        "بعد اعتراض مفاجئ، قاطعت زميلك. شو تمثّل المقاطعة بدورة السلوك؟|An objection catches you off guard and you interrupt. What is the interruption in the cycle?",
+        [
+          "الفكرة|Thought",
+          "التصرّف|Action",
+          "الموقف|Event"
+        ],
+        1
+      ]
+    ],
+    [
+      [
+        "زميل انتقد العرض. شو ردّ بيوضح فضول الـNatural Self؟|A colleague criticizes your presentation. Which reply shows Natural Self curiosity?",
+        [
+          "أي نقطة بتحسها بدها دليل أكثر؟|Which point needs more evidence?",
+          "العرض اتراجع من أكثر من شخص.|Several people reviewed the presentation."
+        ],
+        0
+      ],
+      [
+        "مديرك اعترض على اقتراحك. شو ردّ بيساعدك تفهم قبل ما تدافع؟|Your manager challenges your proposal. Which reply helps you understand before defending it?",
+        [
+          "حضّرت المقترح حسب المطلوب.|I prepared the proposal as requested.",
+          "شو الخطر اللي شايفه إذا نفذناه؟|What risk do you see if we do it?"
+        ],
+        1
+      ],
+      [
+        "بعد الفيدباك زميلك سكت. شو أول ردّ مبني على الفضول؟|Your colleague goes quiet after feedback. Which first reply is curious?",
+        [
+          "كيف وصلتك الملاحظة؟|How did that feedback land?",
+          "بظن خلصنا النقطة.|I think we’re done with this point."
+        ],
+        0
+      ]
+    ],
+    [
+      [
+        "قبل عرض مهم قلبك عم يدقّ بسرعة. شو الأقرب لإدارة الخوف؟|Your heart races before an important presentation. What would help you manage your fear?",
+        [
+          "تراجع عن العرض فورًا.|Cancel the presentation immediately.",
+          "حضّر رد على سؤال متوقّع.|Prepare for a likely question."
+        ],
+        1
+      ],
+      [
+        "غضبت لأن التسليم مش زي ما توقعته. شو أول تصرّف بيساعدك؟|You are angry because a handover differs from what you expected. What is a helpful first move?",
+        [
+          "تحقّق شو المتفق عليه فعلًا.|Check what was actually agreed.",
+          "ثبّت إنك مش راضي قبل ما تسمع.|Make your dissatisfaction clear before listening."
+        ],
+        0
+      ],
+      [
+        "حسّيت بالذنب بعد ما أرسلت ملف غلط. شو أقرب تصرّف للإصلاح؟|You feel guilty after sending the wrong file. What is the clearest repair?",
+        [
+          "تجنّب الحديث إذا ما حدا لاحظ.|Avoid mentioning it if no one noticed.",
+          "ابعث الصحيح ووضّح أثر الخطأ للي استلموه.|Send the correct file and explain the impact to recipients."
+        ],
+        1
+      ]
+    ],
+    [
+      [
+        "شو خطوة تحت سيطرتك لما زميلك ما يرد؟|What can you control if your colleague does not reply?",
+        [
+          "متى يفتح رسالتي.|When they open my message.",
+          "إني أتفق على وقت متابعة.|Whether I agree on a follow-up time."
+        ],
+        1
+      ],
+      [
+        "بعد ما وقفت وراجعت تفسيرك، شو مثال على Organize في STOP؟|You’ve paused and reconsidered your interpretation. What is an example of Organize in STOP?",
+        [
+          "أفصل الحقائق عن الافتراضات والخيارات.|Separate facts from assumptions and options.",
+          "أرسل أول ردّ يخطر ببالي.|Send the first response that comes to mind."
+        ],
+        0
+      ],
+      [
+        "أي التزام بيساعدك تكسر ردّك التلقائي بالموقف الجاي؟|Which commitment will help you interrupt an automatic reaction next time?",
+        [
+          "قبل الرد، أسأل: شو اللي بعرفه فعلًا؟|Before replying I ask: What do I actually know?",
+          "أحاول أكون أهدى بشكل عام.|I’ll try to be calmer in general."
+        ],
+        0
+      ]
+    ]
+  ],
+  "titles": [
+    "وين صار الافتراض؟|Where did the assumption start?",
+    "لا تكبّ القهوة|Don’t spill the coffee",
+    "اختَر كيف ترد|Build your response",
+    "ارسم نقطة التدخّل|Sketch your intervention"
+  ],
+  "how": [
+    "حرّك الشريط وثبّت أول لقطة فيها تفسير لنوايا الشخص، مش ملاحظة.|Scrub to the first frame where someone interprets a motive rather than noticing a fact.",
+    "اضغط على الكوب وبعدين ارفع إصبعك وخليه يهدأ. بعدها اضغط على فقاعة الحوار عشان يظهر الجزء الناقص من القصة. ما في صوت.|Press the cup, then lift your finger and let it settle. Tap the speech bubble to reveal the missing part of the story. No sound required.",
+    "شغّل التصرّفات اللي بتحقّق الهدفين في الموقف الواحد.|Turn on the behaviors that meet both goals in this situation.",
+    "ارسم نقطة واحدة تغيّر فيها ردّك التلقائي. نفس المطلوب للجميع.|Draw one point where you can interrupt an automatic reaction. Everyone gets the same prompt."
+  ],
+  "frames": [
+    [
+      [
+        "📬 👤",
+        "وصل طلب لمراجعة الملف.|A request arrives to review the file."
+      ],
+      [
+        "📄 ⌚",
+        "الرسالة وصلت الساعة ١٠.|The message arrived at ten."
+      ],
+      [
+        "💭 ⚡",
+        "«أكيد مش واثق بشغلي».|‘They must not trust my work.’"
+      ],
+      [
+        "😟 📄",
+        "شعر بالتوتر.|They feel tense."
+      ],
+      [
+        "⌨️ 💥",
+        "كتب ردًّا حادًّا.|They type a sharp reply."
+      ]
+    ],
+    [
+      [
+        "👥 📅",
+        "الاجتماع بلّش ٩.|The meeting started at nine."
+      ],
+      [
+        "🚪 👤",
+        "زميله طلع قبل النهاية.|His colleague left early."
+      ],
+      [
+        "🪑 📄",
+        "ضلّت نقطة على جدول الأعمال.|One agenda item was still open."
+      ],
+      [
+        "💭 ⚡",
+        "«طلع لأنه ما بهتم بالمشروع».|‘He left because he doesn’t care.’"
+      ],
+      [
+        "😤 📲",
+        "بعث رسالة منزعجة.|He sent an irritated message."
+      ]
+    ],
+    [
+      [
+        "👩‍💼 📊",
+        "زميلة طلبت رقمًا إضافيًا.|A colleague asked for one more figure."
+      ],
+      [
+        "💭 ⚡",
+        "«هي بدها تثبت إني غلطان».|‘She wants to prove I was wrong.’"
+      ],
+      [
+        "😟 🪑",
+        "حسّ بالتوتر.|He felt tense."
+      ],
+      [
+        "🤐 📊",
+        "وقّف الشرح.|He stopped presenting."
+      ],
+      [
+        "☎️ 📄",
+        "رجعوا للملف بعد الاجتماع.|They revisited the file after the meeting."
+      ]
+    ]
+  ],
+  "turnPoint": [
+    2,
+    3,
+    1
+  ],
+  "cupStory": [
+    [
+      "«عدّلت عنوان السلايد».|‘I changed the slide title.’",
+      "«عشان المجموعة الجديدة تفهم ليش الموضوع مهم إلها».|‘So the new group can see why the topic matters to them.’"
+    ],
+    [
+      "«ما ردّيت على رسالتك عن الموعد».|‘I didn’t reply about the deadline.’",
+      "«كنت بستنى التأكيد حتى ما أعطيك موعد غلط».|‘I was waiting for confirmation so I wouldn’t give you the wrong date.’"
+    ],
+    [
+      "«طلبت حدا ثاني يراجع التقرير».|‘I asked someone else to review the report.’",
+      "«كنت بدي أختبر وضوح الصفحة لحدا ما حضر معنا».|‘I wanted to see if the page made sense to someone who wasn’t in the meeting.’"
+    ]
+  ],
+  "settings": [
+    {
+      "intro": "وصل نقد على التقرير. بدك تهدي الرد وتعرف شو اللي لازم يتراجع.|You receive critical feedback. Keep your reply calm and find out what needs review.",
+      "icons": [
+        "🫧",
+        "🔎"
+      ],
+      "labels": [
+        "اسأل عن مثال محدّد|Ask for an example",
+        "احكم على نية الزميل|Judge their motive",
+        "خذ نفس قبل الرد|Take a breath first",
+        "اذكر اللي لاحظته|State what you observed"
+      ],
+      "goals": [
+        [
+          [
+            null,
+            0,
+            1,
+            null
+          ],
+          "أهدّي ردّي|Calmer response"
+        ],
+        [
+          [
+            1,
+            0,
+            null,
+            1
+          ],
+          "أتحقّق من الواقع|Check the facts"
+        ]
+      ]
+    },
+    {
+      "intro": "صار نقاش حاد حول موعد التسليم. بدك تخفّف التوتر وترجع للموضوع.|The handover discussion gets tense. Lower the tension and make sure you return to the issue.",
+      "icons": [
+        "🫧",
+        "🕒"
+      ],
+      "labels": [
+        "اتفق على وقت للرجوع|Agree on a return time",
+        "اطلب استراحة قصيرة|Ask for a short break",
+        "لخّص نقطة الخلاف|Summarize the disagreement",
+        "انسحب بدون موعد|Leave without a return time"
+      ],
+      "goals": [
+        [
+          [
+            null,
+            1,
+            null,
+            0
+          ],
+          "أخفّف التوتر|Lower tension"
+        ],
+        [
+          [
+            1,
+            null,
+            1,
+            0
+          ],
+          "أرجع للنقاش|Return to the issue"
+        ]
+      ]
+    },
+    {
+      "intro": "بعت ملف فيه خطأ. بدك تصلح أثره وتحافظ على مسؤوليتك بدون لوم الذات.|You sent a file with an error. Repair the impact and take responsibility without blaming yourself.",
+      "icons": [
+        "🛠️",
+        "🧭"
+      ],
+      "labels": [
+        "ابعث النسخة الصحيحة|Send the correct version",
+        "احكم على نفسك|Judge yourself",
+        "وضّح مين تأثّر|Identify who was affected",
+        "سمِّ الخطأ بدون مبالغة|Name the error plainly"
+      ],
+      "goals": [
+        [
+          [
+            1,
+            null,
+            1,
+            null
+          ],
+          "أصلح الأثر|Repair the impact"
+        ],
+        [
+          [
+            null,
+            0,
+            null,
+            1
+          ],
+          "أتحمّل مسؤوليتي|Take responsibility"
+        ]
+      ]
+    }
+  ],
+  "sketch": [
+    "🧠 ✋ 💬",
+    "بتوصلك ملاحظة مفاجئة في اجتماع.|You receive unexpected feedback in a meeting.",
+    "ارسم الموقف، وعلامة عند اللحظة اللي رح توقف فيها ردّك التلقائي، وردّك البديل.|Draw the situation, mark where you will interrupt the automatic reaction, and show the response you would choose."
+  ],
+  "sketchLabel": "نقطة التدخّل|Intervention sketch"
+}

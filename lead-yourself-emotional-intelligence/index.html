@@ -453,6 +453,8 @@ html{scroll-padding-top:calc(var(--course-sticky-height,170px) + 10px)}
 .simultaneous-panel .board-layout.map .game-target{min-height:76px}
 .course-hub-link{color:#fff;text-decoration:none;font-size:.78rem;white-space:nowrap;border:1px solid #84abb6;padding:.28rem .53rem;border-radius:.56rem}
 .course-hub-link:hover{text-decoration:underline}
+.screen-challenge-card{margin:.7rem 0 1rem;padding:.85rem 1rem;border-radius:14px;border:1px solid #bfd3dd;background:#eef6fa;display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;color:#17384a}
+.screen-challenge-card[hidden]{display:none}.screen-challenge-card strong{display:block}.screen-challenge-card p{margin:.16rem 0 0;font-size:.87rem}.screen-challenge-card a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .8rem;border-radius:9px;text-decoration:none;background:#133c57;color:white;font-weight:700}.screen-challenge-card a:hover{text-decoration:underline}
 @media(max-width:600px){.screen .screen-main{width:calc(100% - 10px)}.simultaneous-panel .team-sketch{height:190px}}
 
 </style>
@@ -481,6 +483,10 @@ html{scroll-padding-top:calc(var(--course-sticky-height,170px) + 10px)}
 <nav class="tabs-bar" id="moduleNav"><div class="tabs-inner" id="modules"></div></nav>
 </div>
 <main class="container">
+  <section id="screenChallenge" class="screen-challenge-card" aria-labelledby="challengeTitle" hidden>
+    <div><strong id="challengeTitle"></strong><p id="challengeSummary"></p></div>
+    <a id="challengeLink"></a>
+  </section>
   <section id="manual"></section>
   <section class="section-card review-section" id="knowledge"></section>
   <section class="section-card" id="unitReflection" aria-labelledby="reflectionTitle" hidden></section>
@@ -747,6 +753,13 @@ function header() {
   document.documentElement.lang = preferences.language;
   document.documentElement.dir = direction();
   el("heroTitle").textContent = t("title");
+  {
+    el("screenChallenge").hidden=false;
+    el("challengeTitle").textContent=label("تحدّي الشاشة · سؤال ثم لعبة","Screen challenge · Quiz, then game");
+    el("challengeSummary").textContent=label("للاعب واحد أو اثنين أو ثلاثة. أربع جولات بدون صوت.","For one, two, or three players. Four rounds, no audio.");
+    el("challengeLink").href="screen-challenge.html"+"?lang="+preferences.language;
+    el("challengeLink").textContent=label("افتح تحدّي الشاشة","Open screen challenge");
+  }
   el("subtitle").textContent = label("اقرأ شرح الوحدة وجاوب على سؤال قصير بعد كل درس.","Read the unit and answer a short poll after each lesson.");
   el("lang").textContent = preferences.language === "ar" ? "English" : "العربية";
   el("lang").lang = preferences.language === "ar" ? "en" : "ar";

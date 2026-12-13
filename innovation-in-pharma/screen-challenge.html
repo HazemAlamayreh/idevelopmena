@@ -1,0 +1,158 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Screen Challenge | DAD Academy</title>
+<style>
+:root{color-scheme:dark;--ink:#ecf4ff;--muted:#b5c6d9;--base:#0b1628;--edge:#31445f;--nav:#101e34;--accent:#f9d575}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#1e3654,transparent 55%),var(--base);color:var(--ink);font:16px/1.55 system-ui,Tahoma,sans-serif}button,input{font:inherit}button{border:1px solid var(--edge);color:var(--ink);background:#1c3049;border-radius:14px;padding:.65rem 1rem;cursor:pointer;min-height:44px}button:hover:not(:disabled){filter:brightness(1.18)}button:disabled{cursor:not-allowed;opacity:.55}button:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:3px}button[aria-pressed=true]{border-color:var(--hi);background:#264659}.primary{background:var(--accent);color:#152339;border:0;font-weight:800}header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem clamp(.7rem,3vw,3rem);border-bottom:1px solid #34445e;background:#0b1629d9}.brand{font-size:.83rem;font-weight:800;color:var(--accent);letter-spacing:.06em;white-space:nowrap}header button{font-size:.9rem}header>div{text-align:end}main{max-width:1490px;margin:auto;padding:clamp(.7rem,3vw,2rem)}h1{font-size:clamp(1.6rem,4vw,3rem);margin:.2rem 0;line-height:1.15}h2,h3,p{margin:.3rem 0 .6rem}.hint{color:var(--muted);font-size:.95rem}.steps{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:1rem 0}.steps span{text-align:center;border:1px solid #31445f;padding:.4rem .1rem;border-radius:9px;color:var(--muted);font-size:.83rem}.steps .active{background:var(--accent);color:#152339;font-weight:800}.steps .past{background:#25435c;color:#fff}.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(.55rem,3vw,3rem)}.team{--hi:#68e2d5;min-width:0;background:#12223a;border:1px solid #435b77;border-top:4px solid var(--hi);border-radius:21px;overflow:hidden;padding:clamp(.65rem,1.7vw,1.2rem)}.left{--hi:#ffbb82}.tag{display:inline-block;color:var(--hi);font-weight:800;font-size:.83rem;margin-bottom:.45rem}.scene{position:relative;display:grid;place-items:center;min-height:clamp(145px,23vh,280px);overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#3a607b,#203753 67%);border:1px solid #47617d;border-radius:15px;margin:.6rem 0;padding:.65rem;text-align:center}.scene .art{font-size:clamp(2.2rem,7vw,6rem);letter-spacing:.16em;line-height:1.2;direction:ltr}.bubble{font-weight:750;background:#eef8ff;color:#14253d;border-radius:13px;padding:.35rem .65rem;max-width:98%;margin:.25rem auto .35rem}.scene.hot{background:radial-gradient(ellipse at 50% 70%,#7b3a48,#312b49 68%)}.range{width:100%;accent-color:var(--hi);height:33px;touch-action:none}.range-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem}.stack{display:grid;gap:.55rem}.stack button{text-align:start}.actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}.actions button{flex:1}.foot{margin-top:1rem;min-height:46px;display:flex;gap:1rem;align-items:center;justify-content:center}.hold{touch-action:none;user-select:none}.shake .art{animation:rattle .13s infinite alternate}.calm .art{transition:transform .5s;transform:scale(1.09)}@keyframes rattle{from{transform:rotate(-7deg) translateX(-6px)}to{transform:rotate(7deg) translateX(6px)}}@media(prefers-reduced-motion:reduce){.shake .art{animation:none}}.floor{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;width:100%}.room{display:grid;gap:.2rem;place-items:center;border:1px solid #7396b0;border-radius:12px;padding:.55rem;background:#193251}.room span:first-child{font-size:clamp(1.45rem,4vw,2.9rem)}.meters{display:grid;gap:.3rem;margin:.5rem 0}.meters span{padding:.3rem .55rem;border-radius:8px;background:#203450}.meters span.on{background:#285344}.pad{display:block;width:100%;height:clamp(180px,32vh,360px);border-radius:13px;background:#eef5ff;touch-action:none;cursor:crosshair}.sketch{display:block;width:100%;height:clamp(180px,32vh,360px);border-radius:13px;background:#eef5ff}.team strong.stat{display:block;color:var(--hi);font-size:2.3rem}.waiting{color:var(--hi);font-weight:700}.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}.stamp{font-size:.8rem;color:var(--muted)}@media(max-width:600px){.duo{gap:.45rem}.steps span{font-size:.65rem}button{padding:.45rem .5rem;font-size:.82rem}.team{font-size:.86rem}.scene{min-height:170px}.floor{gap:.25rem}.room{padding:.15rem}.pad,.sketch{height:190px}.actions{gap:.25rem}.brand{font-size:.74rem}}@media(max-width:350px){.duo{grid-template-columns:1fr}}
+.duo[data-count="1"]{grid-template-columns:minmax(0,1fr)}.duo[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}.team.middle{--hi:#cdc0ff}.setup{border:1px solid var(--edge);background:#12223a;border-radius:20px;padding:clamp(1rem,4vw,2rem);grid-column:1/-1}.setup h2{font-size:clamp(1.35rem,3vw,2rem)}.player-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}.player-options button{min-width:0;white-space:normal;text-align:start;padding:clamp(.6rem,2vw,1.15rem)}.player-options b{display:block;color:var(--accent);font-size:1.2em}.player-options span{display:block;font-size:.85em;color:var(--muted)}.duo[data-count="1"] .scene{min-height:clamp(170px,27vh,330px)}.duo[data-count="1"] .pad{height:clamp(225px,42vh,470px)}.duo[data-count="3"] .team{padding:clamp(.4rem,1.2vw,1rem)}.duo[data-count="3"] .scene .art{font-size:clamp(1.3rem,4.4vw,4.4rem);letter-spacing:.06em}@media(max-width:620px){.duo[data-count="3"] .team{font-size:.82rem}.duo[data-count="3"] button{padding:.35rem;font-size:.75rem}.duo[data-count="3"] .floor{grid-template-columns:1fr}.duo[data-count="3"] .scene{min-height:205px}.duo[data-count="3"] .tag{font-size:.73rem}.duo[data-count="3"] .bubble{padding:.25rem .3rem}}.manual-back{color:#ecf4ff;display:inline-flex;align-items:center;min-height:44px;border:1px solid #486280;border-radius:14px;padding:.4rem .7rem;text-decoration:none;font-size:.85rem;margin-block:.15rem}.manual-back:hover{text-decoration:underline}.manual-back:focus-visible{outline:3px solid white;outline-offset:2px}.room.goal-ready{background:#285344;border-color:#80d4a5}</style><body>
+<header><span class="brand">DAD ACADEMY · <span id="badge">DAD Academy</span></span><div><a class="manual-back" href="./" id="back">دليل الكورس</a> <button id="change" type="button" hidden>تغيير عدد اللاعبين</button> <button id="lang" type="button">English</button> <button id="full" type="button">ملء الشاشة</button></div></header>
+<main><div class="stamp" id="overline"></div><h1 id="heading"></h1><p class="hint" id="lead"></p><div class="steps" id="steps" aria-label="تسلسل الجولات"></div><div class="duo" id="duo"></div><div class="foot" id="foot"></div></main><script>
+const challenge={"name":"Innovation in Pharma","pageTitle":"Innovation in Pharma – Screen Challenge | DAD Academy","manual":"دليل Innovation in Pharma|Innovation in Pharma manual","q":[[["الموظفون بيعيدوا إدخال البيانات كل أسبوع. شو بداية عقلية النمو؟|Staff re-enter the data every week. What is a growth-minded starting point?",["نحدّد وين التكرار ونجرب بديل صغير.|Identify where it repeats and try one small alternative.","نطلب إدخال أسرع بنفس الخطوات.|Ask staff to type faster using the same process."],0],["أول تجربة لقائمة تدقيق ما نجحت. شو ردّ أقرب لعقلية النمو؟|The first trial of a checklist didn’t work. What is a growth-minded response?",["نوقف كل تجارب القوائم.|Stop testing checklists entirely.","نراجع وين علقت ونغيّر نقطة واحدة.|Review where it failed and change one thing."],1],["فريق بيقول «هاي طريقة الشغل من زمان». كيف تكسر الحاجز؟|A team says ‘We’ve always worked this way.’ How do you challenge that barrier?",["نسأل شو الافتراض اللي بنقدر نفحصه.|Ask which assumption we can test.","نعمّم الطريقة نفسها على فريق ثاني.|Roll out the same method to another team."],0]],[["أربع معاملات رجعت بسبب خانة ناقصة. أي سؤال HMW ما بيفرض حل؟|Four forms came back with a blank field. Which HMW question does not impose a solution?",["كيف نركّب نظام جديد للمعاملات؟|How might we install a new forms system?","كيف نساعد الفريق يكمل البيانات قبل التسليم؟|How might we help staff complete the data before handover?"],1],["عم ترجع ملفات لمراجعات متكررة. شو أول خطوة بمنهج العملية؟|Files keep circulating for repeat reviews. What is the first step in a process-based approach?",["نرسم مسار الملف الحالي ونحدّد وين بيرجع.|Map the current file path and spot where it loops.","نلغي آخر خطوة لأنّها الأقرب للنتيجة.|Remove the last step because it is closest to the outcome."],0],["عندك مقابلات مع المستخدمين ولسه بدك خيارات. شو الخطوة الأنسب؟|You have user interviews and still need options. Which step fits?",["نختار أول اقتراح قابل للتنفيذ.|Choose the first feasible idea.","نولّد بدائل قبل المفاضلة بينها.|Generate alternatives before comparing them."],1]],[["نموذجان بطلبوا نفس البيانات. شو مثال SCAMPER: Combine؟|Two forms ask for the same fields. What is an example of SCAMPER Combine?",["خلي النموذجين يشاركوا جزء بيانات واحد.|Have both forms share one data section.","أزل خانة ما حدا بيستخدمها.|Remove a field nobody uses."],0],["النموذج بطلب توقيع قبل ما يكتمل الملف. شو مثال Rearrange؟|A form asks for sign-off before the file is complete. What is an example of Rearrange?",["أضف توقيع ثاني.|Add a second sign-off.","خلّي التحقق من اكتمال الملف قبل التوقيع.|Check completeness before sign-off."],1],["في تقرير دوري فيه فقرة ما حدا بقرأها. شو مثال Eliminate؟|A routine report has a section nobody reads. What is an example of Eliminate?",["شيل الفقرة بعد التأكد إنها مش مطلوبة.|Remove the section after checking it isn’t required.","ادمج التقرير مع تقرير ثاني.|Combine it with another report."],0]],[["بدنا نختبر نموذج تسليم جديد. شو مؤشر يقيس أثره؟|We want to test a new handover form. Which measure captures its effect?",["عدد الأشخاص اللي حضروا الشرح.|How many people attended the briefing.","نسبة النماذج الناقصة قبل وبعد التجربة.|The percentage of incomplete forms before and during the trial."],1],["بدنا نجرب قائمة مراجعة على فريق واحد ومش عارفين نقطة البداية. شو أول بيانات نجمع؟|You will pilot a checklist with one team and need a baseline. What do you collect first?",["عدد الأخطاء بالطريقة الحالية.|The number of errors with the current process.","عدد نسخ القائمة اللي رح نطبعها.|The number of copies of the checklist to print."],0],["التجربة الأولى وفّرت وقت بس زادت الأخطاء. شو القرار المدعوم بالنتيجة؟|The first pilot saved time but increased errors. What decision fits the evidence?",["نعمّم فورًا طالما وفرت وقت.|Roll it out as long as it saved time.","نعدّل سبب الأخطاء ونعيد تجربة صغيرة.|Address the source of errors and run another small trial."],1]]],"titles":["وين الدليل؟|Spot the evidence","تمهّل قبل الحل|Pause before proposing","ركّب تجربة صغيرة|Build a small pilot","ارسم اختبار فكرتك|Sketch your test"],"how":["حرّك شريط المشهد وثبّت أول لقطة بتعطيك دليل ممكن تتحقّق منه.|Scrub to the first frame that contains verifiable evidence.","اضغط على الكوب وارفع إصبعك. لما يهدأ، افتح فقاعة الحوار حتى تكتشف معلومة بتغيّر الحل المقترح. ما في صوت.|Press and release the cup. When it settles, open the speech bubble to discover a fact that changes the proposed solution. No audio.","شغّل الخيارات اللي بتحقّق الهدفين بدون تعميم أو تغيير غير معتمد.|Switch on the choices that meet both goals without a rollout or an unapproved change.","أرسموا تجربة صغيرة: شو رح تغيّروا، وشو رح تقيسوا؟|Draw a small test: what will you change, and what will you measure?"],"frames":[[["👥 🗂️","«المعاملات هون بتتأخر كثير».|‘Requests here take forever.’"],["💭 🧑‍💻","«أكيد النظام بطيء».|‘The system must be slow.’"],["🗒️ ✅","السجل بيبيّن ٤ معاملات رجعت لنقص رقم المرجع.|The log shows four requests returned because the reference field was blank."],["💡 🖥️","«خلينا نطلب نظام جديد».|‘Let’s order a new system.’"],["👀 📋","الفريق قرر يتابع حالة واحدة من البداية للنهاية.|The team decides to trace one request from start to finish."]],[["👥 📦","«حاسّين إن المشكلة بتبدأ عند الاستلام».|‘We feel the issue starts at intake.’"],["📊 ✅","أوقات التسليم سجلت إن أطول انتظار كان قبل المراجعة.|Time records show the longest wait was before review."],["💬 🪑","«يمكن السبب إنه الكل مشغول».|‘Maybe everyone is just too busy.’"],["🗺️ ✍️","رسموا خطوات العملية على اللوح.|They map the process on the board."],["💡 🧪","اتفقوا يختبروا تبديل خطوة واحدة.|They agree to test one sequence change."]],[["📋 👥","«المستخدمين مش مرتاحين للنموذج».|‘Users aren’t happy with the form.’"],["💭 ⚡","«أكيد المشكلة عدد الأسئلة».|‘It must be the number of questions.’"],["💡 📱","اقترح زميل تطبيقًا جديدًا.|A colleague proposes a new app."],["🧾 ✅","مراقبة ٥ مستخدمين بيّنت إنهم توقّفوا عند نفس التعليمات.|Observing five users showed that they all paused at the same instruction."],["🧪 📋","الفريق جهّز نسخة بتعليمات أوضح للاختبار.|The team prepares a version with clearer instructions to test."]]],"turnPoint":[2,1,3],"cupStory":[["«خلّونا نختصر كل الحقول بالنموذج».|‘Let’s remove most of the form fields.’","«الرجوع كان بسبب خانة وحدة مش واضحة، مش لأن النموذج طويل».|‘Returns were caused by one misunderstood field, not the form’s length.’"],["«خلّونا نزيد عدد المراجعين».|‘Let’s add more reviewers.’","«السجل بيبيّن إن الملف استنى قبل ما يتعيّن له مراجع».|‘The log shows cases waited before a reviewer was assigned.’"],["«خلّونا نغيّر نموذج التسجيل لكل الفرق».|‘Let’s replace the registration form for every team.’","«فريق واحد بس اشتكى، وباقي الفرق بيستخدموا إعدادات مختلفة».|‘Only one team reported the problem, and the other teams use different settings.’"]],"settings":[{"intro":"جرّب تعليمات أوضح لنموذج داخلي. بدك تقيس النقص بدون تعميم مباشر.|Pilot clearer instructions for an internal form. Measure omissions without an immediate rollout.","icons":["🧪","📊"],"labels":["استخدم مجموعة صغيرة|Use one small group","احسب النقص قبل التجربة|Count omissions before the trial","عمّم فورًا|Roll out immediately","قارن النقص خلال التجربة|Compare omissions during the trial"],"goals":[[[1,null,0,null],"تجربة محدودة|Limited pilot"],[[null,1,null,1],"أثر قابل للمقارنة|Comparable results"]]},{"intro":"بدك تختبر تذكيرًا عند تسليم الملف. لازم تعرف إذا وفّر وقت بدون زيادة أخطاء.|Test a file handover reminder. Find out if it saves time without increasing errors.","icons":["⏱️","🛡️"],"labels":["راقب عدد الأخطاء|Track errors","قِس وقت التسليم قبل وبعد|Measure times before and during the test","جرّب على فريق واحد|Try it in one team","احذف تحقق المراجعة|Remove the review check"],"goals":[[[null,1,1,null],"قياس للوقت في تجربة صغيرة|Time measure in a small trial"],[[1,null,null,0],"حماية الجودة|Quality guardrail"]]},{"intro":"جرّب قائمة تدقيق للمراجعة. بدك مسؤول واضح وموعد تقرر فيه إذا تستمر.|Trial a review checklist. You need a clear owner and a date to decide whether to continue.","icons":["👤","🗓️"],"labels":["حدّد موعد مراجعة|Set a review date","عيّن مسؤول للتجربة|Name the pilot owner","غيّر أشياء كثيرة بنفس الوقت|Change many things at once","اختَر مؤشرًا لقرار الاستمرار|Choose a measure for the decision"],"goals":[[[null,1,0,null],"مسؤولية واضحة وتغيير محدّد|Clear owner and one change"],[[1,null,null,1],"قرار مبني على نتيجة|Evidence-based decision"]]}],"sketch":["🗂️ 🧪 📊","نماذج داخلية عم ترجع ناقصة.|Internal forms keep coming back incomplete.","ارسم خطوة اختبار واحدة مع فريق صغير، ورمز لمؤشر بتقيسه قبل وبعد.|Sketch one test with a small team and show one measure to compare before and during the test."],"sketchLabel":"رسم التجربة|Pilot sketch"};
+const {q,titles,how,frames,cupStory,sketch:sharedSketch,turnPoint,settings}=challenge;
+document.title=challenge.pageTitle;
+</script><script>
+let lang=new URLSearchParams(location.search).get("lang")==="en"?1:0,step=0,states=[],scores=[],drawings=[],count=0,setup=0;
+const players=()=>Array.from({length:count},(_,i)=>i);
+const met=(flags,conditions)=>conditions.every((value,i)=>value===null||Boolean(value)===flags[i]);
+const loc=s=>s.split("|")[lang]??s, $=id=>document.getElementById(id);
+const teamName=i=>loc(count===1?"اللاعب|Player":i===0?"يمين|Right":count===3&&i===1?"وسط|Center":"شمال|Left");
+const svgNS="http://www.w3.org/2000/svg";
+function init(){states=players().map(()=>({choice:-1,frame:0,cup:0,flags:[false,false,false,false],lines:[],color:"#144e78",done:false}));}
+function btn(s,attrs=""){return '<button type="button" '+attrs+'>'+loc(s)+'</button>'}
+function drawSvg(svg,lines){
+ svg.replaceChildren();
+ for(const l of lines){
+  const el=document.createElementNS(svgNS,"polyline");
+  const pts=l.pts.length===1?[l.pts[0],[l.pts[0][0]+.1,l.pts[0][1]+.1]]:l.pts;
+  el.setAttribute("points",pts.map(pt=>pt.join(",")).join(" "));
+  el.setAttribute("stroke",l.color);el.setAttribute("stroke-width","5");el.setAttribute("stroke-linecap","round");el.setAttribute("stroke-linejoin","round");el.setAttribute("fill","none");svg.append(el);
+ }
+}
+function scene(art,caption,extra=""){return '<div class="scene '+extra+'"><div class="art" aria-hidden="true">'+art+'</div><div class="bubble">'+loc(caption)+'</div></div>'}
+function progress(){
+ if(!count){
+  $("badge").textContent=challenge.name;
+  $("overline").textContent=loc("نشاط شاشة تفاعلية|Shared-screen activity");
+  $("heading").textContent=loc("سؤال ثم لعبة|Quiz, then game");
+  $("lead").textContent=loc("أربع جولات قصيرة، بدون صوت، وبتطلع النتيجة في النهاية.|Four quick rounds, no audio, with results at the end.");
+  $("steps").hidden=true;$("steps").innerHTML="";return;
+ }
+ $("steps").hidden=false;
+ const bg=step===8?loc("النتيجة النهائية|Final result"):step%2?(count===1?loc("العب على كامل الشاشة|Play across the full screen"):loc("العبوا بنفس الوقت|Play simultaneously")):loc("سؤال قصير لكل لاعب|One quick question per player");
+ $("badge").textContent=challenge.name;
+ $("overline").textContent=bg;
+ $("heading").textContent=step===8?loc("خلصت الجولة!|Round complete!"):step%2?loc(titles[step>>1]):loc("اختبر فهمك|Quick knowledge check");
+ $("lead").textContent=step===8?loc("النتيجة من ٧. الرسم للنقاش ومش محسوب بالنقاط.|Scores are out of 7. The drawing is for discussion and is not scored."):step%2?loc(how[step>>1]):loc(count===1?"جاوب السؤال وانتقل للعبة. النتيجة بتطلع بالآخر.|Answer the question, then move to the game. Scores appear at the end.":"لكل لاعب سؤال مختلف بنفس المستوى. بعد ما الكل يسلّم، بتفتح اللعبة.|Each player gets a different question at the same level. The game opens after everyone submits.");
+ $("steps").innerHTML=Array.from({length:8},(_,i)=>'<span class="'+(i===step?"active":i<step?"past":"")+'" '+(i===step?'aria-current="step"':'')+'>'+loc(i%2?"لعبة|Game":"سؤال|Quiz")+' '+(1+(i>>1))+'</span>').join("");
+}
+function panel(i){return $("duo").querySelector('[data-team="'+i+'"]')}
+function render(){
+ document.documentElement.lang=lang?"en":"ar";document.documentElement.dir=lang?"ltr":"rtl";
+ $("lang").textContent=lang?"العربية":"English";
+ $("back").textContent=loc(challenge.manual);
+ $("full").textContent=document.fullscreenElement?loc("إنهاء ملء الشاشة|Exit full screen"):loc("ملء الشاشة|Full screen");
+ $("change").hidden=!count;$("change").textContent=loc("تغيير عدد اللاعبين|Change player count");
+ $("duo").dir="rtl";$("duo").dataset.count=count;progress();
+ if(!count){
+  const block=setup?'<h2>'+loc("كم شخص رح يلعب؟|How many people are playing?")+'</h2><div class="player-options" dir="'+(lang?"ltr":"rtl")+'">'+[
+    ["لاعب واحد|One player","كل الشاشة إلك|Whole screen"],
+    ["لاعبان|Two players","يمين وشمال|Right and left"],
+    ["٣ لاعبين|Three players","يمين، وسط وشمال|Right, center and left"]
+   ].map(([title,detail],i)=>'<button type="button" data-count="'+(i+1)+'"><b>'+loc(title)+'</b><span>'+loc(detail)+'</span></button>').join("")+'</div>':
+   '<h2>'+loc("اختار التفاعل|Choose an activity")+'</h2>'+btn("🎮 تحدّي الشاشة: سؤال ثم لعبة|🎮 Screen challenge: Quiz, then game",'data-select-activity class="primary"');
+  $("duo").innerHTML='<section class="setup" dir="'+(lang?"ltr":"rtl")+'">'+block+'</section>';$("foot").innerHTML="";return;
+ }
+ $("duo").innerHTML=players().map(i=>'<section class="team '+(i===0?"right":count===3&&i===1?"middle":"left")+'" dir="'+(lang?"ltr":"rtl")+'" data-team="'+i+'"></section>').join("");
+ players().forEach(renderTeam);footer();
+}
+function renderTeam(i){
+ const root=panel(i),s=states[i],n=step>>1;
+ let body='';
+ if(step===8){body='<strong class="stat" data-score>'+scores[i]+' / 7</strong><p>'+loc(challenge.sketchLabel)+'</p><svg class="sketch" viewBox="0 0 640 320" preserveAspectRatio="none" aria-label="'+loc("رسم الفريق|Team sketch")+'"></svg>';}
+ else if(s.done){body='<p class="waiting" role="status">✓ '+loc("تم التسليم|Submitted")+'</p><p class="hint">'+loc(count===1?"جاهز تكمل.|Ready to continue.":"لما الكل يسلّم بتكملوا سوا.|Move on when everyone submits.")+'</p>';}
+ else if(!(step%2)){
+  const [question,opts]=q[n][i];
+  body='<h2>'+loc(question)+'</h2><div class="stack">'+opts.map((x,j)=>btn(x,'data-choice="'+j+'" aria-pressed="'+(s.choice===j)+'"')).join("")+'</div><div class="actions">'+btn("سلّم الإجابة|Submit answer",'data-submit class="primary" '+(s.choice<0?"disabled":""))+'</div>';
+ }else if(n===0){
+  const [art,cap]=frames[i][s.frame];
+  body='<div data-movie>'+scene(art,cap,s.frame>=turnPoint[i]?"hot":"")+'</div><label class="sr" for="frame'+i+'">'+loc("شريط المشهد|Scene scrubber")+'</label><input class="range" type="range" min="0" max="4" value="'+s.frame+'" id="frame'+i+'" data-frame><div class="range-ends"><span>'+loc("البداية|Start")+'</span><span>'+loc("النهاية|End")+'</span></div><div class="actions">'+btn("ثبّت اللقطة|Lock this frame",'data-submit class="primary"')+'</div>';
+ }else if(n===1){
+  body=scene(s.cup>=3?"☕ ✨ 💬":"☕ 💬",cupStory[i][s.cup>=3?1:0],s.cup===2||s.cup===3?"calm":"")+'<div data-cupstatus class="hint" role="status">'+loc(s.cup===1?"ثانية… خلي الكوب يهدأ.|Give the cup a second to settle.":s.cup===2?"هلا افتح فقاعة الحوار.|Now open the speech bubble.":"")+'</div><div class="actions">'+(s.cup===0?btn("اضغط ثم ارفع إصبعك|Press, then release",'data-hold class="hold primary"'):s.cup===1?btn("لحظة هدوء…|Pausing…","disabled"):s.cup===2?btn("💬 شوف شو حكى الزميل|💬 Reveal your colleague’s message",'data-reveal class="primary"'):btn("سلّم المشهد|Submit scene",'data-submit class="primary"'))+'</div>';
+ }else if(n===2){
+  const g=settings[i],f=s.flags;
+  body='<p>'+loc(g.intro)+'</p><div class="floor">'+g.goals.map(([rules,label],j)=>{
+    const on=met(f,rules);
+    return '<div class="room '+(on?'goal-ready':'')+'"><span aria-hidden="true">'+g.icons[j]+'</span><span>'+loc(label)+'</span><span aria-hidden="true">'+(on?'●':'○')+'</span><span class="sr">'+loc(on?"متحقق|Met":"غير متحقق|Not met")+'</span></div>';
+  }).join("")+'</div><div class="actions">'+g.labels.map((v,j)=>btn(v,'data-room="'+j+'" aria-pressed="'+f[j]+'"')).join("")+'</div><div class="actions">'+btn("سلّم ترتيبك|Submit setup",'data-submit class="primary"')+'</div>';
+ }else{
+  const [art,story,instr]=sharedSketch;
+  body='<p>'+art+' '+loc(story)+'</p><p class="hint">'+loc(instr)+'</p><svg class="pad" data-pad viewBox="0 0 640 320" preserveAspectRatio="none" role="img" aria-label="'+loc("مساحة للرسم|Drawing area")+'"></svg><div class="actions">'+btn("أزرق|Blue",'data-color="#144e78" aria-pressed="'+(s.color==="#144e78")+'"')+btn("أحمر|Red",'data-color="#ab2846" aria-pressed="'+(s.color==="#ab2846")+'"')+btn("تراجع|Undo",'data-undo')+btn("سلّم الرسم|Submit sketch",'data-submit class="primary" '+(s.lines.length?"":"disabled"))+'</div>';
+ }
+ root.innerHTML='<span class="tag">'+teamName(i)+'</span>'+body;
+ if(step===8)drawSvg(root.querySelector("svg"),drawings[i]);
+ if(step===7&&!s.done){const svg=root.querySelector("svg");drawSvg(svg,s.lines);attachDrawing(i,svg);}
+ if(step===3&&s.cup===0)attachCup(i,root.querySelector("[data-hold]"));
+}
+function footer(){
+ const foot=$("foot");
+ if(step===8){
+  const best=Math.max(...scores), winners=players().filter(i=>scores[i]===best);
+  const winner=count===1?loc("هاي نتيجتك|Your result"):winners.length===1?loc("الفائز: |Winner: ")+teamName(winners[0]):loc("تعادل: |Tie: ")+winners.map(teamName).join(lang?" / ":"، ");
+  foot.innerHTML='<strong>'+winner+'</strong>'+btn("أعيدوا الجولة|Play again",'id="restart"');return;
+ }
+ foot.innerHTML=states.every(s=>s.done)?btn(step===7?"شوفوا النتيجة|Reveal results":step%2?"السؤال التالي|Next question":count===1?"ابدأ اللعبة|Start the game":"ابدؤوا اللعبة سوا|Start the game together",'id="next" class="primary"'):'<span class="hint" role="status">'+loc(count===1?"سلّم عشان تكمل.|Submit to continue.":"زر الانتقال بيفتح بعد ما كل اللاعبين يسلّموا.|Next opens after all players submit.")+'</span>';
+}
+function attachCup(i,b){
+ const s=states[i];
+ function begin(){if(!s.done&&s.cup===0){s.pressed=true;panel(i).querySelector(".scene").classList.add("shake","hot");}}
+ function release(){
+  if(!s.pressed||s.done||s.cup!==0)return;s.pressed=false;s.cup=1;renderTeam(i);
+  setTimeout(()=>{if(step===3&&states[i]===s&&s.cup===1){s.cup=2;renderTeam(i);panel(i).querySelector("[data-reveal]")?.focus({preventScroll:true});}},850);
+ }
+ b.addEventListener("pointerdown",e=>{if(e.button===0){b.setPointerCapture(e.pointerId);begin();}});
+ b.addEventListener("pointerup",release);b.addEventListener("pointercancel",release);
+ b.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();begin();}});
+ b.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();release();}});
+ b.addEventListener("click",e=>{if(e.detail===0&&s.cup===0){begin();release();}});
+}
+function attachDrawing(i,svg){
+ const s=states[i];let active=null,stroke=null;
+ const pt=e=>{const r=svg.getBoundingClientRect();return [Math.max(0,Math.min(640,(e.clientX-r.x)/r.width*640)),Math.max(0,Math.min(320,(e.clientY-r.y)/r.height*320))];};
+ svg.addEventListener("pointerdown",e=>{if(active!==null||s.done||e.button!==0)return;svg.setPointerCapture(e.pointerId);active=e.pointerId;stroke={color:s.color,pts:[pt(e)]};s.lines.push(stroke);drawSvg(svg,s.lines);panel(i).querySelector("[data-submit]").disabled=false;});
+ svg.addEventListener("pointermove",e=>{if(active!==e.pointerId||!stroke)return;stroke.pts.push(pt(e));drawSvg(svg,s.lines);});
+ function end(e){if(active===e.pointerId){active=null;stroke=null;}}
+ svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end);
+}
+$("duo").addEventListener("input",e=>{
+ if(!e.target.matches("[data-frame]"))return;const r=e.target.closest("[data-team]"),i=Number(r.dataset.team),n=Number(e.target.value);states[i].frame=n;
+ r.querySelector("[data-movie]").innerHTML=scene(...frames[i][n],n>=turnPoint[i]?"hot":"");e.target.setAttribute("aria-valuetext",loc(frames[i][n][1]));
+});
+$("duo").addEventListener("click",e=>{
+ const b=e.target.closest("button");
+ if(b?.hasAttribute("data-select-activity")){setup=1;render();$("duo").querySelector("[data-count]").focus();return;}
+ if(b?.hasAttribute("data-count")){count=Number(b.dataset.count);step=0;scores=players().map(()=>0);drawings=players().map(()=>[]);init();render();$("heading").tabIndex=-1;$("heading").focus();return;}
+ const r=b?.closest("[data-team]");if(!r||b.disabled||step===8)return;
+ const i=Number(r.dataset.team),s=states[i],n=step>>1;if(s.done)return;
+ if(b.hasAttribute("data-choice")){
+  s.choice=Number(b.dataset.choice);r.querySelectorAll("[data-choice]").forEach(x=>x.setAttribute("aria-pressed",x===b));r.querySelector("[data-submit]").disabled=false;
+ }else if(b.hasAttribute("data-reveal")&&s.cup===2){s.cup=3;renderTeam(i);panel(i).querySelector("[data-submit]")?.focus({preventScroll:true});}
+ else if(b.hasAttribute("data-room")){
+  const key=Number(b.dataset.room);s.flags[key]=!s.flags[key];renderTeam(i);panel(i).querySelector('[data-room="'+key+'"]').focus({preventScroll:true});
+ }else if(b.hasAttribute("data-color")){
+  s.color=b.dataset.color;r.querySelectorAll("[data-color]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+ }else if(b.hasAttribute("data-undo")){
+  s.lines.pop();drawSvg(r.querySelector("svg"),s.lines);r.querySelector("[data-submit]").disabled=!s.lines.length;
+ }else if(b.hasAttribute("data-submit")){
+  if(!(step%2)&&s.choice<0||step===3&&s.cup!==3||step===7&&!s.lines.length)return;
+  const hit=!(step%2)?s.choice===q[n][i][2]:n===0?s.frame===turnPoint[i]:n===1?s.cup===3:n===2?settings[i].goals.every(([rules])=>met(s.flags,rules)):false;
+  scores[i]+=Number(hit);if(step===7)drawings[i]=s.lines;s.done=true;renderTeam(i);footer();if(states.every(x=>x.done))$("next").focus({preventScroll:true});
+ }
+});
+$("foot").addEventListener("click",e=>{
+ if(e.target.id==="next"&&states.every(s=>s.done)&&step<8){step++;init();render();window.scrollTo(0,0);$("heading").tabIndex=-1;$("heading").focus({preventScroll:true});}
+ if(e.target.id==="restart"&&step===8){step=0;scores=players().map(()=>0);drawings=players().map(()=>[]);init();render();}
+});
+$("change").addEventListener("click",()=>{if((step===0&&!states.some(s=>s.choice>=0||s.done))||step===8||confirm(loc("تغيير العدد ببدأ جولة جديدة. تكمل؟|Changing player count starts a new round. Continue?"))){count=0;setup=1;step=0;render();$("duo").querySelector("[data-count]").focus();}});
+$("lang").addEventListener("click",()=>{lang=1-lang;render()});
+$("full").addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{$("full").textContent=loc("كبّر العرض من المتصفّح|Expand using your browser");}});
+document.addEventListener("fullscreenchange",()=>{$("full").textContent=document.fullscreenElement?loc("إنهاء ملء الشاشة|Exit full screen"):loc("ملء الشاشة|Full screen");});
+init();render();
+</script></body></html>

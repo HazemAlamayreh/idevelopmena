@@ -1,0 +1,320 @@
+{
+  "name": "SYNC",
+  "pageTitle": "SYNC – Screen Challenge | DAD Academy",
+  "manual": "دليل SYNC|SYNC manual",
+  "q": [
+    [
+      [
+        "قسمان متفقان على الهدف، لكن مختلفان على مين يعتمد التقرير. أي نوع خلاف؟|Two teams agree on the goal but disagree on who signs off. What type of conflict is it?",
+        [
+          "المهمة|Task",
+          "العملية|Process",
+          "العلاقة|Relationship"
+        ],
+        1
+      ],
+      [
+        "زميلان متفقان على طريقة العمل، لكن مختلفان على أي حل يختاروا. أي نوع خلاف؟|Two colleagues agree on how to work but disagree on which solution to choose. What type of conflict is it?",
+        [
+          "العلاقة|Relationship",
+          "العملية|Process",
+          "المهمة|Task"
+        ],
+        2
+      ],
+      [
+        "الأدوار واضحة، لكن زميلين بيتجنّبوا يشتغلوا سوا بعد إهانة سابقة. أي نوع خلاف؟|The roles are clear, but two colleagues avoid working together after a past insult. What type of conflict is it?",
+        [
+          "العلاقة|Relationship",
+          "المهمة|Task",
+          "العملية|Process"
+        ],
+        0
+      ]
+    ],
+    [
+      [
+        "زميل كتب: «الملف وصل بعد الموعد، شكلهم مش مهتمين». أي جزء ممكن نتحقّق منه؟|A colleague says: “The file arrived late; they must not care.” Which part can you verify?",
+        [
+          "وقت وصول الملف|The time the file arrived",
+          "قديش الفريق مهتم|How much the team cares"
+        ],
+        0
+      ],
+      [
+        "زميل طلَع قبل نهاية الاجتماع. أي جملة تفسير وليست ملاحظة؟|A colleague left before the meeting ended. Which statement is an interpretation, not an observation?",
+        [
+          "طلع قبل الختام|They left before the end",
+          "طلع لأنه رافض المقترح|They left because they reject the proposal"
+        ],
+        1
+      ],
+      [
+        "طلبت زميلة إعادة مراجعة الأرقام. شو اللي لسه ما بنعرفه؟|A colleague asked you to recheck the figures. What do you still not know?",
+        [
+          "ليش طلبت المراجعة|Why she asked for a recheck",
+          "إنها طلبت المراجعة|That she asked for a recheck"
+        ],
+        0
+      ]
+    ],
+    [
+      [
+        "«بدنا القاعة من ٩ لـ١١». شو هاي الجملة؟|“We need the room from nine to eleven.” What is that statement?",
+        [
+          "موقف معلن|Position",
+          "احتياج وراء الطلب|Underlying interest"
+        ],
+        0
+      ],
+      [
+        "«بدنا نعرض الملف بحيث كل الحضور يقدروا يشوفوه». شو هاي الجملة؟|“We want everyone to be able to see the file we’re presenting.” What is that statement?",
+        [
+          "موقف معلن|Position",
+          "احتياج وراء الطلب|Underlying interest"
+        ],
+        1
+      ],
+      [
+        "الفريق طالب ميزانية إضافية. أي جملة بتعبّر عن الاحتياج وراء الطلب؟|A team asks for extra budget. Which statement explains the need behind that request?",
+        [
+          "بدنا نعتمد طلب الزيادة اليوم.|We want the increase approved today.",
+          "بدنا نغطي الكلفة الأساسية للتدريب.|We need to cover the basic cost of training."
+        ],
+        1
+      ]
+    ],
+    [
+      [
+        "أي اتفاق لتسليم التقرير أسهل تتابعه؟|Which handover agreement is easier to track?",
+        [
+          "نحسّن طريقة تحديث الفريق الشهر الجاي.|Let’s improve team updates next month.",
+          "رانيا ترسل تحديث التقرير الأربعاء ونراجعه الخميس.|Rania sends the report update on Wednesday; we review it Thursday."
+        ],
+        1
+      ],
+      [
+        "اتفقتم تجرّبوا نموذج تسليم أسبوع. شو بساعدكم تعرفوا إذا نجح؟|You agreed to try a handover form for a week. What would help you tell whether it worked?",
+        [
+          "عدّ الملفات اللي رجعت ناقصة وراجعوا النتيجة الخميس.|Count incomplete files that came back and review the result on Thursday.",
+          "اطلب من الفريق يحاول يستخدم النموذج أكثر.|Ask the team to try harder to use the form."
+        ],
+        0
+      ],
+      [
+        "اجتماعان تعارضوا على نفس القاعة. أي اتفاق بتقدروا تتحقّقوا منه؟|Two meetings clashed over the same room. Which agreement can you verify?",
+        [
+          "الفريقان ينتبهوا أكثر قبل الحجز.|Both teams will be more careful when booking.",
+          "المنسّق يثبّت الحجوزات أول الدوام ويرسل تأكيد قبل الساعة ٩.|The coordinator verifies bookings at the start of the day and sends confirmation before nine."
+        ],
+        1
+      ]
+    ]
+  ],
+  "titles": [
+    "وين تحوّل الخلاف لهجوم؟|Where did it turn personal?",
+    "لا تكبّ القهوة|Don’t spill the coffee",
+    "غرفة واحدة، فريقين|One room, two teams",
+    "ارسم الاتفاق|Draw the agreement"
+  ],
+  "how": [
+    "حرّك شريط المشهد ووقّفه عند أول لقطة صار فيها الهجوم على الشخص، مش على الفكرة.|Scrub through the scene and stop at the first moment someone attacks the person rather than the idea.",
+    "اضغط على الكوب وبعدين ارفع إصبعك وخليه يهدأ. بعدها اضغط على فقاعة الحوار عشان يظهر الجزء الناقص من القصة. ما في صوت.|Press the cup, then lift your finger and let it settle. Tap the speech bubble to reveal the missing part of the story. No sound required.",
+    "جرّب تجهيزات الغرف. المطلوب تحقق احتياجات الفريقين بنفس الوقت، مش تختار مين يفوز بالغرفة.|Try the room controls. You need to meet both teams’ needs at once, not choose which team wins the room.",
+    "كمّل آخر لقطة بالرسم. ورّينا كيف رح يشتغل الاتفاق بكرا، مش بس كيف رح يتصافحوا اليوم.|Draw the final frame. Show how the agreement will work tomorrow, not just how they shake hands today."
+  ],
+  "frames": [
+    [
+      [
+        "👩🏻‍💼 📋 👨🏽‍💼",
+        "«خلّينا نراجع موعد التسليم».|“Let’s review the handover date.”"
+      ],
+      [
+        "👩🏻‍💼 📅 👨🏽‍💼",
+        "«برأيي الخميس مبكّر».|“I think Thursday is too early.”"
+      ],
+      [
+        "🙍🏻‍♀️ 📋 👨🏽‍💼",
+        "«رجعنا لنفس النقطة للمرة الثالثة».|“We’re back at the same point for the third time.”"
+      ],
+      [
+        "😠 ⚡ 😧",
+        "«أنت دايمًا بتخرّب الشغل».|“You always ruin the work.”"
+      ],
+      [
+        "🚪 🗂️ 🙎🏽‍♂️",
+        "غادر زميلها وتوقّف النقاش.|Her colleague left and the discussion stopped."
+      ]
+    ],
+    [
+      [
+        "👨🏽‍💼 📊 👩🏻‍💼",
+        "«نحتاج نوزّع الوقت من جديد».|“We need to reallocate time.”"
+      ],
+      [
+        "👨🏽‍💼 🗓️ 👩🏻‍💼",
+        "«توزيع الساعات الحالي ما بكفي».|“The current allocation isn’t enough.”"
+      ],
+      [
+        "😠 ⚡ 😧",
+        "«أنت ما بتعرف تدير أي اجتماع».|“You don’t know how to run any meeting.”"
+      ],
+      [
+        "🙍🏽‍♂️ 🗣️ 🙍🏻‍♀️",
+        "الزميل صار يدافع عن نفسه بدل مناقشة الجدول.|His colleague defended herself instead of discussing the schedule."
+      ],
+      [
+        "🚪 📊 🙎🏻‍♀️",
+        "انتهى الاجتماع من دون اتفاق.|The meeting ended without an agreement."
+      ]
+    ],
+    [
+      [
+        "👩🏾‍💼 🖥️ 👨🏻‍💼",
+        "«عندي ملاحظة على النسخة الجديدة».|“I have a comment on the new draft.”"
+      ],
+      [
+        "👩🏾‍💼 📄 👨🏻‍💼",
+        "«قسم المراجعة محتاج يوم زيادة».|“The review team needs another day.”"
+      ],
+      [
+        "😕 📆 🙍🏻‍♂️",
+        "«بس رح نرجع نختلف على نفس الموعد».|“We’re going to disagree about the same date again.”"
+      ],
+      [
+        "🙍🏾‍♀️ 📋 🙎🏻‍♂️",
+        "«أنا شايف إن الحل ما بِمشي».|“I don’t think that solution will work.”"
+      ],
+      [
+        "😠 ⚡ 😧",
+        "«أنت فاشل بتنظيم أي مشروع».|“You are terrible at managing any project.”"
+      ]
+    ]
+  ],
+  "cupStory": [
+    [
+      "«رجّعت تقريرك قبل الاجتماع».|“I sent your report back before the meeting.”",
+      "«كان في رقم ناقص، وما حبيت يطلع التقرير ناقص قدام الفريق».|“One figure was missing, and I didn’t want the team to see an incomplete report.”"
+    ],
+    [
+      "«ما رديت على رسالتك عن الموعد».|“I didn’t reply to your message about the deadline.”",
+      "«كنت مستني تأكيد القسم الثاني حتى أعطيك موعد دقيق».|“I was waiting for the other team to confirm so I could give you an accurate date.”"
+    ],
+    [
+      "«طلبت نأجّل الاجتماع للساعة ١١».|“I asked to move the meeting to eleven.”",
+      "«كنت بدي أحضر المراجعة كاملة بدل ما اضطر أطلع بنص النقاش».|“I wanted to stay for the whole review instead of leaving halfway through.”"
+    ]
+  ],
+  "turnPoint": [
+    3,
+    2,
+    4
+  ],
+  "sketch": [
+    "👥 📋 🕒",
+    "فريقان ضاع بينهما موعد تسليم ملف مهم.|Two teams missed a key file handover.",
+    "ارسم اتفاق يبيّن مين رح يسلّم الملف، ومتى الطرف الثاني رح يعرف إنه جاهز.|Draw an agreement that shows who hands off the file and when the other side will know it is ready."
+  ],
+  "sketchLabel": "لوحة الاتفاق|Agreement sketch",
+  "settings": [
+    {
+      "intro": "الفريق أ يحتاج الشاشة الساعة ١٠؛ الفريق ب يحتاج خصوصية بنفس الوقت.|Team A needs a screen at 10; Team B needs privacy at the same time.",
+      "icons": [
+        "🖥️",
+        "🚪"
+      ],
+      "labels": [
+        "شغّل شاشة أ|Turn on screen A",
+        "سكّر باب ب|Close door B",
+        "احجز أ الساعة ١٠|Book A for 10",
+        "احجز نفس الغرفة للفريقين|Book both teams into the same room"
+      ],
+      "goals": [
+        [
+          [
+            1,
+            null,
+            1,
+            0
+          ],
+          "شاشة الفريق أ|Team A: screen"
+        ],
+        [
+          [
+            null,
+            1,
+            null,
+            0
+          ],
+          "خصوصية الفريق ب|Team B: privacy"
+        ]
+      ]
+    },
+    {
+      "intro": "الفريق ب يحتاج الشاشة الساعة ١١؛ الفريق أ يحتاج خصوصية بنفس الوقت.|Team B needs a screen at 11; Team A needs privacy at the same time.",
+      "icons": [
+        "🖥️",
+        "🚪"
+      ],
+      "labels": [
+        "شغّل شاشة ب|Turn on screen B",
+        "سكّر باب أ|Close door A",
+        "احجز ب الساعة ١١|Book B for 11",
+        "احجز نفس الغرفة للفريقين|Book both teams into the same room"
+      ],
+      "goals": [
+        [
+          [
+            1,
+            null,
+            1,
+            0
+          ],
+          "شاشة الفريق ب|Team B: screen"
+        ],
+        [
+          [
+            null,
+            1,
+            null,
+            0
+          ],
+          "خصوصية الفريق أ|Team A: privacy"
+        ]
+      ]
+    },
+    {
+      "intro": "الفريق ج يحتاج شاشة الساعة ١٢، وفريق المقابلة يحتاج مكان مغلق بنفس الوقت.|Team C needs a screen at noon; the interview team needs a closed room at the same time.",
+      "icons": [
+        "🖥️",
+        "🚪"
+      ],
+      "labels": [
+        "شغّل شاشة أ|Turn on screen A",
+        "سكّر باب ب|Close door B",
+        "احجز أ الساعة ١٢|Book A for noon",
+        "احجز نفس الغرفة للفريقين|Book both teams into the same room"
+      ],
+      "goals": [
+        [
+          [
+            1,
+            null,
+            1,
+            0
+          ],
+          "شاشة العرض|Presentation screen"
+        ],
+        [
+          [
+            null,
+            1,
+            null,
+            0
+          ],
+          "خصوصية المقابلة|Interview privacy"
+        ]
+      ]
+    }
+  ]
+}
