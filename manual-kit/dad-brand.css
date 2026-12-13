@@ -1,0 +1,16 @@
+/* DAD Academy branding. The three logo swatches are sampled from the supplied Dar Aldawa artwork.
+   Deeper teal and ink are contrast variants for labels and buttons; the accent is the logo teal. */
+:root {
+  --dad-navy: #092f57;
+  --dad-teal: #00a88f;
+  --dad-blue: #345b7c;
+  --dad-deep: #051e39;
+  --dad-action: #006f60;
+  --dad-muted: #41596e;
+  --dad-teal-wash: #e8f8f4;
+  --dad-paper: #f4f9f9;
+  --dad-line: #b8d9d7;
+  --dad-mint: #8ce8d8;
+  --dad-light-blue: #a9d0ee;
+  --dad-pale-mint: #cff4eb;
+}

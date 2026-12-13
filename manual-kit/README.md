@@ -20,3 +20,7 @@ Use the same screen challenge as SYNC, Lead Yourself, and Innovation in Pharma. 
 4. Verify the course links, language handoff, all player counts, simultaneous board input, no score before everyone finishes, and sizing on mobile.
 
 When `meta.screenChallenge` is present, the main “Interactive activity” button under each unit opens this course’s shared challenge directly at player selection. The course-level challenge card remains a shortcut. The previous unit-specific boards remain accessible with `?legacyActivity=1` (or the relevant unit number). Course-specific newer challenges may reuse the same four-round question and game bank across the unit buttons; the link returns to the originating unit.
+
+## Dar Aldawa colors
+
+The catalog, manuals and screen games share `dad-brand.css`. Use the sampled logo navy `#092F57`, teal `#00A88F` and slate blue `#345B7C`. Use the darker action teal for small white labels on buttons (the bright logo teal is an accent). Keep semantic success/warning colors and drawing inks as needed. Deploy the CSS file with the kit and publish course pages one directory below the site root so the standard link resolves.
