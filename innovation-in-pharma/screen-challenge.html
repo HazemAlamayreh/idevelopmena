@@ -12,11 +12,28 @@ document.title=challenge.pageTitle;
 </script><script>
 const params=new URLSearchParams(location.search);
 const entryUnit=params.get("unit");
-let lang=params.get("lang")==="en"?1:0,step=0,states=[],scores=[],drawings=[],count=0,setup=params.get("play")==="1"?1:0;
+let lang=params.get("lang")==="en"?1:0,step=0,states=[],scores=[],correctMs=[],roundStartedAt=0,drawings=[],count=0,setup=params.get("play")==="1"?1:0;
 const players=()=>Array.from({length:count},(_,i)=>i);
 const met=(flags,conditions)=>conditions.every((value,i)=>value===null||Boolean(value)===flags[i]);
 const loc=s=>s.split("|")[lang]??s, $=id=>document.getElementById(id);
 const teamName=i=>loc(count===1?"اللاعب|Player":i===0?"يمين|Right":count===3&&i===1?"وسط|Center":"شمال|Left");
+const ranking=()=>{
+ const best=Math.max(...scores),leaders=players().filter(i=>scores[i]===best);
+ const speedUsed=best>0&&leaders.length>1;
+ // Rank at the same tenth-second precision that appears on screen.
+ const ticks=i=>Math.round(correctMs[i]/100);
+ const quickest=speedUsed?Math.min(...leaders.map(ticks)):0;
+ return {winners:speedUsed?leaders.filter(i=>ticks(i)===quickest):leaders,speedUsed};
+};
+const timeFormat=new Intl.NumberFormat("en",{minimumFractionDigits:1,maximumFractionDigits:1});
+function startStep(){
+ init();render();
+ roundStartedAt=performance.now(); // Same start for every player; no inter-round waiting.
+}
+function restartRound(){
+ step=0;scores=players().map(()=>0);correctMs=players().map(()=>0);drawings=players().map(()=>[]);
+ startStep();
+}
 const svgNS="http://www.w3.org/2000/svg";
 function init(){states=players().map(()=>({choice:-1,frame:0,cup:0,flags:[false,false,false,false],lines:[],color:"#144e78",done:false}));}
 function btn(s,attrs=""){return '<button type="button" '+attrs+'>'+loc(s)+'</button>'}
@@ -43,7 +60,7 @@ function progress(){
  $("badge").textContent=challenge.name;
  $("overline").textContent=bg;
  $("heading").textContent=step===8?loc("خلصت الجولة!|Round complete!"):step%2?loc(titles[step>>1]):loc("اختبر فهمك|Quick knowledge check");
- $("lead").textContent=step===8?loc("النتيجة من ٧. الرسم للنقاش ومش محسوب بالنقاط.|Scores are out of 7. The drawing is for discussion and is not scored."):step%2?loc(how[step>>1]):loc(count===1?"جاوب السؤال وانتقل للعبة. النتيجة بتطلع بالآخر.|Answer the question, then move to the game. Scores appear at the end.":"لكل لاعب سؤال مختلف بنفس المستوى. بعد ما الكل يسلّم، بتفتح اللعبة.|Each player gets a different question at the same level. The game opens after everyone submits.");
+ $("lead").textContent=step===8?loc("الفوز بالأكثر صحًّا من ٧. عند التعادل، الأقل وقتًا في الإجابات الصحيحة يفوز. الرسم لا يُحسب.|Most correct out of 7 wins. Ties go to the shortest total time on correct answers. The sketch does not count."):step%2?loc(how[step>>1]):loc(count===1?"جاوب السؤال وانتقل للعبة. النتيجة بتطلع بالآخر.|Answer the question, then move to the game. Scores appear at the end.":"لكل لاعب سؤال مختلف بنفس المستوى. بعد ما الكل يسلّم، بتفتح اللعبة.|Each player gets a different question at the same level. The game opens after everyone submits.");
  $("steps").innerHTML=Array.from({length:8},(_,i)=>'<span class="'+(i===step?"active":i<step?"past":"")+'" '+(i===step?'aria-current="step"':'')+'>'+loc(i%2?"لعبة|Game":"سؤال|Quiz")+' '+(1+(i>>1))+'</span>').join("");
 }
 function panel(i){return $("duo").querySelector('[data-team="'+i+'"]')}
@@ -73,7 +90,7 @@ function render(){
 function renderTeam(i){
  const root=panel(i),s=states[i],n=step>>1;
  let body='';
- if(step===8){body='<strong class="stat" data-score>'+scores[i]+' / 7</strong><p>'+loc(challenge.sketchLabel)+'</p><svg class="sketch" viewBox="0 0 640 320" preserveAspectRatio="none" aria-label="'+loc("رسم الفريق|Team sketch")+'"></svg>';}
+ if(step===8){body='<strong class="stat" data-score>'+scores[i]+' / 7</strong><p class="hint" data-correct-time>'+loc("وقت الإجابات الصحيحة: |Time on correct answers: ")+(scores[i]?'<bdi>'+timeFormat.format(Math.round(correctMs[i]/100)/10)+'</bdi> '+loc("ثانية|s"):'—')+'</p><p>'+loc(challenge.sketchLabel)+'</p><svg class="sketch" viewBox="0 0 640 320" preserveAspectRatio="none" aria-label="'+loc("رسم الفريق|Team sketch")+'"></svg>';}
  else if(s.done){body='<p class="waiting" role="status">✓ '+loc("تم التسليم|Submitted")+'</p><p class="hint">'+loc(count===1?"جاهز تكمل.|Ready to continue.":"لما الكل يسلّم بتكملوا سوا.|Move on when everyone submits.")+'</p>';}
  else if(!(step%2)){
   const [question,opts]=q[n][i];
@@ -101,9 +118,10 @@ function renderTeam(i){
 function footer(){
  const foot=$("foot");
  if(step===8){
-  const best=Math.max(...scores), winners=players().filter(i=>scores[i]===best);
+  const {winners,speedUsed}=ranking();
   const winner=count===1?loc("هاي نتيجتك|Your result"):winners.length===1?loc("الفائز: |Winner: ")+teamName(winners[0]):loc("تعادل: |Tie: ")+winners.map(teamName).join(lang?" / ":"، ");
-  foot.innerHTML='<strong>'+winner+'</strong>'+btn("أعيدوا الجولة|Play again",'id="restart"');return;
+  const reason=count===1?"":winners.length===1?(speedUsed?loc("حسمها بالسرعة|Fastest on correct answers"):loc("أكثر إجابات صحيحة|Most correct answers")):speedUsed?loc("نفس النتيجة ونفس الوقت|Same score and time"):"";
+  foot.innerHTML='<strong role="status">'+winner+(reason?' · '+reason:'')+'</strong>'+btn("أعيدوا الجولة|Play again",'id="restart"');return;
  }
  foot.innerHTML=states.every(s=>s.done)?btn(step===7?"شوفوا النتيجة|Reveal results":step%2?"السؤال التالي|Next question":count===1?"ابدأ اللعبة|Start the game":"ابدؤوا اللعبة سوا|Start the game together",'id="next" class="primary"'):'<span class="hint" role="status">'+loc(count===1?"سلّم عشان تكمل.|Submit to continue.":"زر الانتقال بيفتح بعد ما كل اللاعبين يسلّموا.|Next opens after all players submit.")+'</span>';
 }
@@ -135,7 +153,7 @@ $("duo").addEventListener("input",e=>{
 $("duo").addEventListener("click",e=>{
  const b=e.target.closest("button");
  if(b?.hasAttribute("data-select-activity")){setup=1;render();$("duo").querySelector("[data-count]").focus();return;}
- if(b?.hasAttribute("data-count")){count=Number(b.dataset.count);step=0;scores=players().map(()=>0);drawings=players().map(()=>[]);init();render();$("heading").tabIndex=-1;$("heading").focus();return;}
+ if(b?.hasAttribute("data-count")){count=Number(b.dataset.count);restartRound();$("heading").tabIndex=-1;$("heading").focus();return;}
  const r=b?.closest("[data-team]");if(!r||b.disabled||step===8)return;
  const i=Number(r.dataset.team),s=states[i],n=step>>1;if(s.done)return;
  if(b.hasAttribute("data-choice")){
@@ -150,12 +168,12 @@ $("duo").addEventListener("click",e=>{
  }else if(b.hasAttribute("data-submit")){
   if(!(step%2)&&s.choice<0||step===3&&s.cup!==3||step===7&&!s.lines.length)return;
   const hit=!(step%2)?s.choice===q[n][i][2]:n===0?s.frame===turnPoint[i]:n===1?s.cup===3:n===2?settings[i].goals.every(([rules])=>met(s.flags,rules)):false;
-  scores[i]+=Number(hit);if(step===7)drawings[i]=s.lines;s.done=true;renderTeam(i);footer();if(states.every(x=>x.done))$("next").focus({preventScroll:true});
+  if(hit){scores[i]++;correctMs[i]+=Math.max(0,performance.now()-roundStartedAt);}if(step===7)drawings[i]=s.lines;s.done=true;renderTeam(i);footer();if(states.every(x=>x.done))$("next").focus({preventScroll:true});
  }
 });
 $("foot").addEventListener("click",e=>{
- if(e.target.id==="next"&&states.every(s=>s.done)&&step<8){step++;init();render();window.scrollTo(0,0);$("heading").tabIndex=-1;$("heading").focus({preventScroll:true});}
- if(e.target.id==="restart"&&step===8){step=0;scores=players().map(()=>0);drawings=players().map(()=>[]);init();render();}
+ if(e.target.id==="next"&&states.every(s=>s.done)&&step<8){step++;startStep();window.scrollTo(0,0);$("heading").tabIndex=-1;$("heading").focus({preventScroll:true});}
+ if(e.target.id==="restart"&&step===8){restartRound();}
 });
 $("change").addEventListener("click",()=>{if((step===0&&!states.some(s=>s.choice>=0||s.done))||step===8||confirm(loc("تغيير العدد ببدأ جولة جديدة. تكمل؟|Changing player count starts a new round. Continue?"))){count=0;setup=1;step=0;render();$("duo").querySelector("[data-count]").focus();}});
 $("lang").addEventListener("click",()=>{lang=1-lang;render()});
