@@ -649,7 +649,7 @@
       body { background: #fff; padding-bottom: 0; }
     }
   </style>
-</head>
+<style>#heroSub,#toggleAllBtn{display:none!important}.lesson-tabs{margin-top:12px}.module-banner .objectives-box{margin-top:8px}</style></head>
 <body>
 
   <header class="hero">
@@ -719,7 +719,7 @@
     const state = {
       lang: 'ar',
       activeMod: 'mod1',
-      activeM2Lesson: 'm2l1',
+      activeM2Lesson: null,
       activeCases: { mod1: 'm1c1', m2l1: 'm2l1c1', m2l2: 'm2l2c1', m2l3: 'm2l3s1', mod3: 'm3c1' },
       showAll: false,
       quiz: {},
@@ -805,7 +805,9 @@
       if (h === '#module-1') {
         state.activeMod = 'mod1';
         targetElId = 'mod1';
-      } else if (h === '#module-2' || h === '#module-2-lesson-1') {
+      } else if (h === '#module-2') {
+        state.activeMod='mod2'; state.activeM2Lesson=null; targetElId='mod2';
+      } else if (h === '#module-2-lesson-1') {
         state.activeMod = 'mod2';
         state.activeM2Lesson = 'm2l1';
         targetElId = 'm2l1';
@@ -1269,8 +1271,8 @@
       document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
       document.title = t.pageTitle;
 
-      document.getElementById('heroTitle').textContent = t.heroTitle;
-      document.getElementById('heroSub').textContent = t.heroSub;
+      document.getElementById('heroTitle').textContent = state.lang==='ar'?'دليل المتدرب التفاعلي | الابتكار في قطاع الأدوية':'Interactive Manual | Innovation in Pharma';
+      document.getElementById('heroSub').textContent = '';
       document.getElementById('langToggleBtn').textContent = t.langBtn;
       document.getElementById('linksModalBtn').textContent = t.linksBtn;
       document.getElementById('toggleAllBtn').textContent = state.showAll ? t.showOne : t.showAll;
@@ -1295,10 +1297,10 @@
               <span class="tab-num">${tab.num}</span>
               ${badgeHtml(st.done, st.txt, t)}
             </div>
-            <span class="tab-title">${tab.title}</span>
-            <span class="tab-slides">${tab.slides}</span>
+            <span class="tab-title">${tab.id==='mod2'?(state.lang==='ar'?'المشكلة والمنهجية':'Problem & Approach'):tab.title}</span>
+
           </button>
-          ${activityLink(tab.id)}
+          ${tab.id==='mod2'?'':activityLink(tab.id)}
           </div>
         `;
       }).join('');
@@ -1318,12 +1320,12 @@
           <div class="module-banner ${stat.done ? 'completed-banner' : ''}">
             <div class="banner-top">
               <div class="meta-pills">
-                ${m.pills.map(p => `<span class="pill">${p}</span>`).join('')}
+
                 ${stat.done ? `<span class="pill done">${CHECK_SVG} ${t.completedLabel}</span>` : ''}
               </div>
               <button class="copy-link-btn" onclick="copyDirectLink('${m.hash}')">${LINK_SVG} ${t.copyLinkBtn}</button>
             </div>
-            <h2>${m.title}</h2>
+
             <div class="objectives-box">
               <h4>${m.objTitle}</h4>
               <ul>${m.objectives.map(o => `<li>${o}</li>`).join('')}</ul>
@@ -1356,7 +1358,7 @@
               ${badgeHtml(ls.done, `${ls.count}/${ls.total}`, t)}
             </div>
             <span class="lt-title">${lt.title}</span>
-            <span class="lt-sub">${lt.sub}</span>
+
           </button>
           ${activityLink(lt.id)}
           </div>
@@ -1364,13 +1366,13 @@
       }).join('');
 
       const lessonsHtml = ['m2l1', 'm2l2', 'm2l3'].map((lid, idx) => {
-        const l = m.lessons[lid];
+        if(!state.showAll && state.activeM2Lesson!==lid)return ''; const l = m.lessons[lid];
         const ls = lMap[lid];
         return `
           <div id="${lid}" class="lesson-panel ${state.activeM2Lesson === lid ? 'active' : ''}">
             <div class="section-card">
               <div class="section-header">
-                <h3><span class="sec-tag">L${idx + 1}</span> ${l.sec1Title}</h3>
+                <h3>${state.lang==='ar'?'ملخص المفاهيم':'Key concepts'}</h3>
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                   ${badgeHtml(ls.done, `${ls.count}/${ls.total}`, t)}
                   <button class="copy-link-btn" onclick="copyDirectLink('${l.hash}')">${LINK_SVG} ${t.copyLinkBtn}</button>
@@ -1388,20 +1390,6 @@
 
       return `
         <section id="mod2" class="module-panel ${state.activeMod === 'mod2' ? 'active' : ''}">
-          <div class="module-banner ${stat.done ? 'completed-banner' : ''}">
-            <div class="banner-top">
-              <div class="meta-pills">
-                ${m.pills.map(p => `<span class="pill">${p}</span>`).join('')}
-                ${stat.done ? `<span class="pill done">${CHECK_SVG} ${t.completedLabel}</span>` : ''}
-              </div>
-            </div>
-            <h2>${m.title}</h2>
-            <div class="objectives-box">
-              <h4>${m.objTitle}</h4>
-              <ul>${m.objectives.map(o => `<li>${o}</li>`).join('')}</ul>
-            </div>
-          </div>
-
           <div class="lesson-tabs">${lTabsHtml}</div>
           ${lessonsHtml}
         </section>
@@ -1456,6 +1444,8 @@
       captureDrafts();
       state.showAll = false;
       state.activeMod = modId;
+      state.activeM2Lesson=null;
+      if(modId==='mod2') hash='#module-2';
       setHashSilently(hash);
       renderAll();
       window.scrollTo({ top: 0, behavior: 'smooth' });
